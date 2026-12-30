@@ -1,10 +1,10 @@
 """The Markdown files link to, name and show only what the repository holds.
 
-Four checks run over every tracked Markdown file outside ``bench/fixtures/``:
+Five checks run over every tracked Markdown file outside ``bench/fixtures/``:
 relative links and their fragments resolve, back-quoted repository paths exist,
-fenced code blocks are closed and name a language, and every table row has as
-many cells as its header.  Nothing here uses the network: external URLs are
-left alone.
+fenced code blocks are closed and name a language, their lines fit the page,
+and every table row has as many cells as its header.  Nothing here uses the
+network: external URLs are left alone.
 """
 
 from __future__ import annotations
@@ -115,6 +115,8 @@ HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$", re.M)
 PLACEHOLDER = re.compile(r"<[^>]*>|\{[^}]*\}|\.\.\.")
 DELIMITER_ROW = re.compile(r"^\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?$")
 TABLE_END = re.compile(r"^(?:>|#{1,6}[ \t]|<!--|[-*+][ \t]|\d+[.)][ \t]|([-*_])(?:[ \t]*\1){2,}$)")
+CODE_WIDTH = 88  # GitHub cuts a wider line of a code block off at the edge of the page
+JSON_STRING_MEMBER = re.compile(r'^\s*"[^"]+": "(?:[^"\\]|\\.)*",?$')
 
 
 def line_at(text: str, offset: int) -> int:
@@ -266,6 +268,30 @@ def table_problems(prose: str) -> list[Problem]:
     return problems
 
 
+def wide_code_lines(text: str) -> list[Problem]:
+    """The lines of fenced blocks that are wider than the page.
+
+    Two kinds of line are let through: the source of a mermaid diagram, which is
+    drawn and not shown, and a JSON member whose value is one string, which has
+    no place where it could be broken.
+    """
+    problems: list[Problem] = []
+    fence, tag = "", ""
+    for number, line in enumerate(text.splitlines(), 1):
+        found = FENCE.match(line)
+        run, info = (found.group(1), found.group(2).strip()) if found else ("", "")
+        if fence:
+            if run and run[0] == fence[0] and len(run) >= len(fence) and not info:
+                fence = ""
+            elif len(line) > CODE_WIDTH and not (
+                tag == "mermaid" or (tag == "json" and JSON_STRING_MEMBER.match(line))
+            ):
+                problems.append((number, f"code block line is {len(line)} characters wide"))
+        elif run and not (run[0] == "`" and "`" in info):
+            fence, tag = run, (info.split()[0].lower() if info else "")
+    return problems
+
+
 @cache
 def prose_of(name: str) -> tuple[str, tuple[Problem, ...]]:
     prose, problems = split_fences((ROOT / name).read_text(encoding="utf-8"))
@@ -312,6 +338,12 @@ def test_code_blocks_are_closed_and_tagged(name: str) -> None:
 @pytest.mark.parametrize("name", DOCUMENTS)
 def test_table_rows_match_their_header(name: str) -> None:
     report(name, table_problems(prose_of(name)[0]))
+
+
+@pytest.mark.parametrize("name", DOCUMENTS)
+def test_code_blocks_fit_the_page(name: str) -> None:
+    """In the GitHub view a code block does not wrap; what is wider is cut off."""
+    report(name, wide_code_lines((ROOT / name).read_text(encoding="utf-8")))
 
 
 def test_run_time_paths_are_still_named() -> None:
@@ -396,3 +428,24 @@ def test_each_check_names_the_line_of_the_error() -> None:
         (18, "code block opens without a language tag"),
         (21, "code block is never closed"),
     ]
+
+
+def test_wide_code_lines_are_found_and_the_two_exemptions_hold() -> None:
+    wide = "x" * (CODE_WIDTH + 1)
+    text = "\n".join(
+        [
+            wide,  # 1: prose wraps
+            "```text",
+            "x" * CODE_WIDTH,
+            wide,  # 4
+            "```",
+            "```mermaid",
+            wide,
+            "```",
+            "```json",
+            f'  "message": "{wide}",',
+            f'  "list": ["{wide}"]',  # 11
+            "```",
+        ]
+    )
+    assert [line for line, _ in wide_code_lines(text)] == [4, 11]
