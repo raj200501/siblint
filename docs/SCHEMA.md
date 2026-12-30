@@ -78,8 +78,13 @@ parts, each encoded as UTF-8 and followed by one zero byte:
 2. the fingerprint of the generalized edit (`seed.pattern_id`),
 3. the path of the file,
 4. `snippet` with every run of whitespace collapsed to one space, and
-5. the ordinal of the candidate among candidates of the same pattern with the same
-   collapsed snippet in that file, counted from the top.
+5. the ordinal of the site: the number of earlier sites in that file, from the top, that
+   the same pattern matches with the same collapsed snippet. Sites the diff itself changed
+   are not counted. Sites that are matched but not reported are, so an id does not depend
+   on `--min-confidence`, `--max-candidates` or the transplant filter.
+
+A character that UTF-8 cannot encode (the lone surrogate that stands for a byte of a
+non-UTF-8 file name) is hashed as `?`.
 
 Line numbers are not part of it. An id therefore survives unrelated edits that only move
 the code, and changes when the code of the candidate or the seed edit changes.

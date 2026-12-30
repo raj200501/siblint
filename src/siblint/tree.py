@@ -38,6 +38,7 @@ __all__ = [
     "CLS_TOKEN",
     "FlatTree",
     "build_tree",
+    "count_errors",
     "parse",
 ]
 
@@ -63,6 +64,8 @@ class FlatTree:
         "src",
         "start",
         "th",
+        "ts",
+        "ts_errors",
     )
 
     def __init__(self, lang: Lang, src: bytes) -> None:
@@ -79,6 +82,10 @@ class FlatTree:
         self.sh: list[int] = []
         self.height: list[int] = []
         self.error_count = 0
+        #: The tree-sitter tree this was built from; lets a small edit be
+        #: re-parsed incrementally (see ``siblint.transplant``).
+        self.ts: Tree | None = None
+        self.ts_errors = -1  # count_errors(self.ts), computed on first use
         self._line_starts: list[int] | None = None
 
     # -- structure ---------------------------------------------------------
@@ -351,4 +358,24 @@ def build_tree(lang: Lang, src: bytes, ts_tree: Tree) -> FlatTree:
         if done:
             break
     t.error_count = errors
+    t.ts = ts_tree
     return t
+
+
+def count_errors(ts_tree: Tree) -> int:
+    """Number of ERROR and MISSING nodes in a tree-sitter tree.
+
+    Only subtrees that tree-sitter flags as containing an error are visited,
+    so a clean file costs one attribute read.
+    """
+    root = ts_tree.root_node
+    if not root.has_error:
+        return 0
+    count = 0
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        if node.is_error or node.is_missing:
+            count += 1
+        stack.extend(child for child in node.children if child.has_error or child.is_missing)
+    return count

@@ -11,10 +11,11 @@ bindings and spliced into the candidate file:
 ``delete``
     the matched run is removed together with one adjoining separator.
 
-The patched file is re-parsed.  A transplant is accepted only if that parse
-has no more syntax errors than the original file and the patched tree differs
-from the original; otherwise the caller drops the candidate (or keeps it
-without a patch when the transplant filter is disabled).
+The patched file is re-parsed, incrementally, from the tree-sitter tree of the
+original.  A transplant is accepted only if that parse has no more syntax
+errors than the original file and the splice changes more than layout;
+otherwise the caller drops the candidate (or keeps it without a patch when the
+transplant filter is disabled).
 """
 
 from __future__ import annotations
@@ -32,9 +33,17 @@ from siblint.pattern import (
     Template,
     VarRef,
 )
-from siblint.tree import FlatTree, parse
+from siblint.tree import FlatTree, count_errors
 
-__all__ = ["Splice", "apply_splice", "instantiate", "plan_splice", "transplant"]
+__all__ = [
+    "Splice",
+    "apply_splice",
+    "errors_after",
+    "errors_before",
+    "instantiate",
+    "plan_splice",
+    "transplant",
+]
 
 
 @dataclass(frozen=True)
@@ -153,18 +162,62 @@ def transplant(pat: Pattern, tree: FlatTree, m: Match) -> tuple[bytes, Splice] |
     """Apply ``pat`` at ``m`` and validate the result by re-parsing.
 
     Returns the patched file contents and the splice, or ``None`` when the edit
-    cannot be instantiated or the patched file does not parse as well as the
-    original did.
+    cannot be instantiated, changes nothing but layout, or leaves the file with
+    more syntax errors than it had.
     """
     splice = plan_splice(pat, tree, m)
     if splice is None:
         return None
-    patched = apply_splice(tree.src, splice)
-    if patched == tree.src:
+    src = tree.src
+    if _significant(src[splice.start : splice.end]) == _significant(splice.text):
+        return None  # only whitespace or punctuation would change
+    patched = apply_splice(src, splice)
+    if errors_after(tree, patched, splice) > errors_before(tree):
         return None
-    after = parse(tree.lang, patched)
-    if after.error_count > tree.error_count:
-        return None
-    if after.th[0] == tree.th[0]:
-        return None  # only whitespace or punctuation changed
     return patched, splice
+
+
+# Bytes that never reach the normalized tree: whitespace and the punctuation
+# ``siblint.tree`` drops.
+_LAYOUT = b" \t\r\n()[]{},;."
+
+
+def _significant(text: bytes) -> bytes:
+    return text.translate(None, _LAYOUT)
+
+
+def errors_before(tree: FlatTree) -> int:
+    """Syntax errors of the file as it is, counted like :func:`errors_after`."""
+    if tree.ts_errors < 0:
+        ts = tree.ts if tree.ts is not None else tree.lang.parser.parse(tree.src)
+        tree.ts_errors = count_errors(ts)
+    return tree.ts_errors
+
+
+def errors_after(tree: FlatTree, patched: bytes, splice: Splice) -> int:
+    """Syntax errors of ``patched``, which is ``tree.src`` with ``splice`` applied.
+
+    The original tree-sitter tree is reused: tree-sitter re-parses only the
+    part of the file the splice invalidates, which is what makes validating
+    hundreds of candidate transplants in one large file affordable.
+    """
+    parser = tree.lang.parser
+    if tree.ts is None:
+        return count_errors(parser.parse(patched))
+    src = tree.src
+    new_end = splice.start + len(splice.text)
+    old = tree.ts.copy()
+    old.edit(
+        start_byte=splice.start,
+        old_end_byte=splice.end,
+        new_end_byte=new_end,
+        start_point=_point(src, splice.start),
+        old_end_point=_point(src, splice.end),
+        new_end_point=_point(patched, new_end),
+    )
+    return count_errors(parser.parse(patched, old))
+
+
+def _point(src: bytes, offset: int) -> tuple[int, int]:
+    """(row, column) of a byte offset, both 0-based, the column in bytes."""
+    return src.count(b"\n", 0, offset), offset - (src.rfind(b"\n", 0, offset) + 1)

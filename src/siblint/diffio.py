@@ -59,10 +59,6 @@ LineRanges = tuple[tuple[int, int], ...]
 # Half-open ``(old_lo, old_hi, new_lo, new_hi)`` line index spans that differ.
 _Block = tuple[int, int, int, int]
 
-#: Inputs longer than this many lines on either side have their common prefix and suffix
-#: removed before the matcher, which is quadratic in the worst case, sees them.
-_LARGE_INPUT_LINES = 20_000
-
 #: git's own rule of thumb: a NUL within the first 8000 bytes means the file is not text.
 _BINARY_SNIFF_BYTES = 8000
 
@@ -780,15 +776,16 @@ def unified_diff(
 
 
 def _changed_blocks(old: Sequence[bytes], new: Sequence[bytes]) -> list[_Block]:
+    # The common prefix and suffix never reach the matcher, which is quadratic in the worst
+    # case: a one-line change in a large file costs a scan, not an alignment.
     head = 0
     old_end, new_end = len(old), len(new)
-    if max(old_end, new_end) > _LARGE_INPUT_LINES:
-        shorter = min(old_end, new_end)
-        while head < shorter and old[head] == new[head]:
-            head += 1
-        while old_end > head and new_end > head and old[old_end - 1] == new[new_end - 1]:
-            old_end -= 1
-            new_end -= 1
+    shorter = min(old_end, new_end)
+    while head < shorter and old[head] == new[head]:
+        head += 1
+    while old_end > head and new_end > head and old[old_end - 1] == new[new_end - 1]:
+        old_end -= 1
+        new_end -= 1
     matcher = SequenceMatcher(None, old[head:old_end], new[head:new_end], autojunk=False)
     return [
         (old_lo + head, old_hi + head, new_lo + head, new_hi + head)

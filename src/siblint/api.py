@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import hashlib
+import heapq
 import json
 import math
 import os
 import re
 import time
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Protocol
@@ -150,18 +151,18 @@ def analyze(
 
     stats: dict[str, float] = {"edits": float(len(seeded))}
     candidates: list[Candidate] = []
+    hidden = _Suppressor(root, cfg, disk_bytes)
     if seeded or (cfg.parity and changes):
         from siblint.search import Corpus
 
         corpus = Corpus(root, cfg)
-        candidates.extend(_pattern_candidates(corpus, seeded, covered, cfg, stats))
+        candidates.extend(_pattern_candidates(corpus, seeded, covered, cfg, stats, hidden))
         if cfg.parity:
             from siblint.parity import parity_candidates
 
-            candidates.extend(parity_candidates(corpus, changes, covered, cfg))
+            found = _dedupe(parity_candidates(corpus, changes, covered, cfg))
+            candidates.extend(c for c in found if not hidden(c))
         stats.update(corpus.stats())
-    candidates = _dedupe(candidates)
-    candidates = _apply_suppressions(root, candidates, cfg, disk_bytes)
     candidates.sort(key=lambda c: (-c.confidence, c.location.path, c.location.start_byte, c.id))
     if cfg.min_confidence > 0:
         candidates = [c for c in candidates if c.confidence >= cfg.min_confidence]
@@ -250,6 +251,8 @@ def _proximity(a: str, b: str) -> float:
 def _site_span(pat: Pattern, tree: FlatTree, m: Match) -> tuple[int, int]:
     kids = m.kids
     if pat.mode == MODE_INSERT:
+        if not kids:  # an empty container, e.g. the argument list of ``f()``
+            return tree.start[m.parent], tree.end[m.parent]
         anchor = kids[m.lo - 1] if m.lo > 0 else kids[m.lo]
         return tree.start[anchor], tree.end[anchor]
     return tree.start[kids[m.lo]], tree.end[kids[m.lo + len(pat.focus) - 1]]
@@ -280,12 +283,37 @@ def _weights() -> dict[str, float]:
     return _WEIGHTS
 
 
+@dataclass
+class _Pending:
+    """A match that passed the cheap filters and awaits its transplant."""
+
+    confidence: float
+    seeded: _Seeded
+    path: str
+    tree: FlatTree
+    match: Match
+    start: int
+    end: int
+    first: int
+    last: int
+    features: dict[str, float]
+    snippet: str
+    id: str
+    n_matches: int
+
+
+#: Confidence factor for a candidate whose transplant failed; only seen when
+#: the transplant filter is off, because the filter drops such candidates.
+FAILED_TRANSPLANT_FACTOR = 0.5
+
+
 def _pattern_candidates(
     corpus: Corpus,
     seeded: list[_Seeded],
     covered: dict[str, tuple[tuple[int, int], ...]],
     cfg: Config,
     stats: dict[str, float],
+    hidden: Callable[[Candidate], bool],
 ) -> list[Candidate]:
     opts = MatchOptions(
         widen=cfg.widen,
@@ -309,7 +337,10 @@ def _pattern_candidates(
                     raw.append((s, path, tree, m))
     stats["raw_matches"] = float(len(raw))
 
-    out: list[Candidate] = []
+    # Everything cheap first: position filters, features, confidence and the
+    # id, for every match.  The id's ordinal counts matches in file order, so
+    # it cannot depend on which candidates are transplanted or reported later.
+    pending: list[_Pending] = []
     ordinals: dict[tuple[str, str, str], int] = {}
     for s, path, tree, m in raw:
         pat = s.pattern
@@ -335,45 +366,96 @@ def _pattern_candidates(
         feats["proximity"] = _proximity(path, s.change.path)
         feats["sig"] = min(pat.n_sig, 6) / 6.0
         feats["log_matches"] = math.log10(counts[pat.fingerprint])
-        result = transplant(pat, tree, m)
-        feats["transplant"] = 1.0 if result is not None else 0.0
-        if result is None and cfg.transplant_filter:
-            continue
-        patch = None
-        if result is not None:
-            from siblint.diffio import unified_diff
-
-            patch = unified_diff(path, tree.src, result[0]) or None
         snippet = _lines(tree, first, last)
         norm = " ".join(snippet.split())
         key = (pat.fingerprint, path, norm)
         ordinal = ordinals.get(key, 0)
         ordinals[key] = ordinal + 1
         cid = _candidate_id(ANALYSIS_PATTERN, pat.fingerprint, path, norm, ordinal)
-        conf = score(feats)
-        out.append(
-            Candidate(
-                id=cid,
-                analysis=ANALYSIS_PATTERN,
-                location=Location(
-                    path=path,
-                    start_line=first,
-                    end_line=last,
-                    start_col=tree.column(start),
-                    end_col=tree.column(end),
-                    start_byte=start,
-                    end_byte=end,
-                ),
-                snippet=snippet,
-                confidence=conf,
-                message=_message(pat, s.seed),
-                seed=s.seed,
-                bindings=_bindings(pat, tree, m),
-                evidence=_evidence(pat, feats, counts[pat.fingerprint], tree, m),
-                features=feats,
-                patch=patch,
+        pending.append(
+            _Pending(
+                score(feats),
+                s,
+                path,
+                tree,
+                m,
+                start,
+                end,
+                first,
+                last,
+                feats,
+                snippet,
+                cid,
+                counts[pat.fingerprint],
             )
         )
+
+    # The expensive step, best first, only for as many as can be reported.
+    # ``confidence`` is an upper bound on the final value (a failed transplant
+    # only lowers it), so once ``max_candidates`` candidates are at least as
+    # confident as the next match, nothing later can displace them.
+    pending.sort(key=lambda p: (-p.confidence, p.path, p.start, p.id))
+    out: list[Candidate] = []
+    taken: set[tuple[str, int, int]] = set()
+    floor: list[float] = []  # min-heap of the max_candidates best final confidences
+    transplants = 0
+    for item in pending:
+        if item.confidence < cfg.min_confidence:
+            break
+        if 0 < cfg.max_candidates <= len(floor) and item.confidence <= floor[0]:
+            break
+        site = (item.path, item.start, item.end)
+        if site in taken:
+            continue  # a more confident pattern already reported this site
+        pat = item.seeded.pattern
+        tree, m = item.tree, item.match
+        result = transplant(pat, tree, m)
+        transplants += 1
+        feats = item.features
+        feats["transplant"] = 1.0 if result is not None else 0.0
+        confidence = item.confidence
+        patch = None
+        if result is None:
+            if cfg.transplant_filter:
+                continue
+            confidence *= FAILED_TRANSPLANT_FACTOR
+            if confidence < cfg.min_confidence:
+                continue
+        else:
+            from siblint.diffio import unified_diff
+
+            patch = unified_diff(item.path, tree.src, result[0]) or None
+        candidate = Candidate(
+            id=item.id,
+            analysis=ANALYSIS_PATTERN,
+            location=Location(
+                path=item.path,
+                start_line=item.first,
+                end_line=item.last,
+                start_col=tree.column(item.start),
+                end_col=tree.column(item.end),
+                start_byte=item.start,
+                end_byte=item.end,
+            ),
+            snippet=item.snippet,
+            confidence=confidence,
+            message=_message(pat, item.seeded.seed),
+            seed=item.seeded.seed,
+            bindings=_bindings(pat, tree, m),
+            evidence=_evidence(pat, feats, item.n_matches, tree, m),
+            features=feats,
+            patch=patch,
+        )
+        if hidden(candidate):
+            continue
+        taken.add(site)
+        out.append(candidate)
+        if cfg.max_candidates > 0:
+            if len(floor) < cfg.max_candidates:
+                heapq.heappush(floor, confidence)
+            elif confidence > floor[0]:
+                heapq.heapreplace(floor, confidence)
+    stats["transplants"] = float(transplants)
     return out
 
 
@@ -492,33 +574,33 @@ def write_baseline(path: str | os.PathLike[str], candidates: Iterable[Candidate]
     Path(path).write_text(json.dumps({"version": 1, "ignored": ids}, indent=2) + "\n")
 
 
-def _apply_suppressions(
-    root: str, cands: list[Candidate], cfg: Config, disk: dict[str, bytes]
-) -> list[Candidate]:
-    baseline = load_baseline(root, cfg)
-    cache: dict[str, list[bytes] | None] = {}
-    out: list[Candidate] = []
-    for c in cands:
-        if c.id in baseline:
-            continue
+class _Suppressor:
+    """Decides whether a candidate is hidden by the baseline or a comment."""
+
+    def __init__(self, root: str, cfg: Config, disk: dict[str, bytes]) -> None:
+        self._root = root
+        self._disk = disk
+        self._baseline = load_baseline(root, cfg)
+        self._lines: dict[str, list[bytes] | None] = {}
+
+    def __call__(self, c: Candidate) -> bool:
+        if c.id in self._baseline:
+            return True
         path = c.location.path
-        if path not in cache:
+        if path not in self._lines:
             data: bytes | None
             try:
-                data = Path(root, path).read_bytes()
+                data = Path(self._root, path).read_bytes()
             except OSError:
-                data = disk.get(path)
-            if data is None or _SUPPRESS_FILE_RE.search(data[:2048]):
-                cache[path] = None if data is not None else []
+                data = self._disk.get(path)
+            if data is None:
+                self._lines[path] = []
+            elif _SUPPRESS_FILE_RE.search(data[:2048]):
+                self._lines[path] = None  # the whole file is suppressed
             else:
-                cache[path] = data.split(b"\n")
-        lines = cache[path]
-        if lines is None:
-            continue  # whole file suppressed
-        if _suppressed(lines, c):
-            continue
-        out.append(c)
-    return out
+                self._lines[path] = data.split(b"\n")
+        lines = self._lines[path]
+        return lines is None or _suppressed(lines, c)
 
 
 def _suppressed(lines: list[bytes], c: Candidate) -> bool:

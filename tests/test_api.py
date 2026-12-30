@@ -229,3 +229,25 @@ def test_candidate_id_follows_the_documented_recipe(make_repo: RepoFactory) -> N
         assert c.id == "SIB-" + digest.hexdigest()[:12]
     # two textually identical sites in one file still get distinct ids
     assert len({c.id for c in cands}) == 3
+
+
+def test_insert_pattern_meets_an_empty_container(make_repo: RepoFactory) -> None:
+    """An insertion can match a parent with no children at all, e.g. ``g()``.
+
+    Such a site has no anchor node to report; the parent itself is the site.
+    """
+    repo = make_repo(
+        {
+            "calls.py": (
+                "def a(log, x):\n    log.send(x)\n\n\n"
+                "def b(log, y):\n    log.send(y)\n\n\n"
+                "def c(log):\n    log.send()\n"
+            )
+        }
+    )
+    edit(repo, "calls.py", "log.send(x)", "log.send(x, flush=True)")
+    for config in (Config(), Config(transplant_filter=False)):
+        cands = siblint.check(repo, config=config)
+        assert ("calls.py", 6) in [(c.location.path, c.location.start_line) for c in cands]
+        for cand in cands:
+            assert 1 <= cand.location.start_line <= cand.location.end_line <= 10

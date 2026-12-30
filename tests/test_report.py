@@ -811,7 +811,7 @@ ID_INGREDIENTS = (
     "`seed.pattern_id`",
     "the path of the file",
     "`snippet` with every run of whitespace collapsed",
-    "the ordinal of the candidate",
+    "the ordinal of the site",
     "Line numbers are not part of it",
 )
 

@@ -126,10 +126,33 @@ seed, and whether the match is exact in shape. Ranking is separate (section 8).
 
 The template is instantiated with the candidate's bindings, re-indented from
 the seed's indentation to the site's, spliced into the file and re-parsed. A
-candidate is kept only if the result differs from the input and has no more
-syntax errors than before. The emitted patch is a unified diff of exactly that
+candidate is kept only if the splice changes more than layout (whitespace and
+the punctuation the normalized tree drops) and the result has no more syntax
+errors than the file had. The emitted patch is a unified diff of exactly that
 splice. Parsing is the only validity check: the patch is not type-checked or
 executed.
+
+Validation is the expensive step of a check, so it is done as late and as
+cheaply as possible:
+
+* The re-parse is incremental. `FlatTree` keeps the tree-sitter tree it was
+  built from; a transplant copies it, applies the edit and lets tree-sitter
+  re-parse only what the splice invalidated. Syntax errors are counted on the
+  tree-sitter tree directly, visiting only subtrees flagged as containing an
+  error, so no normalized tree is built for a patched file. A property test
+  checks that the incremental count equals the count of a parse from scratch.
+* Matches are transplanted best first, and only as many as can be reported:
+  confidence does not depend on the transplant (it is a filter, section 8),
+  so it is known before the transplant and the loop stops once
+  `max_candidates` candidates are at least as confident as the next match.
+
+Measured on a sample of 12 cases of each benchmark (six systems, one process)
+before and after this change: 406.9 s to 18.9 s for the whole sample; median
+check latency 86 ms to 37 ms on benchmark A and 1992 ms to 140 ms on
+benchmark B, whose seeds are whole commits; 95th percentile 1781 ms to 158 ms
+and 5781 ms to 176 ms. The slowest single check, a 14-edit seed with 2069
+raw matches in three large files, went from 28.1 s to 0.17 s. Rankings were
+unchanged.
 
 ## 7. Search and the index
 
@@ -159,6 +182,12 @@ ring similarity, fraction of holes bound to the seed's text, path proximity
 shape, signature size, and log of the number of sites the pattern matches
 (a pattern that matches hundreds of sites is weak evidence at each of them).
 The weights live in `src/siblint/calibration.json`.
+
+Transplant success is deliberately not one of the weighted features. It acts
+as a filter: a candidate whose transplant fails is dropped, or, when the
+filter is switched off, kept without a patch at half its confidence. Keeping
+it out of the weighted sum is what allows confidence to be computed before the
+expensive step (section 6).
 
 ## 9. Enumeration parity
 
@@ -194,9 +223,13 @@ ids; `siblint: ignore-file` in the first 2 KB skips a file. A baseline file
   patterns.
 * **Whole-file and oversized edits are skipped** (reported under `skipped`)
   rather than generalized badly.
-* **Commit signing.** Commits in this repository are made with the
-  repository's configured identity. Whether the hosting service marks them as
-  verified depends on its key registry, not on this project.
+* **Ids are assigned before filtering.** The ordinal inside a candidate id
+  counts every match of the pattern in the file, reported or not, so the id of
+  a site does not change with `--min-confidence`, `--max-candidates` or the
+  transplant filter.
+* **Commit signing.** Commits in this repository are unsigned. The signing key
+  available in the environment they were made in is not registered with the
+  hosting account, and an unverifiable signature is worse than none.
 
 ## 12. Benchmark corpus exclusion
 
