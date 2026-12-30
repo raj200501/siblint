@@ -203,3 +203,33 @@ def test_the_features_stay_in_the_ranges_the_limit_assumes(tmp_path: Path) -> No
                 assert c.features["bind_same"] <= c.features["bind_cover"], case.id
                 assert c.features["log_matches"] >= 0.0
     assert seen > 500
+
+
+def _reported(report: siblint.Report) -> list[tuple[object, ...]]:
+    return [(c.id, c.confidence, c.patch, c.location.start_line) for c in report.candidates]
+
+
+def test_thresholds_and_limits_select_from_one_ranking(tmp_path: Path) -> None:
+    """A threshold or a limit never changes a candidate: what a run with them
+    reports is the head of what a run without them reports, with the same
+    ids, confidences and patches.  (The run with a threshold cuts patterns
+    off; the run without one cannot.)"""
+    from siblint.bench.corpus import load_cases, materialize
+
+    cases = load_cases(FIXTURES, "A")[7::40] + load_cases(FIXTURES, "B")[5::26]
+    assert len(cases) >= 8
+    for n, case in enumerate(cases):
+        repo = tmp_path / f"case{n}"
+        materialize(case, FIXTURES, repo)
+        for task in case.tasks:
+            everything = _reported(siblint.run(repo, task.patch, config=Config(use_index=False)))
+            confidences = [entry[1] for entry in everything]
+            assert confidences == sorted(confidences, reverse=True), case.id
+            for threshold in (0.2, 0.5):
+                cfg = Config(min_confidence=threshold, use_index=False)
+                expected = [entry for entry in everything if entry[1] >= threshold]
+                assert _reported(siblint.run(repo, task.patch, config=cfg)) == expected, case.id
+            for limit in (1, 5):
+                cfg = Config(max_candidates=limit, use_index=False)
+                got = _reported(siblint.run(repo, task.patch, config=cfg))
+                assert got == everything[:limit], case.id
