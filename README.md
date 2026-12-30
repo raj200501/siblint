@@ -7,15 +7,10 @@ diff extended. Every candidate comes with the evidence it was found on and,
 where one can be built, the diff's own edit transplanted to that site as a
 patch.
 
-## The problem
+[Example](#example) · [Results](#results) · [Quickstart](#quickstart) ·
+[How it works](#how-it-works) · [Limitations](#limitations)
 
-A fix is often needed in more than one place: the defective expression was
-copied into a second function, or a new enum member has to be handled by every
-`switch` over that enum. A patch that fixes the site named in the bug report and
-stops there passes review and the tests, because nothing in the diff shows what
-is missing. The same thing is reported for patches written by coding agents;
-Cognition's [FrontierCode 2.0 write-up](https://cognition.com/blog/frontier-code-2.0)
-is one account of it.
+## Example
 
 A real case from `vuejs/core`. Commit `862edfd91a2c` changed a guard in
 `processPropsDestructure`:
@@ -34,23 +29,80 @@ A real case from `vuejs/core`. Commit `862edfd91a2c` changed a guard in
 The same guard in `transformDestructuredProps`, further down in the same file,
 was left as it was. It was fixed two days later in a second commit,
 `287bd999942e`. Run on the first commit alone, siblint reports that one site
-and proposes the change the second commit made (the output is in the
-[quickstart](#quickstart)).
+and proposes the change the second commit made. Its report, with long lines
+folded to 88 columns ([Quickstart](#quickstart) has the commands):
+
+<!-- output:quickstart -->
+```text
+packages/compiler-sfc/src/script/definePropsDestructure.ts:106:7  SIB-85df4225ce07
+    confidence 0.23  [pattern]
+  possible missed sibling: has the same shape as code this diff rewrote at
+      packages/compiler-sfc/src/script/definePropsDestructure.ts:30
+    if (!ctx.options.propsDestructure) {
+  because:
+    - has the code shape the edit was applied to and lacks the edit's result
+    - 7 of 13 holes bound, 4 to the same text as the seed
+    - context ring similarity 0.69 (seed ring: if_statement > statement_block >
+        function_declaration)
+    - matched loosely: a hole bound a larger expression or the shapes differ
+    - the pattern matches 15 site(s) in the searched files; transplanted edit parses
+  bindings: $1: ctx -> ctx, $2: options -> options, $3: propsDestructure ->
+      propsDestructure, $10: declId -> vueImportAliases, $11: ScriptCompileContext ->
+      ScriptCompileContext, $12: ObjectPattern -> Record<string, string>*, $13:
+      processPropsDestructure -> transformDestructuredProps
+  seed: packages/compiler-sfc/src/script/definePropsDestructure.ts:30
+  patch:
+    --- a/packages/compiler-sfc/src/script/definePropsDestructure.ts
+    +++ b/packages/compiler-sfc/src/script/definePropsDestructure.ts
+    @@ -103,7 +103,7 @@
+       ctx: ScriptCompileContext,
+       vueImportAliases: Record<string, string>
+     ) {
+    -  if (!ctx.options.propsDestructure) {
+    +  if (!ctx.options.propsDestructure && !ctx.options.reactivityTransform) {
+         return
+       }
+
+
+1 candidate (1 pattern)
+```
+<!-- /output:quickstart -->
+
+## Results
+
+![Recall at 1, 5 and 10 of siblint, identifier grep and token-clone search on benchmarks A and B](docs/results.svg)
+
+Benchmark A scores siblint on the other sites of commits that made one edit in
+several places, benchmark B on the site that a later commit had to fix. The
+figure is drawn from `bench/results.json` by `siblint bench figure`.
+[Benchmarks](#benchmarks) has the tables, the ablations, how far the confidence
+values can be trusted and where the baselines are ahead;
+[Limitations](#limitations) says what the tool does not do.
+
+## The problem
+
+A fix is often needed in more than one place: the defective expression was
+copied into a second function, or a new enum member has to be handled by every
+`switch` over that enum. A patch that fixes the site named in the bug report and
+stops there passes review and the tests, because nothing in the diff shows what
+is missing. The same thing is reported for patches written by coding agents;
+Cognition's [FrontierCode 2.0 write-up](https://cognition.com/blog/frontier-code-2.0)
+is one account of it.
 
 ## How it works
 
 ```mermaid
-flowchart TD
-    diff["diff: working tree vs base ref, or a patch file"] --> parse
-    parse["parse before and after of each changed file (tree-sitter)"] --> script
-    script["edit script: GumTree-style tree matching, one edit per changed child range"] --> gen
-    gen["generalize each edit from its one example:<br/>rewritten nodes stay concrete, untouched names and literals become typed holes,<br/>k enclosing ancestors are kept as a context ring"] --> prune
-    prune["prune files with an inverted index of AST-shape n-grams (.siblint/)"] --> match
-    match["structural match with consistent hole binding"] --> transplant
-    transplant["transplant the edit to the match, re-parse, drop it if it breaks the syntax"] --> rank
-    parse --> parity["enumeration parity: match/switch arms, if/elif chains, mapping keys, enum members"]
+flowchart LR
+    diff["diff"] --> parse["parse before<br/>and after"]
+    parse --> script["edit<br/>script"]
+    script --> gen["generalize<br/>to a pattern"]
+    gen --> prune["prune files<br/>with the index"]
+    prune --> match["structural<br/>match"]
+    match --> transplant["transplant,<br/>re-parse"]
+    transplant --> rank["rank"]
+    parse --> parity["enumeration<br/>parity"]
     parity --> rank
-    rank["rank by context similarity, binding agreement, path proximity; suppressions and baseline"] --> out["text, JSON, SARIF, GitHub annotations"]
+    rank --> out["report"]
 ```
 
 1. **Edit script.** Before and after of every changed file are parsed and
@@ -112,37 +164,9 @@ siblint bench case B-vuecore-862edfd91a-287bd99994-1 --to /tmp/vue-case
 siblint check --repo /tmp/vue-case --patch /tmp/vue-case/seed.patch
 ```
 
-<!-- output:quickstart -->
-```text
-packages/compiler-sfc/src/script/definePropsDestructure.ts:106:7  SIB-85df4225ce07  confidence 0.23  [pattern]
-  possible missed sibling: has the same shape as code this diff rewrote at packages/compiler-sfc/src/script/definePropsDestructure.ts:30
-    if (!ctx.options.propsDestructure) {
-  because:
-    - has the code shape the edit was applied to and lacks the edit's result
-    - 7 of 13 holes bound, 4 to the same text as the seed
-    - context ring similarity 0.69 (seed ring: if_statement > statement_block > function_declaration)
-    - matched loosely: a hole bound a larger expression or the shapes differ
-    - the pattern matches 15 site(s) in the searched files; transplanted edit parses
-  bindings: $1: ctx -> ctx, $2: options -> options, $3: propsDestructure -> propsDestructure, $10: declId -> vueImportAliases, $11: ScriptCompileContext -> ScriptCompileContext, $12: ObjectPattern -> Record<string, string>*, $13: processPropsDestructure -> transformDestructuredProps
-  seed: packages/compiler-sfc/src/script/definePropsDestructure.ts:30
-  patch:
-    --- a/packages/compiler-sfc/src/script/definePropsDestructure.ts
-    +++ b/packages/compiler-sfc/src/script/definePropsDestructure.ts
-    @@ -103,7 +103,7 @@
-       ctx: ScriptCompileContext,
-       vueImportAliases: Record<string, string>
-     ) {
-    -  if (!ctx.options.propsDestructure) {
-    +  if (!ctx.options.propsDestructure && !ctx.options.reactivityTransform) {
-         return
-       }
-
-
-1 candidate (1 pattern)
-```
-<!-- /output:quickstart -->
-
-The exit status is 1 because a candidate was reported. `examples/demo.sh` walks
+This prints the report shown under [Example](#example); there, lines longer
+than 88 characters are folded to fit the page. The exit status is 1 because a
+candidate was reported. `examples/demo.sh` walks
 through `check`, `explain` and `apply` on a small repository, including
 candidates that are not siblings; it runs offline in about a second.
 
@@ -229,10 +253,8 @@ needs are stored, at pinned commits, with license notices under
   the same generalized edit somewhere else. siblint gets the first commit and
   is scored on whether it flags the code the second commit had to fix.
 
-![Recall at 1, 5 and 10 of siblint, identifier grep and token-clone search on benchmarks A and B](docs/results.svg)
-
-The figure is drawn from `bench/results.json` by `siblint bench figure`; the
-tables below have the same numbers and the rest.
+The figure under [Results](#results) shows recall@k; the tables below have the
+same numbers and the rest.
 
 A prediction is a hit when its line range overlaps a site the human changed.
 Everything else counts against precision, including real siblings the human
@@ -509,7 +531,8 @@ Index build time and check latency on three checkouts of different size
 and a clone made later will be at a newer one:
 
 ```bash
-siblint bench perf bench/.cache/repos/flask bench/.cache/repos/vuecore bench/.cache/repos/cargo
+siblint bench perf bench/.cache/repos/flask bench/.cache/repos/vuecore \
+    bench/.cache/repos/cargo
 ```
 
 <!-- generated:perf-environment -->
@@ -677,7 +700,8 @@ pip install -e ".[dev]"
 ```
 
 ```bash
-pytest && ruff check src tests bench examples && ruff format --check src tests bench examples && mypy
+pytest && ruff check src tests bench examples && \
+    ruff format --check src tests bench examples && mypy
 ```
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CHANGELOG.md`](CHANGELOG.md).

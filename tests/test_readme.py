@@ -84,6 +84,42 @@ def test_prose_counts_match_the_results() -> None:
     assert len(manifest["projects"]) == len(projects)
 
 
+def _fold(text: str, width: int = 88) -> str:
+    """Break longer lines at a space; what follows hangs four columns in.
+
+    GitHub cuts a code block off at about this width, and the report has
+    lines of several hundred characters (a path, the list of bindings)."""
+    lines = []
+    for line in text.split("\n"):
+        lead = len(line) - len(line.lstrip(" "))
+        hang = " " * (lead + 4)
+        while len(line) > width:
+            cut = line.rfind(" ", lead + 1, width + 1)
+            if cut <= lead:
+                break
+            lines.append(line[:cut].rstrip(" "))
+            line = hang + line[cut:].lstrip(" ")
+            lead = len(hang)
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def test_fold_breaks_at_spaces_and_keeps_short_lines() -> None:
+    assert _fold("a b\n  c") == "a b\n  c"
+    assert _fold("  aaa bbb ccc ddd", width=10) == "  aaa bbb\n      ccc\n      ddd"
+    assert _fold("x" * 20, width=10) == "x" * 20
+
+
+def test_code_blocks_fit_the_page() -> None:
+    """Apart from the diagram source, which is drawn and not shown."""
+    fence = ""
+    for number, line in enumerate(README.split("\n"), 1):
+        if line.startswith("```"):
+            fence = "" if fence else line
+        elif fence and fence != "```mermaid":
+            assert len(line) <= 88, f"README.md:{number} is {len(line)} characters wide"
+
+
 def test_quickstart_output_is_what_the_commands_print(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -98,7 +134,7 @@ def test_quickstart_output_is_what_the_commands_print(
     assert main(["bench", "case", CASE, "--to", str(dest), "--fixtures", fixtures]) == 0
     capsys.readouterr()
     assert main(["check", "--repo", str(dest), "--patch", str(dest / "seed.patch")]) == 1
-    assert capsys.readouterr().out == shown.group(1)
+    assert _fold(capsys.readouterr().out) == shown.group(1)
 
 
 def test_python_example_runs_as_written(

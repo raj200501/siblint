@@ -117,7 +117,9 @@ See "How to add a language" in the README.
 From a fresh clone, in a new virtual environment:
 
 1. Run the README quickstart exactly as written. The output of the last
-   command must equal the block the README shows.
+   command must equal the block the README shows under "Example", in which
+   lines longer than 88 characters are folded; `tests/test_readme.py` makes
+   the same comparison.
 2. `pip install -e ".[dev]"`, then the commands under "Before you send a
    change".
 3. `siblint bench run --json /tmp/results.json --markdown /tmp/RESULTS.md` and
