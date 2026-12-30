@@ -1052,6 +1052,17 @@ def test_sarif_is_consistent_for_any_report(report: Report) -> None:
 # -- github --------------------------------------------------------------------
 
 
+def test_github_commands_never_carry_a_lone_surrogate() -> None:
+    """The runner reads UTF-8.  A byte of a file name that is not UTF-8 becomes U+FFFD,
+    which is how the web interface shows such a name; in the message it stays visible."""
+    location = replace(PATTERN_CANDIDATE.location, path="caf\udce9.py")
+    candidate = replace(PATTERN_CANDIDATE, location=location, message="half \ud83d pair")
+    out = render_github(one(candidate))
+    assert "file=caf\ufffd.py," in out
+    assert "::half \\ud83d pair%0A" in out
+    assert out.encode("utf-8").decode("utf-8") == out
+
+
 def parse_command(line: str) -> tuple[str, dict[str, str], str]:
     """Split a workflow command the way the Actions runner does."""
     assert line.startswith("::"), line

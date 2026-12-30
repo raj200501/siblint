@@ -648,10 +648,20 @@ def render_github(report: Report) -> str:
 
 
 def _gh_data(text: str) -> str:
-    """Escape a workflow command message (``escapeData`` in the Actions toolkit)."""
+    """Escape a workflow command message (``escapeData`` in the Actions toolkit).
+
+    The runner reads UTF-8, which has no lone surrogates; they are shown as
+    escapes, like in the text format.
+    """
+    text = _LONE_SURROGATE.sub(_visible, text)
     return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
 
 
 def _gh_property(text: str) -> str:
-    """Escape a workflow command property value (``escapeProperty`` in the Actions toolkit)."""
-    return _gh_data(text).replace(":", "%3A").replace(",", "%2C")
+    """Escape a workflow command property value (``escapeProperty`` in the Actions toolkit).
+
+    A lone surrogate, the stand-in for a byte of a file name that is not
+    UTF-8, becomes U+FFFD: the command syntax cannot carry the byte, and this
+    is the name the web interface shows for such a file.
+    """
+    return _gh_data(_LONE_SURROGATE.sub("\ufffd", text)).replace(":", "%3A").replace(",", "%2C")
