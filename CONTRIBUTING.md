@@ -23,20 +23,40 @@ mypy && mypy --strict bench/mine.py
 CI runs the same commands on Python 3.11 and 3.12, plus a twelve-case smoke run
 of the benchmark and `examples/demo.sh`.
 
+`pytest` checks the same examples on every machine: `tests/conftest.py` makes
+Hypothesis derive them from the source of each test, in CI and outside it. A
+second CI job, and this command, draw new examples for the property tests:
+
+```bash
+pytest -m hypothesis --hypothesis-profile=random
+```
+
+The run prints its seed at the end, and the seed repeats it:
+
+```bash
+pytest -m hypothesis --hypothesis-seed=12345
+```
+
 ## What a change should look like
 
 - **A bug fix starts with a failing test.** Put the smallest input that shows
   the bug into the test suite first, then fix it.
-- **Property tests.** Nine test files hold Hypothesis properties, among them
+- **Property tests.** Ten test files hold Hypothesis properties, among them
   `tests/test_treediff.py`, `tests/test_tree.py`, `tests/test_diffio.py` and
   `tests/test_transplant.py`. When you touch the code under them, run them
-  with a few seeds (`pytest --hypothesis-seed=N`); a single run draws few of
-  the awkward cases.
-- **A property that fails on code you did not touch is a finding.** The
-  inputs are drawn anew on every run. The output names the failing example,
-  and the seed reproduces it. Either the code is wrong or the property
-  claims more than is true; both have happened here, and each case is now a
-  test of its own next to the property that found it.
+  with new examples a few dozen times; a single run draws few of the awkward
+  cases:
+
+  ```bash
+  for seed in $(seq 1 50); do pytest -q -m hypothesis --hypothesis-seed=$seed || break; done
+  ```
+
+- **A property that fails with new examples is a finding.** The output names
+  the failing example, and the seed reproduces it. Either the code is wrong
+  or the property claims more than is true; both have happened here. Add the
+  example to the property with `@example(...)`, so that every run checks it
+  from then on, and where it shows something about the code, make it a test
+  of its own next to the property.
 - **Changes to matching, generalization, transplanting or ranking** move the
   benchmark. Re-run it and commit the result with the change:
 
