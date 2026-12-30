@@ -1,0 +1,91 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "1152700e68faf0cb32e4679c0297340a076fbeb7",
+ "date": "2026-06-26T11:24:51-05:00",
+ "files": {
+  "src/cargo/diagnostics/rules/deferred_parse_diagnostics.rs": "afccb57dd780ccc9fb27dab0c6b277c4937f14452e984b18ffd56fd85ecda833",
+  "src/cargo/diagnostics/rules/im_a_teapot.rs": "8c4cdb1143581175a8511e4edb6befc0e2dffdc9de171c46528249ae0c871e73",
+  "src/cargo/diagnostics/rules/redundant_homepage.rs": "7698fc8f6a5e763e78ef53f6b709bd43903722ee10a7d8c70a6e76d4be11544f",
+  "src/cargo/diagnostics/rules/redundant_readme.rs": "55279601884de894316f10cf1ea3a35cb837c23375f76ce48cb5d206a9bfb7c3",
+  "src/cargo/diagnostics/rules/unused_dependencies.rs": "c9d79b6aa71ec99295d1e43b9edc17ef7616fdd3933ed989e99b7bfedfd374af",
+  "src/cargo/diagnostics/rules/unused_workspace_dependencies.rs": "5f0562f14b447f41067c017e0edce0aebee75e9056ae3889b5676888b5497873",
+  "src/cargo/diagnostics/rules/unused_workspace_package_fields.rs": "b1b353f8377acc5395cf0384bfd80a77fa86ca338455456792bb819d99c8dd10"
+ },
+ "id": "A-cargo-1152700e68-2",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "92c4113a9375e3ec806b6d4f7c57fc583f7f5165",
+ "project": "cargo",
+ "signature": "<nothing>  =>  $1 . push ( help ) ;",
+ "sites": [
+  {
+   "added": [
+    "    report.push(help);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 154,
+   "old_count": 0,
+   "old_start": 155,
+   "patch": "--- a/src/cargo/diagnostics/rules/redundant_homepage.rs\n+++ b/src/cargo/diagnostics/rules/redundant_homepage.rs\n@@ -152,6 +152,7 @@\n         );\n         report.push(help);\n     }\n+    report.push(help);\n \n     pkg_stats.record_lint(lint_level);\n     gctx.shell().print_report(&report, lint_level.force())?;\n",
+   "path": "src/cargo/diagnostics/rules/redundant_homepage.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "    report.push(help);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 157,
+   "old_count": 0,
+   "old_start": 158,
+   "patch": "--- a/src/cargo/diagnostics/rules/redundant_readme.rs\n+++ b/src/cargo/diagnostics/rules/redundant_readme.rs\n@@ -155,6 +155,7 @@\n         );\n         report.push(help);\n     }\n+    report.push(help);\n \n     pkg_stats.record_lint(lint_level);\n     gctx.shell().print_report(&report, lint_level.force())?;\n",
+   "path": "src/cargo/diagnostics/rules/redundant_readme.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "        report.push(help);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 164,
+   "old_count": 0,
+   "old_start": 165,
+   "patch": "--- a/src/cargo/diagnostics/rules/unused_dependencies.rs\n+++ b/src/cargo/diagnostics/rules/unused_dependencies.rs\n@@ -162,6 +162,7 @@\n             );\n             report.push(help);\n         }\n+        report.push(help);\n \n         pkg_stats.record_lint(lint_level);\n         gctx.shell().print_report(&report, lint_level.force())?;\n",
+   "path": "src/cargo/diagnostics/rules/unused_dependencies.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "        report.push(help);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 167,
+   "old_count": 0,
+   "old_start": 168,
+   "patch": "--- a/src/cargo/diagnostics/rules/unused_workspace_dependencies.rs\n+++ b/src/cargo/diagnostics/rules/unused_workspace_dependencies.rs\n@@ -165,6 +165,7 @@\n             help = help.element(snippet);\n             report.push(help);\n         }\n+        report.push(help);\n \n         pkg_stats.record_lint(lint_level);\n         gctx.shell().print_report(&report, lint_level.force())?;\n",
+   "path": "src/cargo/diagnostics/rules/unused_workspace_dependencies.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "        report.push(help);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 135,
+   "old_count": 0,
+   "old_start": 137,
+   "patch": "--- a/src/cargo/diagnostics/rules/unused_workspace_package_fields.rs\n+++ b/src/cargo/diagnostics/rules/unused_workspace_package_fields.rs\n@@ -134,6 +134,7 @@\n             help = help.element(snippet);\n             report.push(help);\n         }\n+        report.push(help);\n \n         pkg_stats.record_lint(lint_level);\n         gctx.shell().print_report(&report, lint_level.force())?;\n",
+   "path": "src/cargo/diagnostics/rules/unused_workspace_package_fields.rs",
+   "removed": []
+  }
+ ],
+ "subject": "fix(diag): Show removal help even when Patch is unavailable",
+ "textually_identical": true,
+ "url": "https://github.com/rust-lang/cargo"
+}

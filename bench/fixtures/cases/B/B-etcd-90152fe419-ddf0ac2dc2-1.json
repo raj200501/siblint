@@ -1,0 +1,75 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2024-04-08T16:55:39+08:00",
+  "followup": "2024-10-01T11:54:19+00:00"
+ },
+ "days_between": 176,
+ "files": {
+  "tests/e2e/cluster_downgrade_test.go": "f64e13f039e6c8df5770cea603673309b5d6e6db3cb82c3423bb1e6f1ca93e17",
+  "tests/e2e/cmux_test.go": "94c82fe512f36a43ed351aac69e7c35f47c4ab6ba71823bdf99f80378238f25e",
+  "tests/e2e/ctl_v3_completion_test.go": "e9cef08d6f8c57faefd50448f3d2edec147941cb5463ffba6cb843f5934ff241",
+  "tests/e2e/ctl_v3_defrag_test.go": "09f1dcf4c0665088f2e6b9c20de0caeb724551ea43aad57d347fa75e38c9b053",
+  "tests/e2e/ctl_v3_elect_test.go": "61bcc9a233ba608fbbc7182c5ca6822c4b92b5d4e5c9c28fab274defabf6bbd2",
+  "tests/e2e/main_test.go": "80d85572b27ad4414344138b43ffd94857435034e8d6ad28b0a35f40820e451f",
+  "tests/e2e/v2store_deprecation_test.go": "38790c957abc2daa513093154db88e5b59d34c9f3ce841454253c50bbf7111ab",
+  "tools/benchmark/cmd/mvcc-put.go": "75117bd3fd9fad508376e5742fd301761a7d496cd3a49bf118aff3d4baad1383"
+ },
+ "first_commit": "90152fe4198f0f4d611644c649787763d18498f1",
+ "first_parent": "84e67ffaf683cd4898897e958ba56da1f1bd2819",
+ "followup_commit": "ddf0ac2dc270d6ef78bf1c4069279522069ae152",
+ "followup_parent": "68e712276bb8a8f35f7f077add143b28422e8d66",
+ "id": "B-etcd-90152fe419-ddf0ac2dc2-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "project": "etcd",
+ "seed_patch": "diff --git a/tools/benchmark/cmd/mvcc-put.go b/tools/benchmark/cmd/mvcc-put.go\nindex c175dbfb..704b811d 100644\n--- a/tools/benchmark/cmd/mvcc-put.go\n+++ b/tools/benchmark/cmd/mvcc-put.go\n@@ -77,7 +77,7 @@ func mvccPutFunc(_ *cobra.Command, _ []string) {\n \t\t\tfmt.Fprintln(os.Stderr, \"Failed to create a file for storing cpu profile result: \", err)\n \t\t\tos.Exit(1)\n \t\t}\n-\n+\t\tdefer f.Close()\n \t\terr = pprof.StartCPUProfile(f)\n \t\tif err != nil {\n \t\t\tfmt.Fprintln(os.Stderr, \"Failed to start cpu profile: \", err)\n@@ -92,7 +92,7 @@ func mvccPutFunc(_ *cobra.Command, _ []string) {\n \t\t\tfmt.Fprintln(os.Stderr, \"Failed to create a file for storing heap profile result: \", err)\n \t\t\tos.Exit(1)\n \t\t}\n-\n+\t\tdefer f.Close()\n \t\tdefer func() {\n \t\t\terr := pprof.WriteHeapProfile(f)\n \t\t\tif err != nil {\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\t\tdefer f.Close()"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 80,
+   "old_count": 1,
+   "old_start": 80,
+   "path": "tools/benchmark/cmd/mvcc-put.go",
+   "removed": [
+    ""
+   ]
+  },
+  {
+   "added": [
+    "\t\tdefer f.Close()"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 95,
+   "old_count": 1,
+   "old_start": 95,
+   "path": "tools/benchmark/cmd/mvcc-put.go",
+   "removed": [
+    ""
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  defer $1 . Close ( )",
+ "subjects": {
+  "first": "fix: close profile in the mvccPutFunc func",
+  "followup": "fix(tests/e2e): ensure spawned cmds are closed"
+ },
+ "target": {
+  "added": [
+   "\tdefer proc.Close()"
+  ],
+  "is_test": true,
+  "old_count": 0,
+  "old_start": 114,
+  "path": "tests/e2e/v2store_deprecation_test.go",
+  "removed": []
+ },
+ "textually_identical": false,
+ "url": "https://github.com/etcd-io/etcd"
+}

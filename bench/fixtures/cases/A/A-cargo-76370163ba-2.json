@@ -1,0 +1,59 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "76370163ba402fb3f8f8033ece1b3b0a27fb0054",
+ "date": "2023-11-11T16:08:01-08:00",
+ "files": {
+  "src/cargo/core/global_cache_tracker.rs": "eae29a2903a2e4ad4307f56e7168d9c01b930e33e513b7785f0f938c4687271f"
+ },
+ "id": "A-cargo-76370163ba-2",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "9a1b0924c6ea3ac306b663aa73347d3b6a59e7c3",
+ "project": "cargo",
+ "signature": "<nothing>  =>  now : Timestamp ,",
+ "sites": [
+  {
+   "added": [
+    "        now: Timestamp,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 699,
+   "old_count": 0,
+   "old_start": 698,
+   "patch": "--- a/src/cargo/core/global_cache_tracker.rs\n+++ b/src/cargo/core/global_cache_tracker.rs\n@@ -695,6 +695,7 @@\n     ///    caller can delete them.\n     fn sync_db_with_files(\n         conn: &Connection,\n+        now: Timestamp,\n         config: &Config,\n         base: &BasePaths,\n         sync_size: bool,\n",
+   "path": "src/cargo/core/global_cache_tracker.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "        now: Timestamp,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 798,
+   "old_count": 0,
+   "old_start": 794,
+   "patch": "--- a/src/cargo/core/global_cache_tracker.rs\n+++ b/src/cargo/core/global_cache_tracker.rs\n@@ -791,6 +791,7 @@\n     /// For parent tables, add any entries that are on disk but aren't tracked in the db.\n     fn update_parent_for_missing_from_db(\n         conn: &Connection,\n+        now: Timestamp,\n         parent_table_name: &str,\n         base_path: &Path,\n     ) -> CargoResult<()> {\n",
+   "path": "src/cargo/core/global_cache_tracker.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "        now: Timestamp,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 925,
+   "old_count": 0,
+   "old_start": 918,
+   "patch": "--- a/src/cargo/core/global_cache_tracker.rs\n+++ b/src/cargo/core/global_cache_tracker.rs\n@@ -915,6 +915,7 @@\n     /// (such as when they are downloaded by an older version of cargo).\n     fn populate_untracked(\n         conn: &Connection,\n+        now: Timestamp,\n         config: &Config,\n         id_table_name: &str,\n         id_column_name: &str,\n",
+   "path": "src/cargo/core/global_cache_tracker.rs",
+   "removed": []
+  }
+ ],
+ "subject": "Fix non-deterministic behavior in last-use repopulation",
+ "textually_identical": true,
+ "url": "https://github.com/rust-lang/cargo"
+}

@@ -1,0 +1,84 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "46566296c02b98370729d4221370e71077f14650",
+ "date": "2025-01-15T13:21:58+01:00",
+ "files": {
+  "crates/nu-cli/src/repl.rs": "bfd02847ef73d2e3067144b608ecd31ab35eda9af0029810461d052192722d0f"
+ },
+ "id": "A-nushell-46566296c0-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "4e1b06cb51e8fecf0b0421589c885e3b83f8f59f",
+ "project": "nushell",
+ "signature": "# [ allow ( deprecated ) ] current_dir_str $1 ,  =>  $1 . cwd_as_string Some ( )",
+ "sites": [
+  {
+   "added": [
+    "    if let Ok(path) = engine_state.cwd_as_string(Some(stack)) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 974,
+   "old_count": 2,
+   "old_start": 974,
+   "patch": "--- a/crates/nu-cli/src/repl.rs\n+++ b/crates/nu-cli/src/repl.rs\n@@ -971,8 +971,7 @@\n     stack: &mut Stack,\n     use_color: bool,\n ) {\n-    #[allow(deprecated)]\n-    if let Ok(path) = current_dir_str(engine_state, stack) {\n+    if let Ok(path) = engine_state.cwd_as_string(Some(stack)) {\n         let start_time = Instant::now();\n \n         // Try to abbreviate string for windows title\n",
+   "path": "crates/nu-cli/src/repl.rs",
+   "removed": [
+    "    #[allow(deprecated)]",
+    "    if let Ok(path) = current_dir_str(engine_state, stack) {"
+   ]
+  },
+  {
+   "added": [
+    "    if let Ok(path) = engine_state.cwd_as_string(Some(stack)) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1018,
+   "old_count": 2,
+   "old_start": 1019,
+   "patch": "--- a/crates/nu-cli/src/repl.rs\n+++ b/crates/nu-cli/src/repl.rs\n@@ -1016,8 +1016,7 @@\n     stack: &mut Stack,\n     use_color: bool,\n ) {\n-    #[allow(deprecated)]\n-    if let Ok(path) = current_dir_str(engine_state, stack) {\n+    if let Ok(path) = engine_state.cwd_as_string(Some(stack)) {\n         let start_time = Instant::now();\n \n         // Otherwise, communicate the path as OSC 7 (often used for spawning new tabs in the same dir)\n",
+   "path": "crates/nu-cli/src/repl.rs",
+   "removed": [
+    "    #[allow(deprecated)]",
+    "    if let Ok(path) = current_dir_str(engine_state, stack) {"
+   ]
+  },
+  {
+   "added": [
+    "    if let Ok(path) = engine_state.cwd_as_string(Some(stack)) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1041,
+   "old_count": 2,
+   "old_start": 1043,
+   "patch": "--- a/crates/nu-cli/src/repl.rs\n+++ b/crates/nu-cli/src/repl.rs\n@@ -1040,8 +1040,7 @@\n }\n \n fn run_shell_integration_osc9_9(engine_state: &EngineState, stack: &mut Stack, use_color: bool) {\n-    #[allow(deprecated)]\n-    if let Ok(path) = current_dir_str(engine_state, stack) {\n+    if let Ok(path) = engine_state.cwd_as_string(Some(stack)) {\n         let start_time = Instant::now();\n \n         // Otherwise, communicate the path as OSC 9;9 from ConEmu (often used for spawning new tabs in the same dir)\n",
+   "path": "crates/nu-cli/src/repl.rs",
+   "removed": [
+    "    #[allow(deprecated)]",
+    "    if let Ok(path) = current_dir_str(engine_state, stack) {"
+   ]
+  },
+  {
+   "added": [
+    "    if let Ok(path) = engine_state.cwd_as_string(Some(stack)) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1065,
+   "old_count": 2,
+   "old_start": 1068,
+   "patch": "--- a/crates/nu-cli/src/repl.rs\n+++ b/crates/nu-cli/src/repl.rs\n@@ -1065,8 +1065,7 @@\n     use_color: bool,\n     repl_cmd_line_text: String,\n ) {\n-    #[allow(deprecated)]\n-    if let Ok(path) = current_dir_str(engine_state, stack) {\n+    if let Ok(path) = engine_state.cwd_as_string(Some(stack)) {\n         // Supported escape sequences of Microsoft's Visual Studio Code (vscode)\n         // https://code.visualstudio.com/docs/terminal/shell-integration#_supported-escape-sequences\n         if stack\n",
+   "path": "crates/nu-cli/src/repl.rs",
+   "removed": [
+    "    #[allow(deprecated)]",
+    "    if let Ok(path) = current_dir_str(engine_state, stack) {"
+   ]
+  }
+ ],
+ "subject": "Use non-canonicalized paths in shell integrations (#14832)",
+ "textually_identical": true,
+ "url": "https://github.com/nushell/nushell"
+}

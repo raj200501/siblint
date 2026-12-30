@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "1ba3e2ad4c08772d1a826a192410fa0f1e61f171",
+ "date": "2022-11-28T12:29:02+00:00",
+ "files": {
+  "httpx/_client.py": "76bc29923fe27aac3310bee48b32ee4f33b11197d1c970ccd6f9c44453186584",
+  "httpx/_types.py": "9fd53b6772af3e045c3a3409afdd9be826ed420038871429489c6c97ff1c8cf2"
+ },
+ "id": "A-httpx-1ba3e2ad4c-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "8e5e3b871be2eb05f3c0775940fc32e266f3122d",
+ "project": "httpx",
+ "signature": "Dict  =>  $1",
+ "sites": [
+  {
+   "added": [
+    "ResponseExtensions = Mapping[str, Any]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 79,
+   "old_count": 1,
+   "old_start": 79,
+   "patch": "--- a/httpx/_types.py\n+++ b/httpx/_types.py\n@@ -76,7 +76,7 @@\n \n RequestContent = Union[str, bytes, Iterable[bytes], AsyncIterable[bytes]]\n ResponseContent = Union[str, bytes, Iterable[bytes], AsyncIterable[bytes]]\n-ResponseExtensions = Dict[str, Any]\n+ResponseExtensions = Mapping[str, Any]\n \n RequestData = Mapping[str, Any]\n \n",
+   "path": "httpx/_types.py",
+   "removed": [
+    "ResponseExtensions = Dict[str, Any]"
+   ]
+  },
+  {
+   "added": [
+    "RequestExtensions = Mapping[str, Any]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 96,
+   "old_count": 1,
+   "old_start": 96,
+   "patch": "--- a/httpx/_types.py\n+++ b/httpx/_types.py\n@@ -93,7 +93,7 @@\n ]\n RequestFiles = Union[Mapping[str, FileTypes], Sequence[Tuple[str, FileTypes]]]\n \n-RequestExtensions = Dict[str, Any]\n+RequestExtensions = Mapping[str, Any]\n \n \n class SyncByteStream:\n",
+   "path": "httpx/_types.py",
+   "removed": [
+    "RequestExtensions = Dict[str, Any]"
+   ]
+  }
+ ],
+ "subject": "Switch `extensions` from `Dict` to `Mapping`. (#2465)",
+ "textually_identical": false,
+ "url": "https://github.com/encode/httpx"
+}

@@ -1,0 +1,116 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "3cc616877d7f0122b4547f4ccd6a6c13b61b2036",
+ "date": "2022-06-27T10:40:50+00:00",
+ "files": {
+  "tokio/src/time/clock.rs": "5a653de458a61c1c6343167b5fb30dafdb5fcf29d1103869a03cbc228d6b15c2",
+  "tokio/src/time/driver/handle.rs": "655393617dc953ffe08e34e7662b20c64339f4cf96092ac763beff1d8b06f4aa",
+  "tokio/src/time/driver/sleep.rs": "6513f9db9b1347206069b77377443aa9587e0a875977aa742115cd0643534562",
+  "tokio/src/time/error.rs": "2ca1e032254ee67087aa15255d9434067c65ef84d143cbd01280f037bea8c19c",
+  "tokio/src/time/instant.rs": "056bbebc2f9e3d8572c0a1ab48610613415b34db4b2e6494787d14834d4f06ce",
+  "tokio/src/time/mod.rs": "e1602cbfa9a93479b580fb1e205751e0551a0233140390dcfe5177b2cca252ee"
+ },
+ "id": "A-tokio-3cc616877d-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "ad412a98339e7fc6f8a136e5cc149de62944c36e",
+ "project": "tokio",
+ "signature": "<nothing>  =>  # [ track_caller ]",
+ "sites": [
+  {
+   "added": [
+    "    #[track_caller]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 99,
+   "old_count": 0,
+   "old_start": 99,
+   "patch": "--- a/tokio/src/time/clock.rs\n+++ b/tokio/src/time/clock.rs\n@@ -96,6 +96,7 @@\n     ///\n     /// [`Sleep`]: crate::time::Sleep\n     /// [`advance`]: crate::time::advance\n+    #[track_caller]\n     pub fn pause() {\n         let clock = clock().expect(\"time cannot be frozen from outside the Tokio runtime\");\n         clock.pause();\n",
+   "path": "tokio/src/time/clock.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "    #[track_caller]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 114,
+   "old_count": 0,
+   "old_start": 113,
+   "patch": "--- a/tokio/src/time/clock.rs\n+++ b/tokio/src/time/clock.rs\n@@ -110,6 +110,7 @@\n     ///\n     /// Panics if time is not frozen or if called from outside of the Tokio\n     /// runtime.\n+    #[track_caller]\n     pub fn resume() {\n         let clock = clock().expect(\"time cannot be frozen from outside the Tokio runtime\");\n         let mut inner = clock.inner.lock();\n",
+   "path": "tokio/src/time/clock.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "        #[track_caller]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 194,
+   "old_count": 0,
+   "old_start": 192,
+   "patch": "--- a/tokio/src/time/clock.rs\n+++ b/tokio/src/time/clock.rs\n@@ -189,6 +189,7 @@\n             clock\n         }\n \n+        #[track_caller]\n         pub(crate) fn pause(&self) {\n             let mut inner = self.inner.lock();\n \n",
+   "path": "tokio/src/time/clock.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "        #[track_caller]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 214,
+   "old_count": 0,
+   "old_start": 211,
+   "patch": "--- a/tokio/src/time/clock.rs\n+++ b/tokio/src/time/clock.rs\n@@ -208,6 +208,7 @@\n             inner.unfrozen.is_none()\n         }\n \n+        #[track_caller]\n         pub(crate) fn advance(&self, duration: Duration) {\n             let mut inner = self.inner.lock();\n \n",
+   "path": "tokio/src/time/clock.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "        #[track_caller]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 56,
+   "old_count": 0,
+   "old_start": 56,
+   "patch": "--- a/tokio/src/time/driver/handle.rs\n+++ b/tokio/src/time/driver/handle.rs\n@@ -53,6 +53,7 @@\n         ///\n         /// [`Builder::enable_time`]: crate::runtime::Builder::enable_time\n         /// [`Builder::enable_all`]: crate::runtime::Builder::enable_all\n+        #[track_caller]\n         pub(crate) fn current() -> Self {\n             crate::runtime::context::time_handle()\n                 .expect(\"A Tokio 1.x context was found, but timers are disabled. Call `enable_time` on the runtime builder to enable timers.\")\n",
+   "path": "tokio/src/time/driver/handle.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "        #[track_caller]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 85,
+   "old_count": 0,
+   "old_start": 84,
+   "patch": "--- a/tokio/src/time/driver/handle.rs\n+++ b/tokio/src/time/driver/handle.rs\n@@ -81,6 +81,7 @@\n         ///\n         /// [`Builder::enable_time`]: crate::runtime::Builder::enable_time\n         /// [`Builder::enable_all`]: crate::runtime::Builder::enable_all\n+        #[track_caller]\n         pub(crate) fn current() -> Self {\n             panic!(\"{}\", crate::util::error::CONTEXT_MISSING_ERROR)\n         }\n",
+   "path": "tokio/src/time/driver/handle.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "    #[track_caller]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 255,
+   "old_count": 0,
+   "old_start": 255,
+   "patch": "--- a/tokio/src/time/driver/sleep.rs\n+++ b/tokio/src/time/driver/sleep.rs\n@@ -252,6 +252,7 @@\n \n impl Sleep {\n     #[cfg_attr(not(all(tokio_unstable, feature = \"tracing\")), allow(unused_variables))]\n+    #[track_caller]\n     pub(crate) fn new_timeout(\n         deadline: Instant,\n         location: Option<&'static Location<'static>>,\n",
+   "path": "tokio/src/time/driver/sleep.rs",
+   "removed": []
+  }
+ ],
+ "subject": "time: add track_caller to public APIs (#4791)",
+ "textually_identical": true,
+ "url": "https://github.com/tokio-rs/tokio"
+}

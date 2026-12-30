@@ -1,0 +1,58 @@
+{
+ "benchmark": "B",
+ "category": "replace",
+ "dates": {
+  "first": "2025-09-05T14:46:57+02:00",
+  "followup": "2025-10-23T17:39:22+02:00"
+ },
+ "days_between": 48,
+ "files": {
+  "promql/bench_test.go": "db9a723ff4358c67bc285376036852e84ffe07c61f42c7a7eb3a33dc5932ca64",
+  "promql/info.go": "07ee6711133cb6484b01e880a3cf8f1679a3a717f3c3fdf9277a228b4940cb6b",
+  "promql/info_test.go": "321f1043b2a07af3627ccadd2810dd87dcb5aacd188a4c2e9f4ea295a13a5920"
+ },
+ "first_commit": "5c2e43f09c03a02474016c98bcbd073ac8d70cea",
+ "first_parent": "43c1535bdfdd6368d01513459cf5790af8b50f05",
+ "followup_commit": "20815562d224f87248cd0b52b2b46b44153aed8b",
+ "followup_parent": "05612757b488728392dd36835e49fd8d5348b884",
+ "id": "B-prometheus-5c2e43f09c-20815562d2-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "project": "prometheus",
+ "seed_patch": "diff --git a/promql/info.go b/promql/info.go\nindex 019733082..318dae399 100644\n--- a/promql/info.go\n+++ b/promql/info.go\n@@ -258,10 +258,10 @@ func (ev *evaluator) combineWithInfoSeries(ctx context.Context, mat, infoMat Mat\n \t\tbaseSigs = append(baseSigs, sigs)\n \t}\n \n-\tinfoSigs := make([]string, 0, len(infoMat))\n+\tinfoSigs := make(map[uint64]string, len(infoMat))\n \tfor _, s := range infoMat {\n \t\tname := s.Metric.Map()[labels.MetricName]\n-\t\tinfoSigs = append(infoSigs, sigfs[name](s.Metric))\n+\t\tinfoSigs[s.Metric.Hash()] = sigfs[name](s.Metric)\n \t}\n \n \tvar warnings annotations.Annotations\n@@ -331,7 +331,7 @@ func (ev *evaluator) combineWithInfoSeries(ctx context.Context, mat, infoMat Mat\n \n // combineWithInfoVector combines base and info Vectors.\n // Base series in ignoreSeries are not combined.\n-func (ev *evaluator) combineWithInfoVector(base, info Vector, ignoreSeries map[int]struct{}, baseSigs []map[string]string, infoSigs []string, enh *EvalNodeHelper, dataLabelMatchers map[string][]*labels.Matcher) (Vector, error) {\n+func (ev *evaluator) combineWithInfoVector(base, info Vector, ignoreSeries map[int]struct{}, baseSigs []map[string]string, infoSigs map[uint64]string, enh *EvalNodeHelper, dataLabelMatchers map[string][]*labels.Matcher) (Vector, error) {\n \tif len(base) == 0 {\n \t\treturn nil, nil // Short-circuit: nothing is going to match.\n \t}\n@@ -343,14 +343,14 @@ func (ev *evaluator) combineWithInfoVector(base, info Vector, ignoreSeries map[i\n \t\tclear(enh.rightSigs)\n \t}\n \n-\tfor i, s := range info {\n+\tfor _, s := range info {\n \t\tif s.H != nil {\n \t\t\tev.error(errors.New(\"info sample should be float\"))\n \t\t}\n \t\t// We encode original info sample timestamps via the float value.\n \t\torigT := int64(s.F)\n \n-\t\tsig := infoSigs[i]\n+\t\tsig := infoSigs[s.Metric.Hash()]\n \t\tif existing, exists := enh.rightSigs[sig]; exists {\n \t\t\t// We encode original info sample timestamps via the float value.\n \t\t\texistingOrigT := int64(existing.F)\n@@ -362,8 +362,8 @@ func (ev *evaluator) combineWithInfoVector(base, info Vector, ignoreSeries map[i\n \t\t\t\tenh.rightSigs[sig] = s\n \t\t\tdefault:\n \t\t\t\t// The two info samples have the same timestamp - conflict.\n-\t\t\t\tname := s.Metric.Map()[labels.MetricName]\n-\t\t\t\tev.errorf(\"found duplicate series for info metric %s\", name)\n+\t\t\t\tev.errorf(\"found duplicate series for info metric: existing %s @ %d, new %s @ %d\",\n+\t\t\t\t\texisting.Metric.String(), existingOrigT, s.Metric.String(), origT)\n \t\t\t}\n \t\t} else {\n \t\t\tenh.rightSigs[sig] = s\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\t\tinfoSigs[s.Metric.Hash()] = sigfs[name](s.Metric)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 264,
+   "old_count": 1,
+   "old_start": 264,
+   "path": "promql/info.go",
+   "removed": [
+    "\t\tinfoSigs = append(infoSigs, sigfs[name](s.Metric))"
+   ]
+  }
+ ],
+ "signature": "append ( $1 , )  =>  [ $2 . $3 . Hash ( ) ]",
+ "subjects": {
+  "first": "[BUGFIX] PromQL: fix slice indexing bug in info function (#17135)",
+  "followup": "[BUGFIX] PromQL: fix more slice indexing bugs in info function (#17199)"
+ },
+ "target": {
+  "added": [
+   "\t\tbaseSigs[s.Metric.Hash()] = sigs"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 258,
+  "path": "promql/info.go",
+  "removed": [
+   "\t\tbaseSigs = append(baseSigs, sigs)"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/prometheus/prometheus"
+}

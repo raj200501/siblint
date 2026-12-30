@@ -1,0 +1,62 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "02dffcf9cfe0e3c48fe98ee41f9bec4941340f58",
+ "date": "2022-09-14T15:32:11-05:00",
+ "files": {
+  "rich/pretty.py": "84633a09e59ea0c43d37fc184c94d09adbb8a2487471620cfd0aaa899507c4d9",
+  "tests/test_pretty.py": "9764e91566eca58b98755638edbd67e53a20ba32de426761e5fe454d0af6d928"
+ },
+ "id": "A-rich-02dffcf9cf-2",
+ "language": "python",
+ "license": "MIT",
+ "parent": "eaba86262174e2b12bb065f7269a425a2971585e",
+ "project": "rich",
+ "signature": "<nothing>  =>  pop_visited ( obj_id )",
+ "sites": [
+  {
+   "added": [
+    "            pop_visited(obj_id)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 729,
+   "old_count": 0,
+   "old_start": 723,
+   "patch": "--- a/rich/pretty.py\n+++ b/rich/pretty.py\n@@ -720,6 +720,7 @@\n                     children=[],\n                     last=root,\n                 )\n+            pop_visited(obj_id)\n         elif _is_attr_object(obj) and not fake_attributes:\n             children = []\n             append = children.append\n",
+   "path": "rich/pretty.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "            pop_visited(obj_id)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 778,
+   "old_count": 1,
+   "old_start": 770,
+   "patch": "--- a/rich/pretty.py\n+++ b/rich/pretty.py\n@@ -767,7 +767,7 @@\n                 node = Node(\n                     value_repr=f\"{obj.__class__.__name__}()\", children=[], last=root\n                 )\n-\n+            pop_visited(obj_id)\n         elif (\n             is_dataclass(obj)\n             and not _safe_isinstance(obj, type)\n",
+   "path": "rich/pretty.py",
+   "removed": [
+    ""
+   ]
+  },
+  {
+   "added": [
+    "            pop_visited(obj_id)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 831,
+   "old_count": 0,
+   "old_start": 827,
+   "patch": "--- a/rich/pretty.py\n+++ b/rich/pretty.py\n@@ -824,6 +824,7 @@\n                     child_node.last = last\n                     child_node.key_separator = \"=\"\n                     append(child_node)\n+            pop_visited(obj_id)\n         elif _safe_isinstance(obj, _CONTAINERS):\n             for container_type in _CONTAINERS:\n                 if _safe_isinstance(obj, container_type):\n",
+   "path": "rich/pretty.py",
+   "removed": []
+  }
+ ],
+ "subject": "Fix `pretty` cyclic reference handling",
+ "textually_identical": false,
+ "url": "https://github.com/Textualize/rich"
+}

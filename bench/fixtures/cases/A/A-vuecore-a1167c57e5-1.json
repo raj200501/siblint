@@ -1,0 +1,83 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "a1167c57e5514be57505f4bce8d163aa1f92cf14",
+ "date": "2021-12-10T17:17:15+08:00",
+ "files": {
+  "packages/runtime-core/src/component.ts": "7eccb5f9182a64f41843a0cded9ed670b67f84601b2ea6e22dc84ad78b567de2",
+  "packages/runtime-core/src/renderer.ts": "074ff04c8cc60a44f55f215176addae73debf2bed56e207120d150f57a08a533"
+ },
+ "id": "A-vuecore-a1167c57e5-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "4b0ca8709a7e2652f4b02665f378d47ba4dbe969",
+ "project": "vuecore",
+ "signature": "effect . allowRecurse =  =>  toggleRecurse ( $1 , )",
+ "sites": [
+  {
+   "added": [
+    "        toggleRecurse(instance, false)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1324,
+   "old_count": 1,
+   "old_start": 1321,
+   "patch": "--- a/packages/runtime-core/src/renderer.ts\n+++ b/packages/runtime-core/src/renderer.ts\n@@ -1318,7 +1318,7 @@\n         const { bm, m, parent } = instance\n         const isAsyncWrapperVNode = isAsyncWrapper(initialVNode)\n \n-        effect.allowRecurse = false\n+        toggleRecurse(instance, false)\n         // beforeMount hook\n         if (bm) {\n           invokeArrayFns(bm)\n",
+   "path": "packages/runtime-core/src/renderer.ts",
+   "removed": [
+    "        effect.allowRecurse = false"
+   ]
+  },
+  {
+   "added": [
+    "        toggleRecurse(instance, true)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1342,
+   "old_count": 1,
+   "old_start": 1339,
+   "patch": "--- a/packages/runtime-core/src/renderer.ts\n+++ b/packages/runtime-core/src/renderer.ts\n@@ -1336,7 +1336,7 @@\n         ) {\n           instance.emit('hook:beforeMount')\n         }\n-        effect.allowRecurse = true\n+        toggleRecurse(instance, true)\n \n         if (el && hydrateNode) {\n           // vnode has adopted host node - perform hydration instead of mount.\n",
+   "path": "packages/runtime-core/src/renderer.ts",
+   "removed": [
+    "        effect.allowRecurse = true"
+   ]
+  },
+  {
+   "added": [
+    "        toggleRecurse(instance, false)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1465,
+   "old_count": 2,
+   "old_start": 1462,
+   "patch": "--- a/packages/runtime-core/src/renderer.ts\n+++ b/packages/runtime-core/src/renderer.ts\n@@ -1459,8 +1459,7 @@\n         }\n \n         // Disallow component effect recursion during pre-lifecycle hooks.\n-        effect.allowRecurse = false\n-\n+        toggleRecurse(instance, false)\n         if (next) {\n           next.el = vnode.el\n           updateComponentPreRender(instance, next, optimized)\n",
+   "path": "packages/runtime-core/src/renderer.ts",
+   "removed": [
+    "        effect.allowRecurse = false",
+    ""
+   ]
+  },
+  {
+   "added": [
+    "        toggleRecurse(instance, true)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1487,
+   "old_count": 2,
+   "old_start": 1485,
+   "patch": "--- a/packages/runtime-core/src/renderer.ts\n+++ b/packages/runtime-core/src/renderer.ts\n@@ -1482,8 +1482,7 @@\n         ) {\n           instance.emit('hook:beforeUpdate')\n         }\n-\n-        effect.allowRecurse = true\n+        toggleRecurse(instance, true)\n \n         // render\n         if (__DEV__) {\n",
+   "path": "packages/runtime-core/src/renderer.ts",
+   "removed": [
+    "",
+    "        effect.allowRecurse = true"
+   ]
+  }
+ ],
+ "subject": "fix(runtime-core): disallow recurse in vnode/directive beforeUpdate hooks",
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

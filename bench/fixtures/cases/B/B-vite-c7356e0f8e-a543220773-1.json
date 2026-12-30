@@ -1,0 +1,58 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2022-05-06T22:42:51+02:00",
+  "followup": "2022-05-11T18:26:02+02:00"
+ },
+ "days_between": 4,
+ "files": {
+  "packages/vite/src/node/server/hmr.ts": "f5fdefff8928c9b55f42e2305170e1e3c263d0f20d2a95fcd16b19e78b649a41",
+  "packages/vite/src/node/server/moduleGraph.ts": "292b77625ffbe7a86ed27fce1e7ce725dda2d73636b215fc45706e0b0f32a2bb",
+  "packages/vite/src/node/server/openBrowser.ts": "c09b4dd3e40fa4de7f9a5a500540350967935cc804b1a4a9825077f6f13dc0f8",
+  "packages/vite/src/node/server/searchRoot.ts": "5a6aa3c0dc2ee88d463b9fa028428877d451e5b67197a7059e9c8c30ca8f6a21",
+  "packages/vite/src/node/server/send.ts": "1d62bd7c3d75c8aae42e8110689c0f12efb54236f3870ac50aa05572eb8ff653",
+  "packages/vite/src/node/server/sourcemap.ts": "aa7cfc9da7c7bf1158ff20f6c1e943c45cc6b0229c0db8fece02045d97267091",
+  "packages/vite/src/node/server/transformRequest.ts": "7201826f5990284931234412fb38e3a96d237fd2a0be815858a31e4a8964636e"
+ },
+ "first_commit": "c7356e0f8e7a8f7476db90204638d9834cb58101",
+ "first_parent": "e0fe2008b248aec4813efba34db9e644b851943a",
+ "followup_commit": "a543220773bb5ec88a09a2cb754022852c0eb1b1",
+ "followup_parent": "50f8f3b59597fe91dddaaf2d4b90fb42c71a8a1e",
+ "id": "B-vite-c7356e0f8e-a543220773-1",
+ "language": "typescript",
+ "license": "MIT",
+ "project": "vite",
+ "seed_patch": "diff --git a/packages/vite/src/node/server/hmr.ts b/packages/vite/src/node/server/hmr.ts\nindex 8d3355470..8eca99268 100644\n--- a/packages/vite/src/node/server/hmr.ts\n+++ b/packages/vite/src/node/server/hmr.ts\n@@ -294,6 +294,7 @@ function invalidate(mod: ModuleNode, timestamp: number, seen: Set<ModuleNode>) {\n   mod.lastHMRTimestamp = timestamp\n   mod.transformResult = null\n   mod.ssrModule = null\n+  mod.ssrError = null\n   mod.ssrTransformResult = null\n   mod.importers.forEach((importer) => {\n     if (!importer.acceptedHmrDeps.has(mod)) {\n",
+ "seed_sites": [
+  {
+   "added": [
+    "  mod.ssrError = null"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 297,
+   "old_count": 0,
+   "old_start": 297,
+   "path": "packages/vite/src/node/server/hmr.ts",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  $1 . ssrError = null",
+ "subjects": {
+  "first": "fix: invalidate ssrError when HMR update occurs (#8052)",
+  "followup": "fix: Remove ssrError when invalidating a module (#8124)"
+ },
+ "target": {
+  "added": [
+   "  mod.ssrError = null"
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 58,
+  "path": "packages/vite/src/node/server/moduleGraph.ts",
+  "removed": []
+ },
+ "textually_identical": true,
+ "url": "https://github.com/vitejs/vite"
+}

@@ -1,0 +1,74 @@
+{
+ "benchmark": "B",
+ "category": "replace",
+ "dates": {
+  "first": "2022-06-13T17:40:59+01:00",
+  "followup": "2022-06-18T15:10:09+01:00"
+ },
+ "days_between": 4,
+ "files": {
+  "cmd/ncdu/ncdu.go": "ad54f04c5f17210b9fb333fb3b8789afbf8c58a7d4b9d0949c95c5de6495a279",
+  "cmd/ncdu/ncdu_unsupported.go": "ec53dabc0f946aa9e8ffc4d6247f971dbaf092b4bc34abf4703ab8a56844f7a3",
+  "fstest/test_all/clean.go": "f25f7eadade6adcf252e4a4eeb87a32630be590d910173a57ac829323dc826b0",
+  "fstest/test_all/config.go": "d0931bab430091761ec8bb6b7b105a406660d0da3d9a68d000bfeeef0b5eaf79",
+  "fstest/test_all/report.go": "9a41256c0a6f432141783ad36d9e5bedc65b7a4de57b8ea9a252b4bd43e0a75e"
+ },
+ "first_commit": "0f41e91d411fdfbd517a2c2a8f76bdaeb9b0ae47",
+ "first_parent": "3a20929db40508204ec88bef516fd2c397a51ecc",
+ "followup_commit": "100acc570aa42d4943d605ea007789ae0fd4f574",
+ "followup_parent": "b9de37af80a6f794169a7029e460987149bcd28f",
+ "id": "B-rclone-0f41e91d41-100acc570a-1",
+ "language": "go",
+ "license": "MIT",
+ "project": "rclone",
+ "seed_patch": "diff --git a/cmd/ncdu/ncdu.go b/cmd/ncdu/ncdu.go\nindex 6359184b..4ef08f34 100644\n--- a/cmd/ncdu/ncdu.go\n+++ b/cmd/ncdu/ncdu.go\n@@ -19,6 +19,7 @@ import (\n \t\"github.com/rclone/rclone/cmd\"\n \t\"github.com/rclone/rclone/cmd/ncdu/scan\"\n \t\"github.com/rclone/rclone/fs\"\n+\t\"github.com/rclone/rclone/fs/fspath\"\n \t\"github.com/rclone/rclone/fs/operations\"\n \t\"github.com/spf13/cobra\"\n )\n@@ -529,7 +530,7 @@ func (u *UI) delete() {\n \t\t}\n \t\tu.popupBox([]string{\n \t\t\t\"Delete this file?\",\n-\t\t\tu.fsName + dirEntry.String()})\n+\t\t\tfspath.JoinRootPath(u.fsName, dirEntry.String())})\n \t} else {\n \t\tu.boxMenuHandler = func(f fs.Fs, p string, o int) (string, error) {\n \t\t\tif o != 1 {\n@@ -548,7 +549,7 @@ func (u *UI) delete() {\n \t\tu.popupBox([]string{\n \t\t\t\"Purge this directory?\",\n \t\t\t\"ALL files in it will be deleted\",\n-\t\t\tu.fsName + dirEntry.String()})\n+\t\t\tfspath.JoinRootPath(u.fsName, dirEntry.String())})\n \t}\n }\n \n@@ -659,7 +660,7 @@ func (u *UI) sortCurrentDir() {\n func (u *UI) setCurrentDir(d *scan.Dir) {\n \tu.d = d\n \tu.entries = d.Entries()\n-\tu.path = path.Join(u.fsName, d.Path())\n+\tu.path = fspath.JoinRootPath(u.fsName, d.Path())\n \tu.sortCurrentDir()\n }\n \n@@ -742,7 +743,7 @@ func NewUI(f fs.Fs) *UI {\n \t\tf:                  f,\n \t\tpath:               \"Waiting for root...\",\n \t\tdirListHeight:      20, // updated in Draw\n-\t\tfsName:             f.Name() + \":\" + f.Root(),\n+\t\tfsName:             fs.ConfigString(f),\n \t\tshowGraph:          true,\n \t\tshowCounts:         false,\n \t\tshowDirAverageSize: false,\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\t\t\tfspath.JoinRootPath(u.fsName, dirEntry.String())})"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 533,
+   "old_count": 1,
+   "old_start": 532,
+   "path": "cmd/ncdu/ncdu.go",
+   "removed": [
+    "\t\t\tu.fsName + dirEntry.String()})"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\tfspath.JoinRootPath(u.fsName, dirEntry.String())})"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 552,
+   "old_count": 1,
+   "old_start": 551,
+   "path": "cmd/ncdu/ncdu.go",
+   "removed": [
+    "\t\t\tu.fsName + dirEntry.String()})"
+   ]
+  }
+ ],
+ "signature": "+  =>  fspath . JoinRootPath ( , )",
+ "subjects": {
+  "first": "cmd/ncdu: display correct path in delete confirmation dialog",
+  "followup": "test_all: fix -clean so it works on remotes with paths"
+ },
+ "target": {
+  "added": [
+   "\t\tfullPath := fspath.JoinRootPath(remote, dirPath)"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 42,
+  "path": "fstest/test_all/clean.go",
+  "removed": [
+   "\t\tfullPath := remote + dirPath"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/rclone/rclone"
+}

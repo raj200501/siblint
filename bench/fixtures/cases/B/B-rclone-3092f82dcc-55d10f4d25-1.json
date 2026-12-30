@@ -1,0 +1,70 @@
+{
+ "benchmark": "B",
+ "category": "delete",
+ "dates": {
+  "first": "2023-10-03T15:14:24+01:00",
+  "followup": "2023-10-03T15:24:09+01:00"
+ },
+ "days_between": 0,
+ "files": {
+  "fs/backend_config.go": "5203cab3e03ba77113ab01f6e477c9076aa34862650e2b1d6e2b0764c8688dc9",
+  "fs/config_test.go": "330207dc2e97e3d91ebcfcd9aa034c712f3fed53c8efb1947af84f046568ee37",
+  "fs/cutoffmode.go": "65cd0fd5d6a7c69f92a10f23440e2002f9c4a349c31c663896094f0434db5b0f",
+  "fs/cutoffmode_test.go": "9d21f321dc21d1a5aeb56cc2811a1bc3ea8b9a143da8e4344fb0c5b0e5774b50",
+  "fs/dump.go": "d856f5e8440f7af8c50b4c1ab13b4b34a3949e9c4570ce9a19c9fe87d858079e",
+  "fs/enum.go": "0af3d07aba1833b28879e94c38549b5ef566c175404ee8c80208794d609095de",
+  "fs/enum_test.go": "00aa9a33c8d23b9f404daf75ec3443e667ace9bd5081366d1ed80fd31b32aea8",
+  "fs/log.go": "ad9be1ff22e2de5ac9af2929ad0e2ec38afc81d3c312a412dee3f745e983eb75",
+  "fs/log_test.go": "877f6c658e39546b351c3d4c043830fcb53401cdf5da5996ebff1d41175c938c",
+  "fs/terminalcolormode.go": "9cdc838f0034788104f2db58559fc6ffee68ac699449014b58e698e1ed6a4fb4",
+  "fs/terminalcolormode_test.go": "76f71dd253cae23e77be098e132fa7af8b4d9094e4bf9ad8a4f0da58b4df937b"
+ },
+ "first_commit": "3092f82dcc9212cafa09590aad6bb9b2d5d03fe5",
+ "first_parent": "60a6ef914ca03edd39b9f0f07bc523d9444f6230",
+ "followup_commit": "55d10f4d256a39e92749da726585f0d31a3dd0df",
+ "followup_parent": "75745fcb213b7673dfbb19539b454ddb5c2dd0a2",
+ "id": "B-rclone-3092f82dcc-55d10f4d25-1",
+ "language": "go",
+ "license": "MIT",
+ "project": "rclone",
+ "seed_patch": "diff --git a/fs/cutoffmode.go b/fs/cutoffmode.go\nindex 231d1aa4..759068dd 100644\n--- a/fs/cutoffmode.go\n+++ b/fs/cutoffmode.go\n@@ -1,58 +1,22 @@\n package fs\n \n-import (\n-\t\"fmt\"\n-\t\"strings\"\n-)\n+type cutoffModeChoices struct{}\n+\n+func (cutoffModeChoices) Choices() []string {\n+\treturn []string{\n+\t\tCutoffModeHard:     \"HARD\",\n+\t\tCutoffModeSoft:     \"SOFT\",\n+\t\tCutoffModeCautious: \"CAUTIOUS\",\n+\t}\n+}\n \n // CutoffMode describes the possible delete modes in the config\n-type CutoffMode byte\n+type CutoffMode = Enum[cutoffModeChoices]\n \n-// MaxTransferMode constants\n+// CutoffMode constants\n const (\n \tCutoffModeHard CutoffMode = iota\n \tCutoffModeSoft\n \tCutoffModeCautious\n \tCutoffModeDefault = CutoffModeHard\n )\n-\n-var cutoffModeToString = []string{\n-\tCutoffModeHard:     \"HARD\",\n-\tCutoffModeSoft:     \"SOFT\",\n-\tCutoffModeCautious: \"CAUTIOUS\",\n-}\n-\n-// String turns a LogLevel into a string\n-func (m CutoffMode) String() string {\n-\tif m >= CutoffMode(len(cutoffModeToString)) {\n-\t\treturn fmt.Sprintf(\"CutoffMode(%d)\", m)\n-\t}\n-\treturn cutoffModeToString[m]\n-}\n-\n-// Set a LogLevel\n-func (m *CutoffMode) Set(s string) error {\n-\tfor n, name := range cutoffModeToString {\n-\t\tif s != \"\" && name == strings.ToUpper(s) {\n-\t\t\t*m = CutoffMode(n)\n-\t\t\treturn nil\n-\t\t}\n-\t}\n-\treturn fmt.Errorf(\"unknown cutoff mode %q\", s)\n-}\n-\n-// Type of the value\n-func (m CutoffMode) Type() string {\n-\treturn \"string\"\n-}\n-\n-// UnmarshalJSON makes sure the value can be parsed as a string or integer in JSON\n-func (m *CutoffMode) UnmarshalJSON(in []byte) error {\n-\treturn UnmarshalJSONFlag(in, m, func(i int64) error {\n-\t\tif i < 0 || i >= int64(len(cutoffModeToString)) {\n-\t\t\treturn fmt.Errorf(\"out of range cutoff mode %d\", i)\n-\t\t}\n-\t\t*m = (CutoffMode)(i)\n-\t\treturn nil\n-\t})\n-}\ndiff --git a/fs/enum.go b/fs/enum.go\nindex fe54405e..3a0127f3 100644\n--- a/fs/enum.go\n+++ b/fs/enum.go\n@@ -91,14 +91,17 @@ func (e *Enum[C]) Scan(s fmt.ScanState, ch rune) error {\n \treturn e.Set(string(token))\n }\n \n-// UnmarshalJSON parses it as a string\n+// UnmarshalJSON parses it as a string or an integer\n func (e *Enum[C]) UnmarshalJSON(in []byte) error {\n-\tvar choice string\n-\terr := json.Unmarshal(in, &choice)\n-\tif err != nil {\n-\t\treturn err\n-\t}\n-\treturn e.Set(choice)\n+\tchoices := e.Choices()\n+\treturn UnmarshalJSONFlag(in, e, func(i int64) error {\n+\t\tif i < 0 || i >= int64(len(choices)) {\n+\t\t\treturn fmt.Errorf(\"%d is out of range: must be 0..%d\", i, len(choices))\n+\t\t}\n+\t\t*e = Enum[C](i)\n+\t\treturn nil\n+\t})\n+\n }\n \n // MarshalJSON encodes it as string\ndiff --git a/fs/log.go b/fs/log.go\nindex c85db377..b04c7725 100644\n--- a/fs/log.go\n+++ b/fs/log.go\n@@ -10,7 +10,7 @@ import (\n )\n \n // LogLevel describes rclone's logs.  These are a subset of the syslog log levels.\n-type LogLevel byte\n+type LogLevel = Enum[logLevelChoices]\n \n // Log levels.  These are the syslog levels of which we only use a\n // subset.\n@@ -34,52 +34,25 @@ const (\n \tLogLevelDebug  // Debug level, needs -vv\n )\n \n-var logLevelToString = []string{\n-\tLogLevelEmergency: \"EMERGENCY\",\n-\tLogLevelAlert:     \"ALERT\",\n-\tLogLevelCritical:  \"CRITICAL\",\n-\tLogLevelError:     \"ERROR\",\n-\tLogLevelWarning:   \"WARNING\",\n-\tLogLevelNotice:    \"NOTICE\",\n-\tLogLevelInfo:      \"INFO\",\n-\tLogLevelDebug:     \"DEBUG\",\n-}\n-\n-// String turns a LogLevel into a string\n-func (l LogLevel) String() string {\n-\tif l >= LogLevel(len(logLevelToString)) {\n-\t\treturn fmt.Sprintf(\"LogLevel(%d)\", l)\n+type logLevelChoices struct{}\n+\n+func (logLevelChoices) Choices() []string {\n+\treturn []string{\n+\t\tLogLevelEmergency: \"EMERGENCY\",\n+\t\tLogLevelAlert:     \"ALERT\",\n+\t\tLogLevelCritical:  \"CRITICAL\",\n+\t\tLogLevelError:     \"ERROR\",\n+\t\tLogLevelWarning:   \"WARNING\",\n+\t\tLogLevelNotice:    \"NOTICE\",\n+\t\tLogLevelInfo:      \"INFO\",\n+\t\tLogLevelDebug:     \"DEBUG\",\n \t}\n-\treturn logLevelToString[l]\n }\n \n-// Set a LogLevel\n-func (l *LogLevel) Set(s string) error {\n-\tfor n, name := range logLevelToString {\n-\t\tif s != \"\" && name == s {\n-\t\t\t*l = LogLevel(n)\n-\t\t\treturn nil\n-\t\t}\n-\t}\n-\treturn fmt.Errorf(\"unknown log level %q\", s)\n-}\n-\n-// Type of the value\n-func (l LogLevel) Type() string {\n+func (logLevelChoices) Type() string {\n \treturn \"LogLevel\"\n }\n \n-// UnmarshalJSON makes sure the value can be parsed as a string or integer in JSON\n-func (l *LogLevel) UnmarshalJSON(in []byte) error {\n-\treturn UnmarshalJSONFlag(in, l, func(i int64) error {\n-\t\tif i < 0 || i >= int64(LogLevel(len(logLevelToString))) {\n-\t\t\treturn fmt.Errorf(\"unknown log level %d\", i)\n-\t\t}\n-\t\t*l = (LogLevel)(i)\n-\t\treturn nil\n-\t})\n-}\n-\n // LogPrintPid enables process pid in log\n var LogPrintPid = false\n \ndiff --git a/fs/terminalcolormode.go b/fs/terminalcolormode.go\nindex 7da58e13..44ec4b94 100644\n--- a/fs/terminalcolormode.go\n+++ b/fs/terminalcolormode.go\n@@ -1,12 +1,7 @@\n package fs\n \n-import (\n-\t\"fmt\"\n-\t\"strings\"\n-)\n-\n // TerminalColorMode describes how ANSI codes should be handled\n-type TerminalColorMode byte\n+type TerminalColorMode = Enum[terminalColorModeChoices]\n \n // TerminalColorMode constants\n const (\n@@ -15,43 +10,12 @@ const (\n \tTerminalColorModeAlways\n )\n \n-var terminalColorModeToString = []string{\n-\tTerminalColorModeAuto:   \"AUTO\",\n-\tTerminalColorModeNever:  \"NEVER\",\n-\tTerminalColorModeAlways: \"ALWAYS\",\n-}\n-\n-// String converts a TerminalColorMode to a string\n-func (m TerminalColorMode) String() string {\n-\tif m >= TerminalColorMode(len(terminalColorModeToString)) {\n-\t\treturn fmt.Sprintf(\"TerminalColorMode(%d)\", m)\n-\t}\n-\treturn terminalColorModeToString[m]\n-}\n+type terminalColorModeChoices struct{}\n \n-// Set a TerminalColorMode\n-func (m *TerminalColorMode) Set(s string) error {\n-\tfor n, name := range terminalColorModeToString {\n-\t\tif s != \"\" && name == strings.ToUpper(s) {\n-\t\t\t*m = TerminalColorMode(n)\n-\t\t\treturn nil\n-\t\t}\n+func (terminalColorModeChoices) Choices() []string {\n+\treturn []string{\n+\t\tTerminalColorModeAuto:   \"AUTO\",\n+\t\tTerminalColorModeNever:  \"NEVER\",\n+\t\tTerminalColorModeAlways: \"ALWAYS\",\n \t}\n-\treturn fmt.Errorf(\"unknown terminal color mode %q\", s)\n-}\n-\n-// Type of TerminalColorMode\n-func (m TerminalColorMode) Type() string {\n-\treturn \"string\"\n-}\n-\n-// UnmarshalJSON converts a string/integer in JSON to a TerminalColorMode\n-func (m *TerminalColorMode) UnmarshalJSON(in []byte) error {\n-\treturn UnmarshalJSONFlag(in, m, func(i int64) error {\n-\t\tif i < 0 || i >= int64(len(terminalColorModeToString)) {\n-\t\t\treturn fmt.Errorf(\"out of range terminal color mode %d\", i)\n-\t\t}\n-\t\t*m = (TerminalColorMode)(i)\n-\t\treturn nil\n-\t})\n }\n",
+ "seed_sites": [
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 3,
+   "old_count": 5,
+   "old_start": 3,
+   "path": "fs/terminalcolormode.go",
+   "removed": [
+    "import (",
+    "\t\"fmt\"",
+    "\t\"strings\"",
+    ")",
+    ""
+   ]
+  }
+ ],
+ "signature": "import ( \"fmt\" \"strings\" )  =>  <nothing>",
+ "subjects": {
+  "first": "fs: re-implement CutoffMode, LogLevel, TerminalColorMode with Enum",
+  "followup": "fs: re-implement DumpMode with Bits"
+ },
+ "target": {
+  "added": [],
+  "is_test": false,
+  "old_count": 5,
+  "old_start": 3,
+  "path": "fs/dump.go",
+  "removed": [
+   "import (",
+   "\t\"fmt\"",
+   "\t\"strings\"",
+   ")",
+   ""
+  ]
+ },
+ "textually_identical": true,
+ "url": "https://github.com/rclone/rclone"
+}

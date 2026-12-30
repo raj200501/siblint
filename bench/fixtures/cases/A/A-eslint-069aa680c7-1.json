@@ -1,0 +1,81 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "069aa680c78b8516b9a1b568519f1d01e74fb2a2",
+ "date": "2024-05-10T10:25:53-04:00",
+ "files": {
+  "lib/rules/no-misleading-character-class.js": "628233b1cd4368654eacae70f1f1bc07ef0a0c0231e22a0c9e6c9fbc9722d28d",
+  "tests/lib/rules/no-misleading-character-class.js": "0f2f4d99933eafdd913051f5e274afd87ee8361b35b396dfb1f8924817d5828c"
+ },
+ "id": "A-eslint-069aa680c7-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "70651968beb0f907c9689c2477721c0b991acc4a",
+ "project": "eslint",
+ "signature": "if ( $1 === 0 ) { continue ; }  =>  <nothing>",
+ "sites": [
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 88,
+   "old_count": 3,
+   "old_start": 88,
+   "patch": "--- a/lib/rules/no-misleading-character-class.js\n+++ b/lib/rules/no-misleading-character-class.js\n@@ -85,9 +85,6 @@\n const findCharacterSequences = {\n     *surrogatePairWithoutUFlag(chars) {\n         for (const [index, char] of chars.entries()) {\n-            if (index === 0) {\n-                continue;\n-            }\n             const previous = chars[index - 1];\n \n             if (\n",
+   "path": "lib/rules/no-misleading-character-class.js",
+   "removed": [
+    "            if (index === 0) {",
+    "                continue;",
+    "            }"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 103,
+   "old_count": 3,
+   "old_start": 105,
+   "patch": "--- a/lib/rules/no-misleading-character-class.js\n+++ b/lib/rules/no-misleading-character-class.js\n@@ -102,9 +102,6 @@\n \n     *surrogatePair(chars) {\n         for (const [index, char] of chars.entries()) {\n-            if (index === 0) {\n-                continue;\n-            }\n             const previous = chars[index - 1];\n \n             if (\n",
+   "path": "lib/rules/no-misleading-character-class.js",
+   "removed": [
+    "            if (index === 0) {",
+    "                continue;",
+    "            }"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 139,
+   "old_count": 3,
+   "old_start": 140,
+   "patch": "--- a/lib/rules/no-misleading-character-class.js\n+++ b/lib/rules/no-misleading-character-class.js\n@@ -137,9 +137,6 @@\n \n     *emojiModifier(chars) {\n         for (const [index, char] of chars.entries()) {\n-            if (index === 0) {\n-                continue;\n-            }\n             const previous = chars[index - 1];\n \n             if (\n",
+   "path": "lib/rules/no-misleading-character-class.js",
+   "removed": [
+    "            if (index === 0) {",
+    "                continue;",
+    "            }"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 153,
+   "old_count": 3,
+   "old_start": 156,
+   "patch": "--- a/lib/rules/no-misleading-character-class.js\n+++ b/lib/rules/no-misleading-character-class.js\n@@ -153,9 +153,6 @@\n \n     *regionalIndicatorSymbol(chars) {\n         for (const [index, char] of chars.entries()) {\n-            if (index === 0) {\n-                continue;\n-            }\n             const previous = chars[index - 1];\n \n             if (\n",
+   "path": "lib/rules/no-misleading-character-class.js",
+   "removed": [
+    "            if (index === 0) {",
+    "                continue;",
+    "            }"
+   ]
+  }
+ ],
+ "subject": "feat: add option `allowEscape` to `no-misleading-character-class` rule (#18208)",
+ "textually_identical": true,
+ "url": "https://github.com/eslint/eslint"
+}

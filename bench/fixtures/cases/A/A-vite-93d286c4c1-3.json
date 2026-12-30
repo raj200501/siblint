@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "93d286c4c1af0b379002a6ff495e82bb87acd65c",
+ "date": "2024-10-15T10:43:32+09:00",
+ "files": {
+  "packages/vite/src/node/__tests__/build.spec.ts": "da3b696417cd854a33c594d5bf219a83d1c450b7f3ccd554fc2580a3357f1c28",
+  "packages/vite/src/node/__tests__/dev.spec.ts": "5f099ecfc8f9565ed181f79114ad2170d895aeb1e10fa9c63dc75808d77ce310",
+  "packages/vite/src/node/__tests__/env.spec.ts": "9cd45dad3ce18dfd1293b465b6aaf80152b25f8cfd70d1577d495f5010d56353",
+  "packages/vite/src/node/__tests__/environment.spec.ts": "c6159e01dbc9c768efc16c65835018030344a04f728e2096c38ac80c816d023c",
+  "packages/vite/src/node/__tests__/external.spec.ts": "7ed5f6c4c7acc7f8cb20d7d8522e27efe9184cdfc945175e57517e7d4e796e3c",
+  "packages/vite/src/node/packages.ts": "16b5d586ab71ab93e04278fdc6ee572942b4770e987ffb5175999f3a7409c802",
+  "packages/vite/src/node/publicUtils.ts": "9021ae3451516215f586288b68dc62d810bdb17fd6b7d4d299bfb84cca6ce570"
+ },
+ "id": "A-vite-93d286c4c1-3",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "896d6e3d94135659146be7e6e7dc1f245abe3aa3",
+ "project": "vite",
+ "signature": "<nothing>  =>  { noExternal : true }",
+ "sites": [
+  {
+   "added": [
+    "    const server = await createServer(getConfig({ noExternal: true }))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 203,
+   "old_count": 1,
+   "old_start": 158,
+   "patch": "--- a/packages/vite/src/node/__tests__/environment.spec.ts\n+++ b/packages/vite/src/node/__tests__/environment.spec.ts\n@@ -155,7 +155,7 @@\n   })\n \n   test('css', async () => {\n-    const server = await createServer(getConfig())\n+    const server = await createServer(getConfig({ noExternal: true }))\n     onTestFinished(() => server.close())\n \n     const modJs = await server.ssrLoadModule(\n",
+   "path": "packages/vite/src/node/__tests__/environment.spec.ts",
+   "removed": [
+    "    const server = await createServer(getConfig())"
+   ]
+  },
+  {
+   "added": [
+    "    const builder = await createBuilder(getConfig({ noExternal: true }))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 222,
+   "old_count": 1,
+   "old_start": 177,
+   "patch": "--- a/packages/vite/src/node/__tests__/environment.spec.ts\n+++ b/packages/vite/src/node/__tests__/environment.spec.ts\n@@ -174,7 +174,7 @@\n   })\n \n   test('build', async () => {\n-    const builder = await createBuilder(getConfig())\n+    const builder = await createBuilder(getConfig({ noExternal: true }))\n     const results: Record<string, unknown> = {}\n     for (const key of [\n       'ssr',\n",
+   "path": "packages/vite/src/node/__tests__/environment.spec.ts",
+   "removed": [
+    "    const builder = await createBuilder(getConfig())"
+   ]
+  }
+ ],
+ "subject": "fix(resolve): fix resolve cache key for external conditions (#18332)",
+ "textually_identical": false,
+ "url": "https://github.com/vitejs/vite"
+}

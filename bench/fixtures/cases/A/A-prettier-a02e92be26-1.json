@@ -1,0 +1,49 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "a02e92be26ec8963a07aa9500a6c20e24599e95b",
+ "date": "2026-11-02T17:05:19+08:00",
+ "files": {
+  "src/language-js/comments/attach/utilities.js": "5dbf5a357984ab6557d9809141a3aab27473a0a7cec31a6ba5e6dedb6e51dba8",
+  "src/language-js/comments/handle-comments.js": "f2227ddb4b3dd295f45a115b76966ee09a1eeecdb4c6cecd3294012bec5b6bdb",
+  "src/language-js/comments/is-gap.js": "3d7cdaa90769d204565ae60ca23acf5af0abe4ab536b327ac0dede7c5d81721d",
+  "src/language-js/comments/will-print-own-comments.js": "4915947b663f4bd25960ecb66ec3a4c0ab6e74e106933b247582a604bee6aa3c"
+ },
+ "id": "A-prettier-a02e92be26-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "1da58e0eef4eefbd7e8db32c79318b70673e498d",
+ "project": "prettier",
+ "signature": "<nothing>  =>  \"RecordDeclaration\" ,",
+ "sites": [
+  {
+   "added": [
+    "  \"RecordDeclaration\","
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 309,
+   "old_count": 0,
+   "old_start": 309,
+   "patch": "--- a/src/language-js/comments/handle-comments.js\n+++ b/src/language-js/comments/handle-comments.js\n@@ -306,6 +306,7 @@\n   \"DeclareClass\",\n   \"DeclareInterface\",\n   \"InterfaceDeclaration\",\n+  \"RecordDeclaration\",\n   \"TSInterfaceDeclaration\",\n ]);\n function handleClassComments({\n",
+   "path": "src/language-js/comments/handle-comments.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "  \"RecordDeclaration\","
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 19,
+   "old_count": 0,
+   "old_start": 19,
+   "patch": "--- a/src/language-js/comments/will-print-own-comments.js\n+++ b/src/language-js/comments/will-print-own-comments.js\n@@ -16,6 +16,7 @@\n   \"DeclareClass\",\n   \"DeclareInterface\",\n   \"InterfaceDeclaration\",\n+  \"RecordDeclaration\",\n   \"TSInterfaceDeclaration\",\n   // Can't have `id` or `typeParameters`\n   // \"InterfaceTypeAnnotation\",\n",
+   "path": "src/language-js/comments/will-print-own-comments.js",
+   "removed": []
+  }
+ ],
+ "subject": "Fix duplicated comments in flow `record` declarations (#20416)",
+ "textually_identical": true,
+ "url": "https://github.com/prettier/prettier"
+}

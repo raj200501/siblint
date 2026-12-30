@@ -1,0 +1,97 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "a280b6c2daaa9ad1239a45996fc72eaff502f83b",
+ "date": "2021-10-06T15:28:10+05:30",
+ "files": {
+  "tsdb/chunkenc/histo.go": "08f0eb713f5e61fc49dc3cd50beb862fc1faf901b788f2e7e61d2c048579138e",
+  "tsdb/chunkenc/histo_meta.go": "d6159abe88cd4196cfaa350936dfbf82fde78f2ce7590fd2ac2145987e72d339",
+  "tsdb/chunkenc/histo_test.go": "3939bd497497248c6b2315037bf342c7bd73c4ad252365b0c3fca5e720e19741"
+ },
+ "id": "A-prometheus-a280b6c2da-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "9d81b2d610bfe8ec9c988e87b6f0f06e6b6004f8",
+ "project": "prometheus",
+ "signature": "false , 0 , 0 , nil , nil , $1  =>  <nothing>",
+ "sites": [
+  {
+   "added": [
+    "\t\treturn"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 49,
+   "old_count": 1,
+   "old_start": 48,
+   "patch": "--- a/tsdb/chunkenc/histo_meta.go\n+++ b/tsdb/chunkenc/histo_meta.go\n@@ -45,7 +45,7 @@\n func readHistoChunkMeta(b *bstreamReader) (bool, int32, float64, []histogram.Span, []histogram.Span, error) {\n \theader, err := b.ReadByte()\n \tif err != nil {\n-\t\treturn false, 0, 0, nil, nil, err\n+\t\treturn\n \t}\n \n \tcounterReset := (header & counterResetMask) != 0\n",
+   "path": "tsdb/chunkenc/histo_meta.go",
+   "removed": [
+    "\t\treturn false, 0, 0, nil, nil, err"
+   ]
+  },
+  {
+   "added": [
+    "\t\treturn"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 56,
+   "old_count": 1,
+   "old_start": 55,
+   "patch": "--- a/tsdb/chunkenc/histo_meta.go\n+++ b/tsdb/chunkenc/histo_meta.go\n@@ -52,7 +52,7 @@\n \n \tv, err := readInt64VBBucket(b)\n \tif err != nil {\n-\t\treturn false, 0, 0, nil, nil, err\n+\t\treturn\n \t}\n \tschema := int32(v)\n \n",
+   "path": "tsdb/chunkenc/histo_meta.go",
+   "removed": [
+    "\t\treturn false, 0, 0, nil, nil, err"
+   ]
+  },
+  {
+   "added": [
+    "\t\treturn"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 62,
+   "old_count": 1,
+   "old_start": 61,
+   "patch": "--- a/tsdb/chunkenc/histo_meta.go\n+++ b/tsdb/chunkenc/histo_meta.go\n@@ -58,7 +58,7 @@\n \n \tzeroThreshold, err := readFloat64VBBucket(b)\n \tif err != nil {\n-\t\treturn false, 0, 0, nil, nil, err\n+\t\treturn\n \t}\n \n \tposSpans, err := readHistoChunkMetaSpans(b)\n",
+   "path": "tsdb/chunkenc/histo_meta.go",
+   "removed": [
+    "\t\treturn false, 0, 0, nil, nil, err"
+   ]
+  },
+  {
+   "added": [
+    "\t\treturn"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 67,
+   "old_count": 1,
+   "old_start": 66,
+   "patch": "--- a/tsdb/chunkenc/histo_meta.go\n+++ b/tsdb/chunkenc/histo_meta.go\n@@ -63,7 +63,7 @@\n \n \tposSpans, err := readHistoChunkMetaSpans(b)\n \tif err != nil {\n-\t\treturn false, 0, 0, nil, nil, err\n+\t\treturn\n \t}\n \n \tnegSpans, err := readHistoChunkMetaSpans(b)\n",
+   "path": "tsdb/chunkenc/histo_meta.go",
+   "removed": [
+    "\t\treturn false, 0, 0, nil, nil, err"
+   ]
+  },
+  {
+   "added": [
+    "\t\treturn"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 72,
+   "old_count": 1,
+   "old_start": 71,
+   "patch": "--- a/tsdb/chunkenc/histo_meta.go\n+++ b/tsdb/chunkenc/histo_meta.go\n@@ -68,7 +68,7 @@\n \n \tnegSpans, err := readHistoChunkMetaSpans(b)\n \tif err != nil {\n-\t\treturn false, 0, 0, nil, nil, err\n+\t\treturn\n \t}\n \n \treturn counterReset, schema, zeroThreshold, posSpans, negSpans, nil\n",
+   "path": "tsdb/chunkenc/histo_meta.go",
+   "removed": [
+    "\t\treturn false, 0, 0, nil, nil, err"
+   ]
+  }
+ ],
+ "subject": "Fix review comments",
+ "textually_identical": true,
+ "url": "https://github.com/prometheus/prometheus"
+}

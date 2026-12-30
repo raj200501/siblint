@@ -1,0 +1,57 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "0b68c645277d454cdae44e00f657d5139c3d641b",
+ "date": "2025-05-20T17:18:40+01:00",
+ "files": {
+  "tests/e2e/ctl_v3_snapshot_test.go": "8e20cbe38d549df5f7909d8bf4bd22b7af980c82dc5a5efa9ea0a297b94431ae",
+  "tests/e2e/discovery_test.go": "54d17f8b9b722a8d5f493c4e3d4fee22fc871eb619e3d36c438894b749dcf81f",
+  "tests/e2e/utl_migrate_test.go": "8c6a7c9b04f98b60e8a738f826deea4b330e7e071832e564c2d234a027479091",
+  "tests/e2e/v2store_deprecation_test.go": "4617ab90efafe0e842ae74f94a18fafc8aba051ed605ed53e4d9f9ed9a39ffde",
+  "tests/framework/e2e/cluster.go": "b5603122e4eb3c8488d9ac7bdd392980671d594149d0e6dfe38e87f3bb2db4e9",
+  "tests/framework/e2e/cluster_test.go": "b3b08b250fdb2e06759f5a45e42f1052b862694c095e83b653c10f74c977d22a",
+  "tests/integration/clientv3/maintenance_test.go": "0f1dc5e901aab570209a20fe86cc4608f50596c80c28603c39cd83b267a73aab",
+  "tests/integration/clientv3/snapshot/v3_snapshot_test.go": "5894b96a377db76a0ec83ae55893718262611ae60ceab5247a0ec21dd5df3c4e"
+ },
+ "id": "A-etcd-0b68c64527-3",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "4800faaf70936cf839620400e1b23db3ba4ee2ae",
+ "project": "etcd",
+ "signature": "nil  =>  & version . V3_6",
+ "sites": [
+  {
+   "added": [
+    "\t\t\texpectStorageVersion: &version.V3_6,"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 114,
+   "old_count": 1,
+   "old_start": 113,
+   "patch": "--- a/tests/e2e/utl_migrate_test.go\n+++ b/tests/e2e/utl_migrate_test.go\n@@ -110,7 +110,7 @@\n \t\t\ttargetVersion:        \"3.5\",\n \t\t\tclusterSize:          1,\n \t\t\texpectLogsSubString:  \"updated storage version\",\n-\t\t\texpectStorageVersion: nil, // 3.5 doesn't have the field `storageVersion`, so it returns nil.\n+\t\t\texpectStorageVersion: &version.V3_6,\n \t\t},\n \t\t{\n \t\t\tname:                 \"Downgrade 3 member cluster from v3.6 to v3.5 should work\",\n",
+   "path": "tests/e2e/utl_migrate_test.go",
+   "removed": [
+    "\t\t\texpectStorageVersion: nil, // 3.5 doesn't have the field `storageVersion`, so it returns nil."
+   ]
+  },
+  {
+   "added": [
+    "\t\t\texpectStorageVersion: &version.V3_6,"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 121,
+   "old_count": 1,
+   "old_start": 120,
+   "patch": "--- a/tests/e2e/utl_migrate_test.go\n+++ b/tests/e2e/utl_migrate_test.go\n@@ -117,7 +117,7 @@\n \t\t\ttargetVersion:        \"3.5\",\n \t\t\tclusterSize:          3,\n \t\t\texpectLogsSubString:  \"updated storage version\",\n-\t\t\texpectStorageVersion: nil, // 3.5 doesn't have the field `storageVersion`, so it returns nil.\n+\t\t\texpectStorageVersion: &version.V3_6,\n \t\t},\n \t\t{\n \t\t\tname:                 \"Upgrade v3.6 to v3.7 with force should work\",\n",
+   "path": "tests/e2e/utl_migrate_test.go",
+   "removed": [
+    "\t\t\texpectStorageVersion: nil, // 3.5 doesn't have the field `storageVersion`, so it returns nil."
+   ]
+  }
+ ],
+ "subject": "Fix integration & e2e test failures",
+ "textually_identical": true,
+ "url": "https://github.com/etcd-io/etcd"
+}

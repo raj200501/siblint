@@ -1,0 +1,50 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "f13531e608ac36cce9d679f6742a112cbab8afd1",
+ "date": "2023-01-16T14:44:15+01:00",
+ "files": {
+  "media/docshelper.go": "118e02d64acef5833fe6ebb203ecf0d0226690202a171d8866f95be24a3aca55",
+  "media/mediaType.go": "5792797861a99a243419109f9bf4964c6c1aef7d3b485961f2914213b3d157a0",
+  "media/mediaType_test.go": "d6d557c9cf3fafdcbb27d5b68503429e54b4cfca003d84730f0f5b990c09698b",
+  "resources/resource_factories/create/create.go": "66dfea4be5f8e07a17d372da72ddab3ec48c18138fc03fe9c8922d904dcf479a",
+  "resources/resource_factories/create/remote.go": "73bbd440b3e3e15e8ecda2fc09df89c55070a03cdbb7cd5f0e940bc80c6d3138"
+ },
+ "id": "A-hugo-f13531e608-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "b5d485060fc5f6222e730e5f59f7946b4602c7c6",
+ "project": "hugo",
+ "signature": "<nothing>  =>  defer $1 . Body . Close ( )",
+ "sites": [
+  {
+   "added": [
+    "\t\tdefer res.Body.Close()"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 121,
+   "old_count": 0,
+   "old_start": 103,
+   "patch": "--- a/resources/resource_factories/create/remote.go\n+++ b/resources/resource_factories/create/remote.go\n@@ -100,6 +100,7 @@\n \t\tif err != nil {\n \t\t\treturn nil, err\n \t\t}\n+\t\tdefer res.Body.Close()\n \n \t\thttpResponse, err := httputil.DumpResponse(res, true)\n \t\tif err != nil {\n",
+   "path": "resources/resource_factories/create/remote.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\tdefer res.Body.Close()"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 146,
+   "old_count": 0,
+   "old_start": 127,
+   "patch": "--- a/resources/resource_factories/create/remote.go\n+++ b/resources/resource_factories/create/remote.go\n@@ -124,6 +124,7 @@\n \tif err != nil {\n \t\treturn nil, err\n \t}\n+\tdefer res.Body.Close()\n \n \tif res.StatusCode == http.StatusNotFound {\n \t\t// Not found. This matches how looksup for local resources work.\n",
+   "path": "resources/resource_factories/create/remote.go",
+   "removed": []
+  }
+ ],
+ "subject": "Fix HEAD method in resources.GetRemote",
+ "textually_identical": true,
+ "url": "https://github.com/gohugoio/hugo"
+}

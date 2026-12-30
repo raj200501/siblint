@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "652011586cc0b978a6bb6ed02c1c6566d7a1e715",
+ "date": "2026-11-22T16:09:09-05:00",
+ "files": {
+  "src/scales/scale.time.js": "ed5c2e0e4efca3ca143ed74644f145a3720f7eda6ebc38586843dc3720fe4e9b",
+  "src/scales/scale.timeseries.js": "c09b0999b5b70288a4485a4684c31e90aef3c55f7732ef9255e601fef204a037",
+  "test/specs/scale.time.tests.js": "0389dddf36251e9e1b360889733e9851087556bc8c7a6485cbb43fb15767c45b"
+ },
+ "id": "A-chartjs-652011586c-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "8fcfe25ba8b6a7842d8eb8a408306ddf372bfed7",
+ "project": "chartjs",
+ "signature": "end  =>  start",
+ "sites": [
+  {
+   "added": [
+    "    const pos = this.getDecimalForPixel(pixel) / offsets.factor - offsets.start;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 582,
+   "old_count": 1,
+   "old_start": 582,
+   "patch": "--- a/src/scales/scale.time.js\n+++ b/src/scales/scale.time.js\n@@ -579,7 +579,7 @@\n \t */\n   getValueForPixel(pixel) {\n     const offsets = this._offsets;\n-    const pos = this.getDecimalForPixel(pixel) / offsets.factor - offsets.end;\n+    const pos = this.getDecimalForPixel(pixel) / offsets.factor - offsets.start;\n     return this.min + pos * (this.max - this.min);\n   }\n \n",
+   "path": "src/scales/scale.time.js",
+   "removed": [
+    "    const pos = this.getDecimalForPixel(pixel) / offsets.factor - offsets.end;"
+   ]
+  },
+  {
+   "added": [
+    "    const decimal = this.getDecimalForPixel(pixel) / offsets.factor - offsets.start;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 172,
+   "old_count": 1,
+   "old_start": 172,
+   "patch": "--- a/src/scales/scale.timeseries.js\n+++ b/src/scales/scale.timeseries.js\n@@ -169,7 +169,7 @@\n \t */\n   getValueForPixel(pixel) {\n     const offsets = this._offsets;\n-    const decimal = this.getDecimalForPixel(pixel) / offsets.factor - offsets.end;\n+    const decimal = this.getDecimalForPixel(pixel) / offsets.factor - offsets.start;\n     return interpolate(this._table, decimal * this._tableRange + this._minPos, true);\n   }\n }\n",
+   "path": "src/scales/scale.timeseries.js",
+   "removed": [
+    "    const decimal = this.getDecimalForPixel(pixel) / offsets.factor - offsets.end;"
+   ]
+  }
+ ],
+ "subject": "fix(scale): make time getValueForPixel the inverse of getPixelForValue (#12289)",
+ "textually_identical": false,
+ "url": "https://github.com/chartjs/Chart.js"
+}

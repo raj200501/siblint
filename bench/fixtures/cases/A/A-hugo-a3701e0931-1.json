@@ -1,0 +1,131 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "a3701e09313695d4a0f6fb0eb7844c1a4befc07a",
+ "date": "2021-07-28T11:51:13+02:00",
+ "files": {
+  "commands/commands_test.go": "5b97aaecb4c8cb9f08c32e89b0f22bf38ff5c7b6b37b2ced1668472f436c5cd1",
+  "common/herrors/file_error_test.go": "840740741698fefcedc5ef356c6ce6447542c8044aba611e20875cbba542e8d7",
+  "common/herrors/line_number_extractors.go": "d09f4ebb729f740e0a3c8e8af7d0ed8b0101624bc801f19544cf75ae9539a33f",
+  "hugolib/config_test.go": "bfecb9af045e3dffce2093140840326b731aed6116a3b1e68acf277437202e52",
+  "hugolib/configdir_test.go": "b0a0319621921e75e98bc70d97f85c171432463c469bb9127ce8256691225fa5",
+  "langs/i18n/translationProvider.go": "020c42f8f0931bc975107804e74636ca3c709e9c8a49d91f6e996704aa939c3a",
+  "parser/frontmatter.go": "643451fd773e38d636358abf31a411067b8b48c22e1dfc567a7e5932acbaa8f2",
+  "parser/frontmatter_test.go": "4c2daf249c20cd82cab11aa396cad9318bb1b153afde27a625bfb4dc893446e2",
+  "parser/metadecoders/decoder.go": "3974c3e17abfd9b8b6fe0d3a631a1fdf30017392190964ca3ca896708998abf3",
+  "tpl/transform/remarshal_test.go": "0d4c84d4ba1674e38ff7a97ac685f66243f90fc71ddbdc9b73b248f42f0a5dec"
+ },
+ "id": "A-hugo-a3701e0931-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "40b6016cf3f7aac541b042d32e3a162411fd9cd0",
+ "project": "hugo",
+ "signature": "{  =>  interface { } {",
+ "sites": [
+  {
+   "added": [
+    "\t\t\t\t\t\"main\": []interface{}{",
+    "\t\t\t\t\t\tmap[string]interface{}{"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 290,
+   "old_count": 2,
+   "old_start": 290,
+   "patch": "--- a/hugolib/config_test.go\n+++ b/hugolib/config_test.go\n@@ -287,8 +287,8 @@\n \t\t\t\t\t\"pl1\": \"p1-en-main\",\n \t\t\t\t},\n \t\t\t\t\"menus\": maps.Params{\n-\t\t\t\t\t\"main\": []map[string]interface{}{\n-\t\t\t\t\t\t{\n+\t\t\t\t\t\"main\": []interface{}{\n+\t\t\t\t\t\tmap[string]interface{}{\n \t\t\t\t\t\t\t\"name\": \"menu-lang-en-main\",\n \t\t\t\t\t\t},\n \t\t\t\t\t},\n",
+   "path": "hugolib/config_test.go",
+   "removed": [
+    "\t\t\t\t\t\"main\": []map[string]interface{}{",
+    "\t\t\t\t\t\t{"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\t\t\t\"theme\": []interface{}{",
+    "\t\t\t\t\t\tmap[string]interface{}{"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 295,
+   "old_count": 2,
+   "old_start": 295,
+   "patch": "--- a/hugolib/config_test.go\n+++ b/hugolib/config_test.go\n@@ -292,8 +292,8 @@\n \t\t\t\t\t\t\t\"name\": \"menu-lang-en-main\",\n \t\t\t\t\t\t},\n \t\t\t\t\t},\n-\t\t\t\t\t\"theme\": []map[string]interface{}{\n-\t\t\t\t\t\t{\n+\t\t\t\t\t\"theme\": []interface{}{\n+\t\t\t\t\t\tmap[string]interface{}{\n \t\t\t\t\t\t\t\"name\": \"menu-lang-en-theme\",\n \t\t\t\t\t\t},\n \t\t\t\t\t},\n",
+   "path": "hugolib/config_test.go",
+   "removed": [
+    "\t\t\t\t\t\"theme\": []map[string]interface{}{",
+    "\t\t\t\t\t\t{"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\t\t\t\"main\": []interface{}{",
+    "\t\t\t\t\t\tmap[string]interface{}{"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 310,
+   "old_count": 2,
+   "old_start": 310,
+   "patch": "--- a/hugolib/config_test.go\n+++ b/hugolib/config_test.go\n@@ -307,8 +307,8 @@\n \t\t\t\t\t\"pl2\": \"p2-nb-theme\",\n \t\t\t\t},\n \t\t\t\t\"menus\": maps.Params{\n-\t\t\t\t\t\"main\": []map[string]interface{}{\n-\t\t\t\t\t\t{\n+\t\t\t\t\t\"main\": []interface{}{\n+\t\t\t\t\t\tmap[string]interface{}{\n \t\t\t\t\t\t\t\"name\": \"menu-lang-nb-main\",\n \t\t\t\t\t\t},\n \t\t\t\t\t},\n",
+   "path": "hugolib/config_test.go",
+   "removed": [
+    "\t\t\t\t\t\"main\": []map[string]interface{}{",
+    "\t\t\t\t\t\t{"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\t\t\t\"theme\": []interface{}{",
+    "\t\t\t\t\t\tmap[string]interface{}{"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 315,
+   "old_count": 2,
+   "old_start": 315,
+   "patch": "--- a/hugolib/config_test.go\n+++ b/hugolib/config_test.go\n@@ -312,8 +312,8 @@\n \t\t\t\t\t\t\t\"name\": \"menu-lang-nb-main\",\n \t\t\t\t\t\t},\n \t\t\t\t\t},\n-\t\t\t\t\t\"theme\": []map[string]interface{}{\n-\t\t\t\t\t\t{\n+\t\t\t\t\t\"theme\": []interface{}{\n+\t\t\t\t\t\tmap[string]interface{}{\n \t\t\t\t\t\t\t\"name\": \"menu-lang-nb-theme\",\n \t\t\t\t\t\t},\n \t\t\t\t\t},\n",
+   "path": "hugolib/config_test.go",
+   "removed": [
+    "\t\t\t\t\t\"theme\": []map[string]interface{}{",
+    "\t\t\t\t\t\t{"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\t\t\t\"top\": []interface{}{",
+    "\t\t\t\t\t\tmap[string]interface{}{"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 320,
+   "old_count": 2,
+   "old_start": 320,
+   "patch": "--- a/hugolib/config_test.go\n+++ b/hugolib/config_test.go\n@@ -317,8 +317,8 @@\n \t\t\t\t\t\t\t\"name\": \"menu-lang-nb-theme\",\n \t\t\t\t\t\t},\n \t\t\t\t\t},\n-\t\t\t\t\t\"top\": []map[string]interface{}{\n-\t\t\t\t\t\t{\n+\t\t\t\t\t\"top\": []interface{}{\n+\t\t\t\t\t\tmap[string]interface{}{\n \t\t\t\t\t\t\t\"name\": \"menu-lang-nb-top\",\n \t\t\t\t\t\t},\n \t\t\t\t\t},\n",
+   "path": "hugolib/config_test.go",
+   "removed": [
+    "\t\t\t\t\t\"top\": []map[string]interface{}{",
+    "\t\t\t\t\t\t{"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\t\t\t\t\"main\": []interface{}{",
+    "\t\t\t\t\t\t\tmap[string]interface{}{"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 396,
+   "old_count": 2,
+   "old_start": 396,
+   "patch": "--- a/hugolib/config_test.go\n+++ b/hugolib/config_test.go\n@@ -393,8 +393,8 @@\n \t\t\t\t\"en\": maps.Params{\n \t\t\t\t\t\"languagename\": \"English\",\n \t\t\t\t\t\"menus\": maps.Params{\n-\t\t\t\t\t\t\"main\": []map[string]interface{}{\n-\t\t\t\t\t\t\t{\n+\t\t\t\t\t\t\"main\": []interface{}{\n+\t\t\t\t\t\t\tmap[string]interface{}{\n \t\t\t\t\t\t\t\t\"name\": \"menu-theme\",\n \t\t\t\t\t\t\t},\n \t\t\t\t\t\t},\n",
+   "path": "hugolib/config_test.go",
+   "removed": [
+    "\t\t\t\t\t\t\"main\": []map[string]interface{}{",
+    "\t\t\t\t\t\t\t{"
+   ]
+  }
+ ],
+ "subject": "Switch to go-toml v2",
+ "textually_identical": false,
+ "url": "https://github.com/gohugoio/hugo"
+}

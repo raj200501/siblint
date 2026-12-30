@@ -1,0 +1,48 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "60e9718e63f461f0ace596e9ef4d6ddc8b5f42c9",
+ "date": "2026-12-04T11:09:20-05:00",
+ "files": {
+  "pkg/proxy/server.go": "692adb80f323fc75d6315199ab67511b618fe29dea6a532fec7aaa88b0262e91",
+  "pkg/proxy/server_test.go": "3d28845dbb3de1a418cbaa52573c51eacbea63fe3f134bac4c7bb97b62136bc2",
+  "tests/robustness/failpoint/network.go": "797f70e16a78d7041c1ff16c4c600b1c1e41e2b3bf483da37ad42a81bc51fc93"
+ },
+ "id": "A-etcd-60e9718e63-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "341f70b7fa936da51b911bc6b369a66ce334ca84",
+ "project": "etcd",
+ "signature": "<nothing>  =>  $1 . waitForClose ( )",
+ "sites": [
+  {
+   "added": [
+    "\t\t\ts.waitForClose()"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 408,
+   "old_count": 0,
+   "old_start": 398,
+   "patch": "--- a/pkg/proxy/server.go\n+++ b/pkg/proxy/server.go\n@@ -395,6 +395,7 @@\n \t\t\tdefer s.closeWg.Done()\n \t\t\t// read incoming bytes from listener, dispatch to outgoing connection\n \t\t\ts.transmit(out, in)\n+\t\t\ts.waitForClose()\n \t\t\tout.Close()\n \t\t\tin.Close()\n \t\t}()\n",
+   "path": "pkg/proxy/server.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\t\ts.waitForClose()"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 416,
+   "old_count": 0,
+   "old_start": 405,
+   "patch": "--- a/pkg/proxy/server.go\n+++ b/pkg/proxy/server.go\n@@ -402,6 +402,7 @@\n \t\t\tdefer s.closeWg.Done()\n \t\t\t// read response from outgoing connection, write back to listener\n \t\t\ts.receive(in, out)\n+\t\t\ts.waitForClose()\n \t\t\tin.Close()\n \t\t\tout.Close()\n \t\t}()\n",
+   "path": "pkg/proxy/server.go",
+   "removed": []
+  }
+ ],
+ "subject": "pkg/proxy: add PauseClose and UnpauseClose",
+ "textually_identical": true,
+ "url": "https://github.com/etcd-io/etcd"
+}

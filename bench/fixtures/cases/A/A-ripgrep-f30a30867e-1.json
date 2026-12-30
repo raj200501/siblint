@@ -1,0 +1,64 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "f30a30867e2ad79ca7b556e5c0dbbe8c58a89267",
+ "date": "2023-07-08T18:52:42-04:00",
+ "files": {
+  "crates/ignore/src/default_types.rs": "882191698a23bfb824b3247fbb9a01a7619d29a4587ce5871948d6cc1e17e297",
+  "crates/ignore/src/pathutil.rs": "146b00e5dcb80dd9d9f43b9f42fe5600c3e72a31b47cba8f7ce3f6d2dc877fc1",
+  "crates/ignore/src/types.rs": "635ed3fad2b8360c8fc12f0b455a154c28642e3acf61457d40dd689b62359643"
+ },
+ "id": "A-ripgrep-f30a30867e-1",
+ "language": "rust",
+ "license": "MIT OR Unlicense",
+ "parent": "7313dca47286f5c71bf720172656cf2c14d8f756",
+ "project": "ripgrep",
+ "signature": "<nothing>  =>  & [ ] & [ ] & [ ] & [ ]",
+ "sites": [
+  {
+   "added": [
+    "    (&[\"ats\"], &[\"*.ats\", \"*.dats\", \"*.sats\", \"*.hats\"]),",
+    "    (&[\"avro\"], &[\"*.avdl\", \"*.avpr\", \"*.avsc\"]),",
+    "    (&[\"awk\"], &[\"*.awk\"]),",
+    "    (&[\"bazel\"], &["
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 24,
+   "old_count": 4,
+   "old_start": 24,
+   "patch": "--- a/crates/ignore/src/default_types.rs\n+++ b/crates/ignore/src/default_types.rs\n@@ -21,10 +21,10 @@\n         \"*.aspx\", \"*.aspx.cs\", \"*.aspx.vb\", \"*.ascx\", \"*.ascx.cs\",\n         \"*.ascx.vb\", \"*.asp\"\n     ]),\n-    (\"ats\", &[\"*.ats\", \"*.dats\", \"*.sats\", \"*.hats\"]),\n-    (\"avro\", &[\"*.avdl\", \"*.avpr\", \"*.avsc\"]),\n-    (\"awk\", &[\"*.awk\"]),\n-    (\"bazel\", &[\n+    (&[\"ats\"], &[\"*.ats\", \"*.dats\", \"*.sats\", \"*.hats\"]),\n+    (&[\"avro\"], &[\"*.avdl\", \"*.avpr\", \"*.avsc\"]),\n+    (&[\"awk\"], &[\"*.awk\"]),\n+    (&[\"bazel\"], &[\n         \"*.bazel\", \"*.bzl\", \"*.BUILD\", \"*.bazelrc\", \"BUILD\", \"MODULE.bazel\",\n         \"WORKSPACE\", \"WORKSPACE.bazel\",\n     ]),\n",
+   "path": "crates/ignore/src/default_types.rs",
+   "removed": [
+    "    (\"ats\", &[\"*.ats\", \"*.dats\", \"*.sats\", \"*.hats\"]),",
+    "    (\"avro\", &[\"*.avdl\", \"*.avpr\", \"*.avsc\"]),",
+    "    (\"awk\", &[\"*.awk\"]),",
+    "    (\"bazel\", &["
+   ]
+  },
+  {
+   "added": [
+    "    (&[\"rust\"], &[\"*.rs\"]),",
+    "    (&[\"sass\"], &[\"*.sass\", \"*.scss\"]),",
+    "    (&[\"scala\"], &[\"*.scala\", \"*.sbt\"]),",
+    "    (&[\"sh\"], &["
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 224,
+   "old_count": 4,
+   "old_start": 233,
+   "patch": "--- a/crates/ignore/src/default_types.rs\n+++ b/crates/ignore/src/default_types.rs\n@@ -230,10 +230,10 @@\n         // Extensions\n         \"*.gemspec\", \"*.rb\", \"*.rbw\"\n     ]),\n-    (\"rust\", &[\"*.rs\"]),\n-    (\"sass\", &[\"*.sass\", \"*.scss\"]),\n-    (\"scala\", &[\"*.scala\", \"*.sbt\"]),\n-    (\"sh\", &[\n+    (&[\"rust\"], &[\"*.rs\"]),\n+    (&[\"sass\"], &[\"*.sass\", \"*.scss\"]),\n+    (&[\"scala\"], &[\"*.scala\", \"*.sbt\"]),\n+    (&[\"sh\"], &[\n         // Portable/misc. init files\n         \".login\", \".logout\", \".profile\", \"profile\",\n         // bash-specific init files\n",
+   "path": "crates/ignore/src/default_types.rs",
+   "removed": [
+    "    (\"rust\", &[\"*.rs\"]),",
+    "    (\"sass\", &[\"*.sass\", \"*.scss\"]),",
+    "    (\"scala\", &[\"*.scala\", \"*.sbt\"]),",
+    "    (\"sh\", &["
+   ]
+  }
+ ],
+ "subject": "ignore/types: name aliases for file types",
+ "textually_identical": false,
+ "url": "https://github.com/BurntSushi/ripgrep"
+}

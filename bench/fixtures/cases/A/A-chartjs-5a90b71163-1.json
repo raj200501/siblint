@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "5a90b711630824f451f800c8c91fea70abdd30fe",
+ "date": "2022-11-04T18:55:27-04:00",
+ "files": {
+  "src/controllers/controller.bar.js": "c4a9984a2d7ba80c1d464e364e324fa9e40492baae5569a234da94063e7865af",
+  "src/controllers/controller.doughnut.js": "b317740cde744dcdedd4492f05a89632d2fb6a62350276349c5e87b3e5a304a2",
+  "src/controllers/controller.polarArea.js": "b09975193b7c7336a65a92ef65a6a3dd97e598fc631f1213df10f480834563af",
+  "test/specs/global.defaults.tests.js": "79b6d7d30d509cd58f4b0170da7bae9a92aae59ed1b5dc8dff72208fb59b9718",
+  "test/specs/mixed.tests.js": "20ab16fcbf34d15e817f31adade88692d8626a28590a892da0015eece79c9020",
+  "test/specs/plugin.colors.tests.js": "8591c99a1f8a75a0d8b6d26fd275446b1e23e2d57f50b46bf396b1a76d48e8d9",
+  "test/specs/plugin.subtitle.tests.js": "dbd5436e82e259a022bddfb2c7322395e43260ea67b9aebe36d7f2d892be202d"
+ },
+ "id": "A-chartjs-5a90b71163-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "b271b5098ae1c979a070e533f7812d1971e83eda",
+ "project": "chartjs",
+ "signature": "<nothing>  =>  , color",
+ "sites": [
+  {
+   "added": [
+    "              const {labels: {pointStyle, color}} = chart.legend.options;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 95,
+   "old_count": 1,
+   "old_start": 95,
+   "patch": "--- a/src/controllers/controller.doughnut.js\n+++ b/src/controllers/controller.doughnut.js\n@@ -92,7 +92,7 @@\n           generateLabels(chart) {\n             const data = chart.data;\n             if (data.labels.length && data.datasets.length) {\n-              const {labels: {pointStyle}} = chart.legend.options;\n+              const {labels: {pointStyle, color}} = chart.legend.options;\n \n               return data.labels.map((label, i) => {\n                 const meta = chart.getDatasetMeta(0);\n",
+   "path": "src/controllers/controller.doughnut.js",
+   "removed": [
+    "              const {labels: {pointStyle}} = chart.legend.options;"
+   ]
+  },
+  {
+   "added": [
+    "              const {labels: {pointStyle, color}} = chart.legend.options;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 39,
+   "old_count": 1,
+   "old_start": 39,
+   "patch": "--- a/src/controllers/controller.polarArea.js\n+++ b/src/controllers/controller.polarArea.js\n@@ -36,7 +36,7 @@\n           generateLabels(chart) {\n             const data = chart.data;\n             if (data.labels.length && data.datasets.length) {\n-              const {labels: {pointStyle}} = chart.legend.options;\n+              const {labels: {pointStyle, color}} = chart.legend.options;\n \n               return data.labels.map((label, i) => {\n                 const meta = chart.getDatasetMeta(0);\n",
+   "path": "src/controllers/controller.polarArea.js",
+   "removed": [
+    "              const {labels: {pointStyle}} = chart.legend.options;"
+   ]
+  }
+ ],
+ "subject": "Fix the missing apply for the color on the legend labels (#10855)",
+ "textually_identical": true,
+ "url": "https://github.com/chartjs/Chart.js"
+}

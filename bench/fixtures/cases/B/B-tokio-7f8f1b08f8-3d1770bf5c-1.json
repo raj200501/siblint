@@ -1,0 +1,64 @@
+{
+ "benchmark": "B",
+ "category": "replace",
+ "dates": {
+  "first": "2026-12-19T10:48:10+01:00",
+  "followup": "2026-12-25T14:49:16+00:00"
+ },
+ "days_between": 6,
+ "files": {
+  "tokio/src/runtime/scheduler/current_thread/mod.rs": "1ef22790f4b2ca7835aeeee8863f43c4f257197b79ac782e8e82e21f472c6e93",
+  "tokio/src/runtime/scheduler/defer.rs": "9cecab05a76147714ccacb25dd5829955eac50418391fb49fef6573e0428b19d",
+  "tokio/tests/rt_basic.rs": "9b6a7c293c40769048862f0b4516f7b0e0c9e5de918c817aa1d681f8c4165313"
+ },
+ "first_commit": "7f8f1b08f8804a3ebc0b237f8cbf1ecb6bb8db01",
+ "first_parent": "acee7320aab8c8c1a359dd3eb1b87d17b0e8d03a",
+ "followup_commit": "3d1770bf5c134d7fd6b1b3a9086741969042ad7c",
+ "followup_parent": "cbf76887db386ff86e0d681929adf9d0c9d2fc64",
+ "id": "B-tokio-7f8f1b08f8-3d1770bf5c-1",
+ "language": "rust",
+ "license": "MIT",
+ "project": "tokio",
+ "seed_patch": "diff --git a/tokio/src/runtime/scheduler/current_thread/mod.rs b/tokio/src/runtime/scheduler/current_thread/mod.rs\nindex fb032d10..fbb6eb9b 100644\n--- a/tokio/src/runtime/scheduler/current_thread/mod.rs\n+++ b/tokio/src/runtime/scheduler/current_thread/mod.rs\n@@ -17,6 +17,7 @@ use std::cell::RefCell;\n use std::collections::VecDeque;\n use std::future::{poll_fn, Future};\n use std::mem::ManuallyDrop;\n+use std::panic::{self, AssertUnwindSafe};\n use std::pin::Pin;\n use std::sync::atomic::Ordering::{AcqRel, Acquire, Release};\n use std::task::Poll::{Pending, Ready};\n@@ -66,9 +67,6 @@ struct Core {\n     /// Scheduler run queue\n     tasks: VecDeque<Notified>,\n \n-    /// Deferred wakes travel with the core if a poll hook unwinds.\n-    defer: Defer,\n-\n     /// Current tick\n     tick: u32,\n \n@@ -191,7 +189,6 @@ impl CurrentThread {\n \n         let core = AtomicCell::new(Some(Box::new(Core {\n             tasks: VecDeque::with_capacity(INITIAL_CAPACITY),\n-            defer: Defer::new(),\n             tick: 0,\n             driver: Some(driver),\n             metrics: MetricsBatch::new(&handle.shared.worker_metrics),\n@@ -255,8 +252,8 @@ impl CurrentThread {\n         Some(CoreGuard {\n             context: scheduler::Context::CurrentThread(Context {\n                 handle: handle.clone(),\n-                defer: core.defer.take(),\n                 core: RefCell::new(Some(core)),\n+                defer: Defer::new(),\n             }),\n             scheduler: self,\n         })\n@@ -931,11 +928,6 @@ impl CoreGuard<'_> {\n                     core = c;\n \n                     if let Ready(v) = res {\n-                        // Deliver deferred wakes rather than carrying them\n-                        // to a later call.\n-                        if !context.defer.is_empty() {\n-                            core = context.park_yield(core, handle);\n-                        }\n                         return (core, Some(v));\n                     }\n                 }\n@@ -1005,12 +997,32 @@ impl CoreGuard<'_> {\n         // Remove `core` from `context` to pass into the closure.\n         let core = context.core.borrow_mut().take().expect(\"core missing\");\n \n-        // Call the closure and place `core` back\n-        let (core, ret) = context::set_scheduler(&self.context, || f(core, context));\n+        // Call the closure and place `core` back.\n+        let ret = context::set_scheduler(&self.context, || {\n+            let res = panic::catch_unwind(AssertUnwindSafe(|| f(core, context)));\n+\n+            let ret = match res {\n+                Ok((core, ret)) => {\n+                    *context.core.borrow_mut() = Some(core);\n+                    Ok(ret)\n+                }\n+                Err(panic) => Err(panic),\n+            };\n \n-        *context.core.borrow_mut() = Some(core);\n+            // Deliver any deferred wakes before leaving the scheduler context,\n+            // including when `f` panicked (e.g., from a poll hook). Catching\n+            // `f`'s panic ensures we are not actively unwinding during `wake`.\n+            context.defer.wake();\n \n-        ret\n+            ret\n+        });\n+\n+        drop(self);\n+\n+        match ret {\n+            Ok(ret) => ret,\n+            Err(panic) => panic::resume_unwind(panic),\n+        }\n     }\n }\n \n@@ -1018,9 +1030,7 @@ impl Drop for CoreGuard<'_> {\n     fn drop(&mut self) {\n         let context = self.context.expect_current_thread();\n \n-        if let Some(mut core) = context.core.borrow_mut().take() {\n-            core.defer = context.defer.take();\n-\n+        if let Some(core) = context.core.borrow_mut().take() {\n             // Replace old scheduler back into the state to allow\n             // other threads to pick it up and drive it.\n             self.scheduler.core.set(core);\ndiff --git a/tokio/src/runtime/scheduler/defer.rs b/tokio/src/runtime/scheduler/defer.rs\nindex 4d69e1da..72fb59bb 100644\n--- a/tokio/src/runtime/scheduler/defer.rs\n+++ b/tokio/src/runtime/scheduler/defer.rs\n@@ -12,12 +12,6 @@ impl Defer {\n         }\n     }\n \n-    pub(crate) fn take(&self) -> Defer {\n-        Defer {\n-            deferred: RefCell::new(self.deferred.take()),\n-        }\n-    }\n-\n     pub(crate) fn defer(&self, waker: &Waker) {\n         let mut deferred = self.deferred.borrow_mut();\n \n@@ -37,7 +31,7 @@ impl Defer {\n \n     pub(crate) fn wake(&self) {\n         while let Some(waker) = self.deferred.borrow_mut().pop() {\n-            waker.wake();\n+            let _ = crate::runtime::task::catch_unwind(|| waker.wake());\n         }\n     }\n \n",
+ "seed_sites": [
+  {
+   "added": [
+    "            // Deliver any deferred wakes before leaving the scheduler context,",
+    "            // including when `f` panicked (e.g., from a poll hook). Catching",
+    "            // `f`'s panic ensures we are not actively unwinding during `wake`.",
+    "            context.defer.wake();"
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 1012,
+   "old_count": 1,
+   "old_start": 1011,
+   "path": "tokio/src/runtime/scheduler/current_thread/mod.rs",
+   "removed": [
+    "        *context.core.borrow_mut() = Some(core);"
+   ]
+  }
+ ],
+ "signature": "* core borrow_mut = Some ( core )  =>  defer wake",
+ "subjects": {
+  "first": "rt: wake deferred tasks on unwind instead of storing them (#8932)",
+  "followup": "rt: wake deferred tasks on unwind instead of storing them (#8932)"
+ },
+ "target": {
+  "added": [
+   "            // Deliver any deferred wakes before leaving the scheduler context,",
+   "            // including when `f` panicked (e.g., from a poll hook). Catching",
+   "            // `f`'s panic ensures we are not actively unwinding during `wake`.",
+   "            context.defer.wake();"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 293,
+  "path": "tokio/src/runtime/scheduler/current_thread/mod.rs",
+  "removed": [
+   "            *context.core.borrow_mut() = Some(core);"
+  ]
+ },
+ "textually_identical": true,
+ "url": "https://github.com/tokio-rs/tokio"
+}

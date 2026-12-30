@@ -1,0 +1,63 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "c3d1092b3b48addf6f9cd00fe274ec3bd14650eb",
+ "date": "2025-10-11T19:20:41+08:00",
+ "files": {
+  "binding/binding.go": "fe8bd0ced52a0b8dff9c627bd1c74950253888cae0c3be9ef346ed88bb3aa589",
+  "binding/binding_msgpack_test.go": "dfa666a7894ad3dc73078905fe689bc7eac784036ede2dce4beb90e579d27fbb",
+  "binding/binding_nomsgpack.go": "039073609319734be6528018bdfa1d82f799de6a7fc22687df5f73f65499361f",
+  "binding/default_validator_benchmark_test.go": "a9390e6d1235745d2ef8a2cf4b67e815b4c95062b15516922a068bf209888d46",
+  "binding/form_mapping.go": "bdcc5212d3aa06f9618f0bba1ff7ae4eb85c45ef26b4c7a36f6fbef188ae1a7a",
+  "binding/form_mapping_test.go": "514deb134648aaa2a12db61f5f0216ce044ad5e49fba07bf2ad25480e09bdec9"
+ },
+ "id": "A-gin-c3d1092b3b-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "9968c4bf9d5a99edc3eee2c068a4c9160ece8915",
+ "project": "gin",
+ "signature": "ok { $1 = [ ] string { defaultValue  =>  if len ( $1 ) == 0 { isDefaultExists { return false , nil",
+ "sites": [
+  {
+   "added": [
+    "\t\tif len(vs) == 0 {",
+    "\t\t\tif !opt.isDefaultExists {",
+    "\t\t\t\treturn false, nil",
+    "\t\t\t}"
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 234,
+   "old_count": 2,
+   "old_start": 234,
+   "patch": "--- a/binding/form_mapping.go\n+++ b/binding/form_mapping.go\n@@ -231,8 +231,10 @@\n \n \tswitch value.Kind() {\n \tcase reflect.Slice:\n-\t\tif !ok {\n-\t\t\tvs = []string{opt.defaultValue}\n+\t\tif len(vs) == 0 {\n+\t\t\tif !opt.isDefaultExists {\n+\t\t\t\treturn false, nil\n+\t\t\t}\n \n \t\t\t// pre-process the default value for multi if present\n \t\t\tcfTag := field.Tag.Get(\"collection_format\")\n",
+   "path": "binding/form_mapping.go",
+   "removed": [
+    "\t\tif !ok {",
+    "\t\t\tvs = []string{opt.defaultValue}"
+   ]
+  },
+  {
+   "added": [
+    "\t\tif len(vs) == 0 {",
+    "\t\t\tif !opt.isDefaultExists {",
+    "\t\t\t\treturn false, nil",
+    "\t\t\t}"
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 257,
+   "old_count": 2,
+   "old_start": 254,
+   "patch": "--- a/binding/form_mapping.go\n+++ b/binding/form_mapping.go\n@@ -251,8 +251,10 @@\n \n \t\treturn true, setSlice(vs, value, field)\n \tcase reflect.Array:\n-\t\tif !ok {\n-\t\t\tvs = []string{opt.defaultValue}\n+\t\tif len(vs) == 0 {\n+\t\t\tif !opt.isDefaultExists {\n+\t\t\t\treturn false, nil\n+\t\t\t}\n \n \t\t\t// pre-process the default value for multi if present\n \t\t\tcfTag := field.Tag.Get(\"collection_format\")\n",
+   "path": "binding/form_mapping.go",
+   "removed": [
+    "\t\tif !ok {",
+    "\t\t\tvs = []string{opt.defaultValue}"
+   ]
+  }
+ ],
+ "subject": "fix(binding): improve empty slice/array handling in form binding (#4380)",
+ "textually_identical": true,
+ "url": "https://github.com/gin-gonic/gin"
+}

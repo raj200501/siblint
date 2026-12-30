@@ -1,0 +1,61 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "dc76183cd535d44eb184d6e428a5a9f33c88dfc4",
+ "date": "2024-06-10T10:43:17+08:00",
+ "files": {
+  "crates/nu-command/src/conversions/into/binary.rs": "4aaf1f1b6e409b8d7152c4caabbe6e7076d16d1c2d912e8288cbcfbce091a27a",
+  "crates/nu-command/src/conversions/into/bool.rs": "f5875a3228ebb7a461af20ba094026e26cda0b00cac0f9b37bdbf6df3d741a9a",
+  "crates/nu-command/src/conversions/into/cell_path.rs": "f3bb606002e12fc79f76c4b64a70cc44f1c8a53f18c0243db339a50a84ad43d9",
+  "crates/nu-command/src/conversions/into/command.rs": "3ba9f57dfc7307461560b920463dff48bf31793b98d9b23498a6e3e1017f64d3",
+  "crates/nu-command/src/conversions/into/filesize.rs": "d86502c3b7c2f17c8e6e50f6508e276ac8553339e229997fd1b4f059f3bccad5",
+  "crates/nu-command/src/conversions/into/float.rs": "654025400feeeb0adead1b58f2f6d78e2bb187c5d84cc8dd654f9ddcac218198",
+  "crates/nu-command/src/conversions/into/glob.rs": "7c34e73236ce2bdffdfad781bebfce6c888af1f59f46a58c79d491951802edce",
+  "crates/nu-command/src/conversions/into/mod.rs": "05fe1be217d2ae4f6fd8ebd8a17fcaf6463f5fff8acfa31c358424f8f56cb1aa",
+  "crates/nu-command/tests/commands/append.rs": "0987cf007a86e9faf38c3c5f38cc49973ff8e3abaf32dc90e3bfc25df1751f56",
+  "crates/nu-command/tests/commands/config_env_default.rs": "7a7e9d70bc3728650c528c53527564e599a1b08b7c083899c682001ee1a35f8f",
+  "crates/nu-command/tests/commands/debug_info.rs": "8e5f589962675f44e1f867eab79ec2083fbaf585866b1643aefaa2c2b4e32a9f",
+  "crates/nu-command/tests/commands/into_filesize.rs": "f7147ce04161060c0dae9726997a5483cc8624fa86b6037356c91e6641af74e2"
+ },
+ "id": "A-nushell-dc76183cd5-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "5ac3ad61c42c9c97952a5df11d79e69ffcde73db",
+ "project": "nushell",
+ "signature": "int_from_string  =>  i64_from_string",
+ "sites": [
+  {
+   "added": [
+    "        Value::String { val, .. } => match i64_from_string(val, value_span) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 125,
+   "old_count": 1,
+   "old_start": 125,
+   "patch": "--- a/crates/nu-command/src/conversions/into/filesize.rs\n+++ b/crates/nu-command/src/conversions/into/filesize.rs\n@@ -122,7 +122,7 @@\n         Value::Filesize { .. } => input.clone(),\n         Value::Int { val, .. } => Value::filesize(*val, value_span),\n         Value::Float { val, .. } => Value::filesize(*val as i64, value_span),\n-        Value::String { val, .. } => match int_from_string(val, value_span) {\n+        Value::String { val, .. } => match i64_from_string(val, value_span) {\n             Ok(val) => Value::filesize(val, value_span),\n             Err(error) => Value::error(error, value_span),\n         },\n",
+   "path": "crates/nu-command/src/conversions/into/filesize.rs",
+   "removed": [
+    "        Value::String { val, .. } => match int_from_string(val, value_span) {"
+   ]
+  },
+  {
+   "added": [
+    "fn i64_from_string(a_string: &str, span: Span) -> Result<i64, ShellError> {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 142,
+   "old_count": 1,
+   "old_start": 142,
+   "patch": "--- a/crates/nu-command/src/conversions/into/filesize.rs\n+++ b/crates/nu-command/src/conversions/into/filesize.rs\n@@ -139,7 +139,7 @@\n     }\n }\n \n-fn int_from_string(a_string: &str, span: Span) -> Result<i64, ShellError> {\n+fn i64_from_string(a_string: &str, span: Span) -> Result<i64, ShellError> {\n     // Get the Locale so we know what the thousands separator is\n     let locale = get_system_locale();\n \n",
+   "path": "crates/nu-command/src/conversions/into/filesize.rs",
+   "removed": [
+    "fn int_from_string(a_string: &str, span: Span) -> Result<i64, ShellError> {"
+   ]
+  }
+ ],
+ "subject": "fix wrong casting with into filesize (#13110)",
+ "textually_identical": false,
+ "url": "https://github.com/nushell/nushell"
+}

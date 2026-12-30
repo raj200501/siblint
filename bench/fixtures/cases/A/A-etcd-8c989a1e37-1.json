@@ -1,0 +1,72 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "8c989a1e37c9b8a1f79d14fd6941c5caffd62e24",
+ "date": "2025-01-20T17:14:21+01:00",
+ "files": {
+  "tests/robustness/failpoint/cluster.go": "4650adb646de47a345cbcf7eaed7e5622d01ccd07a4405d30b02ea26bf0660d0",
+  "tests/robustness/failpoint/failpoint.go": "42c4ca465674933666044b72851d137d0ce2ff0f97c25b81e7b3602a11cbb149",
+  "tests/robustness/failpoint/kill.go": "d10d4edfbc073e877efa944f18479c6e54c11c43fd11e8f07ce53a52109cccd7",
+  "tests/robustness/failpoint/trigger.go": "37c99986ffa304ab14a350a2e7f434d79a8bb547451289dc57820d06ae7dc757",
+  "tests/robustness/options/cluster_options.go": "88f14440e38d92afdf7158caa0e590bc4e618583beb75164ac7198186256d300",
+  "tests/robustness/options/cluster_options_test.go": "8fcbc989caa14fb6f7743086a209aefb1f5a6d61c0a7a4a420f55f73a26ccf52",
+  "tests/robustness/options/server_config_options.go": "fc21671b9800a3af806f33338118229ef84afa6447d0d318a3b9bb69993d6ee9",
+  "tests/robustness/scenarios/scenarios.go": "53b31fd860a48dfb1ffb3b96da5618db323e514c07f7b4f112251a8a75752362"
+ },
+ "id": "A-etcd-8c989a1e37-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "9da01a8275c4b8e1b3838ef92cf74d00e41b2edf",
+ "project": "etcd",
+ "signature": "CompactionBatchLimit  =>  ExperimentalCompactionBatchLimit",
+ "sites": [
+  {
+   "added": [
+    "\t\tif !t.multiBatchCompaction || rev > int64(clus.Cfg.ServerConfig.ExperimentalCompactionBatchLimit) {"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 78,
+   "old_count": 1,
+   "old_start": 78,
+   "patch": "--- a/tests/robustness/failpoint/trigger.go\n+++ b/tests/robustness/failpoint/trigger.go\n@@ -75,7 +75,7 @@\n \t\t}\n \t\trev = resp.Header.Revision\n \n-\t\tif !t.multiBatchCompaction || rev > int64(clus.Cfg.ServerConfig.CompactionBatchLimit) {\n+\t\tif !t.multiBatchCompaction || rev > int64(clus.Cfg.ServerConfig.ExperimentalCompactionBatchLimit) {\n \t\t\tbreak\n \t\t}\n \t\ttime.Sleep(50 * time.Millisecond)\n",
+   "path": "tests/robustness/failpoint/trigger.go",
+   "removed": [
+    "\t\tif !t.multiBatchCompaction || rev > int64(clus.Cfg.ServerConfig.CompactionBatchLimit) {"
+   ]
+  },
+  {
+   "added": [
+    "\t\treturn config.ServerConfig.ExperimentalCompactionBatchLimit <= 10"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 102,
+   "old_count": 1,
+   "old_start": 102,
+   "patch": "--- a/tests/robustness/failpoint/trigger.go\n+++ b/tests/robustness/failpoint/trigger.go\n@@ -99,7 +99,7 @@\n \t// For multiBatchCompaction we need to guarantee that there are enough revisions between two compaction requests.\n \t// With addition of compaction requests to traffic this might be hard if experimental-compaction-batch-limit is too high.\n \tif t.multiBatchCompaction {\n-\t\treturn config.ServerConfig.CompactionBatchLimit <= 10\n+\t\treturn config.ServerConfig.ExperimentalCompactionBatchLimit <= 10\n \t}\n \treturn true\n }\n",
+   "path": "tests/robustness/failpoint/trigger.go",
+   "removed": [
+    "\t\treturn config.ServerConfig.CompactionBatchLimit <= 10"
+   ]
+  },
+  {
+   "added": [
+    "\t\tc.ServerConfig.ExperimentalCompactionBatchLimit = input[internalRand.Intn(len(input))]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 31,
+   "old_count": 1,
+   "old_start": 31,
+   "patch": "--- a/tests/robustness/options/server_config_options.go\n+++ b/tests/robustness/options/server_config_options.go\n@@ -28,7 +28,7 @@\n \n func WithCompactionBatchLimit(input ...int) e2e.EPClusterOption {\n \treturn func(c *e2e.EtcdProcessClusterConfig) {\n-\t\tc.ServerConfig.CompactionBatchLimit = input[internalRand.Intn(len(input))]\n+\t\tc.ServerConfig.ExperimentalCompactionBatchLimit = input[internalRand.Intn(len(input))]\n \t}\n }\n \n",
+   "path": "tests/robustness/options/server_config_options.go",
+   "removed": [
+    "\t\tc.ServerConfig.CompactionBatchLimit = input[internalRand.Intn(len(input))]"
+   ]
+  }
+ ],
+ "subject": "Fix passing compaction-batch-limit to etcd v3.4 and v3.5",
+ "textually_identical": false,
+ "url": "https://github.com/etcd-io/etcd"
+}

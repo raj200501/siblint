@@ -1,0 +1,98 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "1879826b218a341c49d39f356edd5a3ed6d7cede",
+ "date": "2022-06-06T13:41:27-05:00",
+ "files": {
+  "src/builder/action.rs": "ffc5e9c45a0644b2380ee51b918be7febd5562b6a59947d696b1826f127d763c",
+  "src/parser/parser.rs": "699c99f2911cbe39c90aedcfee81cb6d5da9f2b37c40cb8c7363e2c8fc847d67",
+  "tests/derive/options.rs": "9d24f6022512d2005be4dd96a95abb88333f242cfe76cf052cb8a6d1e3890e6c",
+  "tests/derive/utf8.rs": "e22ab3ecf3bd095e193507c2b4ccc431b134de144995ffa662c9eaf8c0e98e7f"
+ },
+ "id": "A-clap-1879826b21-4",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "4a694f3592b702f86c7a6846b867b61d9feff5fe",
+ "project": "clap",
+ "signature": "parse ( from_str )  =>  value_parser",
+ "sites": [
+  {
+   "added": [
+    "        #[clap(value_parser)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 98,
+   "old_count": 1,
+   "old_start": 96,
+   "patch": "--- a/tests/derive/options.rs\n+++ b/tests/derive/options.rs\n@@ -93,7 +93,7 @@\n \n     #[derive(Debug, Parser, PartialEq)]\n     struct Opt {\n-        #[clap(parse(from_str))]\n+        #[clap(value_parser)]\n         a: Option<A>,\n     }\n \n",
+   "path": "tests/derive/options.rs",
+   "removed": [
+    "        #[clap(parse(from_str))]"
+   ]
+  },
+  {
+   "added": [
+    "        #[clap(value_parser)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 124,
+   "old_count": 1,
+   "old_start": 120,
+   "patch": "--- a/tests/derive/options.rs\n+++ b/tests/derive/options.rs\n@@ -117,7 +117,7 @@\n \n     #[derive(Debug, Parser, PartialEq)]\n     struct Opt {\n-        #[clap(parse(from_str))]\n+        #[clap(value_parser)]\n         a: Vec<A>,\n     }\n \n",
+   "path": "tests/derive/options.rs",
+   "removed": [
+    "        #[clap(parse(from_str))]"
+   ]
+  },
+  {
+   "added": [
+    "        #[clap(short, value_parser)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 153,
+   "old_count": 1,
+   "old_start": 147,
+   "patch": "--- a/tests/derive/options.rs\n+++ b/tests/derive/options.rs\n@@ -144,7 +144,7 @@\n \n     #[derive(Debug, Parser, PartialEq)]\n     struct Opt {\n-        #[clap(short, parse(from_str))]\n+        #[clap(short, value_parser)]\n         a: Option<Vec<A>>,\n     }\n \n",
+   "path": "tests/derive/options.rs",
+   "removed": [
+    "        #[clap(short, parse(from_str))]"
+   ]
+  },
+  {
+   "added": [
+    "        #[clap(value_parser = parser)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 229,
+   "old_count": 1,
+   "old_start": 223,
+   "patch": "--- a/tests/derive/options.rs\n+++ b/tests/derive/options.rs\n@@ -220,7 +220,7 @@\n \n     #[derive(Parser, PartialEq, Debug)]\n     struct Opt {\n-        #[clap(parse(from_str = parser))]\n+        #[clap(value_parser = parser)]\n         arg: ::std::option::Option<String>,\n     }\n \n",
+   "path": "tests/derive/options.rs",
+   "removed": [
+    "        #[clap(parse(from_str = parser))]"
+   ]
+  },
+  {
+   "added": [
+    "        #[clap(value_parser = parser)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 402,
+   "old_count": 1,
+   "old_start": 396,
+   "patch": "--- a/tests/derive/options.rs\n+++ b/tests/derive/options.rs\n@@ -393,7 +393,7 @@\n \n     #[derive(Parser, PartialEq, Debug)]\n     struct Opt {\n-        #[clap(parse(from_str = parser))]\n+        #[clap(value_parser = parser)]\n         arg: ::std::vec::Vec<String>,\n     }\n \n",
+   "path": "tests/derive/options.rs",
+   "removed": [
+    "        #[clap(parse(from_str = parser))]"
+   ]
+  }
+ ],
+ "subject": "fix(parser): Deprecate StoreValue / IncOccurrences Actions",
+ "textually_identical": false,
+ "url": "https://github.com/clap-rs/clap"
+}

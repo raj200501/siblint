@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "aba403fa79ea8f4fc9a9e2cbe4c333412e0eb257",
+ "date": "2026-08-11T21:17:13+01:00",
+ "files": {
+  "backend/iclouddrive/api/drive.go": "99609cbbf3e47eba6210ddfab1d681850298f0346aff9002511ebdad64d432ee",
+  "backend/iclouddrive/iclouddrive.go": "50b0b6042fa2048b4c34da91d0b656397d91e4263a2c0bf5637c62c0238860cd"
+ },
+ "id": "A-rclone-aba403fa79-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "abae66ee1a0efe4cb7191fad06c995903d588549",
+ "project": "rclone",
+ "signature": "defaultZone  =>  zone",
+ "sites": [
+  {
+   "added": [
+    "\t\tPath:         \"/ws/\" + zone + \"/upload/web\","
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 516,
+   "old_count": 1,
+   "old_start": 516,
+   "patch": "--- a/backend/iclouddrive/api/drive.go\n+++ b/backend/iclouddrive/api/drive.go\n@@ -513,7 +513,7 @@\n \n \topts := rest.Opts{\n \t\tMethod:       \"POST\",\n-\t\tPath:         \"/ws/\" + defaultZone + \"/upload/web\",\n+\t\tPath:         \"/ws/\" + zone + \"/upload/web\",\n \t\tExtraHeaders: d.icloud.Session.GetHeaders(map[string]string{}),\n \t\tRootURL:      d.docsEndpoint,\n \t\tBody:         body,\n",
+   "path": "backend/iclouddrive/api/drive.go",
+   "removed": [
+    "\t\tPath:         \"/ws/\" + defaultZone + \"/upload/web\","
+   ]
+  },
+  {
+   "added": [
+    "\t\tPath:         \"/ws/\" + zone + \"/update/documents\","
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 562,
+   "old_count": 1,
+   "old_start": 562,
+   "patch": "--- a/backend/iclouddrive/api/drive.go\n+++ b/backend/iclouddrive/api/drive.go\n@@ -559,7 +559,7 @@\n \t}\n \topts := rest.Opts{\n \t\tMethod:       \"POST\",\n-\t\tPath:         \"/ws/\" + defaultZone + \"/update/documents\",\n+\t\tPath:         \"/ws/\" + zone + \"/update/documents\",\n \t\tExtraHeaders: d.icloud.Session.GetHeaders(map[string]string{}),\n \t\tRootURL:      d.docsEndpoint,\n \t\tBody:         body,\n",
+   "path": "backend/iclouddrive/api/drive.go",
+   "removed": [
+    "\t\tPath:         \"/ws/\" + defaultZone + \"/update/documents\","
+   ]
+  }
+ ],
+ "subject": "iclouddrive: fix uploads into an app container failing with 412 - fixes #9729",
+ "textually_identical": false,
+ "url": "https://github.com/rclone/rclone"
+}

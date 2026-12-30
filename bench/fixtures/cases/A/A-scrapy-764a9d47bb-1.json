@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "764a9d47bb95e87519a4fc2fe20ddf0c97b11739",
+ "date": "2023-01-25T22:31:12+04:00",
+ "files": {
+  "scrapy/core/__init__.py": "a96ad97827da3b4adcd2183e316d856a6935dd2f94e55701aa627347110bf267",
+  "scrapy/core/engine.py": "f32c0f942cd3340e6c719aaeffef4a71bc54e10e24529e7663db9d366f6e0a93",
+  "scrapy/core/spidermw.py": "70f09230b1a7be87dcb88b55e1e7caadaed57debe2737401b97cccdfb12801f4"
+ },
+ "id": "A-scrapy-764a9d47bb-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "232aab53b38553262d60259461adf3fa8054e445",
+ "project": "scrapy",
+ "signature": "<nothing>  =>  Generator [ , Any , None ]",
+ "sites": [
+  {
+   "added": [
+    "    def start(self) -> Generator[Deferred, Any, None]:"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 99,
+   "old_count": 1,
+   "old_start": 99,
+   "patch": "--- a/scrapy/core/engine.py\n+++ b/scrapy/core/engine.py\n@@ -96,7 +96,7 @@\n         return scheduler_cls\n \n     @inlineCallbacks\n-    def start(self) -> Deferred:\n+    def start(self) -> Generator[Deferred, Any, None]:\n         if self.running:\n             raise RuntimeError(\"Engine already running\")\n         self.start_time = time()\n",
+   "path": "scrapy/core/engine.py",
+   "removed": [
+    "    def start(self) -> Deferred:"
+   ]
+  },
+  {
+   "added": [
+    "        def _finish_stopping_engine(_) -> Generator[Deferred, Any, None]:"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 112,
+   "old_count": 1,
+   "old_start": 112,
+   "patch": "--- a/scrapy/core/engine.py\n+++ b/scrapy/core/engine.py\n@@ -109,7 +109,7 @@\n         \"\"\"Gracefully stop the execution engine\"\"\"\n \n         @inlineCallbacks\n-        def _finish_stopping_engine(_) -> Deferred:\n+        def _finish_stopping_engine(_) -> Generator[Deferred, Any, None]:\n             yield self.signals.send_catch_log_deferred(signal=signals.engine_stopped)\n             self._closewait.callback(None)\n \n",
+   "path": "scrapy/core/engine.py",
+   "removed": [
+    "        def _finish_stopping_engine(_) -> Deferred:"
+   ]
+  }
+ ],
+ "subject": "Fix typing of inlineCallbacks-decorated functions.",
+ "textually_identical": false,
+ "url": "https://github.com/scrapy/scrapy"
+}

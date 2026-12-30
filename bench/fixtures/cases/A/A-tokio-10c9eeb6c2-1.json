@@ -1,0 +1,54 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "10c9eeb6c2af85961044b7cbb16a5a2d2e97287d",
+ "date": "2024-02-05T22:53:20+01:00",
+ "files": {
+  "examples/dump.rs": "8d7a2a61adca981ad70cb2cf96cfb8df2c559678e9f04883cbe233770685a610",
+  "tokio/src/runtime/dump.rs": "de53e25c28c362cc8bd4f321d23a7c5c8a3956ed3a2ffa4acd4d62f6397ab9fd",
+  "tokio/src/runtime/scheduler/current_thread/mod.rs": "9f194a9e4b1ded60dcd60160fa345dd70c1bb7d1a43fc0b76f284b3fd63ace22",
+  "tokio/src/runtime/scheduler/multi_thread/worker/taskdump.rs": "ea2bd932ef0a3b999fd8a16e15f9e7dfe8c30f3589569b7f7ab334a63ad3bede",
+  "tokio/src/runtime/task/mod.rs": "bd5948808aee1a07192471fb2aeb3eb91b578d3338b9699b5caa63d0b7209c00",
+  "tokio/src/runtime/task/trace/mod.rs": "3be8057bd4fffc3c6324664cffc30549a99907aef0f5b5dd23576f9339b3cd87",
+  "tokio/tests/dump.rs": "9dea7e8b5cdfee4450e22ad9b27c35b2229ff42bd2dec8f98e307ff48b19ebed"
+ },
+ "id": "A-tokio-10c9eeb6c2-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "47a5fe3a12cb8f92a776fe2469899a8cdc338a46",
+ "project": "tokio",
+ "signature": "<nothing>  =>  id : Id ,",
+ "sites": [
+  {
+   "added": [
+    "    id: Id,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 29,
+   "old_count": 0,
+   "old_start": 28,
+   "patch": "--- a/tokio/src/runtime/dump.rs\n+++ b/tokio/src/runtime/dump.rs\n@@ -25,6 +25,7 @@\n /// See [Handle::dump][crate::runtime::Handle::dump].\n #[derive(Debug)]\n pub struct Task {\n+    id: Id,\n     trace: Trace,\n }\n \n",
+   "path": "tokio/src/runtime/dump.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "    pub(crate) fn new(id: Id, trace: super::task::trace::Trace) -> Self {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 62,
+   "old_count": 1,
+   "old_start": 60,
+   "patch": "--- a/tokio/src/runtime/dump.rs\n+++ b/tokio/src/runtime/dump.rs\n@@ -57,7 +57,7 @@\n }\n \n impl Task {\n-    pub(crate) fn new(trace: super::task::trace::Trace) -> Self {\n+    pub(crate) fn new(id: Id, trace: super::task::trace::Trace) -> Self {\n         Self {\n             trace: Trace { inner: trace },\n         }\n",
+   "path": "tokio/src/runtime/dump.rs",
+   "removed": [
+    "    pub(crate) fn new(trace: super::task::trace::Trace) -> Self {"
+   ]
+  }
+ ],
+ "subject": "runtime: include task `Id` in taskdumps (#6328)",
+ "textually_identical": false,
+ "url": "https://github.com/tokio-rs/tokio"
+}

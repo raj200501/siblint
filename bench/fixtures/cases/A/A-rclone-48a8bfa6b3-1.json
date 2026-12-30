@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "48a8bfa6b3147d263d59e3ca1d6ce8b2c6ae94d0",
+ "date": "2023-10-11T11:19:03+01:00",
+ "files": {
+  "fs/operations/multithread.go": "ff51d2d7df8c5325d1b9e1745a0b620313255da4e6ab02a55ffd3614d2df679d",
+  "fs/operations/operations.go": "bb55efa7a4c7c8dfa8daac8811b7d57c7f5353d650b2609f5217a33c765e010e"
+ },
+ "id": "A-rclone-48a8bfa6b3-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "d3ce795c307956501a1591683775f83f7717b1ae",
+ "project": "rclone",
+ "signature": "options  =>  uploadOptions",
+ "sites": [
+  {
+   "added": [
+    "\t\t\t\t\t\t\terr = dst.Update(ctx, in, wrappedSrc, uploadOptions...)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 480,
+   "old_count": 1,
+   "old_start": 478,
+   "patch": "--- a/fs/operations/operations.go\n+++ b/fs/operations/operations.go\n@@ -475,7 +475,7 @@\n \t\t\t\t\t\t\toptions = append(options, fs.MetadataOption(ci.MetadataSet))\n \t\t\t\t\t\t}\n \t\t\t\t\t\tif doUpdate && inplace {\n-\t\t\t\t\t\t\terr = dst.Update(ctx, in, wrappedSrc, options...)\n+\t\t\t\t\t\t\terr = dst.Update(ctx, in, wrappedSrc, uploadOptions...)\n \t\t\t\t\t\t} else {\n \t\t\t\t\t\t\tdst, err = f.Put(ctx, in, wrappedSrc, options...)\n \t\t\t\t\t\t}\n",
+   "path": "fs/operations/operations.go",
+   "removed": [
+    "\t\t\t\t\t\t\terr = dst.Update(ctx, in, wrappedSrc, options...)"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\t\t\t\t\tdst, err = f.Put(ctx, in, wrappedSrc, uploadOptions...)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 482,
+   "old_count": 1,
+   "old_start": 480,
+   "patch": "--- a/fs/operations/operations.go\n+++ b/fs/operations/operations.go\n@@ -477,7 +477,7 @@\n \t\t\t\t\t\tif doUpdate && inplace {\n \t\t\t\t\t\t\terr = dst.Update(ctx, in, wrappedSrc, options...)\n \t\t\t\t\t\t} else {\n-\t\t\t\t\t\t\tdst, err = f.Put(ctx, in, wrappedSrc, options...)\n+\t\t\t\t\t\t\tdst, err = f.Put(ctx, in, wrappedSrc, uploadOptions...)\n \t\t\t\t\t\t}\n \t\t\t\t\t\tif doUpdate {\n \t\t\t\t\t\t\tactionTaken = \"Copied (replaced existing)\"\n",
+   "path": "fs/operations/operations.go",
+   "removed": [
+    "\t\t\t\t\t\t\tdst, err = f.Put(ctx, in, wrappedSrc, options...)"
+   ]
+  }
+ ],
+ "subject": "operations: fix OpenOptions ignored in copy if operation was a multiThreadCopy",
+ "textually_identical": false,
+ "url": "https://github.com/rclone/rclone"
+}

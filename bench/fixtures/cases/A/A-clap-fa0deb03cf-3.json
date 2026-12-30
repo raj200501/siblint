@@ -1,0 +1,116 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "fa0deb03cf98003466eca986568a7c3ebc253cb2",
+ "date": "2021-10-12T11:00:34-05:00",
+ "files": {
+  "clap_generate_fig/examples/fig_completion.rs": "c3ea64e587a9c9ea125927b256257a423d3b7b5b7ba4c40879ab4dc48ce39f04",
+  "clap_generate_fig/src/fig.rs": "473f8123f4491c3705bd50435998941a58c21fc72a0238d7f404b225aaaa4f93",
+  "clap_generate_fig/src/lib.rs": "d33a9fcc744d2e74b4538e83e36fb8c2f9206bd37a40fa88b0c35805e1202b50",
+  "clap_generate_fig/tests/completions/fig.rs": "8b798b6d74e655a9a2a4e010bec4933ebd8cb471d9a1b962454ada3ea7deaa9f",
+  "clap_generate_fig/tests/completions/mod.rs": "5fbb8a4aabd7f91e0fab777c7daba215f0b8674146b95a08350579e4646cdfb9",
+  "clap_generate_fig/tests/generate_completions.rs": "30814d6eb9b7692a22565c763aadb27afca0a73435d2803c6ae4c5ddb6ca570a",
+  "clap_generate_fig/tests/value_hints.rs": "2e4e60fd004b18496897533163dfe057f8f5341326f91b0af25608021ce4cc2e"
+ },
+ "id": "A-clap-fa0deb03cf-3",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "36e172672c606c356e13aec52b8414e7923ff116",
+ "project": "clap",
+ "signature": ":: < > (  =>  ( ,",
+ "sites": [
+  {
+   "added": [
+    "    common(Fig, &mut app, \"myapp\", FIG);"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 29,
+   "old_count": 1,
+   "old_start": 29,
+   "patch": "--- a/clap_generate_fig/tests/completions/fig.rs\n+++ b/clap_generate_fig/tests/completions/fig.rs\n@@ -26,7 +26,7 @@\n #[test]\n fn fig() {\n     let mut app = build_app();\n-    common::<Fig>(&mut app, \"myapp\", FIG);\n+    common(Fig, &mut app, \"myapp\", FIG);\n }\n \n static FIG: &str = r#\"const completion: Fig.Spec = {\n",
+   "path": "clap_generate_fig/tests/completions/fig.rs",
+   "removed": [
+    "    common::<Fig>(&mut app, \"myapp\", FIG);"
+   ]
+  },
+  {
+   "added": [
+    "    common(Fig, &mut app, \"my_app\", FIG_SPECIAL_CMDS);"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 96,
+   "old_count": 1,
+   "old_start": 96,
+   "patch": "--- a/clap_generate_fig/tests/completions/fig.rs\n+++ b/clap_generate_fig/tests/completions/fig.rs\n@@ -93,7 +93,7 @@\n #[test]\n fn fig_with_special_commands() {\n     let mut app = build_app_special_commands();\n-    common::<Fig>(&mut app, \"my_app\", FIG_SPECIAL_CMDS);\n+    common(Fig, &mut app, \"my_app\", FIG_SPECIAL_CMDS);\n }\n \n fn build_app_special_commands() -> App<'static> {\n",
+   "path": "clap_generate_fig/tests/completions/fig.rs",
+   "removed": [
+    "    common::<Fig>(&mut app, \"my_app\", FIG_SPECIAL_CMDS);"
+   ]
+  },
+  {
+   "added": [
+    "    common(Fig, &mut app, \"my_app\", FIG_SPECIAL_HELP);"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 211,
+   "old_count": 1,
+   "old_start": 211,
+   "patch": "--- a/clap_generate_fig/tests/completions/fig.rs\n+++ b/clap_generate_fig/tests/completions/fig.rs\n@@ -208,7 +208,7 @@\n #[test]\n fn fig_with_special_help() {\n     let mut app = build_app_special_help();\n-    common::<Fig>(&mut app, \"my_app\", FIG_SPECIAL_HELP);\n+    common(Fig, &mut app, \"my_app\", FIG_SPECIAL_HELP);\n }\n \n fn build_app_special_help() -> App<'static> {\n",
+   "path": "clap_generate_fig/tests/completions/fig.rs",
+   "removed": [
+    "    common::<Fig>(&mut app, \"my_app\", FIG_SPECIAL_HELP);"
+   ]
+  },
+  {
+   "added": [
+    "    common(Fig, &mut app, \"cmd\", FIG_ALIASES);"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 289,
+   "old_count": 1,
+   "old_start": 289,
+   "patch": "--- a/clap_generate_fig/tests/completions/fig.rs\n+++ b/clap_generate_fig/tests/completions/fig.rs\n@@ -286,7 +286,7 @@\n #[test]\n fn fig_with_aliases() {\n     let mut app = build_app_with_aliases();\n-    common::<Fig>(&mut app, \"cmd\", FIG_ALIASES);\n+    common(Fig, &mut app, \"cmd\", FIG_ALIASES);\n }\n \n fn build_app_with_aliases() -> App<'static> {\n",
+   "path": "clap_generate_fig/tests/completions/fig.rs",
+   "removed": [
+    "    common::<Fig>(&mut app, \"cmd\", FIG_ALIASES);"
+   ]
+  },
+  {
+   "added": [
+    "    common(Fig, &mut app, \"my_app\", FIG_SUB_SUBCMDS);"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 352,
+   "old_count": 1,
+   "old_start": 352,
+   "patch": "--- a/clap_generate_fig/tests/completions/fig.rs\n+++ b/clap_generate_fig/tests/completions/fig.rs\n@@ -349,7 +349,7 @@\n #[test]\n fn fig_with_sub_subcommands() {\n     let mut app = build_app_sub_subcommands();\n-    common::<Fig>(&mut app, \"my_app\", FIG_SUB_SUBCMDS);\n+    common(Fig, &mut app, \"my_app\", FIG_SUB_SUBCMDS);\n }\n \n fn build_app_sub_subcommands() -> App<'static> {\n",
+   "path": "clap_generate_fig/tests/completions/fig.rs",
+   "removed": [
+    "    common::<Fig>(&mut app, \"my_app\", FIG_SUB_SUBCMDS);"
+   ]
+  },
+  {
+   "added": [
+    "    common(Fig, &mut app, \"my_app\", FIG_VALUE_HINTS);"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 214,
+   "old_count": 1,
+   "old_start": 214,
+   "patch": "--- a/clap_generate_fig/tests/value_hints.rs\n+++ b/clap_generate_fig/tests/value_hints.rs\n@@ -211,5 +211,5 @@\n #[test]\n fn fig_with_value_hints() {\n     let mut app = build_app_with_value_hints();\n-    common::<Fig>(&mut app, \"my_app\", FIG_VALUE_HINTS);\n+    common(Fig, &mut app, \"my_app\", FIG_VALUE_HINTS);\n }\n",
+   "path": "clap_generate_fig/tests/value_hints.rs",
+   "removed": [
+    "    common::<Fig>(&mut app, \"my_app\", FIG_VALUE_HINTS);"
+   ]
+  }
+ ],
+ "subject": "fix(fig): Get compiling",
+ "textually_identical": false,
+ "url": "https://github.com/clap-rs/clap"
+}

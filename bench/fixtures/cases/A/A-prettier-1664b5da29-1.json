@@ -1,0 +1,66 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "1664b5da29dc1b7203da77d670c9eca92f6e2a80",
+ "date": "2025-09-23T02:12:39+08:00",
+ "files": {
+  "src/language-css/clean.js": "59dd028baeb7cb8d9f552cd4b9bf60c4f69f8a00afb77bb0ccc358b73ce4ce33",
+  "src/language-css/embed.js": "e0da48e08b3c716df019f9b211e82ff09a56a0db32754bfd6533a3f58e0446d1",
+  "src/language-css/get-visitor-keys.js": "add88ecbea38201b329930936f07f4a69b87d51afd0459fca6f3cdccef8cceac",
+  "src/language-css/index.js": "df5e82e0638bb78a248198fe9c406044d6057d50ce88f94e9d8f21623062cbe3",
+  "src/language-css/languages.evaluate.js": "d6cae13c858cd2522f775469159e636bd14986117ec32816d4df7956a07c68cf",
+  "src/language-css/options.js": "04a5379c3971b0363ad4080ff5ad0e79dc16de3e9adef75fced1e16a68e9db49",
+  "src/language-css/pragma.js": "0050441ef776d91ea2fc82f80cfe30418aaa372ce65065da56397203289c5130",
+  "src/language-css/printer-postcss.js": "261242a7096c1ba52d9a6c2fed420a40295721bdf95fb2f0a5b8fc3b310bb0c8",
+  "src/language-css/utils/get-function-arguments-text.js": "fbaede066f8457fe154ba21c01dbc6eabf79492feac381771ed9f7c73b60ccca",
+  "src/language-css/utils/get-value-root.js": "da032305e6239b7c32d3e7be9e748574d0185d2fdf78387cb2a20736af30a8ba",
+  "src/language-css/utils/has-scss-interpolation.js": "a42f7a05a417222a88ffdbdc109f24adec9f5e9a93e8ba64e43f878c94c48629",
+  "src/language-css/utils/has-string-or-function.js": "94f521720ed8e83b944429c34e623cf75c6b59874fbcd42c493ed7c4e4bc7e16",
+  "src/language-css/utils/index.js": "b34aa23eb65e2b38675af3b3ac9cf8aa17ea87362cf3fc85e203d7242a4bc548",
+  "src/language-css/utils/is-module-rule-name.js": "beed6c6f2d5ec5950da7f3446669754f723892625ac38eaf08ffe7e124244e9d",
+  "src/language-css/utils/is-scss-nested-property-node.js": "412ba206d31d868f129687c3233be4f6e1740319b10dc508166f17ff3b1aaf21",
+  "src/language-css/utils/is-scss-variable.js": "ea43f05c47ea3cb1ba77e37efbda40150bbcc26368f327ec46d956ae19c2b0a0",
+  "src/language-css/visitor-keys.js": "7cc6149c4f2a06d9b3109e4f9adf469ca519d57303acef39bbba86878aeb228a"
+ },
+ "id": "A-prettier-1664b5da29-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "e2789c33954e39586fc3809475cb4f0d7199271f",
+ "project": "prettier",
+ "signature": "insideICSSRuleNode  =>  insideIcssRuleNode",
+ "sites": [
+  {
+   "added": [
+    "        insideIcssRuleNode(path)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 129,
+   "old_count": 1,
+   "old_start": 129,
+   "patch": "--- a/src/language-css/printer-postcss.js\n+++ b/src/language-css/printer-postcss.js\n@@ -126,7 +126,7 @@\n         node.raws.before.replaceAll(/[\\s;]/gu, \"\"),\n         // Less variable\n         (parentNode.type === \"css-atrule\" && parentNode.variable) ||\n-        insideICSSRuleNode(path)\n+        insideIcssRuleNode(path)\n           ? node.prop\n           : maybeToLowerCase(node.prop),\n         trimmedBetween.startsWith(\"//\") ? \" \" : \"\",\n",
+   "path": "src/language-css/printer-postcss.js",
+   "removed": [
+    "        insideICSSRuleNode(path)"
+   ]
+  },
+  {
+   "added": [
+    "  insideIcssRuleNode,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 392,
+   "old_count": 1,
+   "old_start": 389,
+   "patch": "--- a/src/language-css/utils/index.js\n+++ b/src/language-css/utils/index.js\n@@ -386,7 +386,7 @@\n   hasEmptyRawBefore,\n   hasParensAroundNode,\n   insideAtRuleNode,\n-  insideICSSRuleNode,\n+  insideIcssRuleNode,\n   insideURLFunctionInImportAtRuleNode,\n   insideValueFunctionNode,\n   isAdditionNode,\n",
+   "path": "src/language-css/utils/index.js",
+   "removed": [
+    "  insideICSSRuleNode,"
+   ]
+  }
+ ],
+ "subject": "Fix ICSS detection for nested exports (#17929)",
+ "textually_identical": false,
+ "url": "https://github.com/prettier/prettier"
+}

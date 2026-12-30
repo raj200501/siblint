@@ -1,0 +1,90 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "babfb4cbcbf98601d76c1d7653eae8d250ce2710",
+ "date": "2024-09-06T08:46:47+08:00",
+ "files": {
+  "packages/runtime-core/__tests__/helpers/createSlots.spec.ts": "1cd76b11bb871f007488edf7d88243deb43e38db5a6b51b2347acc9275bd2902",
+  "packages/runtime-core/__tests__/helpers/renderList.spec.ts": "c4dde99a6031418a90edf51b75b396195903d4a1c10a3d26a16722fc882e6b19",
+  "packages/runtime-core/__tests__/helpers/renderSlot.spec.ts": "88ccc404a4d97822b883a92a16c816ee25442226335d40cfd864a0704b75d2ac",
+  "packages/runtime-core/__tests__/helpers/resolveAssets.spec.ts": "186cec05bf1aa334d3b4218e4221b6bad9269676230116e283b9170200123358",
+  "packages/runtime-core/__tests__/helpers/toHandlers.spec.ts": "3711cc6a3a4e5c2e01b4ddc8c32c708866c83e35677f08af2e74b60a3e487392",
+  "packages/runtime-core/__tests__/helpers/useId.spec.ts": "404d69c35f1a43e946cce5d2758b7ea2a601065ff3c58d9cb6b4124992cffcfd",
+  "packages/runtime-core/__tests__/helpers/useTemplateRef.spec.ts": "9d737af69b42cb964125d294a384cc7ee8214a7c14219e1063609169a39de66e",
+  "packages/runtime-core/__tests__/helpers/withMemo.spec.ts": "5fff85fa4c80c96cae2f03d66ce2e84541577fbff3ae6bfd4ffe724e238f9197",
+  "packages/runtime-core/src/helpers/createSlots.ts": "24427e9546c6a5cb03cca3eeb726ecb9e66c05ec2efe6fa9ebbd6a91e68f35c7",
+  "packages/runtime-core/src/helpers/renderList.ts": "42d2a96461cc26a313a2021ac2e0b401e0c03c55e4975c4f93a0ce29fd3e2d8b",
+  "packages/runtime-core/src/helpers/renderSlot.ts": "7138aac642820e446c5be211435257fc9596b932dcdd72ce534e59e1e78cc603",
+  "packages/runtime-core/src/helpers/toHandlers.ts": "09d644f37a8c271f9db616535ffc7b7e9598aff64e9b06556e3e602abc58970c",
+  "packages/runtime-core/src/helpers/useId.ts": "a41c6d26d73e077bca912d6dfc9cd16801ee9f980f099b43cf093da523870bf1",
+  "packages/runtime-core/src/helpers/useSsrContext.ts": "a5e9331bf5cbe20b851866322714ce23e3072fc72909199ae1497ac607f02c69"
+ },
+ "id": "A-vuecore-babfb4cbcb-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "72263fa12eec5daf72ce12bb17fbdc878536d53e",
+ "project": "vuecore",
+ "signature": "'v:0 v:1 ' 'v:0-0 v:0-1 ' 'v:1-0 v:1-1'  =>  'v-0 v-1 ' 'v-0-0 v-0-1 ' 'v-1-0 v-1-1'",
+ "sites": [
+  {
+   "added": [
+    "      'v-0 v-1 ' + // root",
+    "      'v-0-0 v-0-1 ' + // inside first async subtree",
+    "      'v-1-0 v-1-1' // inside second async subtree"
+   ],
+   "is_test": true,
+   "new_count": 3,
+   "new_start": 95,
+   "old_count": 3,
+   "old_start": 95,
+   "patch": "--- a/packages/runtime-core/__tests__/helpers/useId.spec.ts\n+++ b/packages/runtime-core/__tests__/helpers/useId.spec.ts\n@@ -92,9 +92,9 @@\n     }\n \n     const expected =\n-      'v:0 v:1 ' + // root\n-      'v:0-0 v:0-1 ' + // inside first async subtree\n-      'v:1-0 v:1-1' // inside second async subtree\n+      'v-0 v-1 ' + // root\n+      'v-0-0 v-0-1 ' + // inside first async subtree\n+      'v-1-0 v-1-1' // inside second async subtree\n     // assert different async resolution order does not affect id stable-ness\n     expect(await getOutput(() => factory(0, 16))).toBe(expected)\n     expect(await getOutput(() => factory(16, 0))).toBe(expected)\n",
+   "path": "packages/runtime-core/__tests__/helpers/useId.spec.ts",
+   "removed": [
+    "      'v:0 v:1 ' + // root",
+    "      'v:0-0 v:0-1 ' + // inside first async subtree",
+    "      'v:1-0 v:1-1' // inside second async subtree"
+   ]
+  },
+  {
+   "added": [
+    "      'v-0 v-1 ' + // root",
+    "      'v-0-0 v-0-1 ' + // inside first async subtree",
+    "      'v-1-0 v-1-1' // inside second async subtree"
+   ],
+   "is_test": true,
+   "new_count": 3,
+   "new_start": 140,
+   "old_count": 3,
+   "old_start": 140,
+   "patch": "--- a/packages/runtime-core/__tests__/helpers/useId.spec.ts\n+++ b/packages/runtime-core/__tests__/helpers/useId.spec.ts\n@@ -137,9 +137,9 @@\n     }\n \n     const expected =\n-      'v:0 v:1 ' + // root\n-      'v:0-0 v:0-1 ' + // inside first async subtree\n-      'v:1-0 v:1-1' // inside second async subtree\n+      'v-0 v-1 ' + // root\n+      'v-0-0 v-0-1 ' + // inside first async subtree\n+      'v-1-0 v-1-1' // inside second async subtree\n     // assert different async resolution order does not affect id stable-ness\n     expect(await getOutput(() => factory(0, 16))).toBe(expected)\n     expect(await getOutput(() => factory(16, 0))).toBe(expected)\n",
+   "path": "packages/runtime-core/__tests__/helpers/useId.spec.ts",
+   "removed": [
+    "      'v:0 v:1 ' + // root",
+    "      'v:0-0 v:0-1 ' + // inside first async subtree",
+    "      'v:1-0 v:1-1' // inside second async subtree"
+   ]
+  },
+  {
+   "added": [
+    "      'v-0 v-1 ' + // root",
+    "      'v-0-0 v-0-1 ' + // inside first async subtree",
+    "      'v-1-0 v-1-1' + // inside second async subtree"
+   ],
+   "is_test": true,
+   "new_count": 3,
+   "new_start": 191,
+   "old_count": 3,
+   "old_start": 191,
+   "patch": "--- a/packages/runtime-core/__tests__/helpers/useId.spec.ts\n+++ b/packages/runtime-core/__tests__/helpers/useId.spec.ts\n@@ -188,9 +188,9 @@\n \n     const expected =\n       '<div>' +\n-      'v:0 v:1 ' + // root\n-      'v:0-0 v:0-1 ' + // inside first async subtree\n-      'v:1-0 v:1-1' + // inside second async subtree\n+      'v-0 v-1 ' + // root\n+      'v-0-0 v-0-1 ' + // inside first async subtree\n+      'v-1-0 v-1-1' + // inside second async subtree\n       '</div>'\n     // assert different async resolution order does not affect id stable-ness\n     expect(await getOutput(() => factory(0, 16))).toBe(expected)\n",
+   "path": "packages/runtime-core/__tests__/helpers/useId.spec.ts",
+   "removed": [
+    "      'v:0 v:1 ' + // root",
+    "      'v:0-0 v:0-1 ' + // inside first async subtree",
+    "      'v:1-0 v:1-1' + // inside second async subtree"
+   ]
+  }
+ ],
+ "subject": "fix(useId): make generated IDs selector compatible",
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

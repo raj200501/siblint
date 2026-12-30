@@ -1,0 +1,65 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2022-07-07T13:50:28+02:00",
+  "followup": "2022-07-21T20:37:13+02:00"
+ },
+ "days_between": 14,
+ "files": {
+  "packages/vite/src/node/optimizer/scan.ts": "1f9f609bee6b5b326d236ffe144d9195bbd49629eebfc397fe47cb43cca2ff3c",
+  "packages/vite/src/node/plugins/resolve.ts": "754e0cf1715e569f566d563b13dbdc71ded827b9b822bb08897015504de46c98"
+ },
+ "first_commit": "752af6ce18b2ed01ea8d233665ca31faf0e223d3",
+ "first_parent": "57c6c158ca0546962d0644f9ea3ee1bddbbaaf2c",
+ "followup_commit": "0b083ca84a1b32f9f2c4d73444d30e0c80abe3b1",
+ "followup_parent": "881050d265a5c0d5c044ec1510339f7254082c21",
+ "id": "B-vite-752af6ce18-0b083ca84a-2",
+ "language": "typescript",
+ "license": "MIT",
+ "project": "vite",
+ "seed_patch": "diff --git a/packages/vite/src/node/optimizer/scan.ts b/packages/vite/src/node/optimizer/scan.ts\nindex f4eae2bc2..f1f698a15 100644\n--- a/packages/vite/src/node/optimizer/scan.ts\n+++ b/packages/vite/src/node/optimizer/scan.ts\n@@ -25,6 +25,8 @@ import type { PluginContainer } from '../server/pluginContainer'\n import { createPluginContainer } from '../server/pluginContainer'\n import { transformGlobImport } from '../plugins/importMetaGlob'\n \n+type ResolveIdOptions = Parameters<PluginContainer['resolveId']>[2]\n+\n const debug = createDebugger('vite:deps')\n \n const htmlTypesRE = /\\.(html|vue|svelte|astro)$/\n@@ -163,7 +165,11 @@ function esbuildScanPlugin(\n ): Plugin {\n   const seen = new Map<string, string | undefined>()\n \n-  const resolve = async (id: string, importer?: string) => {\n+  const resolve = async (\n+    id: string,\n+    importer?: string,\n+    options?: ResolveIdOptions\n+  ) => {\n     const key = id + (importer && path.dirname(importer))\n     if (seen.has(key)) {\n       return seen.get(key)\n@@ -172,6 +178,7 @@ function esbuildScanPlugin(\n       id,\n       importer && normalizePath(importer),\n       {\n+        ...options,\n         scan: true\n       }\n     )\n@@ -316,12 +323,18 @@ function esbuildScanPlugin(\n                         config.root,\n                         resolve\n                       )\n-                    )?.s.toString() || transpiledContents\n+                    )?.s.toString() || transpiledContents,\n+                  pluginData: {\n+                    htmlType: { loader }\n+                  }\n                 }\n               } else {\n                 scripts[key] = {\n                   loader,\n-                  contents\n+                  contents,\n+                  pluginData: {\n+                    htmlType: { loader }\n+                  }\n                 }\n               }\n \n@@ -434,9 +447,13 @@ function esbuildScanPlugin(\n         {\n           filter: /.*/\n         },\n-        async ({ path: id, importer }) => {\n+        async ({ path: id, importer, pluginData }) => {\n           // use vite resolver to support urls and omitted extensions\n-          const resolved = await resolve(id, importer)\n+          const resolved = await resolve(id, importer, {\n+            custom: {\n+              depScan: { loader: pluginData?.htmlType?.loader }\n+            }\n+          })\n           if (resolved) {\n             if (shouldExternalizeDep(resolved, id) || !isScannable(resolved)) {\n               return externalUnlessEntry({ path: id })\ndiff --git a/packages/vite/src/node/plugins/resolve.ts b/packages/vite/src/node/plugins/resolve.ts\nindex 051f11024..1ebe84735 100644\n--- a/packages/vite/src/node/plugins/resolve.ts\n+++ b/packages/vite/src/node/plugins/resolve.ts\n@@ -132,7 +132,10 @@ export function resolvePlugin(resolveOptions: InternalResolveOptions): Plugin {\n       }\n \n       if (importer) {\n-        if (isTsRequest(importer)) {\n+        if (\n+          isTsRequest(importer) ||\n+          resolveOpts.custom?.depScan?.loader?.startsWith('ts')\n+        ) {\n           options.isFromTsImporter = true\n         } else {\n           const moduleLang = this.getModuleInfo(importer)?.meta?.vite?.lang\n",
+ "seed_sites": [
+  {
+   "added": [
+    "          const resolved = await resolve(id, importer, {",
+    "            custom: {",
+    "              depScan: { loader: pluginData?.htmlType?.loader }",
+    "            }",
+    "          })"
+   ],
+   "is_test": false,
+   "new_count": 5,
+   "new_start": 452,
+   "old_count": 1,
+   "old_start": 439,
+   "path": "packages/vite/src/node/optimizer/scan.ts",
+   "removed": [
+    "          const resolved = await resolve(id, importer)"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  , { custom : { depScan : { loader : pluginData ?. htmlType ?. loader } } }",
+ "subjects": {
+  "first": "fix(scan): detect import .ts as .js (#8969)",
+  "followup": "fix(scan): handle .ts import as .js alias (#9282)"
+ },
+ "target": {
+  "added": [
+   "          const resolved = await resolve(id, importer, {",
+   "            custom: {",
+   "              depScan: { loader: pluginData?.htmlType?.loader }",
+   "            }",
+   "          })"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 376,
+  "path": "packages/vite/src/node/optimizer/scan.ts",
+  "removed": [
+   "          const resolved = await resolve(id, importer)"
+  ]
+ },
+ "textually_identical": true,
+ "url": "https://github.com/vitejs/vite"
+}

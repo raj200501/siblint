@@ -1,0 +1,63 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "e2adec629b63e9d7735efd58b4353dcfe7ab2863",
+ "date": "2023-08-06T17:44:24+04:00",
+ "files": {
+  "scrapy/__init__.py": "0fc2134c2506c89813f63d255167d43d10b617bd91a3df4aeee85ac60ad13345",
+  "scrapy/__main__.py": "b52d8c1abc1aca06ced5473547e7930b9ca9c9cd81a5a41b41df86cbfa9b2064",
+  "scrapy/addons.py": "5510e8a46e99215a9e70d1c1a5fff84c15acb9e845627a981be50349513f170a",
+  "scrapy/cmdline.py": "405267accd17747b941c9541857c1d8c03da25a3153f81c58542502579fc6389",
+  "scrapy/commands/__init__.py": "30dac43fa026bd6429a9c8bc53f0fb5f6c7706986e2148d971a33d7ef617834f",
+  "scrapy/commands/crawl.py": "1a7e08de37e1fc22cc53e111e4b4cb8b39b6badb677fb736dbe91ec751b42dbb",
+  "scrapy/commands/fetch.py": "4bfd00b31270211b9daf68173a14060ec60eb9583d81b8795ae8ea2f6096afc0",
+  "scrapy/commands/list.py": "ad8dff9d9e88ae3f274d9096d8f912845ca2d3fb61b6a953c007b0a20b613874",
+  "scrapy/commands/shell.py": "b1cf85794a8ec2540e9c45a4c5e389723fd7e8d0f3b519d5872006c1e5f624fa",
+  "scrapy/http/response/text.py": "6892c71c91d1eb5f1da0bb1f8d231f93950451553f1c9a239d61710ca9c8b630",
+  "scrapy/spiderloader.py": "cb9b551e2eb5cf85677c6452717af662634702bb4a1407d52ad8b6538c5d2b2f",
+  "scrapy/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scrapy/utils/ossignal.py": "1c7a1d74da4cc586b998cfe7b5e2f8df0aee5eec7fea8f2fafa03ef7a23520ad",
+  "scrapy/utils/spider.py": "a21d013444ebb472d74252a782bcc1e2bcb0d1a25f5f43af96c1d3221e1c8168"
+ },
+ "id": "A-scrapy-e2adec629b-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "518e56046e45d38c505db9e2bc00677ad08ac58c",
+ "project": "scrapy",
+ "signature": "<nothing>  =>  : List [ str ] : Namespace -> None",
+ "sites": [
+  {
+   "added": [
+    "    def run(self, args: List[str], opts: Namespace) -> None:"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 63,
+   "old_count": 1,
+   "old_start": 60,
+   "patch": "--- a/scrapy/commands/fetch.py\n+++ b/scrapy/commands/fetch.py\n@@ -57,7 +57,7 @@\n     def _print_bytes(self, bytes_):\n         sys.stdout.buffer.write(bytes_ + b\"\\n\")\n \n-    def run(self, args, opts):\n+    def run(self, args: List[str], opts: Namespace) -> None:\n         if len(args) != 1 or not is_url(args[0]):\n             raise UsageError()\n         request = Request(\n",
+   "path": "scrapy/commands/fetch.py",
+   "removed": [
+    "    def run(self, args, opts):"
+   ]
+  },
+  {
+   "added": [
+    "    def run(self, args: List[str], opts: Namespace) -> None:"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 60,
+   "old_count": 1,
+   "old_start": 57,
+   "patch": "--- a/scrapy/commands/shell.py\n+++ b/scrapy/commands/shell.py\n@@ -54,7 +54,7 @@\n         \"\"\"\n         pass\n \n-    def run(self, args, opts):\n+    def run(self, args: List[str], opts: Namespace) -> None:\n         url = args[0] if args else None\n         if url:\n             # first argument may be a local file\n",
+   "path": "scrapy/commands/shell.py",
+   "removed": [
+    "    def run(self, args, opts):"
+   ]
+  }
+ ],
+ "subject": "Fix regressions in typing.",
+ "textually_identical": true,
+ "url": "https://github.com/scrapy/scrapy"
+}

@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "7601dc6d2a5c2902e78e220f44646960f910f38f",
+ "date": "2021-06-18T16:32:53-07:00",
+ "files": {
+  "tokio/src/lib.rs": "231b610c74c4032914904b686bf96ab3039c972ae83753cc37bf74f2667b0568",
+  "tokio/src/runtime/queue.rs": "ff5f5821af108fd630a80e25cdd7428eb99dbf9a9dc90ad7207ac57c65210ef7",
+  "tokio/src/runtime/thread_pool/mod.rs": "f8dbf819aca646613c0c9d83df6f03d52545268f3866a5dad44f023e3c518c4d",
+  "tokio/src/runtime/thread_pool/worker.rs": "c9e38f2630f9b3cd1224733b49073d7f9fe80fc39435d3e7b0febda56734ec90",
+  "tokio/tests/rt_threaded.rs": "47b78c6b81efd186ac226c9b40b3c266dc038a5e02f8b9113288d09091521baa"
+ },
+ "id": "A-tokio-7601dc6d2a-2",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "34c6a26c016c83fa82ff6a99fb9375cd326b95ed",
+ "project": "tokio",
+ "signature": "<nothing>  =>  Ok ( ( ) )",
+ "sites": [
+  {
+   "added": [
+    "        Ok(())"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 546,
+   "old_count": 0,
+   "old_start": 541,
+   "patch": "--- a/tokio/src/runtime/queue.rs\n+++ b/tokio/src/runtime/queue.rs\n@@ -538,6 +538,7 @@\n         p.tail = Some(task);\n \n         self.len.store(len + 1, Release);\n+        Ok(())\n     }\n \n     pub(super) fn push_batch(\n",
+   "path": "tokio/src/runtime/queue.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "                        return Ok(());"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 735,
+   "old_count": 1,
+   "old_start": 729,
+   "patch": "--- a/tokio/src/runtime/thread_pool/worker.rs\n+++ b/tokio/src/runtime/thread_pool/worker.rs\n@@ -726,7 +726,7 @@\n                     // And the current thread still holds a core\n                     if let Some(core) = cx.core.borrow_mut().as_mut() {\n                         self.schedule_local(core, task, is_yield);\n-                        return;\n+                        return Ok(());\n                     }\n                 }\n             }\n",
+   "path": "tokio/src/runtime/thread_pool/worker.rs",
+   "removed": [
+    "                        return;"
+   ]
+  }
+ ],
+ "subject": "rt: avoid early task shutdown (#3870)",
+ "textually_identical": false,
+ "url": "https://github.com/tokio-rs/tokio"
+}

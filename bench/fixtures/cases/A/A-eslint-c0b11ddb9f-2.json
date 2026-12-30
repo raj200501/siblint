@@ -1,0 +1,55 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "c0b11ddb9f8aacc64c3933b9f278939aa7bea481",
+ "date": "2023-10-29T22:05:41+01:00",
+ "files": {
+  "lib/rules/accessor-pairs.js": "058781baf4c0bb424155389b11d571e7edee08339d1224a27c0e819c81708c38",
+  "lib/rules/array-bracket-newline.js": "2e54cd644d8689ef909b233bc1d096196802c9ccaaa7e29c094397b86e069050",
+  "lib/rules/array-bracket-spacing.js": "07a9dc5b32aa282e54b4fd147184349bd46b2f1ae0d68f40375161168a455f45",
+  "lib/rules/default-case-last.js": "62e29eef458cfaa312de1e69d4e23281fe126f54ed58d5c4d299b798f24205bd",
+  "lib/rules/no-prototype-builtins.js": "a706b84b3ced50ff8eb307a86b4dab8a8ca600a72d9a1adb4c74dc6a0d7169ea",
+  "tests/lib/rules/no-prototype-builtins.js": "0c00eb8900c4d07879273ab4356c38401928390d05064c0dbc756d92e7007dec"
+ },
+ "id": "A-eslint-c0b11ddb9f-2",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "4fc44c0b8c5dca466bffdfe01dfd80794d7762b7",
+ "project": "eslint",
+ "signature": "<nothing>  =>  , suggestions : [ ]",
+ "sites": [
+  {
+   "added": [
+    "            errors: [{ messageId: \"prototypeBuildIn\", data: { prop: \"hasOwnProperty\" }, suggestions: [] }]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 292,
+   "old_count": 1,
+   "old_start": 166,
+   "patch": "--- a/tests/lib/rules/no-prototype-builtins.js\n+++ b/tests/lib/rules/no-prototype-builtins.js\n@@ -163,7 +163,7 @@\n         {\n             code: \"foo?.['hasOwnProperty']('bar')\",\n             parserOptions: { ecmaVersion: 2020 },\n-            errors: [{ messageId: \"prototypeBuildIn\", data: { prop: \"hasOwnProperty\" } }]\n+            errors: [{ messageId: \"prototypeBuildIn\", data: { prop: \"hasOwnProperty\" }, suggestions: [] }]\n         },\n         {\n             code: \"(foo?.[`hasOwnProperty`])('bar')\",\n",
+   "path": "tests/lib/rules/no-prototype-builtins.js",
+   "removed": [
+    "            errors: [{ messageId: \"prototypeBuildIn\", data: { prop: \"hasOwnProperty\" } }]"
+   ]
+  },
+  {
+   "added": [
+    "            errors: [{ messageId: \"prototypeBuildIn\", data: { prop: \"hasOwnProperty\" }, suggestions: [] }]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 299,
+   "old_count": 1,
+   "old_start": 171,
+   "patch": "--- a/tests/lib/rules/no-prototype-builtins.js\n+++ b/tests/lib/rules/no-prototype-builtins.js\n@@ -168,7 +168,7 @@\n         {\n             code: \"(foo?.[`hasOwnProperty`])('bar')\",\n             parserOptions: { ecmaVersion: 2020 },\n-            errors: [{ messageId: \"prototypeBuildIn\", data: { prop: \"hasOwnProperty\" } }]\n+            errors: [{ messageId: \"prototypeBuildIn\", data: { prop: \"hasOwnProperty\" }, suggestions: [] }]\n         }\n     ]\n });\n",
+   "path": "tests/lib/rules/no-prototype-builtins.js",
+   "removed": [
+    "            errors: [{ messageId: \"prototypeBuildIn\", data: { prop: \"hasOwnProperty\" } }]"
+   ]
+  }
+ ],
+ "subject": "feat: Add suggestions for no-prototype-builtins (#17677)",
+ "textually_identical": true,
+ "url": "https://github.com/eslint/eslint"
+}

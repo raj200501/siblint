@@ -1,0 +1,50 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "a8d9536eed25c6fac0ec63c8977c8b9c41bd494d",
+ "date": "2024-03-09T20:54:21+09:00",
+ "files": {
+  "scripts/build/config.js": "0101e81070c7664c8397fa87bf62ab693795d0038d806cb245007652e2752836",
+  "src/cli/format.js": "181042c197682cab9d837fa8fd0c52362dd411bfcd7d3f297e22e1d0f52d63f1",
+  "src/cli/prettier-internal.js": "a042823398c89db8478c689645ccc1cd660580e354f270567ed08888787ae151",
+  "src/index.js": "5618953e66dff88869781fff43de94d1248f4a67032e9bbdadf2a8b06e3fb9f9",
+  "src/main/core.js": "0173a37025b29350dd4357d683c98339dcbdf630ee25232e1c8a9e171bc3e049"
+ },
+ "id": "A-prettier-a8d9536eed-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "765fd0823e91018536c9a51f5b7d6732837c8757",
+ "project": "prettier",
+ "signature": "<nothing>  =>  createTwoFilesPatch ,",
+ "sites": [
+  {
+   "added": [
+    "  createTwoFilesPatch,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 14,
+   "old_count": 0,
+   "old_start": 14,
+   "patch": "--- a/src/cli/prettier-internal.js\n+++ b/src/cli/prettier-internal.js\n@@ -11,5 +11,6 @@\n   normalizeOptionSettings,\n   vnopts,\n   fastGlob,\n+  createTwoFilesPatch,\n   mockable,\n } = sharedWithCli;\n",
+   "path": "src/cli/prettier-internal.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "  createTwoFilesPatch,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 100,
+   "old_count": 0,
+   "old_start": 99,
+   "patch": "--- a/src/index.js\n+++ b/src/index.js\n@@ -96,6 +96,7 @@\n     apiDescriptor: vnopts.apiDescriptor,\n   },\n   fastGlob,\n+  createTwoFilesPatch,\n   utils: {\n     isNonEmptyArray,\n     partition,\n",
+   "path": "src/index.js",
+   "removed": []
+  }
+ ],
+ "subject": "Remove outdated hack for `diff` package (#16083)",
+ "textually_identical": true,
+ "url": "https://github.com/prettier/prettier"
+}

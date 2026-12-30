@@ -1,0 +1,49 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "b4d54922eb034014c4874cd6977c98c547fd8eed",
+ "date": "2023-10-08T21:27:22+02:00",
+ "files": {
+  "tests/robustness/failpoints.go": "e3688a784964f19ee64e72d9e04af7d82f26ba152952da56b77df4c2e2ad1d1a",
+  "tests/robustness/linearizability_test.go": "5a95950c1e786cd56e11ec7f242436946d543aa510932ac8c842da129dae7b39",
+  "tests/robustness/main_test.go": "fe530f2ed75d05977a5b33f865137006811b2fd48ff3bed2e18b28a8bc3bb1fc",
+  "tests/robustness/watch.go": "241e5ced508279bd6197bb0bbe87ba06df1b28c209a1427898a99337bea62617"
+ },
+ "id": "A-etcd-b4d54922eb-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "f198b417c640832a833603a9500a80db5056c30f",
+ "project": "etcd",
+ "signature": "<nothing>  =>  profile : $1 . Profile ,",
+ "sites": [
+  {
+   "added": [
+    "\t\t\tprofile: tp.Profile,"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 86,
+   "old_count": 0,
+   "old_start": 86,
+   "patch": "--- a/tests/robustness/linearizability_test.go\n+++ b/tests/robustness/linearizability_test.go\n@@ -83,6 +83,7 @@\n \t\tscenarios = append(scenarios, testScenario{\n \t\t\tname:    name,\n \t\t\ttraffic: tp.Traffic,\n+\t\t\tprofile: tp.Profile,\n \t\t\tcluster: *e2e.NewConfig(clusterOfSize1Options...),\n \t\t})\n \t}\n",
+   "path": "tests/robustness/linearizability_test.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\t\tprofile: tp.Profile,"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 102,
+   "old_count": 0,
+   "old_start": 101,
+   "patch": "--- a/tests/robustness/linearizability_test.go\n+++ b/tests/robustness/linearizability_test.go\n@@ -98,6 +98,7 @@\n \t\tscenarios = append(scenarios, testScenario{\n \t\t\tname:    name,\n \t\t\ttraffic: tp.Traffic,\n+\t\t\tprofile: tp.Profile,\n \t\t\tcluster: *e2e.NewConfig(clusterOfSize3Options...),\n \t\t})\n \t}\n",
+   "path": "tests/robustness/linearizability_test.go",
+   "removed": []
+  }
+ ],
+ "subject": "Fix providing profile to robustness tests",
+ "textually_identical": true,
+ "url": "https://github.com/etcd-io/etcd"
+}

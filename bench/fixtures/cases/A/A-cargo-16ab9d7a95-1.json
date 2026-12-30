@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "16ab9d7a9542f745644eabbb6ffee926d2fd800c",
+ "date": "2025-12-03T14:04:24-06:00",
+ "files": {
+  "src/cargo/ops/cargo_clean.rs": "eb814e790c6cd91e3deec11179da41f2a893a0549f90c4c7a8f7cd2ac066603d",
+  "tests/testsuite/clean_new_layout.rs": "0de254705f13b074446c98d74dd561ffd0abfeced4cb3ceed2e890c37a0ffc72"
+ },
+ "id": "A-cargo-16ab9d7a95-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "3d6e75cacb2458ad3d009bf759e53388b669dc47",
+ "project": "cargo",
+ "signature": "<nothing>  =>  assert_all_clean ( & $1 . build_dir ( ) ) ;",
+ "sites": [
+  {
+   "added": [
+    "        assert_all_clean(&p.build_dir());"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 605,
+   "old_count": 1,
+   "old_start": 601,
+   "patch": "--- a/tests/testsuite/clean_new_layout.rs\n+++ b/tests/testsuite/clean_new_layout.rs\n@@ -598,7 +598,7 @@\n             .arg(\"-Zbuild-dir-new-layout\")\n             .masquerade_as_nightly_cargo(&[\"new build-dir layout\"])\n             .run();\n-        //assert_all_clean(&p.build_dir());  // FIXME\n+        assert_all_clean(&p.build_dir());\n     }\n     let p = project()\n         .file(\n",
+   "path": "tests/testsuite/clean_new_layout.rs",
+   "removed": [
+    "        //assert_all_clean(&p.build_dir());  // FIXME"
+   ]
+  },
+  {
+   "added": [
+    "    assert_all_clean(&p.build_dir());"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 664,
+   "old_count": 1,
+   "old_start": 660,
+   "patch": "--- a/tests/testsuite/clean_new_layout.rs\n+++ b/tests/testsuite/clean_new_layout.rs\n@@ -657,7 +657,7 @@\n         .arg(\"-Zbuild-dir-new-layout\")\n         .masquerade_as_nightly_cargo(&[\"new build-dir layout\"])\n         .run();\n-    //assert_all_clean(&p.build_dir());  // FIXME\n+    assert_all_clean(&p.build_dir());\n \n     // Try some targets.\n     p.cargo(\"build --all-targets --target\")\n",
+   "path": "tests/testsuite/clean_new_layout.rs",
+   "removed": [
+    "    //assert_all_clean(&p.build_dir());  // FIXME"
+   ]
+  }
+ ],
+ "subject": "fix(clean): Clean up incremental builds with new layout",
+ "textually_identical": true,
+ "url": "https://github.com/rust-lang/cargo"
+}

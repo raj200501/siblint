@@ -1,0 +1,64 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "11aa11a65618b6b66bf2b5123e08db6e879c4a1e",
+ "date": "2021-07-27T07:59:53+08:00",
+ "files": {
+  "benchmarks_test.go": "05683481c78bd7c8cbf594bd54355b107fcc1678b8886727262b311ae84685b1",
+  "context_appengine.go": "cf482c5b4c1c01a148beef9dbc942d267ac71a6064b74d49656d41e8a5d67797",
+  "debug.go": "f02725d1e34c5fd0bfc69d53cd8929170808ccca9fd1684ab11cc822a2c99350",
+  "debug_test.go": "c0db5a3bb43ed0869078584f59bc0c92e34f32ca6037cb0c1457500e2b47d38c",
+  "deprecated.go": "99dec207ff07411dbdb39520fff6de3b61b6d1a6f820bf03718d5171330945f2",
+  "deprecated_test.go": "40bb30e19aba154cd38450a5d06be83928d20730f0da445cba3f69527446c253",
+  "doc.go": "6b3d94797d0b6c29b3c35d731e0986d39825c99201fa950366a6f2e27717c890",
+  "errors.go": "4ab392366291a88f30f449567dd4f5fb0d54978bbbc4848244d74aa1bf0fc83e",
+  "errors_test.go": "79e352d1e5f67dba43c1b879f4ab7eb48db44dc1d53a9495ee604fe30feeb800",
+  "fs.go": "69bfd9b8770f801d0d6d32d44c55b6613e1dabcd74e245ef4d1ab04316237618",
+  "logger.go": "db50df140bac743bc6c622a1512784054b94d29ba1b1e6286ce6b3a6fca70bef",
+  "mode.go": "4cc45285acf0b5270ea7025307e93f12acfd6891937f644330158deccc36cf2e",
+  "recovery_test.go": "860f67d05e904399a4022e944f527d2104e809b086c25ecf4a6d4e175dc780a4",
+  "test_helpers.go": "eb6e60d4eaa266099620ffde370089818fd4a25bbb16458c06bccdcb76845c32",
+  "version.go": "c9aa182e71a5e38b951e30a9b37873a36719435a692c7df18591a664c8ba2950"
+ },
+ "id": "A-gin-11aa11a656-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "0a55865c3fc4c2b30dce86dfa9cff7654ba9bc74",
+ "project": "gin",
+ "signature": "[ ] $1 ( \"???\" )  =>  dunno",
+ "sites": [
+  {
+   "added": [
+    "\tassert.Equal(t, dunno, bs)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 95,
+   "old_count": 1,
+   "old_start": 95,
+   "patch": "--- a/recovery_test.go\n+++ b/recovery_test.go\n@@ -92,7 +92,7 @@\n \n func TestSource(t *testing.T) {\n \tbs := source(nil, 0)\n-\tassert.Equal(t, []byte(\"???\"), bs)\n+\tassert.Equal(t, dunno, bs)\n \n \tin := [][]byte{\n \t\t[]byte(\"Hello world.\"),\n",
+   "path": "recovery_test.go",
+   "removed": [
+    "\tassert.Equal(t, []byte(\"???\"), bs)"
+   ]
+  },
+  {
+   "added": [
+    "\tassert.Equal(t, dunno, bs)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 102,
+   "old_count": 1,
+   "old_start": 102,
+   "patch": "--- a/recovery_test.go\n+++ b/recovery_test.go\n@@ -99,7 +99,7 @@\n \t\t[]byte(\"Hi, gin..\"),\n \t}\n \tbs = source(in, 10)\n-\tassert.Equal(t, []byte(\"???\"), bs)\n+\tassert.Equal(t, dunno, bs)\n \n \tbs = source(in, 1)\n \tassert.Equal(t, []byte(\"Hello world.\"), bs)\n",
+   "path": "recovery_test.go",
+   "removed": [
+    "\tassert.Equal(t, []byte(\"???\"), bs)"
+   ]
+  }
+ ],
+ "subject": "fix readability in recovery test (#2797)",
+ "textually_identical": true,
+ "url": "https://github.com/gin-gonic/gin"
+}

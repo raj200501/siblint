@@ -1,0 +1,66 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2021-11-26T19:52:03+05:00",
+  "followup": "2022-10-26T23:58:20+05:00"
+ },
+ "days_between": 334,
+ "files": {
+  "scrapy/__init__.py": "7475adbaf719c469fc87259416b2d1a2a5bc42d05f127afa8fc8b330690db591",
+  "scrapy/__main__.py": "d2907d6ecd0c23029810b0afdb58a6b1933395f69c5511afeaae3d5676dc96fc",
+  "scrapy/cmdline.py": "c1f8e55fbe6e622fff854890ee5cc6c7496e78189448507c7947358c8052255c",
+  "scrapy/core/__init__.py": "a96ad97827da3b4adcd2183e316d856a6935dd2f94e55701aa627347110bf267",
+  "scrapy/core/downloader/middleware.py": "b2e5b035cc5dd9525646616379ce26422b950751415290eb522a65281c32f7d2",
+  "scrapy/core/engine.py": "42b6a5b25c4e2fbad9b1c9ba7aff856f5143ea8579cd8a4e076f9e1b090eab2d",
+  "scrapy/core/spidermw.py": "7a07161a7086f92f74282f6704e50b07e9bd00a23d5b918cb12452341f7f2939",
+  "scrapy/exceptions.py": "f40c19cf526166cefadbf6312ce525dad50bb9289f70ae9b57add7f2810b3703",
+  "scrapy/extension.py": "36355d4e8182bf32a461e3e7760c3f9e9582032b543aea8fa34bf842ccf84fb6",
+  "scrapy/middleware.py": "880822485cdf32a97ea24e647cedacaab6ba622e58d265bcb61a71e3c4f8fb39"
+ },
+ "first_commit": "4cc039628eb4861f98f7997e90125745e30f8687",
+ "first_parent": "c316ca45a5b1b19622c96049c9378d8c45adba60",
+ "followup_commit": "2464939b7ee8381f904f7b0625aee6de0989b6c8",
+ "followup_parent": "a1075b897965f5e7f03f9a8b7ccea3e339d1d32d",
+ "id": "B-scrapy-4cc039628e-2464939b7e-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "project": "scrapy",
+ "seed_patch": "diff --git a/scrapy/core/downloader/middleware.py b/scrapy/core/downloader/middleware.py\nindex a5619d8a..28914746 100644\n--- a/scrapy/core/downloader/middleware.py\n+++ b/scrapy/core/downloader/middleware.py\n@@ -3,7 +3,7 @@ Downloader Middleware manager\n \n See documentation in docs/topics/downloader-middleware.rst\n \"\"\"\n-from typing import Callable, Union\n+from typing import Callable, Union, cast\n \n from twisted.internet import defer\n from twisted.python.failure import Failure\n@@ -37,6 +37,7 @@ class DownloaderMiddlewareManager(MiddlewareManager):\n         @defer.inlineCallbacks\n         def process_request(request: Request):\n             for method in self.methods['process_request']:\n+                method = cast(Callable, method)\n                 response = yield deferred_from_coro(method(request=request, spider=spider))\n                 if response is not None and not isinstance(response, (Response, Request)):\n                     raise _InvalidOutput(\n@@ -55,6 +56,7 @@ class DownloaderMiddlewareManager(MiddlewareManager):\n                 return response\n \n             for method in self.methods['process_response']:\n+                method = cast(Callable, method)\n                 response = yield deferred_from_coro(method(request=request, response=response, spider=spider))\n                 if not isinstance(response, (Response, Request)):\n                     raise _InvalidOutput(\n@@ -69,6 +71,7 @@ class DownloaderMiddlewareManager(MiddlewareManager):\n         def process_exception(failure: Failure):\n             exception = failure.value\n             for method in self.methods['process_exception']:\n+                method = cast(Callable, method)\n                 response = yield deferred_from_coro(method(request=request, exception=exception, spider=spider))\n                 if response is not None and not isinstance(response, (Response, Request)):\n                     raise _InvalidOutput(\ndiff --git a/scrapy/core/spidermw.py b/scrapy/core/spidermw.py\nindex 7e58521a..7cdc2828 100644\n--- a/scrapy/core/spidermw.py\n+++ b/scrapy/core/spidermw.py\n@@ -4,7 +4,7 @@ Spider Middleware manager\n See documentation in docs/topics/spider-middleware.rst\n \"\"\"\n from itertools import islice\n-from typing import Any, Callable, Generator, Iterable, Union\n+from typing import Any, Callable, Generator, Iterable, Union, cast\n \n from twisted.internet.defer import Deferred\n from twisted.python.failure import Failure\n@@ -47,6 +47,7 @@ class SpiderMiddlewareManager(MiddlewareManager):\n     def _process_spider_input(self, scrape_func: ScrapeFunc, response: Response, request: Request,\n                               spider: Spider) -> Any:\n         for method in self.methods['process_spider_input']:\n+            method = cast(Callable, method)\n             try:\n                 result = method(response=response, spider=spider)\n                 if result is not None:\ndiff --git a/scrapy/middleware.py b/scrapy/middleware.py\nindex bbec3808..e8f60287 100644\n--- a/scrapy/middleware.py\n+++ b/scrapy/middleware.py\n@@ -1,7 +1,7 @@\n import logging\n import pprint\n from collections import defaultdict, deque\n-from typing import Callable, Deque, Dict\n+from typing import Callable, Deque, Dict, Optional, cast, Iterable\n \n from twisted.internet.defer import Deferred\n \n@@ -21,7 +21,8 @@ class MiddlewareManager:\n \n     def __init__(self, *middlewares):\n         self.middlewares = middlewares\n-        self.methods: Dict[str, Deque[Callable]] = defaultdict(deque)\n+        # Optional because process_spider_output and process_spider_exception can be None\n+        self.methods: Dict[str, Deque[Optional[Callable]]] = defaultdict(deque)\n         for mw in middlewares:\n             self._add_middleware(mw)\n \n@@ -64,14 +65,17 @@ class MiddlewareManager:\n             self.methods['close_spider'].appendleft(mw.close_spider)\n \n     def _process_parallel(self, methodname: str, obj, *args) -> Deferred:\n-        return process_parallel(self.methods[methodname], obj, *args)\n+        methods = cast(Iterable[Callable], self.methods[methodname])\n+        return process_parallel(methods, obj, *args)\n \n     def _process_chain(self, methodname: str, obj, *args) -> Deferred:\n-        return process_chain(self.methods[methodname], obj, *args)\n+        methods = cast(Iterable[Callable], self.methods[methodname])\n+        return process_chain(methods, obj, *args)\n \n     def _process_chain_both(self, cb_methodname: str, eb_methodname: str, obj, *args) -> Deferred:\n-        return process_chain_both(self.methods[cb_methodname],\n-                                  self.methods[eb_methodname], obj, *args)\n+        cb_methods = cast(Iterable[Callable], self.methods[cb_methodname])\n+        eb_methods = cast(Iterable[Callable], self.methods[eb_methodname])\n+        return process_chain_both(cb_methods, eb_methods, obj, *args)\n \n     def open_spider(self, spider: Spider) -> Deferred:\n         return self._process_parallel('open_spider', spider)\n",
+ "seed_sites": [
+  {
+   "added": [
+    "        # Optional because process_spider_output and process_spider_exception can be None",
+    "        self.methods: Dict[str, Deque[Optional[Callable]]] = defaultdict(deque)"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 24,
+   "old_count": 1,
+   "old_start": 24,
+   "path": "scrapy/middleware.py",
+   "removed": [
+    "        self.methods: Dict[str, Deque[Callable]] = defaultdict(deque)"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  Optional [ ]",
+ "subjects": {
+  "first": "Fix typing of middleware methods.",
+  "followup": "Fixed deprecation warning in scrapy.core.engine (#5589)"
+ },
+ "target": {
+  "added": [
+   "    def _download(self, request: Request, spider: Optional[Spider]) -> Deferred:"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 278,
+  "path": "scrapy/core/engine.py",
+  "removed": [
+   "    def _download(self, request: Request, spider: Spider) -> Deferred:"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/scrapy/scrapy"
+}

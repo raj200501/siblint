@@ -1,0 +1,76 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "2174a6f0e5d18b673604d31e3ca7b790cdc9429b",
+ "date": "2021-10-09T16:25:47-04:00",
+ "files": {
+  "lib/rules/accessor-pairs.js": "7fb436639620424d43bbf22d9e8ba578ddda9be70834777e0a053208e7dbfe3d",
+  "lib/rules/arrow-spacing.js": "19f08ba98914e630b6870455f488e6dbf96c676a29d3f7a65378ca44da46b798",
+  "lib/rules/default-case-last.js": "f74a0bb929daf9d111de63550abaf182f363e411098fb6dfb6faae3ffb007960",
+  "lib/rules/no-async-promise-executor.js": "7c872d79ddd8fa81358e455f9d74295c787c626c4bf412e615dbe5da287e4401",
+  "lib/rules/require-atomic-updates.js": "dfd9cd0581261721dbe07a8b7b2f6c88c372dc643943c013762aeebc7c2da22f",
+  "tests/lib/rules/require-atomic-updates.js": "89a1bf7ee49d33a852cbd5d09c782a2943e91ae2c67a1cfa438a89ca5dcf53a1"
+ },
+ "id": "A-eslint-2174a6f0e5-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "f885fe06a0a79d91fc72a132fd31edf9ef0502cd",
+ "project": "eslint",
+ "signature": "\"nonAtomicUpdate\"  =>  \"nonAtomicObjectUpdate\" , object : \"foo\"",
+ "sites": [
+  {
+   "added": [
+    "    messageId: \"nonAtomicObjectUpdate\",",
+    "    data: { value: \"foo.bar\", object: \"foo\" },"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 27,
+   "old_count": 2,
+   "old_start": 27,
+   "patch": "--- a/tests/lib/rules/require-atomic-updates.js\n+++ b/tests/lib/rules/require-atomic-updates.js\n@@ -24,8 +24,8 @@\n };\n \n const STATIC_PROPERTY_ERROR = {\n-    messageId: \"nonAtomicUpdate\",\n-    data: { value: \"foo.bar\" },\n+    messageId: \"nonAtomicObjectUpdate\",\n+    data: { value: \"foo.bar\", object: \"foo\" },\n     type: \"AssignmentExpression\"\n };\n \n",
+   "path": "tests/lib/rules/require-atomic-updates.js",
+   "removed": [
+    "    messageId: \"nonAtomicUpdate\",",
+    "    data: { value: \"foo.bar\" },"
+   ]
+  },
+  {
+   "added": [
+    "    messageId: \"nonAtomicObjectUpdate\",",
+    "    data: { value: \"foo[bar].baz\", object: \"foo\" },"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 33,
+   "old_count": 2,
+   "old_start": 33,
+   "patch": "--- a/tests/lib/rules/require-atomic-updates.js\n+++ b/tests/lib/rules/require-atomic-updates.js\n@@ -30,8 +30,8 @@\n };\n \n const COMPUTED_PROPERTY_ERROR = {\n-    messageId: \"nonAtomicUpdate\",\n-    data: { value: \"foo[bar].baz\" },\n+    messageId: \"nonAtomicObjectUpdate\",\n+    data: { value: \"foo[bar].baz\", object: \"foo\" },\n     type: \"AssignmentExpression\"\n };\n \n",
+   "path": "tests/lib/rules/require-atomic-updates.js",
+   "removed": [
+    "    messageId: \"nonAtomicUpdate\",",
+    "    data: { value: \"foo[bar].baz\" },"
+   ]
+  },
+  {
+   "added": [
+    "    messageId: \"nonAtomicObjectUpdate\",",
+    "    data: { value: \"foo.#bar\", object: \"foo\" },"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 39,
+   "old_count": 2,
+   "old_start": 39,
+   "patch": "--- a/tests/lib/rules/require-atomic-updates.js\n+++ b/tests/lib/rules/require-atomic-updates.js\n@@ -36,8 +36,8 @@\n };\n \n const PRIVATE_PROPERTY_ERROR = {\n-    messageId: \"nonAtomicUpdate\",\n-    data: { value: \"foo.#bar\" },\n+    messageId: \"nonAtomicObjectUpdate\",\n+    data: { value: \"foo.#bar\", object: \"foo\" },\n     type: \"AssignmentExpression\"\n };\n \n",
+   "path": "tests/lib/rules/require-atomic-updates.js",
+   "removed": [
+    "    messageId: \"nonAtomicUpdate\",",
+    "    data: { value: \"foo.#bar\" },"
+   ]
+  }
+ ],
+ "subject": "Fix: require-atomic-updates property assignment message (fixes #15076) (#15109)",
+ "textually_identical": false,
+ "url": "https://github.com/eslint/eslint"
+}

@@ -1,0 +1,48 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "7471e8c3b32d3d55243590bb7713e602c9fb0212",
+ "date": "2026-10-20T16:53:38+09:00",
+ "files": {
+  "packages/vite/src/client/bundledDevHmrClient.ts": "eb83659ddf5e223125224b05c448c02601da3610019b6e90d0f455496132b827",
+  "playground/hmr/__tests__/hmr.spec.ts": "5d5d6789d35e65362920ad849306f80c37df77cbc871cc2f26b6c9367669a214",
+  "playground/hmr/hmr.ts": "95ab73d613a048625f4113d6c43237794b6d64780b7e951ab76a3cd81d76807b"
+ },
+ "id": "A-vite-7471e8c3b3-3",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "c76991fc09c93ba89c97c1cdb6eb082e00220c07",
+ "project": "vite",
+ "signature": "<nothing>  =>  const notify = $1 . $2 . length > 0",
+ "sites": [
+  {
+   "added": [
+    "    const notify = update.boundaries.length > 0"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 337,
+   "old_count": 0,
+   "old_start": 319,
+   "patch": "--- a/packages/vite/src/client/bundledDevHmrClient.ts\n+++ b/packages/vite/src/client/bundledDevHmrClient.ts\n@@ -316,6 +316,7 @@\n       return\n     }\n \n+    const notify = update.boundaries.length > 0\n     const listenerPayload = this.toUpdatePayload(update.boundaries, undefined)\n     await this.notifyListeners('vite:beforeUpdate', listenerPayload)\n     if (this.options.beforeApply() === 'reload') return\n",
+   "path": "packages/vite/src/client/bundledDevHmrClient.ts",
+   "removed": []
+  },
+  {
+   "added": [
+    "    const notify = update.boundaries.length > 0"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 380,
+   "old_count": 0,
+   "old_start": 355,
+   "patch": "--- a/packages/vite/src/client/bundledDevHmrClient.ts\n+++ b/packages/vite/src/client/bundledDevHmrClient.ts\n@@ -352,6 +352,7 @@\n       return\n     }\n \n+    const notify = update.boundaries.length > 0\n     const listenerPayload = this.toUpdatePayload(\n       update.boundaries,\n       firstInvalidatedBy,\n",
+   "path": "packages/vite/src/client/bundledDevHmrClient.ts",
+   "removed": []
+  }
+ ],
+ "subject": "fix(bundled-dev): stop hmr propagation at modules that are no longer imported (#23839)",
+ "textually_identical": true,
+ "url": "https://github.com/vitejs/vite"
+}

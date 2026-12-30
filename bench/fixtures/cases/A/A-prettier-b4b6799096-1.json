@@ -1,0 +1,58 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "b4b6799096646c08d4bf094938c237f7a2239012",
+ "date": "2026-06-03T02:25:48+08:00",
+ "files": {
+  "src/language-js/comments/can-attach-comment.js": "b37831064a593d855690c62462d31db495249ce3949c206fbc5fbccbc9bb53bd",
+  "src/language-js/comments/handle-comments.js": "66b607f143f217f01656460635493d894fe46c10948162cd84cb45bac70a0056",
+  "src/language-js/comments/is-gap.js": "3d7cdaa90769d204565ae60ca23acf5af0abe4ab536b327ac0dede7c5d81721d",
+  "src/language-js/comments/will-print-own-comments.js": "d1f6b84d45a3100dfb7a2e0653d7405fb3ee204f33434848b747a3e27e43cef7",
+  "tests/format/js/arrows/array-and-object.js": "f373619924c0c47fcf04b6e7f63be84eab6d84648df40ea023dd8a4180bcb9ab",
+  "tests/format/js/arrows/arrow-chain-with-trailing-comments.js": "dc9f17023021cf0a3f386103b6ba781050b6c35e0dcd78aa30a649a7359d5a90",
+  "tests/format/js/arrows/arrow_function_expression.js": "9558790df0d5b25000f426d75a83329e5a8556b1018e469250d2a7e4b939f230",
+  "tests/format/js/arrows/assignment-chain-with-arrow-chain.js": "9ce6975eae7004f1bae7445c7637df23319e8a6377ee73efe079c3ce18e6c736",
+  "tests/format/js/arrows/block_like.js": "d9d9b70993a8239c71b4f1969219a914112df65d177ab6c72f5e519cd67a683e",
+  "tests/format/js/arrows/chain-as-arg.js": "dee2b9bba852cf157c6eff20a4d8e72c027b7639b977d372982fba8fffdf955f",
+  "tests/format/js/arrows/chain-in-logical-expression.js": "9f6729c8bbd43df0d1f0511e117ce8849fc6f2437bb6bf295792a83c0f230d65",
+  "tests/format/js/arrows/comment.js": "20e7909d78f890f12be2fecd3b76d12e6df0db4e4564b408aa4725a60d0420b1",
+  "tests/format/js/arrows/issue-18776.js": "760d5981834cfa970d80212753ccc34e6bbc8f20e7e81b1ec462d03038a5ba0e"
+ },
+ "id": "A-prettier-b4b6799096-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "5c43df89633efee5baa8c16d511bff792591c3f8",
+ "project": "prettier",
+ "signature": "<nothing>  =>  handleArrowBodyAssignmentExpressionTrailingComment ,",
+ "sites": [
+  {
+   "added": [
+    "    handleArrowBodyAssignmentExpressionTrailingComment,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 116,
+   "old_count": 0,
+   "old_start": 116,
+   "patch": "--- a/src/language-js/comments/handle-comments.js\n+++ b/src/language-js/comments/handle-comments.js\n@@ -113,6 +113,7 @@\n     handleTSMappedTypeComments,\n     handleArrowExpressionComments,\n     handleArrowBodySequenceExpressionTrailingComment,\n+    handleArrowBodyAssignmentExpressionTrailingComment,\n     handlePropertySignatureComments,\n     handleBinaryCastExpressionComment,\n   ].some((fn) => fn(context));\n",
+   "path": "src/language-js/comments/handle-comments.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "    handleArrowBodyAssignmentExpressionTrailingComment,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 140,
+   "old_count": 0,
+   "old_start": 139,
+   "patch": "--- a/src/language-js/comments/handle-comments.js\n+++ b/src/language-js/comments/handle-comments.js\n@@ -136,6 +136,7 @@\n     handleFunctionNameComments,\n     handleTSFunctionTrailingComments,\n     handleArrowBodySequenceExpressionTrailingComment,\n+    handleArrowBodyAssignmentExpressionTrailingComment,\n     handleBinaryCastExpressionComment,\n   ].some((fn) => fn(context));\n }\n",
+   "path": "src/language-js/comments/handle-comments.js",
+   "removed": []
+  }
+ ],
+ "subject": "Fix unstable comment in arrow function with assignment expression body (#19262)",
+ "textually_identical": true,
+ "url": "https://github.com/prettier/prettier"
+}

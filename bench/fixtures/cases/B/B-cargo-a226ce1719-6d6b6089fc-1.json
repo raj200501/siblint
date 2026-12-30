@@ -1,0 +1,173 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2024-04-29T16:46:41-05:00",
+  "followup": "2024-12-18T23:12:43-05:00"
+ },
+ "days_between": 233,
+ "files": {
+  "src/cargo/ops/cargo_package.rs": "7a226c57608837643b94a89788209a8e3ec89f67b5b1d992cd055d1edb57a512",
+  "src/cargo/util/toml/targets.rs": "ad7893893e20621d747515cd38675491cfd70342b48d1027da5ea4f9186d2bab"
+ },
+ "first_commit": "a226ce17196a34e41ecca3720a0662f2899a36f0",
+ "first_parent": "ba6fb405284df654362275405175f3fac2b79dbf",
+ "followup_commit": "6d6b6089fc09006d95d9646916ebc6fdf91ea315",
+ "followup_parent": "252ad98bc9cd03def882372afc7e81bf8af88aca",
+ "id": "B-cargo-a226ce1719-6d6b6089fc-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "project": "cargo",
+ "seed_patch": "diff --git a/src/cargo/util/toml/targets.rs b/src/cargo/util/toml/targets.rs\nindex 5b7c313d7..0dca91b62 100644\n--- a/src/cargo/util/toml/targets.rs\n+++ b/src/cargo/util/toml/targets.rs\n@@ -125,6 +125,7 @@ pub(super) fn to_targets(\n     Ok(targets)\n }\n \n+#[tracing::instrument(skip_all)]\n pub fn resolve_lib(\n     original_lib: Option<&TomlLibTarget>,\n     package_root: &Path,\n@@ -174,6 +175,7 @@ pub fn resolve_lib(\n     Ok(Some(lib))\n }\n \n+#[tracing::instrument(skip_all)]\n fn to_lib_target(\n     original_lib: Option<&TomlLibTarget>,\n     resolved_lib: Option<&TomlLibTarget>,\n@@ -250,6 +252,7 @@ fn to_lib_target(\n     Ok(Some(target))\n }\n \n+#[tracing::instrument(skip_all)]\n pub fn resolve_bins(\n     toml_bins: Option<&Vec<TomlBinTarget>>,\n     package_root: &Path,\n@@ -299,6 +302,7 @@ pub fn resolve_bins(\n     Ok(bins)\n }\n \n+#[tracing::instrument(skip_all)]\n fn to_bin_targets(\n     features: &Features,\n     bins: &[TomlBinTarget],\n@@ -376,6 +380,7 @@ fn legacy_bin_path(package_root: &Path, name: &str, has_lib: bool) -> Option<Pat\n     None\n }\n \n+#[tracing::instrument(skip_all)]\n pub fn resolve_examples(\n     toml_examples: Option<&Vec<TomlExampleTarget>>,\n     package_root: &Path,\n@@ -402,6 +407,7 @@ pub fn resolve_examples(\n     Ok(targets)\n }\n \n+#[tracing::instrument(skip_all)]\n fn to_example_targets(\n     targets: &[TomlExampleTarget],\n     package_root: &Path,\n@@ -431,6 +437,7 @@ fn to_example_targets(\n     Ok(result)\n }\n \n+#[tracing::instrument(skip_all)]\n pub fn resolve_tests(\n     toml_tests: Option<&Vec<TomlTestTarget>>,\n     package_root: &Path,\n@@ -457,6 +464,7 @@ pub fn resolve_tests(\n     Ok(targets)\n }\n \n+#[tracing::instrument(skip_all)]\n fn to_test_targets(\n     targets: &[TomlTestTarget],\n     package_root: &Path,\n@@ -479,6 +487,7 @@ fn to_test_targets(\n     Ok(result)\n }\n \n+#[tracing::instrument(skip_all)]\n pub fn resolve_benches(\n     toml_benches: Option<&Vec<TomlBenchTarget>>,\n     package_root: &Path,\n@@ -522,6 +531,7 @@ pub fn resolve_benches(\n     Ok(targets)\n }\n \n+#[tracing::instrument(skip_all)]\n fn to_bench_targets(\n     targets: &[TomlBenchTarget],\n     package_root: &Path,\n@@ -1039,6 +1049,7 @@ Cargo doesn't know which to use because multiple target files found at `{}` and\n }\n \n /// Returns the path to the build script if one exists for this crate.\n+#[tracing::instrument(skip_all)]\n pub fn resolve_build(build: Option<&StringOrBool>, package_root: &Path) -> Option<StringOrBool> {\n     const BUILD_RS: &str = \"build.rs\";\n     match build {\n",
+ "seed_sites": [
+  {
+   "added": [
+    "#[tracing::instrument(skip_all)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 128,
+   "old_count": 0,
+   "old_start": 128,
+   "path": "src/cargo/util/toml/targets.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[tracing::instrument(skip_all)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 178,
+   "old_count": 0,
+   "old_start": 177,
+   "path": "src/cargo/util/toml/targets.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[tracing::instrument(skip_all)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 255,
+   "old_count": 0,
+   "old_start": 253,
+   "path": "src/cargo/util/toml/targets.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[tracing::instrument(skip_all)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 305,
+   "old_count": 0,
+   "old_start": 302,
+   "path": "src/cargo/util/toml/targets.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[tracing::instrument(skip_all)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 383,
+   "old_count": 0,
+   "old_start": 379,
+   "path": "src/cargo/util/toml/targets.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[tracing::instrument(skip_all)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 410,
+   "old_count": 0,
+   "old_start": 405,
+   "path": "src/cargo/util/toml/targets.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[tracing::instrument(skip_all)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 440,
+   "old_count": 0,
+   "old_start": 434,
+   "path": "src/cargo/util/toml/targets.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[tracing::instrument(skip_all)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 467,
+   "old_count": 0,
+   "old_start": 460,
+   "path": "src/cargo/util/toml/targets.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[tracing::instrument(skip_all)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 490,
+   "old_count": 0,
+   "old_start": 482,
+   "path": "src/cargo/util/toml/targets.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[tracing::instrument(skip_all)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 534,
+   "old_count": 0,
+   "old_start": 525,
+   "path": "src/cargo/util/toml/targets.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[tracing::instrument(skip_all)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1052,
+   "old_count": 0,
+   "old_start": 1042,
+   "path": "src/cargo/util/toml/targets.rs",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  # [ tracing :: instrument ( skip_all ) ]",
+ "subjects": {
+  "first": "fix(toml): Improve granularity of traces",
+  "followup": "fix(cargo-package): add more traces"
+ },
+ "target": {
+  "added": [
+   "#[tracing::instrument(skip_all)]"
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 230,
+  "path": "src/cargo/ops/cargo_package.rs",
+  "removed": []
+ },
+ "textually_identical": true,
+ "url": "https://github.com/rust-lang/cargo"
+}

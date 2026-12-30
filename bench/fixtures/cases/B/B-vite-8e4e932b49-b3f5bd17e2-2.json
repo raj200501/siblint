@@ -1,0 +1,59 @@
+{
+ "benchmark": "B",
+ "category": "replace",
+ "dates": {
+  "first": "2024-05-27T22:33:47+08:00",
+  "followup": "2024-06-03T20:27:32+08:00"
+ },
+ "days_between": 6,
+ "files": {
+  "packages/vite/src/node/plugins/css.ts": "3f5704fe8eacc81bf5639c6fed2f993d60d5aa6a648262dda21c592b3ddd6460"
+ },
+ "first_commit": "8e4e932b4979bc40a03b0ffb65b960df62226def",
+ "first_parent": "4a89766d838527c144f14e842211100b16792018",
+ "followup_commit": "b3f5bd17e20aeb3a8072ca8a7ce2d5d40e1f80ff",
+ "followup_parent": "6fbb5e0a036faa835f4154ae0489db4c9b47c44c",
+ "id": "B-vite-8e4e932b49-b3f5bd17e2-2",
+ "language": "typescript",
+ "license": "MIT",
+ "project": "vite",
+ "seed_patch": "diff --git a/packages/vite/src/node/plugins/css.ts b/packages/vite/src/node/plugins/css.ts\nindex 08c5708de..4fd0bdf7f 100644\n--- a/packages/vite/src/node/plugins/css.ts\n+++ b/packages/vite/src/node/plugins/css.ts\n@@ -2695,6 +2695,7 @@ function isPreProcessor(lang: any): lang is PreprocessLang {\n \n const importLightningCSS = createCachedImport(() => import('lightningcss'))\n \n+const decoder = new TextDecoder()\n async function compileLightningCSS(\n   id: string,\n   src: string,\n@@ -2760,7 +2761,10 @@ async function compileLightningCSS(\n           : undefined,\n       })\n \n-  let css = res.code.toString()\n+  // NodeJS res.code = Buffer\n+  // Deno res.code = Uint8Array\n+  // For correct decode compiled css need to use TextDecoder\n+  let css = decoder.decode(res.code)\n   for (const dep of res.dependencies!) {\n     switch (dep.type) {\n       case 'url':\n",
+ "seed_sites": [
+  {
+   "added": [
+    "  // NodeJS res.code = Buffer",
+    "  // Deno res.code = Uint8Array",
+    "  // For correct decode compiled css need to use TextDecoder",
+    "  let css = decoder.decode(res.code)"
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 2764,
+   "old_count": 1,
+   "old_start": 2763,
+   "path": "packages/vite/src/node/plugins/css.ts",
+   "removed": [
+    "  let css = res.code.toString()"
+   ]
+  }
+ ],
+ "signature": ". toString (  =>  decoder . decode (",
+ "subjects": {
+  "first": "fix(css): handle lightningcss compiled css in Deno (#17301)",
+  "followup": "fix(css): handle lightningcss minification in Deno (#17372)"
+ },
+ "target": {
+  "added": [
+   "    return decoder.decode(code) + (inlined ? '' : '\\n')"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 1808,
+  "path": "packages/vite/src/node/plugins/css.ts",
+  "removed": [
+   "    return code.toString() + (inlined ? '' : '\\n')"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/vitejs/vite"
+}

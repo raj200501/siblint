@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "dbe41bddb9db3563c21ae9ce0ebc310e8b8878c9",
+ "date": "2026-03-16T19:52:37+09:00",
+ "files": {
+  "packages/vite/src/node/optimizer/pluginConverter.ts": "fd382951ccfc137b2c9ae7b84a2beb47ee42e6b347d562f40dfc9cf3069a3381",
+  "packages/vite/src/node/optimizer/rolldownDepPlugin.ts": "8c84fada22fbbb293f8884c35a7faf28626c940a71f537a7f5c2a3dde643c212",
+  "packages/vite/src/node/plugins/assetImportMetaUrl.ts": "65fd318ec210208a05730687bf8d4c4654d8f3b6511c9dcacc93a2c9a10620f5",
+  "packages/vite/src/node/plugins/json.ts": "576263ee734a2ac7b00aebe99519e16bf0a3360aac013bf3eaf66b0d13575666",
+  "packages/vite/src/node/plugins/workerImportMetaUrl.ts": "dbedcfa9d4e724a73add752b91cb607d18afc02cbdffd5e9129434954ea109a0"
+ },
+ "id": "A-vite-dbe41bddb9-2",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "6d97142abc4805ad53cc732826bb502d6d5dd6ce",
+ "project": "vite",
+ "signature": "= /\\bnew\\s+URL\\s*\\(\\s*('[^']+'|\"[^\"]+\"|`[^`]+`)\\s*,\\s*import\\.meta\\.url\\s*(?:,\\s*)?\\)/dg  =>  re = new RegExp ( )",
+ "sites": [
+  {
+   "added": [
+    "          const re = new RegExp(assetImportMetaUrlRE)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 321,
+   "old_count": 2,
+   "old_start": 320,
+   "patch": "--- a/packages/vite/src/node/optimizer/rolldownDepPlugin.ts\n+++ b/packages/vite/src/node/optimizer/rolldownDepPlugin.ts\n@@ -317,8 +317,7 @@\n         },\n         async handler(code, id) {\n           let s: MagicString | undefined\n-          const assetImportMetaUrlRE =\n-            /\\bnew\\s+URL\\s*\\(\\s*('[^']+'|\"[^\"]+\"|`[^`]+`)\\s*,\\s*import\\.meta\\.url\\s*(?:,\\s*)?\\)/dg\n+          const re = new RegExp(assetImportMetaUrlRE)\n           const cleanString = stripLiteral(code)\n \n           let match: RegExpExecArray | null\n",
+   "path": "packages/vite/src/node/optimizer/rolldownDepPlugin.ts",
+   "removed": [
+    "          const assetImportMetaUrlRE =",
+    "            /\\bnew\\s+URL\\s*\\(\\s*('[^']+'|\"[^\"]+\"|`[^`]+`)\\s*,\\s*import\\.meta\\.url\\s*(?:,\\s*)?\\)/dg"
+   ]
+  },
+  {
+   "added": [
+    "        const re = new RegExp(assetImportMetaUrlRE)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 66,
+   "old_count": 2,
+   "old_start": 63,
+   "patch": "--- a/packages/vite/src/node/plugins/assetImportMetaUrl.ts\n+++ b/packages/vite/src/node/plugins/assetImportMetaUrl.ts\n@@ -60,8 +60,7 @@\n       },\n       async handler(code, id) {\n         let s: MagicString | undefined\n-        const assetImportMetaUrlRE =\n-          /\\bnew\\s+URL\\s*\\(\\s*('[^']+'|\"[^\"]+\"|`[^`]+`)\\s*,\\s*import\\.meta\\.url\\s*(?:,\\s*)?\\)/dg\n+        const re = new RegExp(assetImportMetaUrlRE)\n         const cleanString = stripLiteral(code)\n \n         let match: RegExpExecArray | null\n",
+   "path": "packages/vite/src/node/plugins/assetImportMetaUrl.ts",
+   "removed": [
+    "        const assetImportMetaUrlRE =",
+    "          /\\bnew\\s+URL\\s*\\(\\s*('[^']+'|\"[^\"]+\"|`[^`]+`)\\s*,\\s*import\\.meta\\.url\\s*(?:,\\s*)?\\)/dg"
+   ]
+  }
+ ],
+ "subject": "fix: use precise regexes for transform filter to avoid backtracking (#21800)",
+ "textually_identical": true,
+ "url": "https://github.com/vitejs/vite"
+}

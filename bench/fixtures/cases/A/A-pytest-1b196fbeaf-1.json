@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "1b196fbeaf7e9048054cb411d911237eba6a74a9",
+ "date": "2023-04-11T13:24:32+03:00",
+ "files": {
+  "src/_pytest/pathlib.py": "b595efe0d45d2d9b40713f2c941e90d93ef6c45bfdb836f673132341b9767ed1",
+  "testing/test_tmpdir.py": "373c98aa0c03d3848845da97179228707da7fb87049eb6d07a08078e73781273"
+ },
+ "id": "A-pytest-1b196fbeaf-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "22524046cff84c66f128da9e3cdb993082445c75",
+ "project": "pytest",
+ "signature": "excvalue  =>  exc",
+ "sites": [
+  {
+   "added": [
+    "    if isinstance(exc, FileNotFoundError):"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 90,
+   "old_count": 1,
+   "old_start": 75,
+   "patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -72,7 +72,7 @@\n \n     # Another process removed the file in the middle of the \"rm_rf\" (xdist for example).\n     # More context: https://github.com/pytest-dev/pytest/issues/5974#issuecomment-543799018\n-    if isinstance(excvalue, FileNotFoundError):\n+    if isinstance(exc, FileNotFoundError):\n         return False\n \n     if not isinstance(excvalue, PermissionError):\n",
+   "path": "src/_pytest/pathlib.py",
+   "removed": [
+    "    if isinstance(excvalue, FileNotFoundError):"
+   ]
+  },
+  {
+   "added": [
+    "    if not isinstance(exc, PermissionError):"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 93,
+   "old_count": 1,
+   "old_start": 78,
+   "patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -75,7 +75,7 @@\n     if isinstance(excvalue, FileNotFoundError):\n         return False\n \n-    if not isinstance(excvalue, PermissionError):\n+    if not isinstance(exc, PermissionError):\n         warnings.warn(\n             PytestWarning(f\"(rm_rf) error removing {path}\\n{exctype}: {excvalue}\")\n         )\n",
+   "path": "src/_pytest/pathlib.py",
+   "removed": [
+    "    if not isinstance(excvalue, PermissionError):"
+   ]
+  }
+ ],
+ "subject": "pathlib: fix Python 3.12 rmtree(onerror=...) deprecation",
+ "textually_identical": false,
+ "url": "https://github.com/pytest-dev/pytest"
+}

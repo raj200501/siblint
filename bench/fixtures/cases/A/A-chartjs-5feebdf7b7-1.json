@@ -1,0 +1,63 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "5feebdf7b7d9ccbade9bbbf736b8464c97ecbf06",
+ "date": "2025-07-11T21:38:17+02:00",
+ "files": {
+  "src/helpers/helpers.collection.ts": "d344840e8941b42a14e4d64c3336b38ebd682f2350dc1e7770c41458b8493c22",
+  "src/helpers/helpers.color.ts": "e417157420250691d390f87d30f0fcd08eccba50f2d3fba1dd88660454ef4727",
+  "src/helpers/helpers.config.types.ts": "cf6e57e559bb94ebbfd60852da9961e84698dccf6b4c62964aab65a99f5cbd0e",
+  "src/helpers/helpers.dataset.ts": "b9ced51891fa69295320229c9953c9980298afaafd00be0ed6fed0760b07c0d7",
+  "src/helpers/helpers.dom.ts": "1de424a409d84ebbc9b2edc71d75fc15bc850cdc1e3dae04bfb4307b4dede836",
+  "src/helpers/helpers.interpolation.ts": "52b2f047fbc505c64da559063a037efce72ee21557fb918ce003db42bcdf57ec",
+  "src/helpers/helpers.intl.ts": "30b49d0cad5eb0c40cb6a433aa3ea43ee46db069edf42ca316c7820db0ca301b",
+  "src/helpers/index.ts": "63b3d22d4edbcf3016b957dca7bd2ff8e776e3902227f7f8d03efa96b49b51c3",
+  "test/specs/core.animator.tests.js": "1ec474549d1e8d9807bdd44a3c752df76b816877a3949064b28a39723b8eee0b",
+  "test/specs/helpers.dom.tests.js": "6347895d017d8da75be3aeeb7b403ad9c857853bf0eaf1cc1334b0b2fbb06d31"
+ },
+ "id": "A-chartjs-5feebdf7b7-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "b5ee134effb0d1b28d48bf8c0146eff13f2fa3e5",
+ "project": "chartjs",
+ "signature": "Math . floor Math . floor  =>  round1 round1",
+ "sites": [
+  {
+   "added": [
+    "  const deviceHeight = round1(chart.height * pixelRatio);",
+    "  const deviceWidth = round1(chart.width * pixelRatio);"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 214,
+   "old_count": 2,
+   "old_start": 214,
+   "patch": "--- a/src/helpers/helpers.dom.ts\n+++ b/src/helpers/helpers.dom.ts\n@@ -211,8 +211,8 @@\n   forceStyle?: boolean\n ): boolean | void {\n   const pixelRatio = forceRatio || 1;\n-  const deviceHeight = Math.floor(chart.height * pixelRatio);\n-  const deviceWidth = Math.floor(chart.width * pixelRatio);\n+  const deviceHeight = round1(chart.height * pixelRatio);\n+  const deviceWidth = round1(chart.width * pixelRatio);\n \n   (chart as PrivateChart).height = Math.floor(chart.height);\n   (chart as PrivateChart).width = Math.floor(chart.width);\n",
+   "path": "src/helpers/helpers.dom.ts",
+   "removed": [
+    "  const deviceHeight = Math.floor(chart.height * pixelRatio);",
+    "  const deviceWidth = Math.floor(chart.width * pixelRatio);"
+   ]
+  },
+  {
+   "added": [
+    "  (chart as PrivateChart).height = round1(chart.height);",
+    "  (chart as PrivateChart).width = round1(chart.width);"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 217,
+   "old_count": 2,
+   "old_start": 217,
+   "patch": "--- a/src/helpers/helpers.dom.ts\n+++ b/src/helpers/helpers.dom.ts\n@@ -214,8 +214,8 @@\n   const deviceHeight = Math.floor(chart.height * pixelRatio);\n   const deviceWidth = Math.floor(chart.width * pixelRatio);\n \n-  (chart as PrivateChart).height = Math.floor(chart.height);\n-  (chart as PrivateChart).width = Math.floor(chart.width);\n+  (chart as PrivateChart).height = round1(chart.height);\n+  (chart as PrivateChart).width = round1(chart.width);\n \n   const canvas = chart.canvas;\n \n",
+   "path": "src/helpers/helpers.dom.ts",
+   "removed": [
+    "  (chart as PrivateChart).height = Math.floor(chart.height);",
+    "  (chart as PrivateChart).width = Math.floor(chart.width);"
+   ]
+  }
+ ],
+ "subject": "Fix charts shinking in size on certain Zoom values in Chrome (#12097)",
+ "textually_identical": false,
+ "url": "https://github.com/chartjs/Chart.js"
+}

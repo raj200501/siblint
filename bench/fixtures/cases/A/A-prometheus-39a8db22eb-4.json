@@ -1,0 +1,53 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "39a8db22eb03a4bc6aaab255c410ef82c396cc5d",
+ "date": "2021-08-06T01:29:51+02:00",
+ "files": {
+  "discovery/xds/client.go": "bc1f974c79447c29fc6f67b43a65e4c8147809ba6aadfd54d6a5f3650ffa85ff",
+  "discovery/xds/client_test.go": "ee5bb48cb3b50460e36aca55ab4490ab1da831e2e081d88df646c1e4cadf50a2",
+  "discovery/xds/kuma.go": "c37d98f0bcbf69aaa1fd16bda0c5c3f87848055b9b014a6a6712f51687ac796f",
+  "discovery/xds/kuma_test.go": "6140e23c4521a44ed228e9c80c3400d5489cb05b427ec3e4233c295397d13f1f",
+  "discovery/xds/xds.go": "4da606e6c4a3264206699f08cdb79a5b41cda736f658706ce9039896a1144b5e",
+  "discovery/xds/xds_test.go": "f5793538257341b5a52171efd8873b94905ea1f361a2e1f3e1afc5572b65da03"
+ },
+ "id": "A-prometheus-39a8db22eb-4",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "b86bdddb8cc91cb82140b93525bc2d2c3f787dc4",
+ "project": "prometheus",
+ "signature": "<nothing>  =>  \"__meta_kuma_label_commit_hash\" : \"3513bba00\" , \"__meta_kuma_dataplane\" : \"prometheus-02\" ,",
+ "sites": [
+  {
+   "added": [
+    "\t\t\t\"__meta_kuma_label_commit_hash\":  \"3513bba00\",",
+    "\t\t\t\"__meta_kuma_dataplane\":          \"prometheus-02\","
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 167,
+   "old_count": 0,
+   "old_start": 179,
+   "patch": "--- a/discovery/xds/kuma_test.go\n+++ b/discovery/xds/kuma_test.go\n@@ -176,6 +176,8 @@\n \t\t\t\"__meta_kuma_service\":            \"grafana\",\n \t\t\t\"__meta_kuma_label_team\":         \"infra\",\n \t\t\t\"__meta_kuma_label_kuma_io_zone\": \"us-east-1\",\n+\t\t\t\"__meta_kuma_label_commit_hash\":  \"3513bba00\",\n+\t\t\t\"__meta_kuma_dataplane\":          \"prometheus-02\",\n \t\t},\n \t}\n \trequire.Equal(t, expectedGroup2, groups[1])\n",
+   "path": "discovery/xds/kuma_test.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\t\t\"__meta_kuma_label_commit_hash\":  \"3513bba00\",",
+    "\t\t\t\"__meta_kuma_dataplane\":          \"prometheus-02\","
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 274,
+   "old_count": 0,
+   "old_start": 303,
+   "patch": "--- a/discovery/xds/kuma_test.go\n+++ b/discovery/xds/kuma_test.go\n@@ -300,6 +300,8 @@\n \t\t\t\"__meta_kuma_service\":            \"grafana\",\n \t\t\t\"__meta_kuma_label_team\":         \"infra\",\n \t\t\t\"__meta_kuma_label_kuma_io_zone\": \"us-east-1\",\n+\t\t\t\"__meta_kuma_label_commit_hash\":  \"3513bba00\",\n+\t\t\t\"__meta_kuma_dataplane\":          \"prometheus-02\",\n \t\t},\n \t}\n \trequire.Equal(t, expectedGroup2, groups[1])\n",
+   "path": "discovery/xds/kuma_test.go",
+   "removed": []
+  }
+ ],
+ "subject": "Fix `kuma_sd` targetgroup reporting (#9157)",
+ "textually_identical": true,
+ "url": "https://github.com/prometheus/prometheus"
+}

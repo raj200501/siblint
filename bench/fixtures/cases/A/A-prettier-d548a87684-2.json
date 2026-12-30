@@ -1,0 +1,53 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "d548a87684b998d92717d75302d9114a3879dd0b",
+ "date": "2025-10-31T09:02:39+08:00",
+ "files": {
+  "src/language-js/comments/printer-methods.js": "1e2008703adecfe3238ee915d243e9a8628dcd336b30a6c9a9ece847de362a1e",
+  "src/language-js/print/angular.js": "b9be9caa69c0e1c7b2c29258c1b52d6767e586b646c20ea3b99150b08c01e619",
+  "src/language-js/print/jsx.js": "0c3d12a5b51a9647cde89f4dba1452ce750f07608ed772bf81439cc4ee086cb5",
+  "tests/config/utils/check-parsers.js": "af5452e354f8f121fa0b6d9de4d5fbc71c31e4a742bab1fa56a8a993bbd6a987",
+  "tests/config/utils/consistent-end-of-line.js": "8c987e1f02c2ee7775e5ba18e6bd42f65106436caff8092f20edf813f8a69172",
+  "tests/format/js/ignore/class-expression-decorator.js": "71ce05d45606acb5051961865afaf1a43f275c32b45e2728e0d137d22c735835",
+  "tests/format/js/ignore/ignore-2.js": "e9c25e89dcdf0bd4a94299a0c0f2250b69cded91df7ed48537b72ef5298f474f",
+  "tests/format/jsx/ignore/format.test.js": "043888d19e2d05c865c82f200ca8327c04b77a863f893a7521b24e44adeb2b89"
+ },
+ "id": "A-prettier-d548a87684-2",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "1a3d4437975de5dd7785791d254864d5ee513c95",
+ "project": "prettier",
+ "signature": "\"typescript\" ,  =>  <nothing>",
+ "sites": [
+  {
+   "added": [],
+   "is_test": true,
+   "new_count": 0,
+   "new_start": 90,
+   "old_count": 1,
+   "old_start": 93,
+   "patch": "--- a/tests/config/utils/check-parsers.js\n+++ b/tests/config/utils/check-parsers.js\n@@ -90,7 +90,6 @@\n         \"espree\",\n         \"flow\",\n         \"babel-flow\",\n-        \"typescript\",\n         \"babel-ts\",\n       ],\n       verifyParsers: [\n",
+   "path": "tests/config/utils/check-parsers.js",
+   "removed": [
+    "        \"typescript\","
+   ]
+  },
+  {
+   "added": [],
+   "is_test": true,
+   "new_count": 0,
+   "new_start": 105,
+   "old_count": 1,
+   "old_start": 102,
+   "patch": "--- a/tests/config/utils/check-parsers.js\n+++ b/tests/config/utils/check-parsers.js\n@@ -99,7 +99,6 @@\n         \"espree\",\n         \"flow\",\n         \"babel-flow\",\n-        \"typescript\",\n         \"babel-ts\",\n       ],\n       extensions: [\".js\", \".jsx\"],\n",
+   "path": "tests/config/utils/check-parsers.js",
+   "removed": [
+    "        \"typescript\","
+   ]
+  }
+ ],
+ "subject": "Fix a miss used `willPrintOwnComments` (#18166)",
+ "textually_identical": true,
+ "url": "https://github.com/prettier/prettier"
+}

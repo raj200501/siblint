@@ -1,0 +1,63 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "b2c608c014a396800a24a89343265d0616bee2d8",
+ "date": "2026-07-17T08:07:25+03:00",
+ "files": {
+  "lib/rules/preserve-caught-error.js": "4ce2507840b2cb62c2129d166fa40bef409ea197b5a3fd02d3c2cb20c8d13b43",
+  "tests/lib/rules/preserve-caught-error.js": "b2688019e444d1407b8f557d9de1561506f5b3ba019f9abb43605a6fa0d5b9dc"
+ },
+ "id": "A-eslint-b2c608c014-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "5d2f8663ee60701e9036b0b0933a12efd9d93269",
+ "project": "eslint",
+ "signature": ". insertTextAfter ( getLastArgumentToken ( messageArg ) ,  =>  appendArguments (",
+ "sites": [
+  {
+   "added": [
+    "\t\t\t\t\t\t\t\t\t\t\t\treturn appendArguments(",
+    "\t\t\t\t\t\t\t\t\t\t\t\t\tfixer,",
+    "\t\t\t\t\t\t\t\t\t\t\t\t\tthrowExpression,"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 526,
+   "old_count": 5,
+   "old_start": 493,
+   "patch": "--- a/lib/rules/preserve-caught-error.js\n+++ b/lib/rules/preserve-caught-error.js\n@@ -490,11 +490,9 @@\n \n \t\t\t\t\t\t\t\t\t\t\tif (!optionsArg) {\n \t\t\t\t\t\t\t\t\t\t\t\t// Case: `throw new AggregateError([], \"\")` \u2192 insert error options only\n-\t\t\t\t\t\t\t\t\t\t\t\treturn fixer.insertTextAfter(\n-\t\t\t\t\t\t\t\t\t\t\t\t\tgetLastArgumentToken(\n-\t\t\t\t\t\t\t\t\t\t\t\t\t\tmessageArg,\n-\t\t\t\t\t\t\t\t\t\t\t\t\t\tthrowExpression,\n-\t\t\t\t\t\t\t\t\t\t\t\t\t),\n+\t\t\t\t\t\t\t\t\t\t\t\treturn appendArguments(\n+\t\t\t\t\t\t\t\t\t\t\t\t\tfixer,\n+\t\t\t\t\t\t\t\t\t\t\t\t\tthrowExpression,\n \t\t\t\t\t\t\t\t\t\t\t\t\t`, { cause: ${caughtError.name} }`,\n \t\t\t\t\t\t\t\t\t\t\t\t);\n \t\t\t\t\t\t\t\t\t\t\t}\n",
+   "path": "lib/rules/preserve-caught-error.js",
+   "removed": [
+    "\t\t\t\t\t\t\t\t\t\t\t\treturn fixer.insertTextAfter(",
+    "\t\t\t\t\t\t\t\t\t\t\t\t\tgetLastArgumentToken(",
+    "\t\t\t\t\t\t\t\t\t\t\t\t\t\tmessageArg,",
+    "\t\t\t\t\t\t\t\t\t\t\t\t\t\tthrowExpression,",
+    "\t\t\t\t\t\t\t\t\t\t\t\t\t),"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\t\t\t\t\t\t\t\t\t\treturn appendArguments(",
+    "\t\t\t\t\t\t\t\t\t\t\t\t\tfixer,",
+    "\t\t\t\t\t\t\t\t\t\t\t\t\tthrowExpression,"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 553,
+   "old_count": 5,
+   "old_start": 542,
+   "patch": "--- a/lib/rules/preserve-caught-error.js\n+++ b/lib/rules/preserve-caught-error.js\n@@ -539,11 +539,9 @@\n \t\t\t\t\t\t\t\t\t\t\t}\n \t\t\t\t\t\t\t\t\t\t\tif (!optionsArg) {\n \t\t\t\t\t\t\t\t\t\t\t\t// Case: `throw new Error(\"Some message\")` \u2192 insert only options\n-\t\t\t\t\t\t\t\t\t\t\t\treturn fixer.insertTextAfter(\n-\t\t\t\t\t\t\t\t\t\t\t\t\tgetLastArgumentToken(\n-\t\t\t\t\t\t\t\t\t\t\t\t\t\tmessageArg,\n-\t\t\t\t\t\t\t\t\t\t\t\t\t\tthrowExpression,\n-\t\t\t\t\t\t\t\t\t\t\t\t\t),\n+\t\t\t\t\t\t\t\t\t\t\t\treturn appendArguments(\n+\t\t\t\t\t\t\t\t\t\t\t\t\tfixer,\n+\t\t\t\t\t\t\t\t\t\t\t\t\tthrowExpression,\n \t\t\t\t\t\t\t\t\t\t\t\t\t`, { cause: ${caughtError.name} }`,\n \t\t\t\t\t\t\t\t\t\t\t\t);\n \t\t\t\t\t\t\t\t\t\t\t}\n",
+   "path": "lib/rules/preserve-caught-error.js",
+   "removed": [
+    "\t\t\t\t\t\t\t\t\t\t\t\treturn fixer.insertTextAfter(",
+    "\t\t\t\t\t\t\t\t\t\t\t\t\tgetLastArgumentToken(",
+    "\t\t\t\t\t\t\t\t\t\t\t\t\t\tmessageArg,",
+    "\t\t\t\t\t\t\t\t\t\t\t\t\t\tthrowExpression,",
+    "\t\t\t\t\t\t\t\t\t\t\t\t\t),"
+   ]
+  }
+ ],
+ "subject": "fix: NewExpression with parenthesized callee in `preserve-caught-error` (#21083)",
+ "textually_identical": true,
+ "url": "https://github.com/eslint/eslint"
+}

@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "a82794ec4a205b58ad7cfd4382f50db6690ac218",
+ "date": "2024-02-20T16:27:04-08:00",
+ "files": {
+  "crates/cargo-test-macro/src/lib.rs": "98365f4237f204a6437be34b433a74cc880135d07fc2afd42e3330b8faf060ee",
+  "tests/testsuite/global_cache_tracker.rs": "9ac0221b9a5fc6f5d8fa3fc9daed268d24d1fd242a6c01325851474cd66eb557"
+ },
+ "id": "A-cargo-a82794ec4a-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "ccaa118d27232d1eb3176da3e207146b394c92cf",
+ "project": "cargo",
+ "signature": "p . process \"cargo\"  =>  rustup_cargo",
+ "sites": [
+  {
+   "added": [
+    "    rustup_cargo()"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 1927,
+   "old_count": 1,
+   "old_start": 1918,
+   "patch": "--- a/tests/testsuite/global_cache_tracker.rs\n+++ b/tests/testsuite/global_cache_tracker.rs\n@@ -1915,7 +1915,7 @@\n             middle = \"1.0\"\n         \"#,\n     );\n-    p.process(\"cargo\")\n+    rustup_cargo()\n         .args(&[\"+stable\", \"check\", \"-Zgc\"])\n         .masquerade_as_nightly_cargo(&[\"gc\"])\n         .env(\"__CARGO_TEST_LAST_USE_NOW\", months_ago_unix(2))\n",
+   "path": "tests/testsuite/global_cache_tracker.rs",
+   "removed": [
+    "    p.process(\"cargo\")"
+   ]
+  },
+  {
+   "added": [
+    "    rustup_cargo()"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 1989,
+   "old_count": 1,
+   "old_start": 1981,
+   "patch": "--- a/tests/testsuite/global_cache_tracker.rs\n+++ b/tests/testsuite/global_cache_tracker.rs\n@@ -1978,7 +1978,7 @@\n         .file(\"src/lib.rs\", \"\")\n         .build();\n \n-    p.process(\"cargo\")\n+    rustup_cargo()\n         .args(&[\"+stable\", \"check\", \"-Zgc\"])\n         .masquerade_as_nightly_cargo(&[\"gc\"])\n         // Necessary since `process` removes rustup.\n",
+   "path": "tests/testsuite/global_cache_tracker.rs",
+   "removed": [
+    "    p.process(\"cargo\")"
+   ]
+  }
+ ],
+ "subject": "Fix path issues for running rustup wrapper on Windows.",
+ "textually_identical": true,
+ "url": "https://github.com/rust-lang/cargo"
+}

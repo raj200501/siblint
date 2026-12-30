@@ -1,0 +1,59 @@
+{
+ "benchmark": "B",
+ "category": "update-literal",
+ "dates": {
+  "first": "2022-09-20T11:41:11+01:00",
+  "followup": "2023-09-17T16:36:06+01:00"
+ },
+ "days_between": 362,
+ "files": {
+  "rich/markdown.py": "5c6296497008c40226cf7439d8da10ff15a721976aff4a24ca215d33bfe05b4c",
+  "rich/syntax.py": "7566e3d791a1071cafcd66f6545e7f6aa1c04da2bea62a876e5c75a68af36d7e",
+  "tests/test_markdown.py": "6a187a4efce5d3c25842071eb6e999ee8cc86e792fd2070b1b61d0bbf812377d",
+  "tests/test_markdown_no_hyperlinks.py": "6b53f8bb2729d046a2d563775b2bad36383a25e4e4e4127b0d576157f7db59c0"
+ },
+ "first_commit": "5e359577783648d57a617ab5147e087eb1d0b6a4",
+ "first_parent": "abb691b3b42f8c405b0e95f324fe1866293c0839",
+ "followup_commit": "f6eca21a9b3910456c5be7efee5c7f22c79d1873",
+ "followup_parent": "a972ca05522577de2f98eb7c957deead9c87b38f",
+ "id": "B-rich-5e35957778-f6eca21a9b-1",
+ "language": "python",
+ "license": "MIT",
+ "project": "rich",
+ "seed_patch": "diff --git a/rich/markdown.py b/rich/markdown.py\nindex 1c1e718..22d80b5 100644\n--- a/rich/markdown.py\n+++ b/rich/markdown.py\n@@ -166,7 +166,7 @@ class CodeBlock(TextElement):\n     def create(cls, markdown: \"Markdown\", node: Any) -> \"CodeBlock\":\n         node_info = node.info or \"\"\n         lexer_name = node_info.partition(\" \")[0]\n-        return cls(lexer_name or \"default\", markdown.code_theme)\n+        return cls(lexer_name or \"text\", markdown.code_theme)\n \n     def __init__(self, lexer_name: str, theme: str) -> None:\n         self.lexer_name = lexer_name\n",
+ "seed_sites": [
+  {
+   "added": [
+    "        return cls(lexer_name or \"text\", markdown.code_theme)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 169,
+   "old_count": 1,
+   "old_start": 169,
+   "path": "rich/markdown.py",
+   "removed": [
+    "        return cls(lexer_name or \"default\", markdown.code_theme)"
+   ]
+  }
+ ],
+ "signature": "\"default\"  =>  \"text\"",
+ "subjects": {
+  "first": "fix unreadable text on light",
+  "followup": "fix markdown on light"
+ },
+ "target": {
+  "added": [
+   "        lexer_name = \"text\""
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 382,
+  "path": "rich/syntax.py",
+  "removed": [
+   "        lexer_name = \"default\""
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/Textualize/rich"
+}

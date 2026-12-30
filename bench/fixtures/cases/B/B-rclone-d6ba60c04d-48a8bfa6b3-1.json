@@ -1,0 +1,61 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2023-10-09T17:13:42+01:00",
+  "followup": "2023-10-11T11:19:03+01:00"
+ },
+ "days_between": 1,
+ "files": {
+  "backend/oracleobjectstorage/byok.go": "2e5a8b5cb8f8af8490fe904779b34740809c771358d95234d0c3f15ddb220f23",
+  "backend/oracleobjectstorage/client.go": "a3d29b86af0a6f95280cf9c8e1247feaa5187bf033a2edee5bbfc378fc9ab7aa",
+  "backend/oracleobjectstorage/copy.go": "ce1435065e4f075b5ed2ed960c9b084d95c5e589c889f5833f9a91ec840747e0",
+  "backend/oracleobjectstorage/object.go": "07aaa110d6a3924df7d656ee04b0c8e00e1d5b8f72a05a028a9e8158d5309303",
+  "backend/oracleobjectstorage/oracleobjectstorage_test.go": "ea2e71bf21c2a9827040c8fa29c0240d84b369849916f8f7a03d19df2fa38d15",
+  "fs/operations/multithread.go": "ff51d2d7df8c5325d1b9e1745a0b620313255da4e6ab02a55ffd3614d2df679d"
+ },
+ "first_commit": "d6ba60c04d76106aba3b44c9b15e9846568f27b8",
+ "first_parent": "37eaa3682ae3c1f71e79d882ebdbc4121d135f35",
+ "followup_commit": "48a8bfa6b3147d263d59e3ca1d6ce8b2c6ae94d0",
+ "followup_parent": "d3ce795c307956501a1591683775f83f7717b1ae",
+ "id": "B-rclone-d6ba60c04d-48a8bfa6b3-1",
+ "language": "go",
+ "license": "MIT",
+ "project": "rclone",
+ "seed_patch": "diff --git a/backend/oracleobjectstorage/object.go b/backend/oracleobjectstorage/object.go\nindex fb9562b6..ad390eaa 100644\n--- a/backend/oracleobjectstorage/object.go\n+++ b/backend/oracleobjectstorage/object.go\n@@ -401,7 +401,7 @@ func (o *Object) Update(ctx context.Context, in io.Reader, src fs.ObjectInfo, op\n \t\tmultipart = false\n \t}\n \tif multipart {\n-\t\terr = o.uploadMultipart(ctx, src, in)\n+\t\terr = o.uploadMultipart(ctx, src, in, options...)\n \t\tif err != nil {\n \t\t\treturn err\n \t\t}\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\t\terr = o.uploadMultipart(ctx, src, in, options...)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 404,
+   "old_count": 1,
+   "old_start": 404,
+   "path": "backend/oracleobjectstorage/object.go",
+   "removed": [
+    "\t\terr = o.uploadMultipart(ctx, src, in)"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  , options ...",
+ "subjects": {
+  "first": "oracleobjectstorage: fix OpenOptions being ignored in uploadMultipart with chunkWriter",
+  "followup": "operations: fix OpenOptions ignored in copy if operation was a multiThreadCopy"
+ },
+ "target": {
+  "added": [
+   "\tinfo, chunkWriter, err := openChunkWriter(ctx, remote, src, options...)"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 151,
+  "path": "fs/operations/multithread.go",
+  "removed": [
+   "\tinfo, chunkWriter, err := openChunkWriter(ctx, remote, src)"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/rclone/rclone"
+}

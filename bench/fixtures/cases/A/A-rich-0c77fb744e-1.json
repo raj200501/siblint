@@ -1,0 +1,60 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "0c77fb744ea15db06e1e80b0c2ca25dbc0360641",
+ "date": "2024-10-01T12:52:15+01:00",
+ "files": {
+  "rich/__init__.py": "961d9672820e269e4ce7f95b02c494306bfca2225eba644e6b31c7fc060c4bc2",
+  "rich/__main__.py": "5af879deb98e33259e51ecaa507a67d4f5ec1e505ce1355c427aabc38ea77fd6",
+  "rich/_emoji_replace.py": "9fe91c7adb04531d99526850adf78c35cfad79e1a1a6e490e45f153c1b32bc3a",
+  "rich/_extension.py": "1bae8f91b1ff41d4c987a8c3f89db6f0eefa0a6027af684b42fef60a03cfbb31",
+  "rich/_fileno.py": "1d66713f90b66a331b1ebcaf01066c79f9557d0a06cec28e1f3286b0b0fcca74",
+  "rich/_pick.py": "7af0edf10378945e428b0ad421794e2429ed8ad0423ac23764b3c42005512c95",
+  "rich/_win32_console.py": "f8db5e6a5b105d0e79f1efb3a49b64c21f31fdda82f928e500603cef674613a5",
+  "rich/region.py": "acd4fdc59ad56536085d90b43589f8d42250c1835b47e29e70f3b14e042f07c6",
+  "rich/themes.py": "d318132e8cdf69b79b62d709b43742e50917e4855411abe2a83509261e185459"
+ },
+ "id": "A-rich-0c77fb744e-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "ff52f68b78f48553d2a8bf8eb2fbff92a3145ac7",
+ "project": "rich",
+ "signature": "cast ( int , ) cast ( int , )  =>  <nothing>",
+ "sites": [
+  {
+   "added": [
+    "        return WindowsCoordinates(row=coord.Y, col=coord.X)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 384,
+   "old_count": 1,
+   "old_start": 383,
+   "patch": "--- a/rich/_win32_console.py\n+++ b/rich/_win32_console.py\n@@ -380,7 +380,7 @@\n             WindowsCoordinates: The current cursor position.\n         \"\"\"\n         coord: COORD = GetConsoleScreenBufferInfo(self._handle).dwCursorPosition\n-        return WindowsCoordinates(row=cast(int, coord.Y), col=cast(int, coord.X))\n+        return WindowsCoordinates(row=coord.Y, col=coord.X)\n \n     @property\n     def screen_size(self) -> WindowsCoordinates:\n",
+   "path": "rich/_win32_console.py",
+   "removed": [
+    "        return WindowsCoordinates(row=cast(int, coord.Y), col=cast(int, coord.X))"
+   ]
+  },
+  {
+   "added": [
+    "        return WindowsCoordinates(row=screen_size.Y, col=screen_size.X)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 394,
+   "old_count": 3,
+   "old_start": 393,
+   "patch": "--- a/rich/_win32_console.py\n+++ b/rich/_win32_console.py\n@@ -390,9 +390,7 @@\n             WindowsCoordinates: The width and height of the screen as WindowsCoordinates.\n         \"\"\"\n         screen_size: COORD = GetConsoleScreenBufferInfo(self._handle).dwSize\n-        return WindowsCoordinates(\n-            row=cast(int, screen_size.Y), col=cast(int, screen_size.X)\n-        )\n+        return WindowsCoordinates(row=screen_size.Y, col=screen_size.X)\n \n     def write_text(self, text: str) -> None:\n         \"\"\"Write text directly to the terminal without any modification of styles\n",
+   "path": "rich/_win32_console.py",
+   "removed": [
+    "        return WindowsCoordinates(",
+    "            row=cast(int, screen_size.Y), col=cast(int, screen_size.X)",
+    "        )"
+   ]
+  }
+ ],
+ "subject": "typing fix",
+ "textually_identical": false,
+ "url": "https://github.com/Textualize/rich"
+}

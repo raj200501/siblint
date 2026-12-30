@@ -1,0 +1,49 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "9d62eb997a19efbf5e96d28870f8edad9bde1b9b",
+ "date": "2023-07-05T14:04:29-04:00",
+ "files": {
+  "crates/regex/src/config.rs": "fe71d94fcba477f6ef16d195c276d5597e320c5f0152f4492c0f930b67a2da14",
+  "crates/regex/src/crlf.rs": "5f92c1da777ffd989820acde7034de7085d5c3d68057f0d99bc1f2c4fa41dcbb",
+  "crates/regex/src/lib.rs": "947ef1364e7512b899625e1ed50e1ab8eb5cf2a5d08e33ac198d54ab3f882cea",
+  "crates/regex/src/matcher.rs": "b05d63bd4b448e12d523c649c9bfe3977a845e935cfb6d472c27412785ff6c73"
+ },
+ "id": "A-ripgrep-9d62eb997a-1",
+ "language": "rust",
+ "license": "MIT OR Unlicense",
+ "parent": "e028ea37928930c80e5c3172d1df306b85a86758",
+ "project": "ripgrep",
+ "signature": "<nothing>  =>  . crlf ( self . $1 . crlf )",
+ "sites": [
+  {
+   "added": [
+    "            .crlf(self.config.crlf)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 288,
+   "old_count": 0,
+   "old_start": 301,
+   "patch": "--- a/crates/regex/src/config.rs\n+++ b/crates/regex/src/config.rs\n@@ -298,6 +298,7 @@\n             .octal(self.config.octal)\n             .multi_line(self.config.multi_line)\n             .dot_matches_new_line(self.config.dot_matches_new_line)\n+            .crlf(self.config.crlf)\n             .unicode(self.config.unicode);\n         let meta = Regex::config()\n             .utf8_empty(false)\n",
+   "path": "crates/regex/src/config.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "            .crlf(self.config.crlf)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 312,
+   "old_count": 0,
+   "old_start": 324,
+   "patch": "--- a/crates/regex/src/config.rs\n+++ b/crates/regex/src/config.rs\n@@ -321,6 +321,7 @@\n             .utf8(false)\n             .multi_line(self.config.multi_line)\n             .dot_matches_new_line(self.config.dot_matches_new_line)\n+            .crlf(self.config.crlf)\n             .unicode(self.config.unicode)\n             .build()\n             .parse(pattern)\n",
+   "path": "crates/regex/src/config.rs",
+   "removed": []
+  }
+ ],
+ "subject": "BREAKING: regex: finally remove CRLF hack",
+ "textually_identical": true,
+ "url": "https://github.com/BurntSushi/ripgrep"
+}

@@ -1,0 +1,47 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "bb70370d7228d9cdd18bb9176ebbaf3efa1ddbb6",
+ "date": "2024-10-10T16:59:15+02:00",
+ "files": {
+  "tsdb/head_append.go": "dfeeb001cf36c28b3b4eaac3d4690509b91d0b1f738258c3b7044bd00c378baa"
+ },
+ "id": "A-prometheus-bb70370d72-3",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "631fadc4ca470a307a2bcc6ad69da71afb934ccb",
+ "project": "prometheus",
+ "signature": "<nothing>  =>  var created bool",
+ "sites": [
+  {
+   "added": [
+    "\tvar created bool"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 657,
+   "old_count": 0,
+   "old_start": 655,
+   "patch": "--- a/tsdb/head_append.go\n+++ b/tsdb/head_append.go\n@@ -652,6 +652,7 @@\n \t\t}\n \t}\n \n+\tvar created bool\n \ts := a.head.series.getByID(chunks.HeadSeriesRef(ref))\n \tif s == nil {\n \t\t// Ensure no empty labels have gotten through.\n",
+   "path": "tsdb/head_append.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "",
+    "\tvar created bool"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 762,
+   "old_count": 0,
+   "old_start": 766,
+   "patch": "--- a/tsdb/head_append.go\n+++ b/tsdb/head_append.go\n@@ -763,6 +763,8 @@\n \tif ct >= t {\n \t\treturn 0, storage.ErrCTNewerThanSample\n \t}\n+\n+\tvar created bool\n \ts := a.head.series.getByID(chunks.HeadSeriesRef(ref))\n \tif s == nil {\n \t\t// Ensure no empty labels have gotten through.\n",
+   "path": "tsdb/head_append.go",
+   "removed": []
+  }
+ ],
+ "subject": "TSDB head: fix race between AppendHistogram and Commit",
+ "textually_identical": false,
+ "url": "https://github.com/prometheus/prometheus"
+}

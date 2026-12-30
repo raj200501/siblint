@@ -1,0 +1,78 @@
+{
+ "benchmark": "B",
+ "category": "replace",
+ "dates": {
+  "first": "2022-08-31T16:02:14-05:00",
+  "followup": "2022-08-31T16:20:56-05:00"
+ },
+ "days_between": 0,
+ "files": {
+  "src/error/format.rs": "0cdaec85a290f21097fd56650f058fb9e292301fe3edb4dc04eb6a753f506f4b",
+  "src/output/usage.rs": "16311293bc80c05c7b84a691e3250c2fbd5b0239d56afd985bd524da0dd9c029",
+  "tests/builder/flags.rs": "9931305bdffe50d6ee4a5ee412b13d88dca00eb38a5149a443071f514c9c435e",
+  "tests/builder/opts.rs": "3d1ba187087737cf0f8fbe80eb4309bbd396512df43b5fec8c883b1c369c4e83",
+  "tests/builder/possible_values.rs": "d3af61484d1baeb9e38056e71b20d485153ce3d3ad44647afd89a977d94c1302",
+  "tests/builder/subcommands.rs": "724edd625f6f341da1730ee20cd7802b35141fba3daa335f29acf26badc63650"
+ },
+ "first_commit": "671914b590910c771fbd0cb2acc8ab31c040f2b2",
+ "first_parent": "439c9e7a91158873342fb9dd38720ac6d6c15ab5",
+ "followup_commit": "cdcbf1300dda36a3efdc1665cb19cd3bbffa0a8d",
+ "followup_parent": "13c1442a6ea94323ddc6f53cb1269f48fa67ed13",
+ "id": "B-clap-671914b590-cdcbf1300d-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "project": "clap",
+ "seed_patch": "diff --git a/src/error/format.rs b/src/error/format.rs\nindex 1e21f624..5f4ba425 100644\n--- a/src/error/format.rs\n+++ b/src/error/format.rs\n@@ -6,6 +6,7 @@ use crate::builder::StyledStr;\n use crate::error::ContextKind;\n use crate::error::ContextValue;\n use crate::error::ErrorKind;\n+use crate::output::TAB;\n \n /// Defines how to format an error for displaying to the user\n pub trait ErrorFormatter: Sized {\n@@ -110,7 +111,8 @@ fn write_dynamic_context(error: &crate::Error, styled: &mut StyledStr) -> bool {\n                     ContextValue::Strings(values) => {\n                         styled.none(\":\");\n                         for v in values {\n-                            styled.none(\"\\n    \");\n+                            styled.none(\"\\n\");\n+                            styled.none(TAB);\n                             styled.warning(&**v);\n                         }\n                     }\n@@ -161,7 +163,9 @@ fn write_dynamic_context(error: &crate::Error, styled: &mut StyledStr) -> bool {\n                 let possible_values = error.get(ContextKind::ValidValue);\n                 if let Some(ContextValue::Strings(possible_values)) = possible_values {\n                     if !possible_values.is_empty() {\n-                        styled.none(\"\\n\\t[possible values: \");\n+                        styled.none(\"\\n\");\n+                        styled.none(TAB);\n+                        styled.none(\"[possible values: \");\n                         if let Some((last, elements)) = possible_values.split_last() {\n                             for v in elements {\n                                 styled.good(escape(v));\n@@ -175,7 +179,9 @@ fn write_dynamic_context(error: &crate::Error, styled: &mut StyledStr) -> bool {\n \n                 let suggestion = error.get(ContextKind::SuggestedValue);\n                 if let Some(ContextValue::String(suggestion)) = suggestion {\n-                    styled.none(\"\\n\\n\\tDid you mean \");\n+                    styled.none(\"\\n\\n\");\n+                    styled.none(TAB);\n+                    styled.none(\"Did you mean \");\n                     styled.good(quote(suggestion));\n                     styled.none(\"?\");\n                 }\n@@ -193,7 +199,9 @@ fn write_dynamic_context(error: &crate::Error, styled: &mut StyledStr) -> bool {\n \n                 let valid_sub = error.get(ContextKind::SuggestedSubcommand);\n                 if let Some(ContextValue::String(valid_sub)) = valid_sub {\n-                    styled.none(\"\\n\\n\\tDid you mean \");\n+                    styled.none(\"\\n\\n\");\n+                    styled.none(TAB);\n+                    styled.none(\"Did you mean \");\n                     styled.good(valid_sub);\n                     styled.none(\"?\");\n                 }\n@@ -216,7 +224,8 @@ fn write_dynamic_context(error: &crate::Error, styled: &mut StyledStr) -> bool {\n             if let Some(ContextValue::Strings(invalid_arg)) = invalid_arg {\n                 styled.none(\"The following required arguments were not provided:\");\n                 for v in invalid_arg {\n-                    styled.none(\"\\n    \");\n+                    styled.none(\"\\n\");\n+                    styled.none(TAB);\n                     styled.good(&**v);\n                 }\n                 true\n@@ -337,7 +346,9 @@ fn write_dynamic_context(error: &crate::Error, styled: &mut StyledStr) -> bool {\n                         Some(ContextValue::String(valid_sub)),\n                         Some(ContextValue::String(valid_arg)),\n                     ) => {\n-                        styled.none(\"\\n\\n\\tDid you mean \");\n+                        styled.none(\"\\n\\n\");\n+                        styled.none(TAB);\n+                        styled.none(\"Did you mean \");\n                         styled.none(\"to put '\");\n                         styled.good(valid_arg);\n                         styled.none(\"' after the subcommand '\");\n@@ -345,7 +356,9 @@ fn write_dynamic_context(error: &crate::Error, styled: &mut StyledStr) -> bool {\n                         styled.none(\"'?\");\n                     }\n                     (None, Some(ContextValue::String(valid_arg))) => {\n-                        styled.none(\"\\n\\n\\tDid you mean '\");\n+                        styled.none(\"\\n\\n\");\n+                        styled.none(TAB);\n+                        styled.none(\"Did you mean '\");\n                         styled.good(valid_arg);\n                         styled.none(\"'?\");\n                     }\n@@ -355,16 +368,20 @@ fn write_dynamic_context(error: &crate::Error, styled: &mut StyledStr) -> bool {\n                 let invalid_arg = error.get(ContextKind::InvalidArg);\n                 if let Some(ContextValue::String(invalid_arg)) = invalid_arg {\n                     if invalid_arg.starts_with('-') {\n+                        styled.none(\"\\n\\n\");\n+                        styled.none(TAB);\n                         styled.none(format!(\n-                                \"\\n\\n\\tIf you tried to supply `{}` as a value rather than a flag, use `-- {}`\",\n+                                \"If you tried to supply `{}` as a value rather than a flag, use `-- {}`\",\n                                 invalid_arg, invalid_arg\n                             ));\n                     }\n \n                     let trailing_arg = error.get(ContextKind::TrailingArg);\n                     if trailing_arg == Some(&ContextValue::Bool(true)) {\n+                        styled.none(\"\\n\\n\");\n+                        styled.none(TAB);\n                         styled.none(format!(\n-                            \"\\n\\n\\tIf you tried to supply `{}` as a subcommand, remove the '--' before it.\",\n+                            \"If you tried to supply `{}` as a subcommand, remove the '--' before it.\",\n                             invalid_arg\n                         ));\n                     }\n",
+ "seed_sites": [
+  {
+   "added": [
+    "                            styled.none(\"\\n\");",
+    "                            styled.none(TAB);"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 114,
+   "old_count": 1,
+   "old_start": 113,
+   "path": "src/error/format.rs",
+   "removed": [
+    "                            styled.none(\"\\n    \");"
+   ]
+  },
+  {
+   "added": [
+    "                    styled.none(\"\\n\");",
+    "                    styled.none(TAB);"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 227,
+   "old_count": 1,
+   "old_start": 219,
+   "path": "src/error/format.rs",
+   "removed": [
+    "                    styled.none(\"\\n    \");"
+   ]
+  }
+ ],
+ "signature": "\"\\n    \"  =>  \"\\n\" $1 . $2 ( TAB ) ;",
+ "subjects": {
+  "first": "fix(error): Make whitespace consistent with self/help",
+  "followup": "fix(usage): Have spillover use TAB"
+ },
+ "target": {
+  "added": [
+   "                styled.none(\"\\n\");",
+   "                styled.none(TAB);"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 82,
+  "path": "src/output/usage.rs",
+  "removed": [
+   "                styled.none(\"\\n    \");"
+  ]
+ },
+ "textually_identical": true,
+ "url": "https://github.com/clap-rs/clap"
+}

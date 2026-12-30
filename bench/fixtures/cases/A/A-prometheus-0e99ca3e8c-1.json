@@ -1,0 +1,66 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "0e99ca3e8c53249b357a52ec4c9b1354a26381fe",
+ "date": "2024-12-19T23:50:28+01:00",
+ "files": {
+  "promql/functions.go": "45b3833dd4574a9947fadeabf5365e9f73185061284f7f350f9f7c18ba7c7568",
+  "util/annotations/annotations.go": "15170d92e303191ac11cb6fb639b18a95554d2ef0fe257bfe358ad3a0aef6530"
+ },
+ "id": "A-prometheus-0e99ca3e8c-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "804ab49cfc28f638debed2778e35d87995064c88",
+ "project": "prometheus",
+ "signature": "<nothing>  =>  metricName := $1 . Metric . Get ( labels . MetricName )",
+ "sites": [
+  {
+   "added": [
+    "\tmetricName := samples.Metric.Get(labels.MetricName)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 358,
+   "old_count": 1,
+   "old_start": 358,
+   "patch": "--- a/promql/functions.go\n+++ b/promql/functions.go\n@@ -355,7 +355,7 @@\n // https://en.wikipedia.org/wiki/Exponential_smoothing .\n func funcDoubleExponentialSmoothing(vals []parser.Value, args parser.Expressions, enh *EvalNodeHelper) (Vector, annotations.Annotations) {\n \tsamples := vals[0].(Matrix)[0]\n-\n+\tmetricName := samples.Metric.Get(labels.MetricName)\n \t// The smoothing factor argument.\n \tsf := vals[1].(Vector)[0].F\n \n",
+   "path": "promql/functions.go",
+   "removed": [
+    ""
+   ]
+  },
+  {
+   "added": [
+    "\tmetricName := samples.Metric.Get(labels.MetricName)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1119,
+   "old_count": 0,
+   "old_start": 1113,
+   "patch": "--- a/promql/functions.go\n+++ b/promql/functions.go\n@@ -1110,6 +1110,7 @@\n // === deriv(node parser.ValueTypeMatrix) (Vector, Annotations) ===\n func funcDeriv(vals []parser.Value, args parser.Expressions, enh *EvalNodeHelper) (Vector, annotations.Annotations) {\n \tsamples := vals[0].(Matrix)[0]\n+\tmetricName := samples.Metric.Get(labels.MetricName)\n \n \t// No sense in trying to compute a derivative without at least two points.\n \t// Drop this Vector element.\n",
+   "path": "promql/functions.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\tmetricName := samples.Metric.Get(labels.MetricName)",
+    "",
+    "\t// No sense in trying to predict anything without at least two float points."
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 1145,
+   "old_count": 1,
+   "old_start": 1131,
+   "patch": "--- a/promql/functions.go\n+++ b/promql/functions.go\n@@ -1128,7 +1128,9 @@\n func funcPredictLinear(vals []parser.Value, args parser.Expressions, enh *EvalNodeHelper) (Vector, annotations.Annotations) {\n \tsamples := vals[0].(Matrix)[0]\n \tduration := vals[1].(Vector)[0].F\n-\t// No sense in trying to predict anything without at least two points.\n+\tmetricName := samples.Metric.Get(labels.MetricName)\n+\n+\t// No sense in trying to predict anything without at least two float points.\n \t// Drop this Vector element.\n \tif len(samples.Floats) < 2 {\n \t\treturn enh.Out, nil\n",
+   "path": "promql/functions.go",
+   "removed": [
+    "\t// No sense in trying to predict anything without at least two points."
+   ]
+  }
+ ],
+ "subject": "[BUGFIX] PromQL: Fix `deriv`, `predict_linear` and `double_exponential_smoothing` with histograms (#15686)",
+ "textually_identical": false,
+ "url": "https://github.com/prometheus/prometheus"
+}

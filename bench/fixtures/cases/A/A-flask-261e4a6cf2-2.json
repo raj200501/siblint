@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "261e4a6cf287180b69c4db407791e43ce90e50ad",
+ "date": "2023-01-18T10:32:51-08:00",
+ "files": {
+  "tests/test_appctx.py": "3b186b8bcea4e85e453e5c10b3aafad56acc1d5630687318c85ea710b09fac38",
+  "tests/test_basic.py": "47aa483a59826ad7fbd2367842be62d5cab2ac7563794b74024a717b708a8022"
+ },
+ "id": "A-flask-261e4a6cf2-2",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "8f13f5b6d672f1ba434f9c8ebe2c1b1dd385962e",
+ "project": "flask",
+ "signature": "Exception  =>  AssertionError",
+ "sites": [
+  {
+   "added": [
+    "    with pytest.raises(AssertionError):"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 1475,
+   "old_count": 1,
+   "old_start": 1475,
+   "patch": "--- a/tests/test_basic.py\n+++ b/tests/test_basic.py\n@@ -1472,7 +1472,7 @@\n         rv = flask.url_for(\"static\", filename=\"index.html\", _external=True)\n         assert rv == \"http://example.com/static/index.html\"\n     # Providing static_host without host_matching=True should error.\n-    with pytest.raises(Exception):\n+    with pytest.raises(AssertionError):\n         flask.Flask(__name__, static_host=\"example.com\")\n     # Providing host_matching=True with static_folder\n     # but without static_host should error.\n",
+   "path": "tests/test_basic.py",
+   "removed": [
+    "    with pytest.raises(Exception):"
+   ]
+  },
+  {
+   "added": [
+    "    with pytest.raises(AssertionError):"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 1479,
+   "old_count": 1,
+   "old_start": 1479,
+   "patch": "--- a/tests/test_basic.py\n+++ b/tests/test_basic.py\n@@ -1476,7 +1476,7 @@\n         flask.Flask(__name__, static_host=\"example.com\")\n     # Providing host_matching=True with static_folder\n     # but without static_host should error.\n-    with pytest.raises(Exception):\n+    with pytest.raises(AssertionError):\n         flask.Flask(__name__, host_matching=True)\n     # Providing host_matching=True without static_host\n     # but with static_folder=None should not error.\n",
+   "path": "tests/test_basic.py",
+   "removed": [
+    "    with pytest.raises(Exception):"
+   ]
+  }
+ ],
+ "subject": "fix flake8 bugbear errors",
+ "textually_identical": true,
+ "url": "https://github.com/pallets/flask"
+}

@@ -1,0 +1,55 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "2937530beff5c6bb57286c2556307859e37aa809",
+ "date": "2021-07-15T12:14:19-04:00",
+ "files": {
+  "packages/runtime-core/src/apiAsyncComponent.ts": "46143a1d997ad596750ca34c9f98a08d206505436528e0d3712f76eb3bff4053",
+  "packages/runtime-core/src/apiComputed.ts": "30c77edcac9225b3498b41dbc6cbd34420e8b163075e705f02b62600f424fce0",
+  "packages/runtime-core/src/apiDefineComponent.ts": "539914728f90ac7cd430ba20fed327c95977e59a627fde3b4788209e69f7dde2",
+  "packages/runtime-core/src/apiInject.ts": "0ba0694bd9642e52d2cfaed9df551d2ddad394644743b3827f607248310cdb47",
+  "packages/runtime-core/src/apiWatch.ts": "a0f58f601535dc404d18b74d35520ad5cfbb939dd8bff0f6ce3393d2fa85ffda",
+  "packages/runtime-core/src/directives.ts": "e907af2ebc1ffbec99f6993817a5cef44ae2fc7226126f34a7ceb9e681e7a40f",
+  "packages/runtime-core/src/featureFlags.ts": "52b8a8ae1ea1bd2110bd8dbbaf9848135a175453b3a4b490f32423a7695fe658",
+  "packages/runtime-dom/src/directives/vModel.ts": "24c15afb561facb10ea2a2b9b967a2a18fd5e2aa4ade2b21ae29b26fffa6c776"
+ },
+ "id": "A-vuecore-2937530bef-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "c23153d82eb2aa57d254dd362a78383defec3968",
+ "project": "vuecore",
+ "signature": "<nothing>  =>  deep : true ,",
+ "sites": [
+  {
+   "added": [
+    "  // #4096 array checkboxes need to be deep traversed",
+    "  deep: true,"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 102,
+   "old_count": 0,
+   "old_start": 102,
+   "patch": "--- a/packages/runtime-dom/src/directives/vModel.ts\n+++ b/packages/runtime-dom/src/directives/vModel.ts\n@@ -99,6 +99,8 @@\n }\n \n export const vModelCheckbox: ModelDirective<HTMLInputElement> = {\n+  // #4096 array checkboxes need to be deep traversed\n+  deep: true,\n   created(el, _, vnode) {\n     el._assign = getModelAssigner(vnode)\n     addEventListener(el, 'change', () => {\n",
+   "path": "packages/runtime-dom/src/directives/vModel.ts",
+   "removed": []
+  },
+  {
+   "added": [
+    "  // <select multiple> value need to be deep traversed",
+    "  deep: true,"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 176,
+   "old_count": 0,
+   "old_start": 174,
+   "patch": "--- a/packages/runtime-dom/src/directives/vModel.ts\n+++ b/packages/runtime-dom/src/directives/vModel.ts\n@@ -171,6 +171,8 @@\n }\n \n export const vModelSelect: ModelDirective<HTMLSelectElement> = {\n+  // <select multiple> value need to be deep traversed\n+  deep: true,\n   created(el, { value, modifiers: { number } }, vnode) {\n     const isSetModel = isSet(value)\n     addEventListener(el, 'change', () => {\n",
+   "path": "packages/runtime-dom/src/directives/vModel.ts",
+   "removed": []
+  }
+ ],
+ "subject": "fix(v-model): handle mutations of v-model bound array/sets",
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

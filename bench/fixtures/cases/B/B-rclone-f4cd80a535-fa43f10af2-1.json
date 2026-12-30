@@ -1,0 +1,59 @@
+{
+ "benchmark": "B",
+ "category": "update-identifier",
+ "dates": {
+  "first": "2026-09-05T12:14:46+01:00",
+  "followup": "2026-09-05T12:14:46+01:00"
+ },
+ "days_between": 0,
+ "files": {
+  "backend/filescom/filescom.go": "9af77cd2de18a4fe62ddeffac22b0d2024f4531623dd0bfcf5a505abc3193af1",
+  "backend/filescom/filescom_test.go": "dcbe989a4471eeceda82d2113b4a52a81cb416e56d7e1033ed7e1f1f1473590e",
+  "backend/pixeldrain/api_client.go": "a4b81c1362386ccf79f495470a7822cf12f29fc4b5f6eb4b18a7972ba4130339",
+  "backend/pixeldrain/pixeldrain_test.go": "26a7b7c0c94785409b2211a513627c9b6152955cc172eb1ca46f6daac07bd4a9"
+ },
+ "first_commit": "f4cd80a5352b670a51cfab172456267c9265f2a2",
+ "first_parent": "b940ce64c7653814934f7e29682f1d0cf64c4cfe",
+ "followup_commit": "fa43f10af232373b4d724b40dccc73493e25e761",
+ "followup_parent": "f4cd80a5352b670a51cfab172456267c9265f2a2",
+ "id": "B-rclone-f4cd80a535-fa43f10af2-1",
+ "language": "go",
+ "license": "MIT",
+ "project": "rclone",
+ "seed_patch": "diff --git a/backend/pixeldrain/api_client.go b/backend/pixeldrain/api_client.go\nindex 3c0b31a3..0adf27ed 100644\n--- a/backend/pixeldrain/api_client.go\n+++ b/backend/pixeldrain/api_client.go\n@@ -213,7 +213,7 @@ func (f *Fs) put(\n \t// exist yet\n \tparams.Set(\"make_parents\", \"true\")\n \n-\treturn node, f.pacer.Call(func() (bool, error) {\n+\treturn node, f.pacer.CallNoRetry(func() (bool, error) {\n \t\tresp, err := f.srv.CallJSON(\n \t\t\tctx,\n \t\t\t&rest.Opts{\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\treturn node, f.pacer.CallNoRetry(func() (bool, error) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 216,
+   "old_count": 1,
+   "old_start": 216,
+   "path": "backend/pixeldrain/api_client.go",
+   "removed": [
+    "\treturn node, f.pacer.Call(func() (bool, error) {"
+   ]
+  }
+ ],
+ "signature": "Call  =>  CallNoRetry",
+ "subjects": {
+  "first": "pixeldrain: fix corrupted uploads after a retried upload error",
+  "followup": "filescom: fix corrupted uploads after a retried upload error"
+ },
+ "target": {
+  "added": [
+   "\terr := o.fs.pacer.CallNoRetry(func() (bool, error) {"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 856,
+  "path": "backend/filescom/filescom.go",
+  "removed": [
+   "\terr := o.fs.pacer.Call(func() (bool, error) {"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/rclone/rclone"
+}

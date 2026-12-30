@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "ae887ad042f83bf7c983b779a44e85f496ff8de6",
+ "date": "2024-06-13T16:19:36+01:00",
+ "files": {
+  "backend/jottacloud/jottacloud.go": "a29b4252fe088f6c99ae5708b39d5830e1d03af0f00aa6f7e0148517862ef8bc"
+ },
+ "id": "A-rclone-ae887ad042-2",
+ "language": "go",
+ "license": "MIT",
+ "parent": "d279fea44a3c1fafaa16471bf3f3c9d7b2ec79cc",
+ "project": "rclone",
+ "signature": "<nothing>  =>  if $1 := $2 . mkParentDir ( $3 , $4 ) ; $1 != nil { return nil , $1 }",
+ "sites": [
+  {
+   "added": [
+    "",
+    "\tif err := f.mkParentDir(ctx, remote); err != nil {",
+    "\t\treturn nil, err",
+    "\t}"
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 1494,
+   "old_count": 0,
+   "old_start": 1494,
+   "patch": "--- a/backend/jottacloud/jottacloud.go\n+++ b/backend/jottacloud/jottacloud.go\n@@ -1491,6 +1491,10 @@\n \tif err != nil {\n \t\treturn nil, err\n \t}\n+\n+\tif err := f.mkParentDir(ctx, remote); err != nil {\n+\t\treturn nil, err\n+\t}\n \tinfo, err := f.copyOrMove(ctx, \"cp\", srcObj.filePath(), remote)\n \n \t// if destination was a trashed file then after a successful copy the copied file is still in trash (bug in api?)\n",
+   "path": "backend/jottacloud/jottacloud.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "",
+    "\tif err := f.mkParentDir(ctx, remote); err != nil {",
+    "\t\treturn nil, err",
+    "\t}"
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 1552,
+   "old_count": 0,
+   "old_start": 1530,
+   "patch": "--- a/backend/jottacloud/jottacloud.go\n+++ b/backend/jottacloud/jottacloud.go\n@@ -1527,6 +1527,10 @@\n \tif err != nil {\n \t\treturn nil, err\n \t}\n+\n+\tif err := f.mkParentDir(ctx, remote); err != nil {\n+\t\treturn nil, err\n+\t}\n \tinfo, err := f.copyOrMove(ctx, \"mv\", srcObj.filePath(), remote)\n \n \tif err != nil {\n",
+   "path": "backend/jottacloud/jottacloud.go",
+   "removed": []
+  }
+ ],
+ "subject": "jottacloud: set metadata on server side copy and move - fixes #7900",
+ "textually_identical": true,
+ "url": "https://github.com/rclone/rclone"
+}

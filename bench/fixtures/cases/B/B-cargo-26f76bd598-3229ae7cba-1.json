@@ -1,0 +1,55 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2026-03-07T13:19:39-06:00",
+  "followup": "2026-04-01T21:22:23-05:00"
+ },
+ "days_between": 25,
+ "files": {
+  "src/cargo/core/compiler/job_queue/job_state.rs": "37e47e0d5a1f598318f67e1187ed76fd5f91378cd79786bce0037e437f8ea025",
+  "src/cargo/core/compiler/job_queue/mod.rs": "0cccd1337e007e233670579b1fa2aa236e776bbe72372f97209f9fcfe3e61260",
+  "tests/testsuite/warning_override.rs": "966e12a2a93a4b7ff20cc09e911f13a97c289df4b4196c2d24e4bf23feda82b7"
+ },
+ "first_commit": "26f76bd5982892064559b2d335b17ffddea61d7e",
+ "first_parent": "4eda3232cf8011038c642486f0cef0f72b4f360e",
+ "followup_commit": "3229ae7cbab0c73ed2c2c1322aed320a8c78b8d8",
+ "followup_parent": "cfaaf1c09f3b4e84ef76d68ce5b8a01cdff96c67",
+ "id": "B-cargo-26f76bd598-3229ae7cba-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "project": "cargo",
+ "seed_patch": "diff --git a/src/cargo/core/compiler/job_queue/mod.rs b/src/cargo/core/compiler/job_queue/mod.rs\nindex 45da8b351..287fd6460 100644\n--- a/src/cargo/core/compiler/job_queue/mod.rs\n+++ b/src/cargo/core/compiler/job_queue/mod.rs\n@@ -679,6 +679,7 @@ impl<'gctx> DrainState<'gctx> {\n                             build_runner,\n                             id,\n                             &build_runner.bcx.rustc().workspace_wrapper,\n+                            warning_handling,\n                         );\n                         self.active.remove(&id).unwrap()\n                     }\n@@ -1053,6 +1054,7 @@ impl<'gctx> DrainState<'gctx> {\n         runner: &mut BuildRunner<'_, '_>,\n         id: JobId,\n         rustc_workspace_wrapper: &Option<PathBuf>,\n+        warning_handling: WarningHandling,\n     ) {\n         let gctx = runner.bcx.gctx;\n         let count = match self.warning_count.get(&id) {\n@@ -1131,7 +1133,11 @@ impl<'gctx> DrainState<'gctx> {\n         }\n         // Errors are ignored here because it is tricky to handle them\n         // correctly, and they aren't important.\n-        let _ = gctx.shell().warn(message);\n+        let _ = if warning_handling == WarningHandling::Deny && 0 < count.lints {\n+            gctx.shell().error(message)\n+        } else {\n+            gctx.shell().warn(message)\n+        };\n     }\n \n     fn finish(\n",
+ "seed_sites": [
+  {
+   "added": [
+    "        warning_handling: WarningHandling,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1057,
+   "old_count": 0,
+   "old_start": 1056,
+   "path": "src/cargo/core/compiler/job_queue/mod.rs",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  warning_handling : WarningHandling ,",
+ "subjects": {
+  "first": "fix(compile): Turn warning summaries into errors also",
+  "followup": "fix(compile): `build.warnings=allow` should not hide denied diagnostics"
+ },
+ "target": {
+  "added": [
+   "    warning_handling: WarningHandling,",
+   ""
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 54,
+  "path": "src/cargo/core/compiler/job_queue/job_state.rs",
+  "removed": []
+ },
+ "textually_identical": false,
+ "url": "https://github.com/rust-lang/cargo"
+}

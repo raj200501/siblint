@@ -1,0 +1,50 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "1784b4bf50ad95042eddb35fb4d94c6a8e4bb443",
+ "date": "2022-11-17T07:51:04-06:00",
+ "files": {
+  "crates/nu-command/src/viewers/table.rs": "fc8d93975f771434940355dad6a544f3eb0d3e9a75b5bad49ac8788239ff0a6f"
+ },
+ "id": "A-nushell-1784b4bf50-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "8e4b85e29ba34a96a9d80ae63ac97d2f1fd3f0b4",
+ "project": "nushell",
+ "signature": "= $1 . saturating_sub ( )  =>  -=",
+ "sites": [
+  {
+   "added": [
+    "        available_width -= nessary_space;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1000,
+   "old_count": 1,
+   "old_start": 997,
+   "patch": "--- a/crates/nu-command/src/viewers/table.rs\n+++ b/crates/nu-command/src/viewers/table.rs\n@@ -994,7 +994,7 @@\n             break;\n         }\n \n-        available_width = available_width.saturating_sub(nessary_space);\n+        available_width -= nessary_space;\n \n         let mut column_width = string_width(&header);\n \n",
+   "path": "crates/nu-command/src/viewers/table.rs",
+   "removed": [
+    "        available_width = available_width.saturating_sub(nessary_space);"
+   ]
+  },
+  {
+   "added": [
+    "        available_width -= column_width;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1102,
+   "old_count": 1,
+   "old_start": 1093,
+   "patch": "--- a/crates/nu-command/src/viewers/table.rs\n+++ b/crates/nu-command/src/viewers/table.rs\n@@ -1090,7 +1090,7 @@\n             break;\n         }\n \n-        available_width = available_width.saturating_sub(column_width);\n+        available_width -= column_width;\n         widths.push(column_width);\n     }\n \n",
+   "path": "crates/nu-command/src/viewers/table.rs",
+   "removed": [
+    "        available_width = available_width.saturating_sub(column_width);"
+   ]
+  }
+ ],
+ "subject": "fix #7145 (#7148)",
+ "textually_identical": false,
+ "url": "https://github.com/nushell/nushell"
+}

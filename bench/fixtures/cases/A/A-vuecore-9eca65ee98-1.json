@@ -1,0 +1,67 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "9eca65ee9871d1ac878755afa9a3eb1b02030350",
+ "date": "2024-09-20T20:36:57+08:00",
+ "files": {
+  "packages/runtime-core/src/apiAsyncComponent.ts": "45b130188518cfc9e2f549ed01cf592f3aaa1835adb738deef1f523450b02250",
+  "packages/runtime-core/src/apiComputed.ts": "2b44d360fe1cbfa3a29fb901a43a13ad3f11de0b5a749abb7832810b6a65d8e7",
+  "packages/runtime-core/src/apiDefineComponent.ts": "782bc20116105527f2eff7c72799de94841c9da41ac7c3f199c00abfb76035c7",
+  "packages/runtime-core/src/componentProps.ts": "9e72779b9a5228db814c6f6d3f084d1ef776ea9f40013d340c23b86361572710",
+  "packages/runtime-core/src/enums.ts": "3f017832bd4c635d7765fe808399eb4699b2570f4f294a73eab5f4f17b8c3448",
+  "packages/runtime-core/src/internalObject.ts": "981f69657322c58571096a3803b7adec03b901c8ad716dc1f19fd3d33552bb13"
+ },
+ "id": "A-vuecore-9eca65ee98-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "235ea4772ed2972914cf142da8b7ac1fb04f7585",
+ "project": "vuecore",
+ "signature": "<nothing>  =>  ? keyof $1 extends never : $1",
+ "sites": [
+  {
+   "added": [
+    "    ? keyof TypeProps extends never",
+    "      ? string extends RuntimePropsKeys",
+    "        ? ComponentObjectPropsOptions extends RuntimePropsOptions",
+    "          ? {}",
+    "          : ExtractPropTypes<RuntimePropsOptions>",
+    "        : { [key in RuntimePropsKeys]?: any }",
+    "      : TypeProps"
+   ],
+   "is_test": false,
+   "new_count": 7,
+   "new_start": 212,
+   "old_count": 5,
+   "old_start": 212,
+   "patch": "--- a/packages/runtime-core/src/apiDefineComponent.ts\n+++ b/packages/runtime-core/src/apiDefineComponent.ts\n@@ -209,11 +209,13 @@\n     ? TypeEmitsToOptions<TypeEmits>\n     : RuntimeEmitsOptions,\n   InferredProps = unknown extends TypeProps\n-    ? string extends RuntimePropsKeys\n-      ? ComponentObjectPropsOptions extends RuntimePropsOptions\n-        ? {}\n-        : ExtractPropTypes<RuntimePropsOptions>\n-      : { [key in RuntimePropsKeys]?: any }\n+    ? keyof TypeProps extends never\n+      ? string extends RuntimePropsKeys\n+        ? ComponentObjectPropsOptions extends RuntimePropsOptions\n+          ? {}\n+          : ExtractPropTypes<RuntimePropsOptions>\n+        : { [key in RuntimePropsKeys]?: any }\n+      : TypeProps\n     : TypeProps,\n   TypeRefs extends Record<string, unknown> = {},\n   TypeEl extends Element = any,\n",
+   "path": "packages/runtime-core/src/apiDefineComponent.ts",
+   "removed": [
+    "    ? string extends RuntimePropsKeys",
+    "      ? ComponentObjectPropsOptions extends RuntimePropsOptions",
+    "        ? {}",
+    "        : ExtractPropTypes<RuntimePropsOptions>",
+    "      : { [key in RuntimePropsKeys]?: any }"
+   ]
+  },
+  {
+   "added": [
+    "                ? keyof V extends never",
+    "                  ? IfAny<V, V, D>",
+    "                  : V"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 128,
+   "old_count": 1,
+   "old_start": 128,
+   "patch": "--- a/packages/runtime-core/src/componentProps.ts\n+++ b/packages/runtime-core/src/componentProps.ts\n@@ -125,7 +125,9 @@\n               : InferPropType<U, false>\n             : [T] extends [Prop<infer V, infer D>]\n               ? unknown extends V\n-                ? IfAny<V, V, D>\n+                ? keyof V extends never\n+                  ? IfAny<V, V, D>\n+                  : V\n                 : V\n               : T\n \n",
+   "path": "packages/runtime-core/src/componentProps.ts",
+   "removed": [
+    "                ? IfAny<V, V, D>"
+   ]
+  }
+ ],
+ "subject": "fix(types): correct type inference of all-optional props (#11644)",
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

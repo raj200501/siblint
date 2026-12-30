@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "0ebfa1d76dc09e075b854176873127553e6dfa1b",
+ "date": "2022-03-20T21:01:26-07:00",
+ "files": {
+  "testing/test_collection.py": "794ad118ec8a34b74efc4819f341eb9452f741061671f925f653cf0d24f3e785"
+ },
+ "id": "A-pytest-0ebfa1d76d-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "e9dd3dffab6576d61f2b4a10c58722eed1793cbd",
+ "project": "pytest",
+ "signature": "with $1 . path . cwd ( ) :  =>  <nothing>",
+ "sites": [
+  {
+   "added": [
+    "    result = pytester.runpytest()"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 1190,
+   "old_count": 2,
+   "old_start": 1191,
+   "patch": "--- a/testing/test_collection.py\n+++ b/testing/test_collection.py\n@@ -1188,8 +1188,7 @@\n         \"\"\"\n         % (str(subdir),)\n     )\n-    with pytester.path.cwd():\n-        result = pytester.runpytest()\n+    result = pytester.runpytest()\n     result.stdout.fnmatch_lines([\"*1 passed in*\"])\n     assert result.ret == 0\n \n",
+   "path": "testing/test_collection.py",
+   "removed": [
+    "    with pytester.path.cwd():",
+    "        result = pytester.runpytest()"
+   ]
+  },
+  {
+   "added": [
+    "    result = pytester.runpytest(\"--collect-only\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 1201,
+   "old_count": 2,
+   "old_start": 1203,
+   "patch": "--- a/testing/test_collection.py\n+++ b/testing/test_collection.py\n@@ -1200,8 +1200,7 @@\n         testpaths = .\n     \"\"\"\n     )\n-    with pytester.path.cwd():\n-        result = pytester.runpytest(\"--collect-only\")\n+    result = pytester.runpytest(\"--collect-only\")\n     result.stdout.fnmatch_lines([\"collected 1 item\"])\n \n \n",
+   "path": "testing/test_collection.py",
+   "removed": [
+    "    with pytester.path.cwd():",
+    "        result = pytester.runpytest(\"--collect-only\")"
+   ]
+  }
+ ],
+ "subject": "Fix CI for Python 3.11",
+ "textually_identical": false,
+ "url": "https://github.com/pytest-dev/pytest"
+}

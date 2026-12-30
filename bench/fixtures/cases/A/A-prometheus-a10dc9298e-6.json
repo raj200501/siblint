@@ -1,0 +1,50 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "a10dc9298ecfe8e5b03b38f31232df83412c6ed5",
+ "date": "2024-10-01T10:26:58+02:00",
+ "files": {
+  "discovery/kubernetes/endpoints.go": "0006cad0fd616c437edf4c92840939c4499fd80bdf5adcde2e092b4c52796856",
+  "discovery/kubernetes/endpointslice.go": "6d67f62b41bc16db3e463c6b75f4dcbc830b763f66913b79adf266bb25224789",
+  "discovery/kubernetes/endpointslice_adaptor.go": "f965607419afcfca9222fa85a2bd49ec3308a7054c243dfb5343675ccb1a0bca",
+  "discovery/kubernetes/endpointslice_adaptor_test.go": "a960cfc1cad4f70afb30c30230001279c6a5f3ed92291a4455ab65133053232f",
+  "discovery/kubernetes/metrics.go": "9dfce1f3d6dac65539c735e8b86ac56fb21d3b61f35c68104151eaa1ea7935cc"
+ },
+ "id": "A-prometheus-a10dc9298e-6",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "7a90d73fa63e9ea5cab357951ffcf32c9bc8bfdf",
+ "project": "prometheus",
+ "signature": "<nothing>  =>  podContainerIsInit : $1 ( strconv . FormatBool ( isInit ) ) ,",
+ "sites": [
+  {
+   "added": [
+    "\t\t\t\t\tpodContainerIsInit:            lv(strconv.FormatBool(isInit)),"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 443,
+   "old_count": 0,
+   "old_start": 438,
+   "patch": "--- a/discovery/kubernetes/endpoints.go\n+++ b/discovery/kubernetes/endpoints.go\n@@ -435,6 +435,7 @@\n \t\t\t\t\tpodContainerPortNameLabel:     lv(cport.Name),\n \t\t\t\t\tpodContainerPortNumberLabel:   lv(ports),\n \t\t\t\t\tpodContainerPortProtocolLabel: lv(string(cport.Protocol)),\n+\t\t\t\t\tpodContainerIsInit:            lv(strconv.FormatBool(isInit)),\n \t\t\t\t}\n \t\t\t\ttg.Targets = append(tg.Targets, target.Merge(podLabels(pe.pod)))\n \t\t\t}\n",
+   "path": "discovery/kubernetes/endpoints.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\t\t\t\tpodContainerIsInit:            lv(strconv.FormatBool(isInit)),"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 453,
+   "old_count": 0,
+   "old_start": 447,
+   "patch": "--- a/discovery/kubernetes/endpointslice.go\n+++ b/discovery/kubernetes/endpointslice.go\n@@ -444,6 +444,7 @@\n \t\t\t\t\tpodContainerPortNameLabel:     lv(cport.Name),\n \t\t\t\t\tpodContainerPortNumberLabel:   lv(ports),\n \t\t\t\t\tpodContainerPortProtocolLabel: lv(string(cport.Protocol)),\n+\t\t\t\t\tpodContainerIsInit:            lv(strconv.FormatBool(isInit)),\n \t\t\t\t}\n \t\t\t\ttg.Targets = append(tg.Targets, target.Merge(podLabels(pe.pod)))\n \t\t\t}\n",
+   "path": "discovery/kubernetes/endpointslice.go",
+   "removed": []
+  }
+ ],
+ "subject": "sd k8s: support sidecar containers in endpoint discovery",
+ "textually_identical": true,
+ "url": "https://github.com/prometheus/prometheus"
+}

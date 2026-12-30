@@ -1,0 +1,63 @@
+{
+ "benchmark": "B",
+ "category": "delete",
+ "dates": {
+  "first": "2021-10-02T04:40:21+08:00",
+  "followup": "2022-05-06T11:26:47+02:00"
+ },
+ "days_between": 216,
+ "files": {
+  "packages/playground/legacy/async.js": "7deb03e93a24ee3cf3b487887b2ab47b14eaba392e747f6d03ed754394e5e226",
+  "packages/playground/legacy/entry-server.js": "40272617e404612fb0fac60187f67408d670a9e40e93b41cfc59b6cc5a312ee8",
+  "packages/playground/legacy/immutable-chunk.js": "0c6185c1b8991b599840d9ee1506a4d98a7a7927d5d86bff03cadfc0c7b96910",
+  "packages/playground/legacy/main.js": "58d9092ce4735bab85fdc27c06158597a6e11687bafa8ab4863b711408c8e464",
+  "packages/playground/legacy/vite.config-custom-filename.js": "036d5c17ff760ccd02b708f246be5106ff596d655a642029e4c4fa480df8b42e",
+  "packages/playground/legacy/vite.config.js": "c98cd14e59555078289581acb91c4c29dab68c6f177d4be711230609bf8080ce",
+  "packages/playground/lib/vite.config.js": "572b79e3f0c67af8de0f24f82e62c2588713b7f07565e3e87967b44826995b01",
+  "packages/playground/lib/vite.dyimport.config.js": "7472ba45cf85e17ddfeeef180450846032b7fd90506b92d778c2dad2ae152295",
+  "packages/plugin-legacy/index.d.ts": "6e18dd30d652d8715b60b5f0a35c52ee5d14008516659aecc2ec282b34a7b182",
+  "packages/plugin-legacy/index.js": "20a15cc581ceb70c3de97a1c21cfe63c011bd8853f49062090708e5a02e5d990"
+ },
+ "first_commit": "9ee72343884a7d679767833f7a659bbca6b96595",
+ "first_parent": "c5bfc5ec2f52877cd4c57c6731a927ac79b8d322",
+ "followup_commit": "5280908972219392a0d8daa2a33553868ca7072b",
+ "followup_parent": "63cd53d2480e40db717aff78966240eb6482aba4",
+ "id": "B-vite-9ee7234388-5280908972-1",
+ "language": "javascript",
+ "license": "MIT",
+ "project": "vite",
+ "seed_patch": "diff --git a/packages/playground/legacy/vite.config.js b/packages/playground/legacy/vite.config.js\nindex a8fc762cd..3d7d6b37d 100644\n--- a/packages/playground/legacy/vite.config.js\n+++ b/packages/playground/legacy/vite.config.js\n@@ -10,9 +10,6 @@ module.exports = {\n   ],\n \n   build: {\n-    // make tests faster\n-    minify: false,\n-\n     rollupOptions: {\n       output: {\n         chunkFileNames(chunkInfo) {\ndiff --git a/packages/plugin-legacy/index.js b/packages/plugin-legacy/index.js\nindex 60f7f4a22..f88b77c5f 100644\n--- a/packages/plugin-legacy/index.js\n+++ b/packages/plugin-legacy/index.js\n@@ -96,6 +96,14 @@ function viteLegacyPlugin(options = {}) {\n     name: 'vite:legacy-generate-polyfill-chunk',\n     apply: 'build',\n \n+    config() {\n+      return {\n+        build: {\n+          minify: 'terser'\n+        }\n+      }\n+    },\n+\n     configResolved(config) {\n       if (!config.build.ssr && genLegacy && config.build.minify === 'esbuild') {\n         throw new Error(\n",
+ "seed_sites": [
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 13,
+   "old_count": 3,
+   "old_start": 13,
+   "path": "packages/playground/legacy/vite.config.js",
+   "removed": [
+    "    // make tests faster",
+    "    minify: false,",
+    ""
+   ]
+  }
+ ],
+ "signature": "minify : false ,  =>  <nothing>",
+ "subjects": {
+  "first": "fix(plugin-legacy): use terser as the default minifier (#5168)",
+  "followup": "fix(css): hoist external @import for non-split css (#8022)"
+ },
+ "target": {
+  "added": [],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 9,
+  "path": "packages/playground/lib/vite.dyimport.config.js",
+  "removed": [
+   "    minify: false,"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/vitejs/vite"
+}

@@ -1,0 +1,60 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2022-11-27T13:23:15+01:00",
+  "followup": "2023-09-22T22:05:03+02:00"
+ },
+ "days_between": 299,
+ "files": {
+  "lib/rules/accessor-pairs.js": "944dd7797f7f1a42b23e3e4363f971798cd99d60f3aa84ff59ee3f318ac9f4a2",
+  "lib/rules/array-callback-return.js": "96ca02f4a7bccc385f4c872e37faecbafab4294d0c569f8708bfc4f69c6c9c41",
+  "lib/rules/arrow-spacing.js": "cbe528a284a4da09a8196421fe187ea29388f39bdb46da3beb7855f7d64681e5",
+  "lib/rules/default-case-last.js": "9babdb9d00e40221af0332b6536e8be3289ece63e2c31d871ceed67f62a8c7ca",
+  "lib/rules/prefer-named-capture-group.js": "30957f5210b11ce164cb7b6326e0995c74c38a89f62796e2f59264d038445def",
+  "tests/lib/rules/prefer-named-capture-group.js": "53ee31bfda10e7255a7fa4d40c95ac836ceac15f014cd7675eb67d692d00ee34"
+ },
+ "first_commit": "e6a865d70aed9e1c07be712e40c38da1a5dda849",
+ "first_parent": "ade621dd12fcd3b65644bb3468248cc040db756c",
+ "followup_commit": "27d5a9e57ad347982a68fcd0e75eafee42d344f0",
+ "followup_parent": "f9082ff3f3956a0a5a7d7659de63640a21c4de0f",
+ "id": "B-eslint-e6a865d70a-27d5a9e57a-1",
+ "language": "javascript",
+ "license": "MIT",
+ "project": "eslint",
+ "seed_patch": "diff --git a/lib/rules/prefer-named-capture-group.js b/lib/rules/prefer-named-capture-group.js\nindex 1a13ffa8..66259fc7 100644\n--- a/lib/rules/prefer-named-capture-group.js\n+++ b/lib/rules/prefer-named-capture-group.js\n@@ -23,6 +23,61 @@ const regexpp = require(\"regexpp\");\n \n const parser = new regexpp.RegExpParser();\n \n+/**\n+ * Creates fixer suggestions for the regex, if statically determinable.\n+ * @param {number} groupStart Starting index of the regex group.\n+ * @param {string} pattern The regular expression pattern to be checked.\n+ * @param {string} rawText Source text of the regexNode.\n+ * @param {ASTNode} regexNode AST node which contains the regular expression.\n+ * @returns {Array<SuggestionResult>} Fixer suggestions for the regex, if statically determinable.\n+ */\n+function suggestIfPossible(groupStart, pattern, rawText, regexNode) {\n+    switch (regexNode.type) {\n+        case \"Literal\":\n+            if (typeof regexNode.value === \"string\" && rawText.includes(\"\\\\\")) {\n+                return null;\n+            }\n+            break;\n+        case \"TemplateLiteral\":\n+            if (regexNode.expressions.length || rawText.slice(1, -1) !== pattern) {\n+                return null;\n+            }\n+            break;\n+        default:\n+            return null;\n+    }\n+\n+    const start = regexNode.range[0] + groupStart + 2;\n+\n+    return [\n+        {\n+            fix(fixer) {\n+                const existingTemps = pattern.match(/temp\\d+/gu) || [];\n+                const highestTempCount = existingTemps.reduce(\n+                    (previous, next) =>\n+                        Math.max(previous, Number(next.slice(\"temp\".length))),\n+                    0\n+                );\n+\n+                return fixer.insertTextBeforeRange(\n+                    [start, start],\n+                    `?<temp${highestTempCount + 1}>`\n+                );\n+            },\n+            messageId: \"addGroupName\"\n+        },\n+        {\n+            fix(fixer) {\n+                return fixer.insertTextBeforeRange(\n+                    [start, start],\n+                    \"?:\"\n+                );\n+            },\n+            messageId: \"addNonCapture\"\n+        }\n+    ];\n+}\n+\n //------------------------------------------------------------------------------\n // Rule Definition\n //------------------------------------------------------------------------------\n@@ -38,23 +93,29 @@ module.exports = {\n             url: \"https://eslint.org/docs/rules/prefer-named-capture-group\"\n         },\n \n+        hasSuggestions: true,\n+\n         schema: [],\n \n         messages: {\n+            addGroupName: \"Add name to capture group.\",\n+            addNonCapture: \"Convert group to non-capturing.\",\n             required: \"Capture group '{{group}}' should be converted to a named or non-capturing group.\"\n         }\n     },\n \n     create(context) {\n+        const sourceCode = context.getSourceCode();\n \n         /**\n          * Function to check regular expression.\n-         * @param {string} pattern The regular expression pattern to be check.\n-         * @param {ASTNode} node AST node which contains regular expression.\n+         * @param {string} pattern The regular expression pattern to be checked.\n+         * @param {ASTNode} node AST node which contains the regular expression or a call/new expression.\n+         * @param {ASTNode} regexNode AST node which contains the regular expression.\n          * @param {boolean} uFlag Flag indicates whether unicode mode is enabled or not.\n          * @returns {void}\n          */\n-        function checkRegex(pattern, node, uFlag) {\n+        function checkRegex(pattern, node, regexNode, uFlag) {\n             let ast;\n \n             try {\n@@ -68,12 +129,16 @@ module.exports = {\n             regexpp.visitRegExpAST(ast, {\n                 onCapturingGroupEnter(group) {\n                     if (!group.name) {\n+                        const rawText = sourceCode.getText(regexNode);\n+                        const suggest = suggestIfPossible(group.start, pattern, rawText, regexNode);\n+\n                         context.report({\n                             node,\n                             messageId: \"required\",\n                             data: {\n                                 group: group.raw\n-                            }\n+                            },\n+                            suggest\n                         });\n                     }\n                 }\n@@ -83,7 +148,7 @@ module.exports = {\n         return {\n             Literal(node) {\n                 if (node.regex) {\n-                    checkRegex(node.regex.pattern, node, node.regex.flags.includes(\"u\"));\n+                    checkRegex(node.regex.pattern, node, node, node.regex.flags.includes(\"u\"));\n                 }\n             },\n             Program() {\n@@ -101,7 +166,7 @@ module.exports = {\n                     const flags = getStringIfConstant(node.arguments[1]);\n \n                     if (regex) {\n-                        checkRegex(regex, node, flags && flags.includes(\"u\"));\n+                        checkRegex(regex, node, node.arguments[0], flags && flags.includes(\"u\"));\n                     }\n                 }\n             }\n",
+ "seed_sites": [
+  {
+   "added": [
+    "        hasSuggestions: true,",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 96,
+   "old_count": 0,
+   "old_start": 41,
+   "path": "lib/rules/prefer-named-capture-group.js",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  hasSuggestions : true ,",
+ "subjects": {
+  "first": "feat: `prefer-named-capture-group` add suggestions (#16544)",
+  "followup": "feat: add suggestions to array-callback-return (#17590)"
+ },
+ "target": {
+  "added": [
+   "        // eslint-disable-next-line eslint-plugin/require-meta-has-suggestions -- false positive",
+   "        hasSuggestions: true,",
+   ""
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 147,
+  "path": "lib/rules/array-callback-return.js",
+  "removed": []
+ },
+ "textually_identical": false,
+ "url": "https://github.com/eslint/eslint"
+}

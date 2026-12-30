@@ -1,0 +1,62 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "78b0a6bb80b73553c1bfe5b003e51e7946086b35",
+ "date": "2023-04-04T10:53:50+08:00",
+ "files": {
+  "src/main/ast-to-doc.js": "b8a9d73f513aee46fad9b4f713de5914558f8b2e3c9f72c10558718582899ff2",
+  "src/main/core-options.evaluate.js": "30c0071632222492699972b0ac0bed62429cfb2e2a5285974d132ccbc50ccbfc",
+  "src/main/core.js": "678e8fb26a9f4ac7bd71b062e9b9896ba4dfeecfef9684164d46f14520ccc6f0",
+  "src/main/create-get-visitor-keys-function.js": "fe2c6256449c58d1d03e66c186e60e83fc4d2080ea79fee3b26f0a682866eb68",
+  "src/main/multiparser.js": "993882a5c6b0bc068ac4a662ee420a7da0710c3e2a350be6ef541ea93709b439",
+  "src/main/normalize-format-options.js": "8ffb101e208e445e40e6aba0b33d7c36fc297ec9369012dba3ac63a66e521ea4",
+  "src/main/option-categories.js": "07748d6e37196a76ed1bb3f4b0ac35ec885d0738ad458c694b5aca59796d49de",
+  "src/main/parser.js": "8edd4ef9e427d1ec3c523ddd44bc4e0ec9bf1d347960d7163ecaf6ad2f312792",
+  "src/main/version.evaluate.cjs": "35695a731dee8371cd0419726452b1b2f9db854a0fe7436b7413627b7e9ff985",
+  "tests/integration/__tests__/plugin-resolution.js": "3cf5496450ffee743262d57674337a64766f7a2eb6878b4fd03a19cf1bd0df31",
+  "tests/integration/plugins/automatic/prettier-plugin-baz.js": "8587cd0c9efe114046da8c0c140fe780714892f71f1f2092d551c0d6bcab427a",
+  "tests/unit/resolve-parser.js": "0e7467334013c7d226858a646208100cc7f588b999753e0305a3748a14785ab0"
+ },
+ "id": "A-prettier-78b0a6bb80-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "1d320ff85b7488a91d8b6d94625ffe9a265ddf6b",
+ "project": "prettier",
+ "signature": "plugin  =>  printerPlugin",
+ "sites": [
+  {
+   "added": [
+    "        (optionInfo) =>",
+    "          optionInfo.pluginDefaults?.[printerPlugin.name] !== undefined"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 77,
+   "old_count": 1,
+   "old_start": 70,
+   "patch": "--- a/src/main/normalize-format-options.js\n+++ b/src/main/normalize-format-options.js\n@@ -67,7 +67,8 @@\n   const pluginDefaults = Object.fromEntries(\n     supportOptions\n       .filter(\n-        (optionInfo) => optionInfo.pluginDefaults?.[plugin.name] !== undefined\n+        (optionInfo) =>\n+          optionInfo.pluginDefaults?.[printerPlugin.name] !== undefined\n       )\n       .map((optionInfo) => [\n         optionInfo.name,\n",
+   "path": "src/main/normalize-format-options.js",
+   "removed": [
+    "        (optionInfo) => optionInfo.pluginDefaults?.[plugin.name] !== undefined"
+   ]
+  },
+  {
+   "added": [
+    "        optionInfo.pluginDefaults[printerPlugin.name],"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 82,
+   "old_count": 1,
+   "old_start": 74,
+   "patch": "--- a/src/main/normalize-format-options.js\n+++ b/src/main/normalize-format-options.js\n@@ -71,7 +71,7 @@\n       )\n       .map((optionInfo) => [\n         optionInfo.name,\n-        optionInfo.pluginDefaults[plugin.name],\n+        optionInfo.pluginDefaults[printerPlugin.name],\n       ])\n   );\n \n",
+   "path": "src/main/normalize-format-options.js",
+   "removed": [
+    "        optionInfo.pluginDefaults[plugin.name],"
+   ]
+  }
+ ],
+ "subject": "Fix plugin resolve logic (#14663)",
+ "textually_identical": false,
+ "url": "https://github.com/prettier/prettier"
+}

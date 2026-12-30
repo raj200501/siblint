@@ -1,0 +1,59 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "3934935caa916f5ad1dfcf0829b84913389443cd",
+ "date": "2021-07-01T14:15:06-04:00",
+ "files": {
+  "src/controllers/controller.bubble.js": "a8bc0486405d899daa5a009015ac52ea55100d7446c1f3e4851f8b82297c9612",
+  "src/controllers/controller.doughnut.js": "965e5e0c2fc95207805459978e19d1a74355bb4adc6b06549e3834923e7c0446",
+  "src/controllers/controller.line.js": "75bfe71f2947b2ded95ffd2610f5be7b58f5a7f1e63f693dabb42efde5ac184a",
+  "src/controllers/controller.pie.js": "3dfc6fafae7cd6214e22b0393b81e15fb74767d744f8b08d9dd66312590cab9b",
+  "src/controllers/controller.polarArea.js": "d4ff1cfdb0e831c29ccbd1255d15918485459d8cb2dce18e45bc26497c53f09f",
+  "src/controllers/controller.radar.js": "ea1b83c71f88d170ba2b7efb2b8d88b8314f38b59307bf2844ab7c91ba5c5a31",
+  "src/controllers/controller.scatter.js": "327a3a3786540712be99cd7592632b7549ed091c8b2e5407ec380f82c0384c88",
+  "src/controllers/index.js": "b3dfb6c95c2063a8675a9d0c5cb0cc117d62db930477c45556b56870dd63db73",
+  "test/specs/controller.scatter.tests.js": "b260b7d78f08fad3ddac47158ac0883b9f7f2fddf8ecf2afba73d8c2913503cb",
+  "test/specs/global.defaults.tests.js": "805d7dc076834e9cb8c01612ec4df94677c6e896064bda615ea9063329441e0f",
+  "test/specs/mixed.tests.js": "20ab16fcbf34d15e817f31adade88692d8626a28590a892da0015eece79c9020",
+  "test/specs/plugin.subtitle.tests.js": "dbd5436e82e259a022bddfb2c7322395e43260ea67b9aebe36d7f2d892be202d"
+ },
+ "id": "A-chartjs-3934935caa-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "3a790329c6ea15822f4174dc33e1fb40dc755996",
+ "project": "chartjs",
+ "signature": "<nothing>  =>  const { $1 : { pointStyle } } = $2 . legend . options ;",
+ "sites": [
+  {
+   "added": [
+    "            const {labels: {pointStyle}} = chart.legend.options;",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 367,
+   "old_count": 0,
+   "old_start": 367,
+   "patch": "--- a/src/controllers/controller.doughnut.js\n+++ b/src/controllers/controller.doughnut.js\n@@ -364,6 +364,8 @@\n         generateLabels(chart) {\n           const data = chart.data;\n           if (data.labels.length && data.datasets.length) {\n+            const {labels: {pointStyle}} = chart.legend.options;\n+\n             return data.labels.map((label, i) => {\n               const meta = chart.getDatasetMeta(0);\n               const style = meta.controller.getStyle(i);\n",
+   "path": "src/controllers/controller.doughnut.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "            const {labels: {pointStyle}} = chart.legend.options;",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 158,
+   "old_count": 0,
+   "old_start": 158,
+   "patch": "--- a/src/controllers/controller.polarArea.js\n+++ b/src/controllers/controller.polarArea.js\n@@ -155,6 +155,8 @@\n         generateLabels(chart) {\n           const data = chart.data;\n           if (data.labels.length && data.datasets.length) {\n+            const {labels: {pointStyle}} = chart.legend.options;\n+\n             return data.labels.map((label, i) => {\n               const meta = chart.getDatasetMeta(0);\n               const style = meta.controller.getStyle(i);\n",
+   "path": "src/controllers/controller.polarArea.js",
+   "removed": []
+  }
+ ],
+ "subject": "Enable pointStyle for doughnut, pie, and polar area charts (#9341)",
+ "textually_identical": true,
+ "url": "https://github.com/chartjs/Chart.js"
+}

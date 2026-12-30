@@ -1,0 +1,63 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2022-01-05T13:34:13+01:00",
+  "followup": "2022-07-18T16:30:42+02:00"
+ },
+ "days_between": 194,
+ "files": {
+  "packages/playground/ssr-vue/__tests__/serve.js": "4f24f0eadddec6af6975c0e7a06569ff3c26dabd259f8301bbd6741a28848066",
+  "packages/playground/ssr-vue/__tests__/ssr-vue.spec.ts": "9ffc88cc38fd8afedae54c1d2b9fccc2c0af56abbe322a77bbfd0815dc271337",
+  "packages/playground/ssr-vue/vite.config.js": "f3660f2911cb06942fb8642839c58f442cf061be82e1f38e0b2c35178fc986ed",
+  "packages/playground/ssr-vue/vite.config.noexternal.js": "5abd64494c77d27e85225a1d3fab1ceae167b9d1b21a963c5d8366149d5cc35a",
+  "packages/vite/src/node/plugins/importAnalysis.ts": "cfb0953c5be3c2da542428b63b6c024c1428287245dfb40c401481161e499825",
+  "packages/vite/src/node/plugins/loadFallback.ts": "4075db6607d24474721f5951d425df7b1d359035ea7f2866bba9862670ffd3be",
+  "packages/vite/src/node/ssr/ssrModuleLoader.ts": "26f1fb6a680f39f1af005e2efc6dba49832ba75d74da407469e6faae548c05ce"
+ },
+ "first_commit": "596494948a6e2f697232371b200c2d7a51d386bc",
+ "first_parent": "1ff1103ade691b0a3f564609fdc4e76d5122227b",
+ "followup_commit": "c5f2dc7519d7bf1b5740c05d7137530e2a08699d",
+ "followup_parent": "d66ffd02801ab7a9f9ef2c2e17f0594d633f933a",
+ "id": "B-vite-596494948a-c5f2dc7519-1",
+ "language": "typescript",
+ "license": "MIT",
+ "project": "vite",
+ "seed_patch": "diff --git a/packages/playground/ssr-vue/vite.config.js b/packages/playground/ssr-vue/vite.config.js\nindex 897b47ca7..0adfa551b 100644\n--- a/packages/playground/ssr-vue/vite.config.js\n+++ b/packages/playground/ssr-vue/vite.config.js\n@@ -1,5 +1,9 @@\n const vuePlugin = require('@vitejs/plugin-vue')\n const vueJsx = require('@vitejs/plugin-vue-jsx')\n+const virtualFile = '@virtual-file'\n+const virtualId = '\\0' + virtualFile\n+const nestedVirtualFile = '@nested-virtual-file'\n+const nestedVirtualId = '\\0' + nestedVirtualFile\n \n /**\n  * @type {import('vite').UserConfig}\n@@ -20,6 +24,23 @@ module.exports = {\n           return `export default { msg: 'hi' }`\n         }\n       }\n+    },\n+    {\n+      name: 'virtual-module',\n+      resolveId(id) {\n+        if (id === virtualFile) {\n+          return virtualId\n+        } else if (id === nestedVirtualFile) {\n+          return nestedVirtualId\n+        }\n+      },\n+      load(id) {\n+        if (id === virtualId) {\n+          return `export { msg } from \"@nested-virtual-file\";`\n+        } else if (id === nestedVirtualId) {\n+          return `export const msg = \"[success] from conventional virtual file\"`\n+        }\n+      }\n     }\n   ],\n   build: {\ndiff --git a/packages/vite/src/node/plugins/importAnalysis.ts b/packages/vite/src/node/plugins/importAnalysis.ts\nindex 861038a22..953304e0a 100644\n--- a/packages/vite/src/node/plugins/importAnalysis.ts\n+++ b/packages/vite/src/node/plugins/importAnalysis.ts\n@@ -568,7 +568,11 @@ export function importAnalysisPlugin(config: ResolvedConfig): Plugin {\n       // pre-transform known direct imports\n       if (config.server.preTransformRequests && staticImportedUrls.size) {\n         staticImportedUrls.forEach((url) => {\n-          transformRequest(unwrapId(removeImportQuery(url)), server, { ssr })\n+          url = unwrapId(removeImportQuery(url)).replace(\n+            NULL_BYTE_PLACEHOLDER,\n+            '\\0'\n+          )\n+          transformRequest(url, server, { ssr })\n         })\n       }\n \ndiff --git a/packages/vite/src/node/ssr/ssrModuleLoader.ts b/packages/vite/src/node/ssr/ssrModuleLoader.ts\nindex ddf8009de..f060e640b 100644\n--- a/packages/vite/src/node/ssr/ssrModuleLoader.ts\n+++ b/packages/vite/src/node/ssr/ssrModuleLoader.ts\n@@ -19,6 +19,7 @@ import { transformRequest } from '../server/transformRequest'\n import type { InternalResolveOptions } from '../plugins/resolve'\n import { tryNodeResolve } from '../plugins/resolve'\n import { hookNodeResolve } from '../plugins/ssrRequireHook'\n+import { NULL_BYTE_PLACEHOLDER } from '../constants'\n \n interface SSRContext {\n   global: typeof globalThis\n@@ -35,7 +36,7 @@ export async function ssrLoadModule(\n   context: SSRContext = { global },\n   urlStack: string[] = []\n ): Promise<SSRModule> {\n-  url = unwrapId(url)\n+  url = unwrapId(url).replace(NULL_BYTE_PLACEHOLDER, '\\0')\n \n   // when we instantiate multiple dependency modules in parallel, they may\n   // point to shared modules. We need to avoid duplicate instantiation attempts\n",
+ "seed_sites": [
+  {
+   "added": [
+    "  url = unwrapId(url).replace(NULL_BYTE_PLACEHOLDER, '\\0')"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 39,
+   "old_count": 1,
+   "old_start": 38,
+   "path": "packages/vite/src/node/ssr/ssrModuleLoader.ts",
+   "removed": [
+    "  url = unwrapId(url)"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  . replace ( NULL_BYTE_PLACEHOLDER , '\\0' )",
+ "subjects": {
+  "first": "fix: strip NULL_BYTE_PLACEHOLDER before transform (#6390)",
+  "followup": "fix(ssr): strip NULL_BYTE_PLACEHOLDER before import (#9124)"
+ },
+ "target": {
+  "added": [
+   "    // convert to rollup URL because `pendingImports`, `moduleGraph.urlToModuleMap` requires that",
+   "    dep = unwrapId(dep).replace(NULL_BYTE_PLACEHOLDER, '\\0')"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 127,
+  "path": "packages/vite/src/node/ssr/ssrModuleLoader.ts",
+  "removed": [
+   "    dep = unwrapId(dep)"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/vitejs/vite"
+}

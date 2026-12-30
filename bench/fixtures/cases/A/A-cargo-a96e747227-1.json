@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "a96e747227001f0752344077e25402ceb5cbf214",
+ "date": "2025-11-28T01:29:11+09:00",
+ "files": {
+  "src/cargo/core/compiler/build_runner/compilation_files.rs": "ef3d6c80b519292a3f569f0f334a45bb2d455be654f78fd5a71f8f1b5dce0c5f",
+  "tests/testsuite/check.rs": "85b194a4b3a188097fae2ce2d8e0c1a8772138b59a5e28ea018ae1bc35cd55c5"
+ },
+ "id": "A-cargo-a96e747227-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "933fa401127778386f2a071f230ac98ec9820cee",
+ "project": "cargo",
+ "signature": ". expect ( \"artifact-dir was not locked\" )  =>  ?",
+ "sites": [
+  {
+   "added": [
+    "                .artifact_dir()?"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 458,
+   "old_count": 2,
+   "old_start": 458,
+   "patch": "--- a/src/cargo/core/compiler/build_runner/compilation_files.rs\n+++ b/src/cargo/core/compiler/build_runner/compilation_files.rs\n@@ -455,8 +455,7 @@\n         let uplift_path = if unit.target.is_example() {\n             // Examples live in their own little world.\n             self.layout(unit.kind)\n-                .artifact_dir()\n-                .expect(\"artifact-dir was not locked\")\n+                .artifact_dir()?\n                 .examples()\n                 .join(filename)\n         } else if unit.target.is_custom_build() {\n",
+   "path": "src/cargo/core/compiler/build_runner/compilation_files.rs",
+   "removed": [
+    "                .artifact_dir()",
+    "                .expect(\"artifact-dir was not locked\")"
+   ]
+  },
+  {
+   "added": [
+    "            self.layout(unit.kind).artifact_dir()?.dest().join(filename)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 464,
+   "old_count": 5,
+   "old_start": 465,
+   "patch": "--- a/src/cargo/core/compiler/build_runner/compilation_files.rs\n+++ b/src/cargo/core/compiler/build_runner/compilation_files.rs\n@@ -462,11 +462,7 @@\n         } else if unit.target.is_custom_build() {\n             self.build_script_dir(unit).join(filename)\n         } else {\n-            self.layout(unit.kind)\n-                .artifact_dir()\n-                .expect(\"artifact-dir was not locked\")\n-                .dest()\n-                .join(filename)\n+            self.layout(unit.kind).artifact_dir()?.dest().join(filename)\n         };\n         if from_path == uplift_path {\n             // This can happen with things like examples that reside in the\n",
+   "path": "src/cargo/core/compiler/build_runner/compilation_files.rs",
+   "removed": [
+    "            self.layout(unit.kind)",
+    "                .artifact_dir()",
+    "                .expect(\"artifact-dir was not locked\")",
+    "                .dest()",
+    "                .join(filename)"
+   ]
+  }
+ ],
+ "subject": "fix(check): Do not uplift files to artifact-dir for check builds",
+ "textually_identical": false,
+ "url": "https://github.com/rust-lang/cargo"
+}

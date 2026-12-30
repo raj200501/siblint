@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "4f682c17a23d56fbfd85bcf628f24f6d89edecfc",
+ "date": "2025-02-24T11:54:58+01:00",
+ "files": {
+  "src/_pytest/python_api.py": "6313c8860af46145e41315e73467fde7161e0e695401beb2b232107ff1edcce5",
+  "src/_pytest/raises_group.py": "dedaf790b241667d6a2196a2afb822a361069eea919d68f75da4395241f9862e"
+ },
+ "id": "A-pytest-4f682c17a2-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "753df941da92bd02b9f4d453c14006e382c004e0",
+ "project": "pytest",
+ "signature": "_pytest . _code .  =>  <nothing>",
+ "sites": [
+  {
+   "added": [
+    ") -> ExceptionInfo[E]: ..."
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 822,
+   "old_count": 1,
+   "old_start": 823,
+   "patch": "--- a/src/_pytest/python_api.py\n+++ b/src/_pytest/python_api.py\n@@ -820,7 +820,7 @@\n     func: Callable[..., Any],\n     *args: Any,\n     **kwargs: Any,\n-) -> _pytest._code.ExceptionInfo[E]: ...\n+) -> ExceptionInfo[E]: ...\n \n \n def raises(\n",
+   "path": "src/_pytest/python_api.py",
+   "removed": [
+    ") -> _pytest._code.ExceptionInfo[E]: ..."
+   ]
+  },
+  {
+   "added": [
+    ") -> RaisesExc[BaseException] | ExceptionInfo[E]:"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 829,
+   "old_count": 1,
+   "old_start": 830,
+   "patch": "--- a/src/_pytest/python_api.py\n+++ b/src/_pytest/python_api.py\n@@ -827,7 +827,7 @@\n     expected_exception: type[E] | tuple[type[E], ...] | None = None,\n     *args: Any,\n     **kwargs: Any,\n-) -> RaisesExc[BaseException] | _pytest._code.ExceptionInfo[E]:\n+) -> RaisesExc[BaseException] | ExceptionInfo[E]:\n     r\"\"\"Assert that a code block/function call raises an exception type, or one of its subclasses.\n \n     :param expected_exception:\n",
+   "path": "src/_pytest/python_api.py",
+   "removed": [
+    ") -> RaisesExc[BaseException] | _pytest._code.ExceptionInfo[E]:"
+   ]
+  }
+ ],
+ "subject": "fix rtd",
+ "textually_identical": false,
+ "url": "https://github.com/pytest-dev/pytest"
+}

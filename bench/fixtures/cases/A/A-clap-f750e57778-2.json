@@ -1,0 +1,63 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "f750e577789e1dd34c6950d8c8fe16d1bfd1f49c",
+ "date": "2024-02-08T10:05:24-06:00",
+ "files": {
+  "clap_lex/src/ext.rs": "37a2b69614483d64f305a4696162be1ad34e8e44262704a751b3098d960b5a96",
+  "clap_lex/src/lib.rs": "40dbcc9b26889f7f5ae996fb7a7bf0fbb9f4b7592a56ee22af5532b03f2e85eb"
+ },
+ "id": "A-clap-f750e57778-2",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "4b45d361b1b96eb1f37b7d1db2684203ca828a94",
+ "project": "clap",
+ "signature": "to_os_str_unchecked to_os_str_unchecked  =>  OsStr :: from_encoded_bytes_unchecked OsStr :: from_encoded_bytes_unchecked ,",
+ "sites": [
+  {
+   "added": [
+    "        // - This came from `as_encoded_bytes`",
+    "        // - Since `needle` is `&str`, any split will be along UTF-8 boundary",
+    "        unsafe {",
+    "            Some((",
+    "                OsStr::from_encoded_bytes_unchecked(first),",
+    "                OsStr::from_encoded_bytes_unchecked(second),",
+    "            ))",
+    "        }"
+   ],
+   "is_test": false,
+   "new_count": 8,
+   "new_start": 229,
+   "old_count": 3,
+   "old_start": 229,
+   "patch": "--- a/clap_lex/src/ext.rs\n+++ b/clap_lex/src/ext.rs\n@@ -226,9 +226,14 @@\n         let first = &haystack[0..start];\n         let second = &haystack[end..];\n         // SAFETY:\n-        // - This came from `to_bytes`\n-        // - Since `needle` is `&str`, any split will be along UTF-8 boundarie\n-        unsafe { Some((to_os_str_unchecked(first), to_os_str_unchecked(second))) }\n+        // - This came from `as_encoded_bytes`\n+        // - Since `needle` is `&str`, any split will be along UTF-8 boundary\n+        unsafe {\n+            Some((\n+                OsStr::from_encoded_bytes_unchecked(first),\n+                OsStr::from_encoded_bytes_unchecked(second),\n+            ))\n+        }\n     }\n }\n \n",
+   "path": "clap_lex/src/ext.rs",
+   "removed": [
+    "        // - This came from `to_bytes`",
+    "        // - Since `needle` is `&str`, any split will be along UTF-8 boundarie",
+    "        unsafe { Some((to_os_str_unchecked(first), to_os_str_unchecked(second))) }"
+   ]
+  },
+  {
+   "added": [
+    "    (",
+    "        OsStr::from_encoded_bytes_unchecked(first),",
+    "        OsStr::from_encoded_bytes_unchecked(second),",
+    "    )"
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 280,
+   "old_count": 1,
+   "old_start": 314,
+   "patch": "--- a/clap_lex/src/ext.rs\n+++ b/clap_lex/src/ext.rs\n@@ -311,5 +311,8 @@\n pub(crate) unsafe fn split_at(os: &OsStr, index: usize) -> (&OsStr, &OsStr) {\n     let bytes = to_bytes(os);\n     let (first, second) = bytes.split_at(index);\n-    (to_os_str_unchecked(first), to_os_str_unchecked(second))\n-}\n+    (\n+        OsStr::from_encoded_bytes_unchecked(first),\n+        OsStr::from_encoded_bytes_unchecked(second),\n+    )\n+}\n",
+   "path": "clap_lex/src/ext.rs",
+   "removed": [
+    "    (to_os_str_unchecked(first), to_os_str_unchecked(second))"
+   ]
+  }
+ ],
+ "subject": "fix(lex): Use new-ish OsStr API",
+ "textually_identical": false,
+ "url": "https://github.com/clap-rs/clap"
+}

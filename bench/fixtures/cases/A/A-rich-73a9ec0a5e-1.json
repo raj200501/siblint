@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "73a9ec0a5ef8ca6d812c19dc0acdeee7a7f9dbb5",
+ "date": "2023-01-18T10:01:45+00:00",
+ "files": {
+  "rich/__init__.py": "961d9672820e269e4ce7f95b02c494306bfca2225eba644e6b31c7fc060c4bc2",
+  "rich/_emoji_replace.py": "9fe91c7adb04531d99526850adf78c35cfad79e1a1a6e490e45f153c1b32bc3a",
+  "rich/_export_format.py": "394dfbbd3b4352a418c64f3ebcaa136dac8081a18c847127e8306c126b8bf75c",
+  "rich/_extension.py": "1bae8f91b1ff41d4c987a8c3f89db6f0eefa0a6027af684b42fef60a03cfbb31",
+  "rich/_stack.py": "f82f0e2bbaf19f7b0851d570c59041a5e1e12335f4788f9533731e9987da5e6d",
+  "rich/default_styles.py": "49debc3e507efcaf50394c7cabba632b5e495faa1c36715501f70433eaa27622",
+  "rich/markdown.py": "f3f957dacf09d0e47c7a54aa254b2584efda1eb3fe99fa54cce7328513278a53"
+ },
+ "id": "A-rich-73a9ec0a5e-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "8e87818d1948a6267fc6b40a6f9c220b2773883d",
+ "project": "rich",
+ "signature": "link_style = console . get_style ( \"markdown.link\" , default = \"none\" )  =>  <nothing>",
+ "sites": [
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 497,
+   "old_count": 1,
+   "old_start": 496,
+   "patch": "--- a/rich/markdown.py\n+++ b/rich/markdown.py\n@@ -493,7 +493,6 @@\n                 context.on_text(\" \", node_type)\n             elif node_type == \"link_open\":\n                 href = str(token.attrs.get(\"href\", \"\"))\n-                link_style = console.get_style(\"markdown.link\", default=\"none\")\n                 if self.hyperlinks:\n                     link_style += Style(link=href)\n                     context.enter_style(link_style)\n",
+   "path": "rich/markdown.py",
+   "removed": [
+    "                link_style = console.get_style(\"markdown.link\", default=\"none\")"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 504,
+   "old_count": 1,
+   "old_start": 503,
+   "patch": "--- a/rich/markdown.py\n+++ b/rich/markdown.py\n@@ -500,7 +500,6 @@\n                 else:\n                     context.stack.push(Link.create(self, token))\n             elif node_type == \"link_close\":\n-                link_style = console.get_style(\"markdown.link\", default=\"none\")\n                 if self.hyperlinks:\n                     context.leave_style()\n                 else:\n",
+   "path": "rich/markdown.py",
+   "removed": [
+    "                link_style = console.get_style(\"markdown.link\", default=\"none\")"
+   ]
+  }
+ ],
+ "subject": "Fix Markdown link styling",
+ "textually_identical": true,
+ "url": "https://github.com/Textualize/rich"
+}

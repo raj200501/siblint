@@ -1,0 +1,68 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "6f86f4fbb0a15e011c57ac7361417b0b325df1e2",
+ "date": "2025-02-21T03:25:23+00:00",
+ "files": {
+  "tests/robustness/validate/operations.go": "5703f7f17bcce02545bb1596804637ced5fa62ebfaa30ce021ffb9df2dab0045",
+  "tests/robustness/validate/operations_test.go": "7680b1e06735a6aa449f33eaa7efe3d9d21f028da7ca0c88ff7e612e8e45305c",
+  "tests/robustness/validate/patch_history.go": "6bd8801ff767d6cb58e458529b2f58dc89138a05f5a7d4e14de906d4d194b803",
+  "tests/robustness/validate/patch_history_test.go": "57c113a4a0f04ce73b49bf457ecd867ecc329121d59978665a6ac44d1014fc27"
+ },
+ "id": "A-etcd-6f86f4fbb0-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "9de211ddf876b0f6d16987b2ea72093aa8172fe6",
+ "project": "etcd",
+ "signature": "<nothing>  =>  if count := clientPutCount [ $1 ] ; count > 1 { continue }",
+ "sites": [
+  {
+   "added": [
+    "\t\t\t\tif count := clientPutCount[kv]; count > 1 {",
+    "\t\t\t\t\tcontinue",
+    "\t\t\t\t}"
+   ],
+   "is_test": true,
+   "new_count": 3,
+   "new_start": 170,
+   "old_count": 0,
+   "old_start": 170,
+   "patch": "--- a/tests/robustness/validate/patch_history.go\n+++ b/tests/robustness/validate/patch_history.go\n@@ -167,6 +167,9 @@\n \t\t\t\t\tcontinue\n \t\t\t\t}\n \t\t\t\tkv := keyValue{Key: etcdOp.Put.Key, Value: etcdOp.Put.Value}\n+\t\t\t\tif count := clientPutCount[kv]; count > 1 {\n+\t\t\t\t\tcontinue\n+\t\t\t\t}\n \t\t\t\tif returnTime, ok := earliestReturnTime[kv]; !ok || returnTime > op.Return {\n \t\t\t\t\tearliestReturnTime[kv] = op.Return\n \t\t\t\t}\n",
+   "path": "tests/robustness/validate/patch_history.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\t\t\t\t\tif count := clientPutCount[kv]; count > 1 {",
+    "\t\t\t\t\t\t\tcontinue",
+    "\t\t\t\t\t\t}"
+   ],
+   "is_test": true,
+   "new_count": 3,
+   "new_start": 198,
+   "old_count": 0,
+   "old_start": 195,
+   "patch": "--- a/tests/robustness/validate/patch_history.go\n+++ b/tests/robustness/validate/patch_history.go\n@@ -192,6 +192,9 @@\n \t\t\t\t\tcase model.RangeOperation:\n \t\t\t\t\tcase model.PutOperation:\n \t\t\t\t\t\tkv := keyValue{Key: event.Key, Value: event.Value}\n+\t\t\t\t\t\tif count := clientPutCount[kv]; count > 1 {\n+\t\t\t\t\t\t\tcontinue\n+\t\t\t\t\t\t}\n \t\t\t\t\t\tif t, ok := earliestReturnTime[kv]; !ok || t > resp.Time.Nanoseconds() {\n \t\t\t\t\t\t\tearliestReturnTime[kv] = resp.Time.Nanoseconds()\n \t\t\t\t\t\t}\n",
+   "path": "tests/robustness/validate/patch_history.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\t\t\tif count := clientPutCount[kv]; count > 1 {",
+    "\t\t\t\t\tcontinue",
+    "\t\t\t\t}"
+   ],
+   "is_test": true,
+   "new_count": 3,
+   "new_start": 223,
+   "old_count": 0,
+   "old_start": 217,
+   "patch": "--- a/tests/robustness/validate/patch_history.go\n+++ b/tests/robustness/validate/patch_history.go\n@@ -214,6 +214,9 @@\n \t\t\t\t\tcontinue\n \t\t\t\t}\n \t\t\t\tkv := keyValue{Key: op.Put.Key, Value: op.Put.Value}\n+\t\t\t\tif count := clientPutCount[kv]; count > 1 {\n+\t\t\t\t\tcontinue\n+\t\t\t\t}\n \t\t\t\treturnTime, ok := earliestReturnTime[kv]\n \t\t\t\tif ok {\n \t\t\t\t\tlastReturnTime = min(returnTime, lastReturnTime)\n",
+   "path": "tests/robustness/validate/patch_history.go",
+   "removed": []
+  }
+ ],
+ "subject": "fix: skip duplicated puts when calculating put return time",
+ "textually_identical": true,
+ "url": "https://github.com/etcd-io/etcd"
+}

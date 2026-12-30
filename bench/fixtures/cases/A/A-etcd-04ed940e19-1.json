@@ -1,0 +1,69 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "04ed940e19c01980305e9a4f15e0949249aa3fad",
+ "date": "2025-10-15T08:21:38-05:00",
+ "files": {
+  "tests/antithesis/test-template/entrypoint/main.go": "f93b5bb031a0c56630d7b6332a86f4992006300a1294581d443dae0fdc0af6cc",
+  "tests/antithesis/test-template/robustness/common/config.go": "e083d4ab271d2087a77eec51cb66bc729f32222c27ca3a794c07657978e57afe",
+  "tests/antithesis/test-template/robustness/common/path.go": "58fbb61baa9dd99586d120de2140cd18f9b98191db1fa4c9ae40a779915c9361",
+  "tests/antithesis/test-template/robustness/finally/main.go": "20bce1d4b0957751f1a7918a71d0cd6587ee02603cc74e6c69e4f1ef56f058ad",
+  "tests/antithesis/test-template/robustness/traffic/main.go": "0e602924c5b72df61316256fb3fd9aa9b6c855846bcf2a0173083aea13f49449"
+ },
+ "id": "A-etcd-04ed940e19-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "81ed8eefff405be9be49d96d2ce402624e811306",
+ "project": "etcd",
+ "signature": "node  =>  host",
+ "sites": [
+  {
+   "added": [
+    "\t\t\tfmt.Printf(\"Client [entrypoint]: connection failed with %s\\n\", host)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 47,
+   "old_count": 1,
+   "old_start": 48,
+   "patch": "--- a/tests/antithesis/test-template/entrypoint/main.go\n+++ b/tests/antithesis/test-template/entrypoint/main.go\n@@ -45,7 +45,7 @@\n \t\t\tDialTimeout: 5 * time.Second,\n \t\t})\n \t\tif err != nil {\n-\t\t\tfmt.Printf(\"Client [entrypoint]: connection failed with %s\\n\", node)\n+\t\t\tfmt.Printf(\"Client [entrypoint]: connection failed with %s\\n\", host)\n \t\t\tfmt.Printf(\"Client [entrypoint]: error: %v\\n\", err)\n \t\t\treturn false\n \t\t}\n",
+   "path": "tests/antithesis/test-template/entrypoint/main.go",
+   "removed": [
+    "\t\t\tfmt.Printf(\"Client [entrypoint]: connection failed with %s\\n\", node)"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\tfmt.Printf(\"Client [entrypoint]: connection failed with %s\\n\", host)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 62,
+   "old_count": 1,
+   "old_start": 63,
+   "patch": "--- a/tests/antithesis/test-template/entrypoint/main.go\n+++ b/tests/antithesis/test-template/entrypoint/main.go\n@@ -60,7 +60,7 @@\n \t\t// fetch the key setting-up to confirm that the node is available\n \t\t_, err = cli.Get(context.Background(), \"setting-up\")\n \t\tif err != nil {\n-\t\t\tfmt.Printf(\"Client [entrypoint]: connection failed with %s\\n\", node)\n+\t\t\tfmt.Printf(\"Client [entrypoint]: connection failed with %s\\n\", host)\n \t\t\tfmt.Printf(\"Client [entrypoint]: error: %v\\n\", err)\n \t\t\treturn false\n \t\t}\n",
+   "path": "tests/antithesis/test-template/entrypoint/main.go",
+   "removed": [
+    "\t\t\tfmt.Printf(\"Client [entrypoint]: connection failed with %s\\n\", node)"
+   ]
+  },
+  {
+   "added": [
+    "\t\tfmt.Printf(\"Client [entrypoint]: connection successful with %s\\n\", host)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 67,
+   "old_count": 1,
+   "old_start": 68,
+   "patch": "--- a/tests/antithesis/test-template/entrypoint/main.go\n+++ b/tests/antithesis/test-template/entrypoint/main.go\n@@ -65,7 +65,7 @@\n \t\t\treturn false\n \t\t}\n \n-\t\tfmt.Printf(\"Client [entrypoint]: connection successful with %s\\n\", node)\n+\t\tfmt.Printf(\"Client [entrypoint]: connection successful with %s\\n\", host)\n \t}\n \n \treturn true\n",
+   "path": "tests/antithesis/test-template/entrypoint/main.go",
+   "removed": [
+    "\t\tfmt.Printf(\"Client [entrypoint]: connection successful with %s\\n\", node)"
+   ]
+  }
+ ],
+ "subject": "Migrate from fixed paths to env-based vars",
+ "textually_identical": false,
+ "url": "https://github.com/etcd-io/etcd"
+}

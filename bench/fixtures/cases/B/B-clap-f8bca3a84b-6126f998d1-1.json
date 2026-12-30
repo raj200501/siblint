@@ -1,0 +1,57 @@
+{
+ "benchmark": "B",
+ "category": "update-identifier",
+ "dates": {
+  "first": "2021-10-26T14:26:50-05:00",
+  "followup": "2021-10-29T16:28:23-05:00"
+ },
+ "days_between": 3,
+ "files": {
+  "src/parse/errors.rs": "b5bf3ea75110680b5599400601914f2eac1a3f54b3421d671195f6dd34396125",
+  "src/parse/mod.rs": "d57a14b8732fbd4aa0789cc221a8a9058ece265dbf1c2df7cd329f48860febee"
+ },
+ "first_commit": "f8bca3a84bd54a2cb43c573868c397bec1e1c043",
+ "first_parent": "3c4340c5837f599741e7456fd88f0eba9653bfa4",
+ "followup_commit": "6126f998d1d376f5bf01a228a0dd44453264b9bd",
+ "followup_parent": "7ce5d79de3d48ed59c06735835897ac89915a8f9",
+ "id": "B-clap-f8bca3a84b-6126f998d1-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "project": "clap",
+ "seed_patch": "diff --git a/src/parse/errors.rs b/src/parse/errors.rs\nindex 7f25be45..6a905678 100644\n--- a/src/parse/errors.rs\n+++ b/src/parse/errors.rs\n@@ -1059,7 +1059,7 @@ impl Message {\n     fn formatted(&self) -> Cow<Colorizer> {\n         match self {\n             Message::Raw(s) => {\n-                let mut c = Colorizer::new(true, ColorChoice::Auto);\n+                let mut c = Colorizer::new(true, ColorChoice::Never);\n                 start_error(&mut c, s);\n                 Cow::Owned(c)\n             }\n",
+ "seed_sites": [
+  {
+   "added": [
+    "                let mut c = Colorizer::new(true, ColorChoice::Never);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1062,
+   "old_count": 1,
+   "old_start": 1062,
+   "path": "src/parse/errors.rs",
+   "removed": [
+    "                let mut c = Colorizer::new(true, ColorChoice::Auto);"
+   ]
+  }
+ ],
+ "signature": "Auto  =>  Never",
+ "subjects": {
+  "first": "fix(error): Never show unrequested color",
+  "followup": "fix(error): Never show unrequested color"
+ },
+ "target": {
+  "added": [
+   "        Self::value_validation_with_color(arg, val, err, ColorChoice::Never)"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 873,
+  "path": "src/parse/errors.rs",
+  "removed": [
+   "        Self::value_validation_with_color(arg, val, err, ColorChoice::Auto)"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/clap-rs/clap"
+}

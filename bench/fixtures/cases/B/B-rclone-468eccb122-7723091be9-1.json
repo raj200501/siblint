@@ -1,0 +1,80 @@
+{
+ "benchmark": "B",
+ "category": "delete",
+ "dates": {
+  "first": "2026-08-27T12:07:18+01:00",
+  "followup": "2026-09-21T12:26:31+01:00"
+ },
+ "days_between": 25,
+ "files": {
+  "fs/accounting/accounting_other.go": "5e5c348b7a91b946c8b6d330c22fd257b979e742bbe2dbdcc3cd7b0f89da1769",
+  "fs/accounting/accounting_unix.go": "decd2c2851fa7f1b44d00c17eec5b12cc67ed33272f44e7dd4dc23878ad4080c",
+  "fs/accounting/inprogress.go": "454b32c359cbef429071ac9542b1048317644045125600476d42c440bc884d62",
+  "fs/accounting/prometheus.go": "dbc500ce3270242da314fd09aafc9907a98851254b89cf88ef571bff0eb73c9f",
+  "fs/accounting/token_bucket.go": "c05986d3e7b9578b7a547c3e6971a993e8c8821f20a17042b4db1b90e0e87c4a",
+  "fs/accounting/token_bucket_test.go": "825a1883a26089e82babfaf4195a2fd0f9f4c1cc9a1c21ec09e5c9febff4beb4",
+  "fs/accounting/tpslimit.go": "0d3946b492db84b86e4c6819ad3ebdda1d6619727a5a86611b88a2b0dcbd2113",
+  "fs/accounting/tpslimit_test.go": "808827ab76653788df7c2385ea3f640388a9b4625049589c1ba651570b0235ef",
+  "fs/accounting/transfer_test.go": "d87a6a620db2eb101557ea16137247e09919f24b999d102a0f38fd7623287b91",
+  "fs/rc/disks_unsupported.go": "4f33c9d91307985760dfae6a58f48bbfbb3bd52431fca6cac20f1fb338cf263d",
+  "fs/rc/internal.go": "07390ffea724efd587682131dc232d830898ca5b4c3ad56a71af840713a2da35"
+ },
+ "first_commit": "468eccb122628c9ae1d17229d46967ff3abed410",
+ "first_parent": "5d1feea7e862d135fb3452fa33e52a8bcec86b60",
+ "followup_commit": "7723091be979dac22c74e80a5e51135a931749e9",
+ "followup_parent": "1dc2516f081515afe8a44b501ba2c18654651211",
+ "id": "B-rclone-468eccb122-7723091be9-1",
+ "language": "go",
+ "license": "MIT",
+ "project": "rclone",
+ "seed_patch": "diff --git a/fs/accounting/token_bucket.go b/fs/accounting/token_bucket.go\nindex 00b36d34..264d881f 100644\n--- a/fs/accounting/token_bucket.go\n+++ b/fs/accounting/token_bucket.go\n@@ -4,6 +4,7 @@ import (\n \t\"context\"\n \t\"errors\"\n \t\"fmt\"\n+\t\"math\"\n \t\"sync\"\n \t\"time\"\n \n@@ -59,18 +60,25 @@ func (bs *buckets) _setOff() {\n }\n \n const defaultMaxBurstSize = 4 * 1024 * 1024 // must be bigger than the biggest request\n+const tokenBucketBurstScale = (256 * 1024 * 1024) / defaultMaxBurstSize\n \n-// make a new empty token bucket with the bandwidth given\n-func newEmptyTokenBucket(bandwidth fs.SizeSuffix) *rate.Limiter {\n+func tokenBucketBurst(bandwidth fs.SizeSuffix) int {\n \t// Relate maxBurstSize to bandwidth limit\n \t// 4M gives 2.5 Gb/s on Windows\n \t// Use defaultMaxBurstSize up to 2GBit/s (256MiB/s) then scale\n-\tmaxBurstSize := max((bandwidth*defaultMaxBurstSize)/(256*1024*1024), defaultMaxBurstSize)\n+\tmaxBurstSize := max(bandwidth/tokenBucketBurstScale, defaultMaxBurstSize)\n+\tmaxBurstSize = min(maxBurstSize, fs.SizeSuffix(math.MaxInt))\n+\treturn int(maxBurstSize)\n+}\n+\n+// make a new empty token bucket with the bandwidth given\n+func newEmptyTokenBucket(bandwidth fs.SizeSuffix) *rate.Limiter {\n+\tmaxBurstSize := tokenBucketBurst(bandwidth)\n \t// fs.Debugf(nil, \"bandwidth=%v maxBurstSize=%v\", bandwidth, maxBurstSize)\n-\ttb := rate.NewLimiter(rate.Limit(bandwidth), int(maxBurstSize))\n+\ttb := rate.NewLimiter(rate.Limit(bandwidth), maxBurstSize)\n \tif tb != nil {\n \t\t// empty the bucket\n-\t\terr := tb.WaitN(context.Background(), int(maxBurstSize))\n+\t\terr := tb.WaitN(context.Background(), maxBurstSize)\n \t\tif err != nil {\n \t\t\tfs.Errorf(nil, \"Failed to empty token bucket: %v\", err)\n \t\t}\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\ttb := rate.NewLimiter(rate.Limit(bandwidth), maxBurstSize)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 78,
+   "old_count": 1,
+   "old_start": 70,
+   "path": "fs/accounting/token_bucket.go",
+   "removed": [
+    "\ttb := rate.NewLimiter(rate.Limit(bandwidth), int(maxBurstSize))"
+   ]
+  },
+  {
+   "added": [
+    "\t\terr := tb.WaitN(context.Background(), maxBurstSize)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 81,
+   "old_count": 1,
+   "old_start": 73,
+   "path": "fs/accounting/token_bucket.go",
+   "removed": [
+    "\t\terr := tb.WaitN(context.Background(), int(maxBurstSize))"
+   ]
+  }
+ ],
+ "signature": "int ( )  =>  <nothing>",
+ "subjects": {
+  "first": "accounting: fix bwlimit burst overflow - fixes #9820",
+  "followup": "rc: reject out of range integer parameters instead of truncating them"
+ },
+ "target": {
+  "added": [
+   "\tpreviousRate := runtime.SetMutexProfileFraction(rate)"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 360,
+  "path": "fs/rc/internal.go",
+  "removed": [
+   "\tpreviousRate := runtime.SetMutexProfileFraction(int(rate))"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/rclone/rclone"
+}

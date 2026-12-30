@@ -1,0 +1,71 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "c338882d7af1baf0f36cf902c1d4b283e5cdf68f",
+ "date": "2023-05-14T12:58:13-07:00",
+ "files": {
+  "tests/robustness/linearizability_test.go": "c28e58394c266527f3cc1fe638fa189e61116579cf427c564636a5d1c2e22d7b",
+  "tests/robustness/main_test.go": "fe530f2ed75d05977a5b33f865137006811b2fd48ff3bed2e18b28a8bc3bb1fc",
+  "tests/robustness/report.go": "bef706a1cb576907ae314df0740fb0b3d83f4a3628475ce328104adcfdfcd0af",
+  "tests/robustness/traffic/client.go": "ccea541f347be6c6098a6a0c79aa5e19fafc8ec95a433b3efb8f235a5706d36f",
+  "tests/robustness/traffic/etcd.go": "5438df335c45b188bc731c43b56bcb4eb5393df627481083f68fbd2e7d51bb9e",
+  "tests/robustness/traffic/traffic.go": "2035ff6412ff43c929ffa745bbfc8606919b48e1e3b8de53173b7701f5ff25ed",
+  "tests/robustness/watch.go": "437e3795508329398f78ed66915ca35ed0c05d2408b8f2209b6189d2d161816b"
+ },
+ "id": "A-etcd-c338882d7a-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "14f21a124e675c4755cf1bd25d1442db9583ea6c",
+ "project": "etcd",
+ "signature": "<nothing>  =>  , baseTime",
+ "sites": [
+  {
+   "added": [
+    "\t\toperations = traffic.SimulateTraffic(ctx, t, lg, clus, s.traffic, finishTraffic, baseTime)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 185,
+   "old_count": 1,
+   "old_start": 183,
+   "patch": "--- a/tests/robustness/linearizability_test.go\n+++ b/tests/robustness/linearizability_test.go\n@@ -180,7 +180,7 @@\n \tmaxRevisionChan := make(chan int64, 1)\n \tg.Go(func() error {\n \t\tdefer close(maxRevisionChan)\n-\t\toperations = traffic.SimulateTraffic(ctx, t, lg, clus, s.traffic, finishTraffic)\n+\t\toperations = traffic.SimulateTraffic(ctx, t, lg, clus, s.traffic, finishTraffic, baseTime)\n \t\tmaxRevisionChan <- operationsMaxRevision(operations)\n \t\treturn nil\n \t})\n",
+   "path": "tests/robustness/linearizability_test.go",
+   "removed": [
+    "\t\toperations = traffic.SimulateTraffic(ctx, t, lg, clus, s.traffic, finishTraffic)"
+   ]
+  },
+  {
+   "added": [
+    "\t\tresponses = collectClusterWatchEvents(ctx, t, clus, maxRevisionChan, s.watch, baseTime)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 190,
+   "old_count": 1,
+   "old_start": 188,
+   "patch": "--- a/tests/robustness/linearizability_test.go\n+++ b/tests/robustness/linearizability_test.go\n@@ -185,7 +185,7 @@\n \t\treturn nil\n \t})\n \tg.Go(func() error {\n-\t\tresponses = collectClusterWatchEvents(ctx, t, clus, maxRevisionChan, s.watch)\n+\t\tresponses = collectClusterWatchEvents(ctx, t, clus, maxRevisionChan, s.watch, baseTime)\n \t\treturn nil\n \t})\n \tg.Wait()\n",
+   "path": "tests/robustness/linearizability_test.go",
+   "removed": [
+    "\t\tresponses = collectClusterWatchEvents(ctx, t, clus, maxRevisionChan, s.watch)"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\tresponses := watchMember(ctx, t, c, memberChan, cfg, baseTime)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 55,
+   "old_count": 1,
+   "old_start": 55,
+   "patch": "--- a/tests/robustness/watch.go\n+++ b/tests/robustness/watch.go\n@@ -52,7 +52,7 @@\n \t\tgo func(i int, c *clientv3.Client) {\n \t\t\tdefer wg.Done()\n \t\t\tdefer c.Close()\n-\t\t\tresponses := watchMember(ctx, t, c, memberChan, cfg)\n+\t\t\tresponses := watchMember(ctx, t, c, memberChan, cfg, baseTime)\n \t\t\tmux.Lock()\n \t\t\tmemberResponses[i] = responses\n \t\t\tmux.Unlock()\n",
+   "path": "tests/robustness/watch.go",
+   "removed": [
+    "\t\t\tresponses := watchMember(ctx, t, c, memberChan, cfg)"
+   ]
+  }
+ ],
+ "subject": "tests/robustness: use monotonic clock for watch events",
+ "textually_identical": false,
+ "url": "https://github.com/etcd-io/etcd"
+}

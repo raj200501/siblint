@@ -1,0 +1,53 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "ab55d193d48a76b76a44d3209751dd40d5641dba",
+ "date": "2026-06-01T15:24:04+02:00",
+ "files": {
+  "crates/cargo-util/src/lib.rs": "da843f1d74b436ad336dbcc3345cde12bb4faf992c514cc37ef69035bb3b62b4",
+  "crates/cargo-util/src/paths.rs": "57c25448574e14957d0e1b3d8e8b06c715a324b9fcf5f8fa10d7d283721aa9ea"
+ },
+ "id": "A-cargo-ab55d193d4-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "697003e8471f1704fead3bf06aca8f0f5090f800",
+ "project": "cargo",
+ "signature": "$1 :: from  =>  as $1",
+ "sites": [
+  {
+   "added": [
+    "        // these constants are u16 on macOS and i32 on Redox",
+    "        let mask = (libc::S_IRWXU | libc::S_IRWXG | libc::S_IRWXO) as u32;"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 214,
+   "old_count": 2,
+   "old_start": 214,
+   "patch": "--- a/crates/cargo-util/src/paths.rs\n+++ b/crates/cargo-util/src/paths.rs\n@@ -211,8 +211,8 @@\n     let perms = path.metadata().ok().map(|meta| {\n         use std::os::unix::fs::PermissionsExt;\n \n-        // these constants are u16 on macOS\n-        let mask = u32::from(libc::S_IRWXU | libc::S_IRWXG | libc::S_IRWXO);\n+        // these constants are u16 on macOS and i32 on Redox\n+        let mask = (libc::S_IRWXU | libc::S_IRWXG | libc::S_IRWXO) as u32;\n         let mode = meta.permissions().mode() & mask;\n \n         std::fs::Permissions::from_mode(mode)\n",
+   "path": "crates/cargo-util/src/paths.rs",
+   "removed": [
+    "        // these constants are u16 on macOS",
+    "        let mask = u32::from(libc::S_IRWXU | libc::S_IRWXG | libc::S_IRWXO);"
+   ]
+  },
+  {
+   "added": [
+    "        let mask = (libc::S_IRWXU | libc::S_IRWXG | libc::S_IRWXO) as u32;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 967,
+   "old_count": 1,
+   "old_start": 967,
+   "patch": "--- a/crates/cargo-util/src/paths.rs\n+++ b/crates/cargo-util/src/paths.rs\n@@ -964,7 +964,7 @@\n \n         let new_perms = std::fs::metadata(tmp.path()).unwrap().permissions();\n \n-        let mask = u32::from(libc::S_IRWXU | libc::S_IRWXG | libc::S_IRWXO);\n+        let mask = (libc::S_IRWXU | libc::S_IRWXG | libc::S_IRWXO) as u32;\n         assert_eq!(original_perms.mode(), new_perms.mode() & mask);\n     }\n \n",
+   "path": "crates/cargo-util/src/paths.rs",
+   "removed": [
+    "        let mask = u32::from(libc::S_IRWXU | libc::S_IRWXG | libc::S_IRWXO);"
+   ]
+  }
+ ],
+ "subject": "fix(util): constant type for Redox OS",
+ "textually_identical": false,
+ "url": "https://github.com/rust-lang/cargo"
+}

@@ -1,0 +1,68 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "dadc5bf843a7181b9724a261c7ac0486091207aa",
+ "date": "2024-03-25T11:18:30-07:00",
+ "files": {
+  "lib/rules/array-bracket-newline.js": "2aa04e06975e7bed6228bd66d684857415e2673a69ceb0fbaa474d6c9df34e99",
+  "lib/rules/constructor-super.js": "8741eb37835192bf08006df734283a1d2b63824694c3529049628dec12eebbb2",
+  "lib/rules/default-case-last.js": "62e29eef458cfaa312de1e69d4e23281fe126f54ed58d5c4d299b798f24205bd",
+  "tests/lib/rules/constructor-super.js": "2c27ace0719f20a689350bf2a718198124a3469e46dbf4415dc7387b85f847fd"
+ },
+ "id": "A-eslint-dadc5bf843-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "de408743b5c3fc25ebd7ef5fb11ab49ab4d06c36",
+ "project": "eslint",
+ "signature": "$1 &&  =>  <nothing>",
+ "sites": [
+  {
+   "added": [
+    "                if (!(funcInfo.isConstructor && funcInfo.hasExtends)) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 278,
+   "old_count": 1,
+   "old_start": 305,
+   "patch": "--- a/lib/rules/constructor-super.js\n+++ b/lib/rules/constructor-super.js\n@@ -302,7 +302,7 @@\n \n                 funcInfo.currentSegments.add(segment);\n \n-                if (!(funcInfo && funcInfo.isConstructor && funcInfo.hasExtends)) {\n+                if (!(funcInfo.isConstructor && funcInfo.hasExtends)) {\n                     return;\n                 }\n \n",
+   "path": "lib/rules/constructor-super.js",
+   "removed": [
+    "                if (!(funcInfo && funcInfo.isConstructor && funcInfo.hasExtends)) {"
+   ]
+  },
+  {
+   "added": [
+    "                if (!(funcInfo.isConstructor && funcInfo.hasExtends)) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 328,
+   "old_count": 1,
+   "old_start": 346,
+   "patch": "--- a/lib/rules/constructor-super.js\n+++ b/lib/rules/constructor-super.js\n@@ -343,7 +343,7 @@\n              * @returns {void}\n              */\n             onCodePathSegmentLoop(fromSegment, toSegment) {\n-                if (!(funcInfo && funcInfo.isConstructor && funcInfo.hasExtends)) {\n+                if (!(funcInfo.isConstructor && funcInfo.hasExtends)) {\n                     return;\n                 }\n \n",
+   "path": "lib/rules/constructor-super.js",
+   "removed": [
+    "                if (!(funcInfo && funcInfo.isConstructor && funcInfo.hasExtends)) {"
+   ]
+  },
+  {
+   "added": [
+    "                if (!(funcInfo.isConstructor && funcInfo.hasExtends)) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 422,
+   "old_count": 1,
+   "old_start": 445,
+   "patch": "--- a/lib/rules/constructor-super.js\n+++ b/lib/rules/constructor-super.js\n@@ -442,7 +442,7 @@\n              * @returns {void}\n              */\n             ReturnStatement(node) {\n-                if (!(funcInfo && funcInfo.isConstructor && funcInfo.hasExtends)) {\n+                if (!(funcInfo.isConstructor && funcInfo.hasExtends)) {\n                     return;\n                 }\n \n",
+   "path": "lib/rules/constructor-super.js",
+   "removed": [
+    "                if (!(funcInfo && funcInfo.isConstructor && funcInfo.hasExtends)) {"
+   ]
+  }
+ ],
+ "subject": "fix: `constructor-super` false positives with loops (#18226)",
+ "textually_identical": true,
+ "url": "https://github.com/eslint/eslint"
+}

@@ -1,0 +1,71 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2021-12-13T20:34:02+01:00",
+  "followup": "2022-07-14T11:51:52+02:00"
+ },
+ "days_between": 212,
+ "files": {
+  "packages/vite/src/node/build.ts": "358ababd14b5f55ea10e1a5958e9785a29322212a5a59b09f194ed7b83f7ed0a",
+  "packages/vite/src/node/config.ts": "652fabfcb6448e59a0bc720975924c255647550122136a795617e8d0a82abc94",
+  "packages/vite/src/node/plugins/esbuild.ts": "21bb6acf74a66e8ef8546d06435d00c176717a1c23048066af5df31ef676d0aa"
+ },
+ "first_commit": "6cdf13ae808a99b7aca6d278bee2ebe6e51d0846",
+ "first_parent": "8735294055ce16308a6b8302eba4538f4a2931d0",
+ "followup_commit": "d12d469dfb8d7466615b085aac0d461ff18a4465",
+ "followup_parent": "b3934516431659b36ccfbfe1a87a3e73595982a6",
+ "id": "B-vite-6cdf13ae80-d12d469dfb-1",
+ "language": "typescript",
+ "license": "MIT",
+ "project": "vite",
+ "seed_patch": "diff --git a/packages/vite/src/node/build.ts b/packages/vite/src/node/build.ts\nindex cef74c7ac..8761edf65 100644\n--- a/packages/vite/src/node/build.ts\n+++ b/packages/vite/src/node/build.ts\n@@ -236,7 +236,8 @@ export type ResolvedBuildOptions = Required<\n \n export function resolveBuildOptions(\n   root: string,\n-  raw?: BuildOptions\n+  raw?: BuildOptions,\n+  isBuild?: boolean\n ): ResolvedBuildOptions {\n   const resolved: ResolvedBuildOptions = {\n     target: 'modules',\n@@ -291,14 +292,12 @@ export function resolveBuildOptions(\n           ])\n         )\n       : resolve(raw.rollupOptions.input)\n-  } else {\n-    input = resolve(\n-      raw?.lib\n-        ? raw.lib.entry\n-        : typeof raw?.ssr === 'string'\n-        ? raw.ssr\n-        : 'index.html'\n-    )\n+  } else if (raw?.lib && isBuild) {\n+    input = resolve(raw.lib.entry)\n+  } else if (typeof raw?.ssr === 'string') {\n+    input = resolve(raw.ssr)\n+  } else if (isBuild) {\n+    input = resolve('index.html')\n   }\n \n   if (!!raw?.ssr && typeof input === 'string' && input.endsWith('.html')) {\n@@ -308,7 +307,9 @@ export function resolveBuildOptions(\n     )\n   }\n \n-  resolved.rollupOptions.input = input\n+  if (input) {\n+    resolved.rollupOptions.input = input\n+  }\n \n   // handle special build targets\n   if (resolved.target === 'modules') {\ndiff --git a/packages/vite/src/node/config.ts b/packages/vite/src/node/config.ts\nindex 8ae523c4e..59c5d90ce 100644\n--- a/packages/vite/src/node/config.ts\n+++ b/packages/vite/src/node/config.ts\n@@ -367,7 +367,11 @@ export async function resolveConfig(\n \n   // resolve public base url\n   const BASE_URL = resolveBaseUrl(config.base, command === 'build', logger)\n-  const resolvedBuildOptions = resolveBuildOptions(resolvedRoot, config.build)\n+  const resolvedBuildOptions = resolveBuildOptions(\n+    resolvedRoot,\n+    config.build,\n+    command === 'build'\n+  )\n \n   // resolve cache directory\n   const pkgPath = lookupFile(\n",
+ "seed_sites": [
+  {
+   "added": [
+    "  if (input) {",
+    "    resolved.rollupOptions.input = input",
+    "  }"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 310,
+   "old_count": 1,
+   "old_start": 311,
+   "path": "packages/vite/src/node/build.ts",
+   "removed": [
+    "  resolved.rollupOptions.input = input"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  if ( $1 ) { }",
+ "subjects": {
+  "first": "fix: do not overwrite rollupOptions.input in dev (#6025)",
+  "followup": "fix: check server after tsconfig reload (#9106)"
+ },
+ "target": {
+  "added": [
+   "      // server may not be available if vite config is updated at the same time",
+   "      if (server) {",
+   "        // force full reload",
+   "        server.ws.send({",
+   "          type: 'full-reload',",
+   "          path: '*'",
+   "        })",
+   "      }"
+  ],
+  "is_test": false,
+  "old_count": 5,
+  "old_start": 310,
+  "path": "packages/vite/src/node/plugins/esbuild.ts",
+  "removed": [
+   "    // force full reload",
+   "    server.ws.send({",
+   "      type: 'full-reload',",
+   "      path: '*'",
+   "    })"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/vitejs/vite"
+}

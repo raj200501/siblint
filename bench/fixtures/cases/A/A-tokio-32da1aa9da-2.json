@@ -1,0 +1,57 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "32da1aa9da833f6db59d6a97e2a569b780d9f6b4",
+ "date": "2022-11-03T15:01:08-07:00",
+ "files": {
+  "tokio/src/future/block_on.rs": "75fbf2623a7ead5b177e6dfe319d7ef21042ed29faa6e2cf3bd9ecbe13da528f",
+  "tokio/src/runtime/blocking/shutdown.rs": "964c67d028152e4daa3d424d90297f4589973114a527dd081c90cbc6c80f6fec",
+  "tokio/src/runtime/enter.rs": "9a17a47c9f6b385038d95325294b39328d1aa5d37db6d6667fb69ed1bdc164d5",
+  "tokio/src/runtime/handle.rs": "aec8220d3e6563da826c756862a56ba1de8b39c77b64fce2744011136959404b",
+  "tokio/src/runtime/mod.rs": "e59ef0c3f70a38a5759a54ea43fcd6bb23a1fdc536ba5893d0592a4aa8c8b571",
+  "tokio/src/runtime/scheduler/current_thread.rs": "8c6c9a2dbf94b786b304a6178e00c169b8918b0a2878393f4ff34fe98ffe0085",
+  "tokio/src/runtime/scheduler/multi_thread/mod.rs": "f7b0c49b2351da7348f89d82e9d395f739dd8baea433574f3441cfb70ae39cde",
+  "tokio/src/runtime/scheduler/multi_thread/worker.rs": "2e812ce9b0f52467f16a2947a713d046be0bcfb59413eb2df8a7bb97a1782ce0"
+ },
+ "id": "A-tokio-32da1aa9da-2",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "df6348fb4a8d9d34d241ab7275688e1ab489383c",
+ "project": "tokio",
+ "signature": "Enter  =>  EnterRuntimeGuard",
+ "sites": [
+  {
+   "added": [
+    "impl fmt::Debug for EnterRuntimeGuard {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 220,
+   "old_count": 1,
+   "old_start": 192,
+   "patch": "--- a/tokio/src/runtime/enter.rs\n+++ b/tokio/src/runtime/enter.rs\n@@ -189,7 +189,7 @@\n     }\n }\n \n-impl fmt::Debug for Enter {\n+impl fmt::Debug for EnterRuntimeGuard {\n     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n         f.debug_struct(\"Enter\").finish()\n     }\n",
+   "path": "tokio/src/runtime/enter.rs",
+   "removed": [
+    "impl fmt::Debug for Enter {"
+   ]
+  },
+  {
+   "added": [
+    "impl Drop for EnterRuntimeGuard {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 226,
+   "old_count": 1,
+   "old_start": 198,
+   "patch": "--- a/tokio/src/runtime/enter.rs\n+++ b/tokio/src/runtime/enter.rs\n@@ -195,7 +195,7 @@\n     }\n }\n \n-impl Drop for Enter {\n+impl Drop for EnterRuntimeGuard {\n     fn drop(&mut self) {\n         ENTERED.with(|c| {\n             assert!(c.get().is_entered());\n",
+   "path": "tokio/src/runtime/enter.rs",
+   "removed": [
+    "impl Drop for Enter {"
+   ]
+  }
+ ],
+ "subject": "rt: unify entering a runtime with Handle::enter (#5163)",
+ "textually_identical": false,
+ "url": "https://github.com/tokio-rs/tokio"
+}

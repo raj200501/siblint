@@ -1,0 +1,58 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2021-09-10T00:44:52+08:00",
+  "followup": "2022-06-29T17:52:05-04:00"
+ },
+ "days_between": 293,
+ "files": {
+  "client/v3/client.go": "8df2e81440e32c968b22e46e39a6bab97ebbef6f4d3b689eda2bb1e42f32f4a5",
+  "client/v3/compact_op.go": "38fa54740a770a184ab2cc2a7f2695e7db34a1ffa625880dca9c4caa27e80d54",
+  "client/v3/compact_op_test.go": "496e9451d59bbabc841a4432b076e786dae0f7710a5fcf3e7ef432077cd676c4",
+  "client/v3/op.go": "d21b2e4bc4bc89311ecd5343fa5b56aa72f124640b227d3701eaeff122da0c8a",
+  "client/v3/utils.go": "9f4aadc94d8b5ccaf6c551bda8ea940729991bccb5f1049ade4f449a1c260292",
+  "tests/integration/main_test.go": "b4e9a124855c243092e52f5ee6fa87819002d63c154eee1aecdd194c04a90260",
+  "tests/integration/testing_test.go": "abe9b9fd8640f8b038f59cb0d1f1b0f216e50f6b599b6d43f79f7c449df1a64d"
+ },
+ "first_commit": "ad69fe0f4016fa23bcc8d2d40d1748e550aaab25",
+ "first_parent": "884e7ddb14b0900eac78d81d27d195d9fd63f37d",
+ "followup_commit": "8637c54bccaf769295df7ace362a936a5ca0be9c",
+ "followup_parent": "7a1cecd5fafcea03adfb11b6bed49e901cd1dcf2",
+ "id": "B-etcd-ad69fe0f40-8637c54bcc-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "project": "etcd",
+ "seed_patch": "diff --git a/client/v3/op.go b/client/v3/op.go\nindex bd0f1f2f..e8c0c1e0 100644\n--- a/client/v3/op.go\n+++ b/client/v3/op.go\n@@ -77,6 +77,9 @@ type Op struct {\n \tcmps    []Cmp\n \tthenOps []Op\n \telseOps []Op\n+\n+\tisOptsWithFromKey bool\n+\tisOptsWithPrefix  bool\n }\n \n // accessors / mutators\n@@ -216,6 +219,10 @@ func (op Op) isWrite() bool {\n \treturn op.t != tRange\n }\n \n+func NewOp() *Op {\n+\treturn &Op{key: []byte(\"\")}\n+}\n+\n // OpGet returns \"get\" operation based on given key and operation options.\n func OpGet(key string, opts ...OpOption) Op {\n \t// WithPrefix and WithFromKey are not supported together\n@@ -387,6 +394,7 @@ func WithPrefix() OpOption {\n \t\t\treturn\n \t\t}\n \t\top.end = getPrefix(op.key)\n+\t\top.isOptsWithPrefix = true\n \t}\n }\n \n@@ -406,6 +414,7 @@ func WithFromKey() OpOption {\n \t\t\top.key = []byte{0}\n \t\t}\n \t\top.end = []byte(\"\\x00\")\n+\t\top.isOptsWithFromKey = true\n \t}\n }\n \n@@ -554,7 +563,21 @@ func toLeaseTimeToLiveRequest(id LeaseID, opts ...LeaseOption) *pb.LeaseTimeToLi\n }\n \n // IsOptsWithPrefix returns true if WithPrefix option is called in the given opts.\n-func IsOptsWithPrefix(opts []OpOption) bool { return isOpFuncCalled(\"WithPrefix\", opts) }\n+func IsOptsWithPrefix(opts []OpOption) bool {\n+\tret := NewOp()\n+\tfor _, opt := range opts {\n+\t\topt(ret)\n+\t}\n+\n+\treturn ret.isOptsWithPrefix\n+}\n \n // IsOptsWithFromKey returns true if WithFromKey option is called in the given opts.\n-func IsOptsWithFromKey(opts []OpOption) bool { return isOpFuncCalled(\"WithFromKey\", opts) }\n+func IsOptsWithFromKey(opts []OpOption) bool {\n+\tret := NewOp()\n+\tfor _, opt := range opts {\n+\t\topt(ret)\n+\t}\n+\n+\treturn ret.isOptsWithFromKey\n+}\ndiff --git a/client/v3/utils.go b/client/v3/utils.go\nindex b998c41b..85027587 100644\n--- a/client/v3/utils.go\n+++ b/client/v3/utils.go\n@@ -16,9 +16,6 @@ package clientv3\n \n import (\n \t\"math/rand\"\n-\t\"reflect\"\n-\t\"runtime\"\n-\t\"strings\"\n \t\"time\"\n )\n \n@@ -32,18 +29,3 @@ func jitterUp(duration time.Duration, jitter float64) time.Duration {\n \tmultiplier := jitter * (rand.Float64()*2 - 1)\n \treturn time.Duration(float64(duration) * (1 + multiplier))\n }\n-\n-// Check if the provided function is being called in the op options.\n-func isOpFuncCalled(op string, opts []OpOption) bool {\n-\tfor _, opt := range opts {\n-\t\tv := reflect.ValueOf(opt)\n-\t\tif v.Kind() == reflect.Func {\n-\t\t\tif opFunc := runtime.FuncForPC(v.Pointer()); opFunc != nil {\n-\t\t\t\tif strings.Contains(opFunc.Name(), op) {\n-\t\t\t\t\treturn true\n-\t\t\t\t}\n-\t\t\t}\n-\t\t}\n-\t}\n-\treturn false\n-}\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\t\top.isOptsWithPrefix = true"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 397,
+   "old_count": 0,
+   "old_start": 390,
+   "path": "client/v3/op.go",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  $1 . isOptsWithPrefix = true",
+ "subjects": {
+  "first": "fix IsOptsWithFromKey",
+  "followup": "Client: fix check for WithPrefix op"
+ },
+ "target": {
+  "added": [
+   "\t\top.isOptsWithPrefix = true"
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 385,
+  "path": "client/v3/op.go",
+  "removed": []
+ },
+ "textually_identical": true,
+ "url": "https://github.com/etcd-io/etcd"
+}

@@ -1,0 +1,50 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "5e8da24c4eb13721e541da093688c9610f541e7f",
+ "date": "2022-03-13T12:54:38+01:00",
+ "files": {
+  "rich/progress.py": "f9ccc7a265c01242776f61e2e76c145108202beaecbcf22d90317e83a0df9891"
+ },
+ "id": "A-rich-5e8da24c4e-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "97da885c04b8b9f88144a2a73f1ee161174bdc51",
+ "project": "rich",
+ "signature": "<nothing>  =>  [ $1 ]",
+ "sites": [
+  {
+   "added": [
+    "    file: Union[str, PathLike[str], BinaryIO],"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 277,
+   "old_count": 1,
+   "old_start": 277,
+   "patch": "--- a/rich/progress.py\n+++ b/rich/progress.py\n@@ -274,7 +274,7 @@\n \n \n def read(\n-    file: Union[str, PathLike, BinaryIO],\n+    file: Union[str, PathLike[str], BinaryIO],\n     description: str = \"Reading...\",\n     total: Optional[int] = None,\n     auto_refresh: bool = True,\n",
+   "path": "rich/progress.py",
+   "removed": [
+    "    file: Union[str, PathLike, BinaryIO],"
+   ]
+  },
+  {
+   "added": [
+    "        file: Union[str, PathLike[str], BinaryIO],"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 989,
+   "old_count": 1,
+   "old_start": 989,
+   "patch": "--- a/rich/progress.py\n+++ b/rich/progress.py\n@@ -986,7 +986,7 @@\n \n     def read(\n         self,\n-        file: Union[str, PathLike, BinaryIO],\n+        file: Union[str, PathLike[str], BinaryIO],\n         total: Optional[int] = None,\n         task_id: Optional[TaskID] = None,\n         description: str = \"Reading...\",\n",
+   "path": "rich/progress.py",
+   "removed": [
+    "        file: Union[str, PathLike, BinaryIO],"
+   ]
+  }
+ ],
+ "subject": "Fix additional typing issues in `rich.progress`",
+ "textually_identical": true,
+ "url": "https://github.com/Textualize/rich"
+}

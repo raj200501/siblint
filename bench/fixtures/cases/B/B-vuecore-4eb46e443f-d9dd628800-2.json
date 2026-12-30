@@ -1,0 +1,87 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2025-06-05T10:01:22+08:00",
+  "followup": "2025-08-21T09:48:40+08:00"
+ },
+ "days_between": 76,
+ "files": {
+  "packages/compiler-sfc/__tests__/compileScript/resolveType.spec.ts": "e16acbf7aac08cdb6db8467c94a8edf17367278d28d01a9c22348ccfb17be898",
+  "packages/compiler-sfc/src/script/resolveType.ts": "1b69bbe16d3e294a34bc6f94d52c2645d39f5c810a6b1ef777e5a3c9f9aab1e0"
+ },
+ "first_commit": "4eb46e443f1878199755cb73d481d318a9714392",
+ "first_parent": "10ebcef8c870dbc042b0ea49b1424b2e8f692145",
+ "followup_commit": "d9dd628800ae32e673bdfabfe79f1988037991d0",
+ "followup_parent": "4a2953f57b90dfc24e34ff1a87cc1ebb0b97636d",
+ "id": "B-vuecore-4eb46e443f-d9dd628800-2",
+ "language": "typescript",
+ "license": "MIT",
+ "project": "vuecore",
+ "seed_patch": "diff --git a/packages/compiler-sfc/src/script/resolveType.ts b/packages/compiler-sfc/src/script/resolveType.ts\nindex 3507a783..85832dfc 100644\n--- a/packages/compiler-sfc/src/script/resolveType.ts\n+++ b/packages/compiler-sfc/src/script/resolveType.ts\n@@ -546,26 +546,43 @@ function resolveStringType(\n   ctx: TypeResolveContext,\n   node: Node,\n   scope: TypeScope,\n+  typeParameters?: Record<string, Node>,\n ): string[] {\n   switch (node.type) {\n     case 'StringLiteral':\n       return [node.value]\n     case 'TSLiteralType':\n-      return resolveStringType(ctx, node.literal, scope)\n+      return resolveStringType(ctx, node.literal, scope, typeParameters)\n     case 'TSUnionType':\n-      return node.types.map(t => resolveStringType(ctx, t, scope)).flat()\n+      return node.types\n+        .map(t => resolveStringType(ctx, t, scope, typeParameters))\n+        .flat()\n     case 'TemplateLiteral': {\n       return resolveTemplateKeys(ctx, node, scope)\n     }\n     case 'TSTypeReference': {\n       const resolved = resolveTypeReference(ctx, node, scope)\n       if (resolved) {\n-        return resolveStringType(ctx, resolved, scope)\n+        return resolveStringType(ctx, resolved, scope, typeParameters)\n       }\n       if (node.typeName.type === 'Identifier') {\n+        const name = node.typeName.name\n+        if (typeParameters && typeParameters[name]) {\n+          return resolveStringType(\n+            ctx,\n+            typeParameters[name],\n+            scope,\n+            typeParameters,\n+          )\n+        }\n         const getParam = (index = 0) =>\n-          resolveStringType(ctx, node.typeParameters!.params[index], scope)\n-        switch (node.typeName.name) {\n+          resolveStringType(\n+            ctx,\n+            node.typeParameters!.params[index],\n+            scope,\n+            typeParameters,\n+          )\n+        switch (name) {\n           case 'Extract':\n             return getParam(1)\n           case 'Exclude': {\n@@ -671,6 +688,7 @@ function resolveBuiltin(\n         ctx,\n         node.typeParameters!.params[1],\n         scope,\n+        typeParameters,\n       )\n       const res: ResolvedElements = { props: {}, calls: t.calls }\n       for (const key of picked) {\n@@ -683,6 +701,7 @@ function resolveBuiltin(\n         ctx,\n         node.typeParameters!.params[1],\n         scope,\n+        typeParameters,\n       )\n       const res: ResolvedElements = { props: {}, calls: t.calls }\n       for (const key in t.props) {\n",
+ "seed_sites": [
+  {
+   "added": [
+    "      return resolveStringType(ctx, node.literal, scope, typeParameters)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 555,
+   "old_count": 1,
+   "old_start": 554,
+   "path": "packages/compiler-sfc/src/script/resolveType.ts",
+   "removed": [
+    "      return resolveStringType(ctx, node.literal, scope)"
+   ]
+  },
+  {
+   "added": [
+    "      return node.types",
+    "        .map(t => resolveStringType(ctx, t, scope, typeParameters))",
+    "        .flat()"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 557,
+   "old_count": 1,
+   "old_start": 556,
+   "path": "packages/compiler-sfc/src/script/resolveType.ts",
+   "removed": [
+    "      return node.types.map(t => resolveStringType(ctx, t, scope)).flat()"
+   ]
+  },
+  {
+   "added": [
+    "        return resolveStringType(ctx, resolved, scope, typeParameters)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 566,
+   "old_count": 1,
+   "old_start": 563,
+   "path": "packages/compiler-sfc/src/script/resolveType.ts",
+   "removed": [
+    "        return resolveStringType(ctx, resolved, scope)"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  , typeParameters",
+ "subjects": {
+  "first": "fix(compile-sfc): handle mapped types work with omit and pick (#12648)",
+  "followup": "fix(compiler-sfc): improve type inference for generic type aliases types (#12876)"
+ },
+ "target": {
+  "added": [
+   "        return flattenTypes(ctx, node.types, scope, isKeyOf, typeParameters)"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 1716,
+  "path": "packages/compiler-sfc/src/script/resolveType.ts",
+  "removed": [
+   "        return flattenTypes(ctx, node.types, scope, isKeyOf)"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

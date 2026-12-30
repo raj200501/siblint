@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "f48a469eedf08f83355bd2d7f56784f0b72aead0",
+ "date": "2025-01-11T08:12:44+01:00",
+ "files": {
+  "src/_pytest/_py/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/_pytest/_py/error.py": "b2d3d4f7d926b595f8109dd2f9a012880847cb37ebec3fc0c72c655c2e13b884"
+ },
+ "id": "A-pytest-f48a469eed-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "7307a62ff4e92dc2694d5d924d875c10d329fd80",
+ "project": "pytest",
+ "signature": "<nothing>  =>  $1 .",
+ "sites": [
+  {
+   "added": [
+    "                    cls = self._geterrnoclass(_winerrnomap[value.errno])"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 95,
+   "old_count": 1,
+   "old_start": 96,
+   "patch": "--- a/src/_pytest/_py/error.py\n+++ b/src/_pytest/_py/error.py\n@@ -93,7 +93,7 @@\n             errno = value.errno\n             if sys.platform == \"win32\":\n                 try:\n-                    cls = self._geterrnoclass(_winerrnomap[errno])\n+                    cls = self._geterrnoclass(_winerrnomap[value.errno])\n                 except KeyError:\n                     raise value\n             else:\n",
+   "path": "src/_pytest/_py/error.py",
+   "removed": [
+    "                    cls = self._geterrnoclass(_winerrnomap[errno])"
+   ]
+  },
+  {
+   "added": [
+    "                cls = self._geterrnoclass(value.errno)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 100,
+   "old_count": 1,
+   "old_start": 101,
+   "patch": "--- a/src/_pytest/_py/error.py\n+++ b/src/_pytest/_py/error.py\n@@ -98,7 +98,7 @@\n                     raise value\n             else:\n                 # we are not on Windows, or we got a proper OSError\n-                cls = self._geterrnoclass(errno)\n+                cls = self._geterrnoclass(value.errno)\n \n             raise cls(f\"{func.__name__}{args!r}\")\n \n",
+   "path": "src/_pytest/_py/error.py",
+   "removed": [
+    "                cls = self._geterrnoclass(errno)"
+   ]
+  }
+ ],
+ "subject": "[style] fix shadowed import name 'errno' from outer scope",
+ "textually_identical": false,
+ "url": "https://github.com/pytest-dev/pytest"
+}

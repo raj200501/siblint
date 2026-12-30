@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "c94d53e53292676c44b612471670e7ef038b64b2",
+ "date": "2022-07-14T16:48:46+01:00",
+ "files": {
+  "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/render.py": "4a07780f57139c20750707f6eaf2540695f48aa55e7c973a2f890c518a40f23a",
+  "tests/test_align.py": "8ea0fcac298b5d96a8c58c7f9b8392024b79006a132abcc8cbb615ff53521c28",
+  "tests/test_ansi.py": "499f8b692146c8fc73ed6e894327b1adf37c8ebf58ad5c48e13c19f9a61ec46a",
+  "tests/test_color_triplet.py": "251450b92cb09288cee6c72bed534fcb373843b9df96423a1430c4b3ec4ac77c",
+  "tests/test_inspect.py": "7d8656232dae7cb8c495e8372a50873e7e000b9e1ef02e5c6396da2d6ba3ff1f",
+  "tests/test_pretty.py": "7da7652102910026656458bf76411957f1b5a66626faa3b9619b4a15b80dc04b"
+ },
+ "id": "A-rich-c94d53e532-3",
+ "language": "python",
+ "license": "MIT",
+ "parent": "878632c354f10fc5b20ec5ffb4d7e070367de719",
+ "project": "rich",
+ "signature": "<nothing>  =>  @ skip_py311",
+ "sites": [
+  {
+   "added": [
+    "@skip_py311"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 145,
+   "old_count": 0,
+   "old_start": 140,
+   "patch": "--- a/tests/test_inspect.py\n+++ b/tests/test_inspect.py\n@@ -137,6 +137,7 @@\n     assert render({}).startswith(expected)\n \n \n+@skip_py311\n @skip_pypy3\n def test_inspect_builtin_function():\n     expected = (\n",
+   "path": "tests/test_inspect.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "@skip_py311"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 500,
+   "old_count": 0,
+   "old_start": 496,
+   "patch": "--- a/tests/test_pretty.py\n+++ b/tests/test_pretty.py\n@@ -493,6 +493,7 @@\n \n @skip_py36\n @skip_py310\n+@skip_py311\n def test_attrs_broken():\n     @attr.define\n     class Foo:\n",
+   "path": "tests/test_pretty.py",
+   "removed": []
+  }
+ ],
+ "subject": "Fix some tests on 3.11",
+ "textually_identical": true,
+ "url": "https://github.com/Textualize/rich"
+}

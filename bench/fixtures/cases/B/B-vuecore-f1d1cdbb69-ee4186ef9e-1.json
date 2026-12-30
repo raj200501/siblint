@@ -1,0 +1,62 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2022-05-11T20:19:11-04:00",
+  "followup": "2022-05-18T09:28:18+08:00"
+ },
+ "days_between": 6,
+ "files": {
+  "packages/compiler-ssr/src/errors.ts": "ddc11b5fe40c2023b9c1aad19937c0e593eeedca4a33863c1f83b11cd6117f5c",
+  "packages/compiler-ssr/src/index.ts": "937bf2e3efcdb94b197be8cd859620c49cb4237372a7975f675d385173b43fd2",
+  "packages/compiler-ssr/src/ssrCodegenTransform.ts": "77f7db98c818e7712010d48808e7b73e2154445f75d3b9f1194da90cea5690c9",
+  "packages/runtime-core/__tests__/apiAsyncComponent.spec.ts": "e5eb66d965db64b98c1dd35478ff6b3918217615f609b3394992a2743b267250",
+  "packages/runtime-core/__tests__/misc.spec.ts": "c7e193e503b7395fdbd6ba1f973fc5b4762daa328e420eee4fcd366d68893e96",
+  "packages/runtime-core/__tests__/rendererElement.spec.ts": "a1393cab292d49a6efcba5f0873fce5d573b311dbd3145a230e92eed61871698",
+  "packages/runtime-core/src/apiAsyncComponent.ts": "4ec80241c3fa7a582f650e9289c8d6100e3645ed7a1323b5bfbcd38a6968eb16"
+ },
+ "first_commit": "f1d1cdbb699e27ac6a0d241209f7e8f8d9ebf2c7",
+ "first_parent": "d4fcfddec6170cc1528a285fc8e0b3f3c5590311",
+ "followup_commit": "ee4186ef9ebbc45827b208f6f5b648dbf4337d1d",
+ "followup_parent": "c65b805ef1f9b164fb8aaa7bc679a91248b5891a",
+ "id": "B-vuecore-f1d1cdbb69-ee4186ef9e-1",
+ "language": "typescript",
+ "license": "MIT",
+ "project": "vuecore",
+ "seed_patch": "diff --git a/packages/runtime-core/src/apiAsyncComponent.ts b/packages/runtime-core/src/apiAsyncComponent.ts\nindex dc92b90d..957aa0bb 100644\n--- a/packages/runtime-core/src/apiAsyncComponent.ts\n+++ b/packages/runtime-core/src/apiAsyncComponent.ts\n@@ -6,7 +6,7 @@ import {\n   isInSSRComponentSetup,\n   ComponentOptions\n } from './component'\n-import { isFunction, isObject } from '@vue/shared'\n+import { isFunction, isObject, ShapeFlags } from '@vue/shared'\n import { ComponentPublicInstance } from './componentPublicInstance'\n import { createVNode, VNode } from './vnode'\n import { defineComponent } from './apiDefineComponent'\n@@ -211,10 +211,14 @@ export function defineAsyncComponent<\n \n function createInnerComp(\n   comp: ConcreteComponent,\n-  { vnode: { ref, props, children } }: ComponentInternalInstance\n+  { vnode: { ref, props, children }, parent }: ComponentInternalInstance\n ) {\n   const vnode = createVNode(comp, props, children)\n   // ensure inner component inherits the async wrapper's ref owner\n   vnode.ref = ref\n+  \n+  if (parent && isKeepAlive(parent.vnode)) {\n+    vnode.shapeFlag |= ShapeFlags.COMPONENT_SHOULD_KEEP_ALIVE\n+  }\n   return vnode\n }\n",
+ "seed_sites": [
+  {
+   "added": [
+    "  { vnode: { ref, props, children }, parent }: ComponentInternalInstance"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 214,
+   "old_count": 1,
+   "old_start": 214,
+   "path": "packages/runtime-core/src/apiAsyncComponent.ts",
+   "removed": [
+    "  { vnode: { ref, props, children } }: ComponentInternalInstance"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  , parent",
+ "subjects": {
+  "first": "fix(runtime-core): fix activated hook when using async component with KeepAlive (#5459)",
+  "followup": "fix(ssr): fix hydration error on falsy v-if inside transition/keep-alive"
+ },
+ "target": {
+  "added": [
+   "            ssrProcessComponent(child, context, parent)"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 146,
+  "path": "packages/compiler-ssr/src/ssrCodegenTransform.ts",
+  "removed": [
+   "            ssrProcessComponent(child, context)"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

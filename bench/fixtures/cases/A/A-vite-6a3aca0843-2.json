@@ -1,0 +1,61 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "6a3aca084356316811ff62cbedb5a410a249e789",
+ "date": "2025-12-08T10:28:55+09:00",
+ "files": {
+  "packages/vite/src/node/__tests__/shortcuts.spec.ts": "b51246172329514bf35719595c34bad5438321972a821dbea9d05ce53971b688",
+  "packages/vite/src/node/preview.ts": "241d56b80cb21b962419f0aaa2c5956120f73f62d16de13bac7e64885c3273dd",
+  "packages/vite/src/node/server/index.ts": "246c3b151613dff57ef9533c4f66937e0b1036b0d4fcea203de324eee0fde7e6",
+  "packages/vite/src/node/shortcuts.ts": "4c35ccaacbdea5f87b24ee5b70a12e2dbf01313af16b6ebb48c967ca5df1fb22"
+ },
+ "id": "A-vite-6a3aca0843-2",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "cc10e207ae87ac122fc1efbb5ab01b516eb9cce8",
+ "project": "vite",
+ "signature": "_shortcutsOptions BindCLIShortcutsOptions _rl ? : readline . Interface | undefined  =>  _shortcutsState ShortcutsState",
+ "sites": [
+  {
+   "added": [
+    "  _shortcutsState?: ShortcutsState<PreviewServer>"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 115,
+   "old_count": 5,
+   "old_start": 116,
+   "patch": "--- a/packages/vite/src/node/preview.ts\n+++ b/packages/vite/src/node/preview.ts\n@@ -113,11 +113,7 @@\n   /**\n    * @internal\n    */\n-  _shortcutsOptions?: BindCLIShortcutsOptions<PreviewServer>\n-  /**\n-   * @internal\n-   */\n-  _rl?: readline.Interface | undefined\n+  _shortcutsState?: ShortcutsState<PreviewServer>\n }\n \n export type PreviewServerHook = (\n",
+   "path": "packages/vite/src/node/preview.ts",
+   "removed": [
+    "  _shortcutsOptions?: BindCLIShortcutsOptions<PreviewServer>",
+    "  /**",
+    "   * @internal",
+    "   */",
+    "  _rl?: readline.Interface | undefined"
+   ]
+  },
+  {
+   "added": [
+    "  _shortcutsState?: ShortcutsState<ViteDevServer>"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 409,
+   "old_count": 5,
+   "old_start": 410,
+   "patch": "--- a/packages/vite/src/node/server/index.ts\n+++ b/packages/vite/src/node/server/index.ts\n@@ -407,11 +407,7 @@\n   /**\n    * @internal\n    */\n-  _shortcutsOptions?: BindCLIShortcutsOptions<ViteDevServer>\n-  /**\n-   * @internal\n-   */\n-  _rl?: readline.Interface | undefined\n+  _shortcutsState?: ShortcutsState<ViteDevServer>\n   /**\n    * @internal\n    */\n",
+   "path": "packages/vite/src/node/server/index.ts",
+   "removed": [
+    "  _shortcutsOptions?: BindCLIShortcutsOptions<ViteDevServer>",
+    "  /**",
+    "   * @internal",
+    "   */",
+    "  _rl?: readline.Interface | undefined"
+   ]
+  }
+ ],
+ "subject": "fix: plugin shortcut support (#21211)",
+ "textually_identical": false,
+ "url": "https://github.com/vitejs/vite"
+}

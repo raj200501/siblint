@@ -1,0 +1,82 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "a5d9e03c687c14618d9224e0cbea3061860ba8de",
+ "date": "2025-10-10T22:06:59-04:00",
+ "files": {
+  "tests/feature.rs": "c2bfb0edbbced14927993d1560bdbc80d9226d311f6aef285d086f2e1512bc1f",
+  "tests/hay.rs": "ee8d21ddd6f053f2f5427847e2a7bdc80913570cc410ced9508465ff66549684",
+  "tests/tests.rs": "b262a442a4b986f38ef6ddcf3c059a934d770fa07a9a9296545be15aa67cb18f"
+ },
+ "id": "A-ripgrep-a5d9e03c68-1",
+ "language": "rust",
+ "license": "MIT OR Unlicense",
+ "parent": "924ba101eed70e4e096ba639382c73dec90c2c86",
+ "project": "ripgrep",
+ "signature": "100  =>  200",
+ "sites": [
+  {
+   "added": [
+    "    sleep(Duration::from_millis(200));"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 946,
+   "old_count": 1,
+   "old_start": 946,
+   "patch": "--- a/tests/feature.rs\n+++ b/tests/feature.rs\n@@ -943,7 +943,7 @@\n         return;\n     }\n     dir.create(\"foo\", \"1\");\n-    sleep(Duration::from_millis(100));\n+    sleep(Duration::from_millis(200));\n     dir.create_dir(\"dir\");\n     sleep(Duration::from_millis(100));\n     dir.create(dir.path().join(\"dir\").join(\"bar\"), \"1\");\n",
+   "path": "tests/feature.rs",
+   "removed": [
+    "    sleep(Duration::from_millis(100));"
+   ]
+  },
+  {
+   "added": [
+    "    sleep(Duration::from_millis(200));"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 948,
+   "old_count": 1,
+   "old_start": 948,
+   "patch": "--- a/tests/feature.rs\n+++ b/tests/feature.rs\n@@ -945,7 +945,7 @@\n     dir.create(\"foo\", \"1\");\n     sleep(Duration::from_millis(100));\n     dir.create_dir(\"dir\");\n-    sleep(Duration::from_millis(100));\n+    sleep(Duration::from_millis(200));\n     dir.create(dir.path().join(\"dir\").join(\"bar\"), \"1\");\n \n     cmd.arg(\"--sort\").arg(\"accessed\").arg(\"--files\");\n",
+   "path": "tests/feature.rs",
+   "removed": [
+    "    sleep(Duration::from_millis(100));"
+   ]
+  },
+  {
+   "added": [
+    "    sleep(Duration::from_millis(200));"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 955,
+   "old_count": 1,
+   "old_start": 955,
+   "patch": "--- a/tests/feature.rs\n+++ b/tests/feature.rs\n@@ -952,7 +952,7 @@\n     eqnice!(\"foo\\ndir/bar\\n\", cmd.stdout());\n \n     dir.create(\"foo\", \"2\");\n-    sleep(Duration::from_millis(100));\n+    sleep(Duration::from_millis(200));\n     dir.create(dir.path().join(\"dir\").join(\"bar\"), \"2\");\n     sleep(Duration::from_millis(100));\n \n",
+   "path": "tests/feature.rs",
+   "removed": [
+    "    sleep(Duration::from_millis(100));"
+   ]
+  },
+  {
+   "added": [
+    "    sleep(Duration::from_millis(200));"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 957,
+   "old_count": 1,
+   "old_start": 957,
+   "patch": "--- a/tests/feature.rs\n+++ b/tests/feature.rs\n@@ -954,7 +954,7 @@\n     dir.create(\"foo\", \"2\");\n     sleep(Duration::from_millis(100));\n     dir.create(dir.path().join(\"dir\").join(\"bar\"), \"2\");\n-    sleep(Duration::from_millis(100));\n+    sleep(Duration::from_millis(200));\n \n     cmd.arg(\"--sort\").arg(\"accessed\").arg(\"--files\");\n     eqnice!(\"foo\\ndir/bar\\n\", cmd.stdout());\n",
+   "path": "tests/feature.rs",
+   "removed": [
+    "    sleep(Duration::from_millis(100));"
+   ]
+  }
+ ],
+ "subject": "test: attempt to fix flaky time-reliant test",
+ "textually_identical": true,
+ "url": "https://github.com/BurntSushi/ripgrep"
+}

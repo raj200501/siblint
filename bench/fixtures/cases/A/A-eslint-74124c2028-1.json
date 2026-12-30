@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "74124c20287fac1995c3f4e553f0723c066f311d",
+ "date": "2024-02-14T13:01:48-05:00",
+ "files": {
+  "lib/rules/use-isnan.js": "bfe4443d177dc1070d14c1f3f96cfc9947e9f80bcddaa14706a1dcac40f0b17e",
+  "tests/lib/rules/use-isnan.js": "0ee66d079cc1953bcae5004be7416a36832bd787ef569cf9e5d96698ca404d53"
+ },
+ "id": "A-eslint-74124c2028-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "1a65d3e4a6ee16e3f607d69b998a08c3fed505ca",
+ "project": "eslint",
+ "signature": "isFixable  =>  isSuggestable",
+ "sites": [
+  {
+   "added": [
+    "                const isSuggestable = fixableOperators.has(node.operator) && !isSequenceExpression;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 130,
+   "old_count": 1,
+   "old_start": 129,
+   "patch": "--- a/lib/rules/use-isnan.js\n+++ b/lib/rules/use-isnan.js\n@@ -126,7 +126,7 @@\n                 const NaNNode = isNaNIdentifier(node.left) ? node.left : node.right;\n \n                 const isSequenceExpression = NaNNode.type === \"SequenceExpression\";\n-                const isFixable = fixableOperators.has(node.operator) && !isSequenceExpression;\n+                const isSuggestable = fixableOperators.has(node.operator) && !isSequenceExpression;\n                 const isCastable = castableOperators.has(node.operator);\n \n                 if (isFixable) {\n",
+   "path": "lib/rules/use-isnan.js",
+   "removed": [
+    "                const isFixable = fixableOperators.has(node.operator) && !isSequenceExpression;"
+   ]
+  },
+  {
+   "added": [
+    "                if (isSuggestable) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 133,
+   "old_count": 1,
+   "old_start": 132,
+   "patch": "--- a/lib/rules/use-isnan.js\n+++ b/lib/rules/use-isnan.js\n@@ -129,7 +129,7 @@\n                 const isFixable = fixableOperators.has(node.operator) && !isSequenceExpression;\n                 const isCastable = castableOperators.has(node.operator);\n \n-                if (isFixable) {\n+                if (isSuggestable) {\n                     suggestedFixes.push({\n                         messageId: \"replaceWithIsNaN\",\n                         fix: getBinaryExpressionFixer(node, value => `Number.isNaN(${value})`)\n",
+   "path": "lib/rules/use-isnan.js",
+   "removed": [
+    "                if (isFixable) {"
+   ]
+  }
+ ],
+ "subject": "feat: add suggestions to `use-isnan` in `indexOf` & `lastIndexOf` calls (#18063)",
+ "textually_identical": false,
+ "url": "https://github.com/eslint/eslint"
+}

@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "update-operator",
+ "commit": "6d7c947802bbaf484a7cf86fcf4a538a223983f4",
+ "date": "2026-12-26T12:36:18+08:00",
+ "files": {
+  "binding/binding_test.go": "ecc008e5e24ee93983dda03cd26339a2294cd2549d4b7e38bff340a55a94a92c",
+  "binding/form_mapping.go": "5bd69b4ee561e871d5404fc03466f4000341697e6162423616f26261dc3c6a0b",
+  "binding/form_mapping_test.go": "220e542bc5e2cf2ad0d6985c5b2455f3f40a2895f2ae640ba68cba9b284dcfea"
+ },
+ "id": "A-gin-6d7c947802-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "7fe565b4ab63d6214da4b1306ce9e4807ab39ae2",
+ "project": "gin",
+ "signature": "<nothing>  =>  , nil",
+ "sites": [
+  {
+   "added": [
+    "\t_, err := mapping(reflect.ValueOf(ptr), emptyField, setter, tag, nil)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 92,
+   "old_count": 1,
+   "old_start": 92,
+   "patch": "--- a/binding/form_mapping.go\n+++ b/binding/form_mapping.go\n@@ -89,7 +89,7 @@\n }\n \n func mappingByPtr(ptr any, setter setter, tag string) error {\n-\t_, err := mapping(reflect.ValueOf(ptr), emptyField, setter, tag)\n+\t_, err := mapping(reflect.ValueOf(ptr), emptyField, setter, tag, nil)\n \treturn err\n }\n \n",
+   "path": "binding/form_mapping.go",
+   "removed": [
+    "\t_, err := mapping(reflect.ValueOf(ptr), emptyField, setter, tag)"
+   ]
+  },
+  {
+   "added": [
+    "\t\t_, err := mapping(val, emptyField, formSource{field.Name: {tt.form}}, \"form\", nil)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 72,
+   "old_count": 1,
+   "old_start": 72,
+   "patch": "--- a/binding/form_mapping_test.go\n+++ b/binding/form_mapping_test.go\n@@ -69,7 +69,7 @@\n \n \t\tfield := val.Elem().Type().Field(0)\n \n-\t\t_, err := mapping(val, emptyField, formSource{field.Name: {tt.form}}, \"form\")\n+\t\t_, err := mapping(val, emptyField, formSource{field.Name: {tt.form}}, \"form\", nil)\n \t\trequire.NoError(t, err, testName)\n \n \t\tactual := val.Elem().Field(0).Interface()\n",
+   "path": "binding/form_mapping_test.go",
+   "removed": [
+    "\t\t_, err := mapping(val, emptyField, formSource{field.Name: {tt.form}}, \"form\")"
+   ]
+  }
+ ],
+ "subject": "fix(binding): stop infinite recursion on self-referencing structs (#4916)",
+ "textually_identical": false,
+ "url": "https://github.com/gin-gonic/gin"
+}

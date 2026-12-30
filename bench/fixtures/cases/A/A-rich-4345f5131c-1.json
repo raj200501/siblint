@@ -1,0 +1,70 @@
+{
+ "benchmark": "A",
+ "category": "update-operator",
+ "commit": "4345f5131c63d5f366595c9e5de8d9d20e4c80a5",
+ "date": "2023-05-31T13:48:19+01:00",
+ "files": {
+  "rich/__init__.py": "961d9672820e269e4ce7f95b02c494306bfca2225eba644e6b31c7fc060c4bc2",
+  "rich/__main__.py": "9590b9571d1d47b244e4150a0b18ede4f358ba1c57f5aba82e2a3b7f804390aa",
+  "rich/_extension.py": "1bae8f91b1ff41d4c987a8c3f89db6f0eefa0a6027af684b42fef60a03cfbb31",
+  "rich/markdown.py": "f088f516482c13c52870aa5a268f4f212712dd4366a92410273b364d8bb244d3",
+  "rich/region.py": "acd4fdc59ad56536085d90b43589f8d42250c1835b47e29e70f3b14e042f07c6",
+  "rich/themes.py": "d318132e8cdf69b79b62d709b43742e50917e4855411abe2a83509261e185459"
+ },
+ "id": "A-rich-4345f5131c-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "4db7de1f4dd2037d96c39de2ad4ca0dd7d08b606",
+ "project": "rich",
+ "signature": "<nothing>  =>  -> None",
+ "sites": [
+  {
+   "added": [
+    "    def __init__(self) -> None:"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 265,
+   "old_count": 1,
+   "old_start": 261,
+   "patch": "--- a/rich/markdown.py\n+++ b/rich/markdown.py\n@@ -258,7 +258,7 @@\n class TableHeaderElement(MarkdownElement):\n     \"\"\"MarkdownElement corresponding to `thead_open` and `thead_close`.\"\"\"\n \n-    def __init__(self):\n+    def __init__(self) -> None:\n         self.row: TableRowElement | None = None\n \n     def on_child_close(\n",
+   "path": "rich/markdown.py",
+   "removed": [
+    "    def __init__(self):"
+   ]
+  },
+  {
+   "added": [
+    "    def __init__(self) -> None:"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 279,
+   "old_count": 1,
+   "old_start": 275,
+   "patch": "--- a/rich/markdown.py\n+++ b/rich/markdown.py\n@@ -272,7 +272,7 @@\n class TableBodyElement(MarkdownElement):\n     \"\"\"MarkdownElement corresponding to `tbody_open` and `tbody_close`.\"\"\"\n \n-    def __init__(self):\n+    def __init__(self) -> None:\n         self.rows: list[TableRowElement] = []\n \n     def on_child_close(\n",
+   "path": "rich/markdown.py",
+   "removed": [
+    "    def __init__(self):"
+   ]
+  },
+  {
+   "added": [
+    "    def __init__(self) -> None:"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 293,
+   "old_count": 1,
+   "old_start": 289,
+   "patch": "--- a/rich/markdown.py\n+++ b/rich/markdown.py\n@@ -286,7 +286,7 @@\n class TableRowElement(MarkdownElement):\n     \"\"\"MarkdownElement corresponding to `tr_open` and `tr_close`.\"\"\"\n \n-    def __init__(self):\n+    def __init__(self) -> None:\n         self.cells: List[TableDataElement] = []\n \n     def on_child_close(\n",
+   "path": "rich/markdown.py",
+   "removed": [
+    "    def __init__(self):"
+   ]
+  }
+ ],
+ "subject": "Fix typing around Markdown tables",
+ "textually_identical": true,
+ "url": "https://github.com/Textualize/rich"
+}

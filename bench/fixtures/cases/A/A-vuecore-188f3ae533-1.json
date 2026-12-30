@@ -1,0 +1,59 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "188f3ae533fd340603068a516a8fecc5d57426c5",
+ "date": "2024-06-10T17:01:56+08:00",
+ "files": {
+  "packages/runtime-dom/__tests__/createApp.spec.ts": "77a4d9ba2b6698c171c3ba8fdf621c4257db90746e1a2a14504eb3c3ae6e0f41",
+  "packages/runtime-dom/__tests__/customElement.spec.ts": "1e1edc9d056266599a9c9b8260b1a57226f980c0148daa4573e4aff0d7f15003",
+  "packages/runtime-dom/__tests__/customizedBuiltIn.spec.ts": "56284fe5127b95458b537b27eb923eb8f4a538a2df2c7eeb0ecc330c474ea836",
+  "packages/runtime-dom/__tests__/nodeOps.spec.ts": "29bff4a1be9da22990e6264e59536be9c2e212727ba8fb8f9fc9cfdf26f93ff7",
+  "packages/runtime-dom/__tests__/patchAttrs.spec.ts": "1c22c03dd7231578fc4d9571e7e890bb6cdc109aecde31f8fdf58ebb5f3ac1e5",
+  "packages/runtime-dom/__tests__/patchClass.spec.ts": "c5573dae37f53fee2f607ae8e7632671d4d849cfc2ae7ce5b976843b1e82d1f0",
+  "packages/runtime-dom/src/modules/attrs.ts": "8a26f8fa35a0e5f0f07f5a322c7334d6edc8190e76cb5563bab9d38cba0efe2a",
+  "packages/runtime-dom/src/modules/class.ts": "0190cffa027852e0383c0c7a13cc542be2381e7645be7c6c9097add37cf474f7",
+  "packages/runtime-dom/src/modules/props.ts": "dff62fe61328b00409a2dd6a838d0e289f000f3b7a549fb1e1ddd8adef303f39"
+ },
+ "id": "A-vuecore-188f3ae533-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "612bbf0507cbe39d701acc5dff11824802078063",
+ "project": "vuecore",
+ "signature": "<nothing>  =>  String ( )",
+ "sites": [
+  {
+   "added": [
+    "      // attribute value is a string https://html.spec.whatwg.org/multipage/dom.html#attributes",
+    "      el.setAttribute(key, isBoolean ? '' : String(value))"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 39,
+   "old_count": 1,
+   "old_start": 39,
+   "patch": "--- a/packages/runtime-dom/src/modules/attrs.ts\n+++ b/packages/runtime-dom/src/modules/attrs.ts\n@@ -36,7 +36,8 @@\n     if (value == null || (isBoolean && !includeBooleanAttr(value))) {\n       el.removeAttribute(key)\n     } else {\n-      el.setAttribute(key, isBoolean ? '' : value)\n+      // attribute value is a string https://html.spec.whatwg.org/multipage/dom.html#attributes\n+      el.setAttribute(key, isBoolean ? '' : String(value))\n     }\n   }\n }\n",
+   "path": "packages/runtime-dom/src/modules/attrs.ts",
+   "removed": [
+    "      el.setAttribute(key, isBoolean ? '' : value)"
+   ]
+  },
+  {
+   "added": [
+    "    const newValue = value == null ? '' : String(value)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 41,
+   "old_count": 1,
+   "old_start": 41,
+   "patch": "--- a/packages/runtime-dom/src/modules/props.ts\n+++ b/packages/runtime-dom/src/modules/props.ts\n@@ -38,7 +38,7 @@\n     // compare against its attribute value instead.\n     const oldValue =\n       tag === 'OPTION' ? el.getAttribute('value') || '' : el.value\n-    const newValue = value == null ? '' : value\n+    const newValue = value == null ? '' : String(value)\n     if (oldValue !== newValue || !('_value' in el)) {\n       el.value = newValue\n     }\n",
+   "path": "packages/runtime-dom/src/modules/props.ts",
+   "removed": [
+    "    const newValue = value == null ? '' : value"
+   ]
+  }
+ ],
+ "subject": "fix(runtime-dom): support Symbol for input value bindings  (#10608)",
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

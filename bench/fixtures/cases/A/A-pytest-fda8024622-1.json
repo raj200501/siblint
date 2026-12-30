@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "fda8024622df64802f9670bfe2ba658b40f6674d",
+ "date": "2023-06-03T09:32:26+03:00",
+ "files": {
+  "src/_pytest/cacheprovider.py": "97047fbae67c793a44dabeed4250d5c8fca7e7e8a85d2d0c2ee45daa49d9fe64",
+  "testing/conftest.py": "ec100967b36d2a575f041f496d7d69b596f6c4b184e5a9bdf6ae074ae7c5aab2",
+  "testing/test_cacheprovider.py": "5ef864e41d00e9ccfaafd3f4d476d0fad34d97ce753ff4d5b4eaad73bb5029c5"
+ },
+ "id": "A-pytest-fda8024622-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "4b823a42ce3dc267196b317513d0558caac9febc",
+ "project": "pytest",
+ "signature": "Module  =>  File",
+ "sites": [
+  {
+   "added": [
+    "        elif isinstance(collector, File):"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 245,
+   "old_count": 1,
+   "old_start": 245,
+   "patch": "--- a/src/_pytest/cacheprovider.py\n+++ b/src/_pytest/cacheprovider.py\n@@ -242,7 +242,7 @@\n             )\n             return\n \n-        elif isinstance(collector, Module):\n+        elif isinstance(collector, File):\n             if collector.path in self.lfplugin._last_failed_paths:\n                 out = yield\n                 res = out.get_result()\n",
+   "path": "src/_pytest/cacheprovider.py",
+   "removed": [
+    "        elif isinstance(collector, Module):"
+   ]
+  },
+  {
+   "added": [
+    "        if isinstance(collector, File) and not isinstance(collector, Package):"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 285,
+   "old_count": 1,
+   "old_start": 285,
+   "patch": "--- a/src/_pytest/cacheprovider.py\n+++ b/src/_pytest/cacheprovider.py\n@@ -282,7 +282,7 @@\n     ) -> Optional[CollectReport]:\n         # Packages are Modules, but we only want to skip test-bearing Modules,\n         # so don't filter Packages.\n-        if isinstance(collector, Module) and not isinstance(collector, Package):\n+        if isinstance(collector, File) and not isinstance(collector, Package):\n             if collector.path not in self.lfplugin._last_failed_paths:\n                 self.lfplugin._skipped_files += 1\n \n",
+   "path": "src/_pytest/cacheprovider.py",
+   "removed": [
+    "        if isinstance(collector, Module) and not isinstance(collector, Package):"
+   ]
+  }
+ ],
+ "subject": "cacheprovider: make file-skipping work with any File, not just Modules",
+ "textually_identical": false,
+ "url": "https://github.com/pytest-dev/pytest"
+}

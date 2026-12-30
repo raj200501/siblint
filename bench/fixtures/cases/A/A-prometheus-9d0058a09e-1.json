@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "9d0058a09e47a2fd1dc6f74298566a34bae16f03",
+ "date": "2021-10-21T14:59:20+02:00",
+ "files": {
+  "cmd/prometheus/main_test.go": "060420ecb4c324e06215a74c8f90fd44fbd5ae5573995e9aca4868c18b3f225c",
+  "cmd/prometheus/main_unix_test.go": "2dff6b654a8b0872a97c1cf03769ca2e55ceebcc4a1e38260d368f32aa4adc25",
+  "cmd/prometheus/query_log_test.go": "984bfc5a7e0016338b7367ccfd703db1ce234609b6e5810b1d7fe2211e703f0a"
+ },
+ "id": "A-prometheus-9d0058a09e-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "18886c33c27ef4cba4619fbb38a8093cd1517c47",
+ "project": "prometheus",
+ "signature": "<nothing>  =>  \"--web.listen-address=0.0.0.0:0\" ,",
+ "sites": [
+  {
+   "added": [
+    "\t\tprom := exec.Command(promPath, \"-test.main\", \"--storage.tsdb.wal-segment-size=\"+size, \"--web.listen-address=0.0.0.0:0\", \"--config.file=\"+promConfig)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 205,
+   "old_count": 1,
+   "old_start": 205,
+   "patch": "--- a/cmd/prometheus/main_test.go\n+++ b/cmd/prometheus/main_test.go\n@@ -202,7 +202,7 @@\n \t}\n \n \tfor size, expectedExitStatus := range map[string]int{\"9MB\": 1, \"257MB\": 1, \"10\": 2, \"1GB\": 1, \"12MB\": 0} {\n-\t\tprom := exec.Command(promPath, \"-test.main\", \"--storage.tsdb.wal-segment-size=\"+size, \"--config.file=\"+promConfig)\n+\t\tprom := exec.Command(promPath, \"-test.main\", \"--storage.tsdb.wal-segment-size=\"+size, \"--web.listen-address=0.0.0.0:0\", \"--config.file=\"+promConfig)\n \n \t\t// Log stderr in case of failure.\n \t\tstderr, err := prom.StderrPipe()\n",
+   "path": "cmd/prometheus/main_test.go",
+   "removed": [
+    "\t\tprom := exec.Command(promPath, \"-test.main\", \"--storage.tsdb.wal-segment-size=\"+size, \"--config.file=\"+promConfig)"
+   ]
+  },
+  {
+   "added": [
+    "\t\tprom := exec.Command(promPath, \"-test.main\", \"--storage.tsdb.max-block-chunk-segment-size=\"+size, \"--web.listen-address=0.0.0.0:0\", \"--config.file=\"+promConfig)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 247,
+   "old_count": 1,
+   "old_start": 247,
+   "patch": "--- a/cmd/prometheus/main_test.go\n+++ b/cmd/prometheus/main_test.go\n@@ -244,7 +244,7 @@\n \t}\n \n \tfor size, expectedExitStatus := range map[string]int{\"512KB\": 1, \"1MB\": 0} {\n-\t\tprom := exec.Command(promPath, \"-test.main\", \"--storage.tsdb.max-block-chunk-segment-size=\"+size, \"--config.file=\"+promConfig)\n+\t\tprom := exec.Command(promPath, \"-test.main\", \"--storage.tsdb.max-block-chunk-segment-size=\"+size, \"--web.listen-address=0.0.0.0:0\", \"--config.file=\"+promConfig)\n \n \t\t// Log stderr in case of failure.\n \t\tstderr, err := prom.StderrPipe()\n",
+   "path": "cmd/prometheus/main_test.go",
+   "removed": [
+    "\t\tprom := exec.Command(promPath, \"-test.main\", \"--storage.tsdb.max-block-chunk-segment-size=\"+size, \"--config.file=\"+promConfig)"
+   ]
+  }
+ ],
+ "subject": "Bind port 0 in main_test (#9558)",
+ "textually_identical": false,
+ "url": "https://github.com/prometheus/prometheus"
+}

@@ -1,0 +1,54 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "d41e5a558294666ba572648b454b5f7a5f548573",
+ "date": "2022-07-15T00:09:56+02:00",
+ "files": {
+  "promql/parser/ast.go": "f6f92b1041cbc55c909bf62f6f9bddf9f8b8823bc0da490f05fd7adbd7b15734",
+  "promql/parser/prettier_test.go": "cc9502a79d508fbffad8f7f75321d337e9fe2e3b6dc9d69c8972266074e88f89",
+  "promql/parser/printer.go": "8853293b1e04386648615b09bb6de49de5c138caead6546b454fb3b2e104bc97",
+  "promql/parser/printer_test.go": "eaebb4d6b3880dee10937a87021942dacc5f0ab14ef22d09cf22b60ca7af5291",
+  "promql/parser/value.go": "b0a8f816e14ff7b47d81696626f424e783da8077067f26fa6bc74beacee10c9d"
+ },
+ "id": "A-prometheus-d41e5a5582-2",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "ce1bf8b15aebea9f2f7b2381a5c63f9583e89202",
+ "project": "prometheus",
+ "signature": "`sum by(job, foo) (  =>  `sum by (job, foo) (",
+ "sites": [
+  {
+   "added": [
+    "\t\t\tout: `sum by (job, foo) ("
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 52,
+   "old_count": 1,
+   "old_start": 52,
+   "patch": "--- a/promql/parser/prettier_test.go\n+++ b/promql/parser/prettier_test.go\n@@ -49,7 +49,7 @@\n \t\t},\n \t\t{\n \t\t\tin: `sum by(job,foo) (task:errors:rate10s{job=\"s\"})`,\n-\t\t\tout: `sum by(job, foo) (\n+\t\t\tout: `sum by (job, foo) (\n   task:errors:rate10s{job=\"s\"}\n )`,\n \t\t},\n",
+   "path": "promql/parser/prettier_test.go",
+   "removed": [
+    "\t\t\tout: `sum by(job, foo) ("
+   ]
+  },
+  {
+   "added": [
+    "\t\t\tout: `sum by (job, foo) ("
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 58,
+   "old_count": 1,
+   "old_start": 58,
+   "patch": "--- a/promql/parser/prettier_test.go\n+++ b/promql/parser/prettier_test.go\n@@ -55,7 +55,7 @@\n \t\t},\n \t\t{\n \t\t\tin: `sum (task:errors:rate10s{job=\"s\"}) by(job,foo)`,\n-\t\t\tout: `sum by(job, foo) (\n+\t\t\tout: `sum by (job, foo) (\n   task:errors:rate10s{job=\"s\"}\n )`,\n \t\t},\n",
+   "path": "promql/parser/prettier_test.go",
+   "removed": [
+    "\t\t\tout: `sum by(job, foo) ("
+   ]
+  }
+ ],
+ "subject": "Prettifier: Add spaces with non-callable keywords (#11005)",
+ "textually_identical": true,
+ "url": "https://github.com/prometheus/prometheus"
+}

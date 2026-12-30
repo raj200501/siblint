@@ -1,0 +1,61 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2023-11-10T12:54:14+03:00",
+  "followup": "2023-12-30T15:10:04-08:00"
+ },
+ "days_between": 50,
+ "files": {
+  "src/cargo/ops/cargo_pkgid.rs": "34d0d2ed985d9f2695290cfb07f5b1b91b0814c93e17655addc4719bb2f456b0",
+  "src/cargo/ops/fix.rs": "19e22541943ce4252b9cf53d05d319fe49c9bd717b542027fd321fef712b8e5f"
+ },
+ "first_commit": "e84fd16caabdb263c345d22c99728dee752f0257",
+ "first_parent": "bfb0d197d20a19f7cd811493081b4f769a1377cf",
+ "followup_commit": "448c437ef0c1271118f3d50287fdcb61332de83a",
+ "followup_parent": "2ed2dbd8ce892f041140362aec7d4ca6106f4da3",
+ "id": "B-cargo-e84fd16caa-448c437ef0-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "project": "cargo",
+ "seed_patch": "diff --git a/src/cargo/ops/fix.rs b/src/cargo/ops/fix.rs\nindex be24967f8..c0a996c61 100644\n--- a/src/cargo/ops/fix.rs\n+++ b/src/cargo/ops/fix.rs\n@@ -447,6 +447,11 @@ pub fn fix_exec_rustc(config: &Config, lock_addr: &str) -> CargoResult<()> {\n         // things like colored output to work correctly.\n         rustc.arg(arg);\n     }\n+    // Removes `FD_CLOEXEC` set by `jobserver::Client` to pass jobserver\n+    // as environment variables specify.\n+    if let Some(client) = config.jobserver_from_env() {\n+        rustc.inherit_jobserver(client);\n+    }\n     debug!(\"calling rustc to display remaining diagnostics: {rustc}\");\n     exit_with(rustc.status()?);\n }\n",
+ "seed_sites": [
+  {
+   "added": [
+    "    // Removes `FD_CLOEXEC` set by `jobserver::Client` to pass jobserver",
+    "    // as environment variables specify.",
+    "    if let Some(client) = config.jobserver_from_env() {",
+    "        rustc.inherit_jobserver(client);",
+    "    }"
+   ],
+   "is_test": false,
+   "new_count": 5,
+   "new_start": 450,
+   "old_count": 0,
+   "old_start": 450,
+   "path": "src/cargo/ops/fix.rs",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  if let Some ( client ) = config . jobserver_from_env ( ) { $1 . inherit_jobserver ( client ) ; }",
+ "subjects": {
+  "first": "pass jobserver on fix proxy rustc",
+  "followup": "fix: `cargo fix`: always inherit the jobserver"
+ },
+ "target": {
+  "added": [
+   "    // Removes `FD_CLOEXEC` set by `jobserver::Client` to ensure that the",
+   "    // compiler can access the jobserver.",
+   "    if let Some(client) = config.jobserver_from_env() {",
+   "        rustc.inherit_jobserver(client);",
+   "    }"
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 378,
+  "path": "src/cargo/ops/fix.rs",
+  "removed": []
+ },
+ "textually_identical": false,
+ "url": "https://github.com/rust-lang/cargo"
+}

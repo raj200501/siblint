@@ -1,0 +1,62 @@
+{
+ "benchmark": "B",
+ "category": "update-identifier",
+ "dates": {
+  "first": "2022-03-20T20:23:03+01:00",
+  "followup": "2023-02-23T17:06:22+01:00"
+ },
+ "days_between": 339,
+ "files": {
+  "hugofs/fileinfo.go": "e0c372b82eacc0e0288024aa0298fa646fd7123c50f564f8c252e2af7e291c76",
+  "hugofs/filter_fs.go": "64a58f4bf8de3b30f237dcff8a84bd9e68b2919d90d34fe703754f164051dec4",
+  "hugofs/language_composite_fs.go": "b336b8b4d971fbf50e98ea583e32bb07726ef0159c0b849301c10fb21e188000",
+  "hugofs/walk.go": "07980779d26df56a62311f179e533cf402ba3e8889dae1a5631bff5f3b847502",
+  "hugolib/filesystems/basefs.go": "41e47eef9e68bda16b58e9623d91d1d9d321635ad4342f649792cf87f993cde5",
+  "hugolib/language_content_dir_test.go": "0cd79bb201d130735e457e1b288e2423f2b1aa56a1f0bec39312d4013807dcb0",
+  "related/inverted_index.go": "bd3f295c61fe47767250788e44076cd2c5f36fbc714252d0ffde178ebac51e15"
+ },
+ "first_commit": "1c0e7c1ae1eb9cd47fbe030ebddbf89df04fe667",
+ "first_parent": "cad2d8cc70f25ca5e5107dd963c95b7b7c6840d1",
+ "followup_commit": "e442a63bb7659d95aec2d48bf954cd9d61163559",
+ "followup_parent": "d5601e8391470be952ba48948c5a976884fea871",
+ "id": "B-hugo-1c0e7c1ae1-e442a63bb7-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "project": "hugo",
+ "seed_patch": "diff --git a/hugofs/fileinfo.go b/hugofs/fileinfo.go\nindex 40955545..29ac3c24 100644\n--- a/hugofs/fileinfo.go\n+++ b/hugofs/fileinfo.go\n@@ -60,7 +60,6 @@ type FileMeta struct {\n \tModule     string\n \n \tWeight     int\n-\tOrdinal    int\n \tIsOrdered  bool\n \tIsSymlink  bool\n \tIsRootFile bool\ndiff --git a/hugofs/filter_fs.go b/hugofs/filter_fs.go\nindex 9da63bbb..ec3897d9 100644\n--- a/hugofs/filter_fs.go\n+++ b/hugofs/filter_fs.go\n@@ -47,10 +47,9 @@ func NewLanguageFs(langs map[string]int, fs afero.Fs) (afero.Fs, error) {\n \t\t\tlang := meta.Lang\n \n \t\t\tfileLang, translationBaseName, translationBaseNameWithExt := langInfoFrom(langs, fi.Name())\n-\t\t\tweight := 0\n+\t\t\tweight := meta.Weight\n \n \t\t\tif fileLang != \"\" {\n-\t\t\t\tweight = 1\n \t\t\t\tif fileLang == lang {\n \t\t\t\t\t// Give priority to myfile.sv.txt inside the sv filesystem.\n \t\t\t\t\tweight++\n@@ -63,7 +62,6 @@ func NewLanguageFs(langs map[string]int, fs afero.Fs) (afero.Fs, error) {\n \t\t\t\t&FileMeta{\n \t\t\t\t\tLang:                       lang,\n \t\t\t\t\tWeight:                     weight,\n-\t\t\t\t\tOrdinal:                    langs[lang],\n \t\t\t\t\tTranslationBaseName:        translationBaseName,\n \t\t\t\t\tTranslationBaseNameWithExt: translationBaseNameWithExt,\n \t\t\t\t\tClassifier:                 files.ClassifyContentFile(fi.Name(), meta.OpenFunc),\ndiff --git a/hugofs/language_composite_fs.go b/hugofs/language_composite_fs.go\nindex 09c4540a..65bc89e7 100644\n--- a/hugofs/language_composite_fs.go\n+++ b/hugofs/language_composite_fs.go\n@@ -15,7 +15,6 @@ package hugofs\n \n import (\n \t\"os\"\n-\t\"path\"\n \n \t\"github.com/spf13/afero\"\n )\n@@ -56,32 +55,20 @@ func (fs *languageCompositeFs) Open(name string) (afero.File, error) {\n // LanguageDirsMerger implements the afero.DirsMerger interface, which is used\n // to merge two directories.\n var LanguageDirsMerger = func(lofi, bofi []os.FileInfo) ([]os.FileInfo, error) {\n-\tm := make(map[string]FileMetaInfo)\n-\n-\tgetKey := func(fim FileMetaInfo) string {\n-\t\treturn path.Join(fim.Meta().Lang, fim.Name())\n-\t}\n-\n-\tfor _, fi := range lofi {\n-\t\tfim := fi.(FileMetaInfo)\n-\t\tm[getKey(fim)] = fim\n-\t}\n-\n-\tfor _, fi := range bofi {\n-\t\tfim := fi.(FileMetaInfo)\n-\t\tkey := getKey(fim)\n-\t\t_, found := m[key]\n+\tfor _, fi1 := range bofi {\n+\t\tfim1 := fi1.(FileMetaInfo)\n+\t\tvar found bool\n+\t\tfor _, fi2 := range lofi {\n+\t\t\tfim2 := fi2.(FileMetaInfo)\n+\t\t\tif fi1.Name() == fi2.Name() && fim1.Meta().Lang == fim2.Meta().Lang {\n+\t\t\t\tfound = true\n+\t\t\t\tbreak\n+\t\t\t}\n+\t\t}\n \t\tif !found {\n-\t\t\tm[key] = fim\n+\t\t\tlofi = append(lofi, fi1)\n \t\t}\n \t}\n \n-\tmerged := make([]os.FileInfo, len(m))\n-\ti := 0\n-\tfor _, v := range m {\n-\t\tmerged[i] = v\n-\t\ti++\n-\t}\n-\n-\treturn merged, nil\n+\treturn lofi, nil\n }\ndiff --git a/hugofs/walk.go b/hugofs/walk.go\nindex c02d3667..26f1b74e 100644\n--- a/hugofs/walk.go\n+++ b/hugofs/walk.go\n@@ -224,13 +224,8 @@ func (w *Walkway) walk(path string, info FileMetaInfo, dirEntries []FileMetaInfo\n \t\t\t\t// to the closest one.\n \t\t\t\tfiw, fjw := fim.Weight, fjm.Weight\n \t\t\t\tif fiw != fjw {\n-\t\t\t\t\treturn fiw > fjw\n-\t\t\t\t}\n \n-\t\t\t\t// Explicit order set.\n-\t\t\t\tfio, fjo := fim.Ordinal, fjm.Ordinal\n-\t\t\t\tif fio != fjo {\n-\t\t\t\t\treturn fio < fjo\n+\t\t\t\t\treturn fiw > fjw\n \t\t\t\t}\n \n \t\t\t\t// When we walk into a symlink, we keep the reference to\ndiff --git a/hugolib/filesystems/basefs.go b/hugolib/filesystems/basefs.go\nindex 2e32932c..6e3f88a4 100644\n--- a/hugolib/filesystems/basefs.go\n+++ b/hugolib/filesystems/basefs.go\n@@ -602,6 +602,7 @@ func (b *sourceFilesystemsBuilder) createMainOverlayFs(p *paths.Paths) (*filesys\n \t\t\tModule:        mod,\n \t\t\tdir:           dir,\n \t\t\tisMainProject: isMainProject,\n+\t\t\tordinal:       j,\n \t\t}\n \t\tj++\n \t}\n@@ -635,12 +636,12 @@ func (b *sourceFilesystemsBuilder) createModFs(\n \t\treturn md.dir, paths.AbsPathify(md.dir, path)\n \t}\n \n-\tfor _, mount := range md.Mounts() {\n+\tfor i, mount := range md.Mounts() {\n \n-\t\tmountWeight := 1\n-\t\tif md.isMainProject {\n-\t\t\tmountWeight++\n-\t\t}\n+\t\t// Add more weight to early mounts.\n+\t\t// When two mounts contain the same filename,\n+\t\t// the first entry wins.\n+\t\tmountWeight := (10 + md.ordinal) * (len(md.Mounts()) - i)\n \n \t\tinclusionFilter, err := glob.NewFilenameFilter(\n \t\t\ttypes.ToStringSlicePreserveString(mount.IncludeFiles),\n@@ -829,6 +830,7 @@ type mountsDescriptor struct {\n \tmodules.Module\n \tdir           string\n \tisMainProject bool\n+\tordinal       int\n }\n \n func (b *sourceFilesystemsBuilder) createOverlayFs(collector *filesystemsCollector, mounts []mountsDescriptor) error {\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\tfor i, mount := range md.Mounts() {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 639,
+   "old_count": 1,
+   "old_start": 638,
+   "path": "hugolib/filesystems/basefs.go",
+   "removed": [
+    "\tfor _, mount := range md.Mounts() {"
+   ]
+  }
+ ],
+ "signature": "_  =>  i",
+ "subjects": {
+  "first": "Make sure file mounts higher up wins",
+  "followup": "related: Add config option cardinalityThreshold"
+ },
+ "target": {
+  "added": [
+   "\tfor i, config := range idx.cfg.Indices {"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 164,
+  "path": "related/inverted_index.go",
+  "removed": [
+   "\tfor _, config := range idx.cfg.Indices {"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/gohugoio/hugo"
+}

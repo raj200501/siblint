@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "fca20a39aa4a6f98c8f972bd435ebb7dc535648a",
+ "date": "2024-09-05T16:44:47+08:00",
+ "files": {
+  "packages-private/dts-test/defineComponent.test-d.tsx": "e198ffb76de712cf5afa271eb38a37855d86dc2eb4582ade6c5f2544cf89c8ff",
+  "packages/runtime-core/src/apiDefineComponent.ts": "fffb611c6be8b6da89b6312f879a7504540dd3dd545543c8e0defe09bc494465"
+ },
+ "id": "A-vuecore-fca20a39aa-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "98864a7ef5c8080c407166c8221488a4eacbbc81",
+ "project": "vuecore",
+ "signature": "ResolvedProps  =>  ToResolvedProps < InferredProps ResolvedEmits > ,",
+ "sites": [
+  {
+   "added": [
+    "    ToResolvedProps<InferredProps, ResolvedEmits>,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 233,
+   "old_count": 1,
+   "old_start": 232,
+   "patch": "--- a/packages/runtime-core/src/apiDefineComponent.ts\n+++ b/packages/runtime-core/src/apiDefineComponent.ts\n@@ -229,7 +229,7 @@\n      */\n     __typeRefs?: TypeRefs\n   } & ComponentOptionsBase<\n-    ResolvedProps,\n+    ToResolvedProps<InferredProps, ResolvedEmits>,\n     SetupBindings,\n     Data,\n     Computed,\n",
+   "path": "packages/runtime-core/src/apiDefineComponent.ts",
+   "removed": [
+    "    ResolvedProps,"
+   ]
+  },
+  {
+   "added": [
+    "        ToResolvedProps<InferredProps, ResolvedEmits>,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 253,
+   "old_count": 1,
+   "old_start": 252,
+   "patch": "--- a/packages/runtime-core/src/apiDefineComponent.ts\n+++ b/packages/runtime-core/src/apiDefineComponent.ts\n@@ -249,7 +249,7 @@\n   > &\n     ThisType<\n       CreateComponentPublicInstanceWithMixins<\n-        ResolvedProps,\n+        ToResolvedProps<InferredProps, ResolvedEmits>,\n         SetupBindings,\n         Data,\n         Computed,\n",
+   "path": "packages/runtime-core/src/apiDefineComponent.ts",
+   "removed": [
+    "        ResolvedProps,"
+   ]
+  }
+ ],
+ "subject": "fix(types): fix defineComponent props inference when setup() has explicit annotation",
+ "textually_identical": true,
+ "url": "https://github.com/vuejs/core"
+}

@@ -1,0 +1,49 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "c5112be66b953e6620984dcb985ec3d0ade0a360",
+ "date": "2026-10-08T14:15:46+01:00",
+ "files": {
+  "backend/archive/archive_internal_test.go": "dd29225b975348344f7ca48ba2c326cd989c19f1139e8a1f4a063e386de06c5b",
+  "backend/archive/squashfs/squashfs.go": "3bfa901036bd84e711c877f912efb1661f7b0c1de2ff250a769573617fd12f32",
+  "backend/archive/zip/zip.go": "11a8fdbfc32ba15d19af1cd003b2d59f37e291339eacf7330644ea75dddfe4d0",
+  "backend/archive/zip/zip_internal_test.go": "4300e62463fce33066696660ea7c550842c85e160a7a46ff3947a9f33efe601c"
+ },
+ "id": "A-rclone-c5112be66b-2",
+ "language": "go",
+ "license": "MIT",
+ "parent": "b63e80251cfe753843f2d51aeb2cb45821434819",
+ "project": "rclone",
+ "signature": "<nothing>  =>  links : fs . GetConfig ( ctx ) . Links ,",
+ "sites": [
+  {
+   "added": [
+    "\t\tlinks:       fs.GetConfig(ctx).Links,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 103,
+   "old_count": 0,
+   "old_start": 102,
+   "patch": "--- a/backend/archive/squashfs/squashfs.go\n+++ b/backend/archive/squashfs/squashfs.go\n@@ -99,6 +99,7 @@\n \t\tc:           c,\n \t\tremote:      remote,\n \t\troot:        strings.Trim(root, \"/\"),\n+\t\tlinks:       fs.GetConfig(ctx).Links,\n \t\tprefix:      prefix,\n \t\tprefixSlash: prefix + \"/\",\n \t}\n",
+   "path": "backend/archive/squashfs/squashfs.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\tlinks:       fs.GetConfig(ctx).Links,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 71,
+   "old_count": 0,
+   "old_start": 70,
+   "patch": "--- a/backend/archive/zip/zip.go\n+++ b/backend/archive/zip/zip.go\n@@ -67,6 +67,7 @@\n \t\tnode:        node,\n \t\tremote:      remote,\n \t\troot:        root,\n+\t\tlinks:       fs.GetConfig(ctx).Links,\n \t\tprefix:      prefix,\n \t\tprefixSlash: prefix + \"/\",\n \t}\n",
+   "path": "backend/archive/zip/zip.go",
+   "removed": []
+  }
+ ],
+ "subject": "archive: read symlinks stored in zip and squashfs archives",
+ "textually_identical": true,
+ "url": "https://github.com/rclone/rclone"
+}

@@ -1,0 +1,55 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "c706ace9298fe6440041ba0cb099ea4b3acda980",
+ "date": "2022-04-23T18:01:03+08:00",
+ "files": {
+  "binding/binding_test.go": "61c2176562e48755ab41c5df2638975c506c11de9754e2cf0afaf7bd14ed78c9",
+  "githubapi_test.go": "a86e4c2e2f6e227c54e631e404d3aa20319c349b7f893c6621dd5e3973f28670"
+ },
+ "id": "A-gin-c706ace929-2",
+ "language": "go",
+ "license": "MIT",
+ "parent": "444e156fb1ec2943af5308a790315833c74fdc5a",
+ "project": "gin",
+ "signature": "$1 != $1 !=  =>  != $1 != $1",
+ "sites": [
+  {
+   "added": [
+    "\t\tassert.True(t, person.Name != \"\")",
+    "\t\tassert.True(t, person.ID != \"\")"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 299,
+   "old_count": 2,
+   "old_start": 299,
+   "patch": "--- a/githubapi_test.go\n+++ b/githubapi_test.go\n@@ -296,8 +296,8 @@\n \trouter.Handle(http.MethodGet, \"/rest/:name/:id\", func(c *Context) {\n \t\tvar person Person\n \t\tassert.NoError(t, c.ShouldBindUri(&person))\n-\t\tassert.True(t, \"\" != person.Name)\n-\t\tassert.True(t, \"\" != person.ID)\n+\t\tassert.True(t, person.Name != \"\")\n+\t\tassert.True(t, person.ID != \"\")\n \t\tc.String(http.StatusOK, \"ShouldBindUri test OK\")\n \t})\n \n",
+   "path": "githubapi_test.go",
+   "removed": [
+    "\t\tassert.True(t, \"\" != person.Name)",
+    "\t\tassert.True(t, \"\" != person.ID)"
+   ]
+  },
+  {
+   "added": [
+    "\t\tassert.True(t, person.Name != \"\")",
+    "\t\tassert.True(t, person.ID != \"\")"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 321,
+   "old_count": 2,
+   "old_start": 321,
+   "patch": "--- a/githubapi_test.go\n+++ b/githubapi_test.go\n@@ -318,8 +318,8 @@\n \trouter.Handle(http.MethodGet, \"/rest/:name/:id\", func(c *Context) {\n \t\tvar person Person\n \t\tassert.NoError(t, c.BindUri(&person))\n-\t\tassert.True(t, \"\" != person.Name)\n-\t\tassert.True(t, \"\" != person.ID)\n+\t\tassert.True(t, person.Name != \"\")\n+\t\tassert.True(t, person.ID != \"\")\n \t\tc.String(http.StatusOK, \"BindUri test OK\")\n \t})\n \n",
+   "path": "githubapi_test.go",
+   "removed": [
+    "\t\tassert.True(t, \"\" != person.Name)",
+    "\t\tassert.True(t, \"\" != person.ID)"
+   ]
+  }
+ ],
+ "subject": "fix: removed YODA conditions, removed blank identifier from `invalid_obj` (#3129)",
+ "textually_identical": true,
+ "url": "https://github.com/gin-gonic/gin"
+}

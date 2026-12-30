@@ -1,0 +1,101 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "9d62eb997a19efbf5e96d28870f8edad9bde1b9b",
+ "date": "2023-07-05T14:04:29-04:00",
+ "files": {
+  "crates/regex/src/config.rs": "fe71d94fcba477f6ef16d195c276d5597e320c5f0152f4492c0f930b67a2da14",
+  "crates/regex/src/crlf.rs": "5f92c1da777ffd989820acde7034de7085d5c3d68057f0d99bc1f2c4fa41dcbb",
+  "crates/regex/src/lib.rs": "947ef1364e7512b899625e1ed50e1ab8eb5cf2a5d08e33ac198d54ab3f882cea",
+  "crates/regex/src/matcher.rs": "b05d63bd4b448e12d523c649c9bfe3977a845e935cfb6d472c27412785ff6c73"
+ },
+ "id": "A-ripgrep-9d62eb997a-2",
+ "language": "rust",
+ "license": "MIT OR Unlicense",
+ "parent": "e028ea37928930c80e5c3172d1df306b85a86758",
+ "project": "ripgrep",
+ "signature": "CRLF ( ref $1 ) => $1 . $2 ( $3 , $4 ) ,  =>  <nothing>",
+ "sites": [
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 481,
+   "old_count": 1,
+   "old_start": 490,
+   "patch": "--- a/crates/regex/src/matcher.rs\n+++ b/crates/regex/src/matcher.rs\n@@ -487,7 +487,6 @@\n         match self.matcher {\n             Standard(ref m) => m.find_at(haystack, at),\n             MultiLiteral(ref m) => m.find_at(haystack, at),\n-            CRLF(ref m) => m.find_at(haystack, at),\n             Word(ref m) => m.find_at(haystack, at),\n         }\n     }\n",
+   "path": "crates/regex/src/matcher.rs",
+   "removed": [
+    "            CRLF(ref m) => m.find_at(haystack, at),"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 529,
+   "old_count": 1,
+   "old_start": 543,
+   "patch": "--- a/crates/regex/src/matcher.rs\n+++ b/crates/regex/src/matcher.rs\n@@ -540,7 +540,6 @@\n         match self.matcher {\n             Standard(ref m) => m.find_iter(haystack, matched),\n             MultiLiteral(ref m) => m.find_iter(haystack, matched),\n-            CRLF(ref m) => m.find_iter(haystack, matched),\n             Word(ref m) => m.find_iter(haystack, matched),\n         }\n     }\n",
+   "path": "crates/regex/src/matcher.rs",
+   "removed": [
+    "            CRLF(ref m) => m.find_iter(haystack, matched),"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 545,
+   "old_count": 1,
+   "old_start": 560,
+   "patch": "--- a/crates/regex/src/matcher.rs\n+++ b/crates/regex/src/matcher.rs\n@@ -557,7 +557,6 @@\n         match self.matcher {\n             Standard(ref m) => m.try_find_iter(haystack, matched),\n             MultiLiteral(ref m) => m.try_find_iter(haystack, matched),\n-            CRLF(ref m) => m.try_find_iter(haystack, matched),\n             Word(ref m) => m.try_find_iter(haystack, matched),\n         }\n     }\n",
+   "path": "crates/regex/src/matcher.rs",
+   "removed": [
+    "            CRLF(ref m) => m.try_find_iter(haystack, matched),"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 558,
+   "old_count": 1,
+   "old_start": 574,
+   "patch": "--- a/crates/regex/src/matcher.rs\n+++ b/crates/regex/src/matcher.rs\n@@ -571,7 +571,6 @@\n         match self.matcher {\n             Standard(ref m) => m.captures(haystack, caps),\n             MultiLiteral(ref m) => m.captures(haystack, caps),\n-            CRLF(ref m) => m.captures(haystack, caps),\n             Word(ref m) => m.captures(haystack, caps),\n         }\n     }\n",
+   "path": "crates/regex/src/matcher.rs",
+   "removed": [
+    "            CRLF(ref m) => m.captures(haystack, caps),"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 671,
+   "old_count": 1,
+   "old_start": 696,
+   "patch": "--- a/crates/regex/src/matcher.rs\n+++ b/crates/regex/src/matcher.rs\n@@ -693,7 +693,6 @@\n         match self.matcher {\n             Standard(ref m) => m.is_match_at(haystack, at),\n             MultiLiteral(ref m) => m.is_match_at(haystack, at),\n-            CRLF(ref m) => m.is_match_at(haystack, at),\n             Word(ref m) => m.is_match_at(haystack, at),\n         }\n     }\n",
+   "path": "crates/regex/src/matcher.rs",
+   "removed": [
+    "            CRLF(ref m) => m.is_match_at(haystack, at),"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 696,
+   "old_count": 1,
+   "old_start": 723,
+   "patch": "--- a/crates/regex/src/matcher.rs\n+++ b/crates/regex/src/matcher.rs\n@@ -720,7 +720,6 @@\n         match self.matcher {\n             Standard(ref m) => m.shortest_match_at(haystack, at),\n             MultiLiteral(ref m) => m.shortest_match_at(haystack, at),\n-            CRLF(ref m) => m.shortest_match_at(haystack, at),\n             Word(ref m) => m.shortest_match_at(haystack, at),\n         }\n     }\n",
+   "path": "crates/regex/src/matcher.rs",
+   "removed": [
+    "            CRLF(ref m) => m.shortest_match_at(haystack, at),"
+   ]
+  }
+ ],
+ "subject": "BREAKING: regex: finally remove CRLF hack",
+ "textually_identical": false,
+ "url": "https://github.com/BurntSushi/ripgrep"
+}

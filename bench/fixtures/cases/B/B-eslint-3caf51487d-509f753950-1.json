@@ -1,0 +1,64 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2023-07-25T13:48:58+02:00",
+  "followup": "2023-07-25T14:08:50+02:00"
+ },
+ "days_between": 0,
+ "files": {
+  "lib/rules/accessor-pairs.js": "058781baf4c0bb424155389b11d571e7edee08339d1224a27c0e819c81708c38",
+  "lib/rules/default-case-last.js": "62e29eef458cfaa312de1e69d4e23281fe126f54ed58d5c4d299b798f24205bd",
+  "lib/rules/no-misleading-character-class.js": "07b8f0b9b71ec56f8d1b35178fa11db0841fe4a8e26d2678d73730703ee05d62",
+  "lib/rules/no-regex-spaces.js": "46183e53335f2b448955be67b01c99eb654737d972785acb5685c94d47e74b0d",
+  "tests/lib/rules/no-delete-var.js": "110f3e783d02f9199ea6cf0bbd85d99e256cfb6f805095f927283cf4ea8c4c82",
+  "tests/lib/rules/no-regex-spaces.js": "f361704f566593e54de55946127950ad43e2ede594bd1bdf62450b95cae73975"
+ },
+ "first_commit": "3caf51487decdf93a4b17765a2af2a51c337e974",
+ "first_parent": "b7fad2b52f23667628cf209663795a721c88d0ba",
+ "followup_commit": "509f75395035822280245772e2a95732a0dde0e1",
+ "followup_parent": "3caf51487decdf93a4b17765a2af2a51c337e974",
+ "id": "B-eslint-3caf51487d-509f753950-1",
+ "language": "javascript",
+ "license": "MIT",
+ "project": "eslint",
+ "seed_patch": "diff --git a/lib/rules/no-regex-spaces.js b/lib/rules/no-regex-spaces.js\nindex e7fae6d4..cb250107 100644\n--- a/lib/rules/no-regex-spaces.js\n+++ b/lib/rules/no-regex-spaces.js\n@@ -77,7 +77,7 @@ module.exports = {\n             let regExpAST;\n \n             try {\n-                regExpAST = regExpParser.parsePattern(pattern, 0, pattern.length, flags.includes(\"u\"));\n+                regExpAST = regExpParser.parsePattern(pattern, 0, pattern.length, { unicode: flags.includes(\"u\"), unicodeSets: flags.includes(\"v\") });\n             } catch {\n \n                 // Ignore regular expressions with syntax errors\n@@ -155,13 +155,28 @@ module.exports = {\n             const regExpVar = astUtils.getVariableByName(scope, \"RegExp\");\n             const shadowed = regExpVar && regExpVar.defs.length > 0;\n             const patternNode = node.arguments[0];\n-            const flagsNode = node.arguments[1];\n \n             if (node.callee.type === \"Identifier\" && node.callee.name === \"RegExp\" && isString(patternNode) && !shadowed) {\n                 const pattern = patternNode.value;\n                 const rawPattern = patternNode.raw.slice(1, -1);\n                 const rawPatternStartRange = patternNode.range[0] + 1;\n-                const flags = isString(flagsNode) ? flagsNode.value : \"\";\n+                let flags;\n+\n+                if (node.arguments.length < 2) {\n+\n+                    // It has no flags.\n+                    flags = \"\";\n+                } else {\n+                    const flagsNode = node.arguments[1];\n+\n+                    if (isString(flagsNode)) {\n+                        flags = flagsNode.value;\n+                    } else {\n+\n+                        // The flags cannot be determined.\n+                        return;\n+                    }\n+                }\n \n                 checkRegex(\n                     node,\n",
+ "seed_sites": [
+  {
+   "added": [
+    "                regExpAST = regExpParser.parsePattern(pattern, 0, pattern.length, { unicode: flags.includes(\"u\"), unicodeSets: flags.includes(\"v\") });"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 80,
+   "old_count": 1,
+   "old_start": 80,
+   "path": "lib/rules/no-regex-spaces.js",
+   "removed": [
+    "                regExpAST = regExpParser.parsePattern(pattern, 0, pattern.length, flags.includes(\"u\"));"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  { unicode : , unicodeSets : $1 . $2 ( \"v\" ) }",
+ "subjects": {
+  "first": "feat: `no-regex-spaces` support `v` flag (#17407)",
+  "followup": "feat: `no-misleading-character-class` support `v` flag (#17406)"
+ },
+ "target": {
+  "added": [
+   "                    {",
+   "                        unicode: flags.includes(\"u\"),",
+   "                        unicodeSets: flags.includes(\"v\")",
+   "                    }"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 147,
+  "path": "lib/rules/no-misleading-character-class.js",
+  "removed": [
+   "                    flags.includes(\"u\")"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/eslint/eslint"
+}

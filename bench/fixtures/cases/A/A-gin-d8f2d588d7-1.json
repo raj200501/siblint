@@ -1,0 +1,73 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "d8f2d588d7573b3438cfc95b7a47f9ec8966273c",
+ "date": "2026-09-19T14:41:53+08:00",
+ "files": {
+  "gin.go": "7489e54df8c18c20bb60c30ff82c0aed2f72332ba7c124be000502645fc12be8",
+  "gin_test.go": "fc19c5e4126582516b298d002ad3c30406c9719e58fca0dd4ffb162ef710b9c7"
+ },
+ "id": "A-gin-d8f2d588d7-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "8ad9f9cbeab45887327608f393bb614187e06099",
+ "project": "gin",
+ "signature": "<nothing>  =>  ReadHeaderTimeout : $1 . getReadHeaderTimeout ( ) ,",
+ "sites": [
+  {
+   "added": [
+    "\t\tAddr:              address,",
+    "\t\tHandler:           engine.Handler(),",
+    "\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 577,
+   "old_count": 2,
+   "old_start": 551,
+   "patch": "--- a/gin.go\n+++ b/gin.go\n@@ -548,8 +548,9 @@\n \taddress := resolveAddress(addr)\n \tdebugPrint(\"Listening and serving HTTP on %s\\n\", address)\n \tserver := &http.Server{ // #nosec G112\n-\t\tAddr:    address,\n-\t\tHandler: engine.Handler(),\n+\t\tAddr:              address,\n+\t\tHandler:           engine.Handler(),\n+\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),\n \t}\n \terr = server.ListenAndServe()\n \treturn\n",
+   "path": "gin.go",
+   "removed": [
+    "\t\tAddr:    address,",
+    "\t\tHandler: engine.Handler(),"
+   ]
+  },
+  {
+   "added": [
+    "\t\tAddr:              addr,",
+    "\t\tHandler:           engine.Handler(),",
+    "\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 598,
+   "old_count": 2,
+   "old_start": 571,
+   "patch": "--- a/gin.go\n+++ b/gin.go\n@@ -568,8 +568,9 @@\n \t}\n \n \tserver := &http.Server{ // #nosec G112\n-\t\tAddr:    addr,\n-\t\tHandler: engine.Handler(),\n+\t\tAddr:              addr,\n+\t\tHandler:           engine.Handler(),\n+\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),\n \t}\n \terr = server.ListenAndServeTLS(certFile, keyFile)\n \treturn\n",
+   "path": "gin.go",
+   "removed": [
+    "\t\tAddr:    addr,",
+    "\t\tHandler: engine.Handler(),"
+   ]
+  },
+  {
+   "added": [
+    "\t\tHandler:           engine.Handler(),",
+    "\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 683,
+   "old_count": 1,
+   "old_start": 655,
+   "patch": "--- a/gin.go\n+++ b/gin.go\n@@ -652,7 +652,8 @@\n \t}\n \n \tserver := &http.Server{ // #nosec G112\n-\t\tHandler: engine.Handler(),\n+\t\tHandler:           engine.Handler(),\n+\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),\n \t}\n \terr = server.Serve(listener)\n \treturn\n",
+   "path": "gin.go",
+   "removed": [
+    "\t\tHandler: engine.Handler(),"
+   ]
+  }
+ ],
+ "subject": "fix(engine): add default ReadHeaderTimeout to http.Server in Run methods (#4800)",
+ "textually_identical": false,
+ "url": "https://github.com/gin-gonic/gin"
+}

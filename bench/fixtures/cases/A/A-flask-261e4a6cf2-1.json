@@ -1,0 +1,66 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "261e4a6cf287180b69c4db407791e43ce90e50ad",
+ "date": "2023-01-18T10:32:51-08:00",
+ "files": {
+  "tests/test_appctx.py": "3b186b8bcea4e85e453e5c10b3aafad56acc1d5630687318c85ea710b09fac38",
+  "tests/test_basic.py": "47aa483a59826ad7fbd2367842be62d5cab2ac7563794b74024a717b708a8022"
+ },
+ "id": "A-flask-261e4a6cf2-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "8f13f5b6d672f1ba434f9c8ebe2c1b1dd385962e",
+ "project": "flask",
+ "signature": "Exception  =>  ValueError",
+ "sites": [
+  {
+   "added": [
+    "        raise ValueError(\"dummy\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 123,
+   "old_count": 1,
+   "old_start": 123,
+   "patch": "--- a/tests/test_appctx.py\n+++ b/tests/test_appctx.py\n@@ -120,7 +120,7 @@\n \n     @app.route(\"/\")\n     def index():\n-        raise Exception(\"dummy\")\n+        raise ValueError(\"dummy\")\n \n     with pytest.raises(Exception, match=\"dummy\"):\n         with app.app_context():\n",
+   "path": "tests/test_appctx.py",
+   "removed": [
+    "        raise Exception(\"dummy\")"
+   ]
+  },
+  {
+   "added": [
+    "    with pytest.raises(ValueError, match=\"dummy\"):"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 125,
+   "old_count": 1,
+   "old_start": 125,
+   "patch": "--- a/tests/test_appctx.py\n+++ b/tests/test_appctx.py\n@@ -122,7 +122,7 @@\n     def index():\n         raise Exception(\"dummy\")\n \n-    with pytest.raises(Exception, match=\"dummy\"):\n+    with pytest.raises(ValueError, match=\"dummy\"):\n         with app.app_context():\n             client.get(\"/\")\n \n",
+   "path": "tests/test_appctx.py",
+   "removed": [
+    "    with pytest.raises(Exception, match=\"dummy\"):"
+   ]
+  },
+  {
+   "added": [
+    "    assert isinstance(cleanup_stuff[0], ValueError)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 130,
+   "old_count": 1,
+   "old_start": 130,
+   "patch": "--- a/tests/test_appctx.py\n+++ b/tests/test_appctx.py\n@@ -127,7 +127,7 @@\n             client.get(\"/\")\n \n     assert len(cleanup_stuff) == 1\n-    assert isinstance(cleanup_stuff[0], Exception)\n+    assert isinstance(cleanup_stuff[0], ValueError)\n     assert str(cleanup_stuff[0]) == \"dummy\"\n \n \n",
+   "path": "tests/test_appctx.py",
+   "removed": [
+    "    assert isinstance(cleanup_stuff[0], Exception)"
+   ]
+  }
+ ],
+ "subject": "fix flake8 bugbear errors",
+ "textually_identical": false,
+ "url": "https://github.com/pallets/flask"
+}

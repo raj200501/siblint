@@ -1,0 +1,107 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "ecc820a8c14e5d5d1619e0e0d71c74baad87217a",
+ "date": "2023-04-26T23:27:27+02:00",
+ "files": {
+  "crates/nu-command/src/filters/all.rs": "4a2833cc7cece4f2d5298e7cbb89bfd6f5dedacf4c3a4aacff5b31672d9d7416",
+  "crates/nu-command/src/filters/any.rs": "bb853154a1055023d03a8106d3377c17589ceb345626df2c2068722bce5c11f9",
+  "crates/nu-command/src/filters/append.rs": "915b33721f2bed64bb21e778db966c9dedefd79888d148870ed5acbfaedf757c",
+  "crates/nu-command/src/filters/columns.rs": "b936d277b9bdf326c4519f69df28c56d58730021d85963b8a0c28e68ba0f49ce",
+  "crates/nu-command/src/filters/compact.rs": "26beef01534f71e43b15dcf7d1590d0f5ac65de9a88b1fa8ccfa03bd27b8e2ca",
+  "crates/nu-command/src/filters/default.rs": "6d5e5bc14d915a800eef59001fb83c8cf629cb0f2f0cfc6fc05a7050c15df74d",
+  "crates/nu-command/src/filters/enumerate.rs": "5d37fa5f5e74ccbd8b86b88db2a179d533da558f66485f494bef69541b73c51a",
+  "crates/nu-command/src/filters/par_each.rs": "c39c247c1567f3adb5087c048645a9efe150bd90a57616c654bad1f543b9698c",
+  "crates/nu-command/tests/commands/append.rs": "0987cf007a86e9faf38c3c5f38cc49973ff8e3abaf32dc90e3bfc25df1751f56",
+  "crates/nu-command/tests/commands/continue_.rs": "178112c0035797f0d9828164e7797a7f7aaeb6717cdf2b0265d2f7e6856b4e79",
+  "crates/nu-command/tests/commands/mod.rs": "0fd35c4bb967e75d184a49eb31770f88c0889ce308f60bb0ab621b272a701ba6"
+ },
+ "id": "A-nushell-ecc820a8c1-2",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "6047b04208c5b41154453edd4a0e020b4eb7cd25",
+ "project": "nushell",
+ "signature": ". into_pipeline_data ( )  =>  <nothing>",
+ "sites": [
+  {
+   "added": [
+    "                                },"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 155,
+   "old_count": 2,
+   "old_start": 152,
+   "patch": "--- a/crates/nu-command/src/filters/par_each.rs\n+++ b/crates/nu-command/src/filters/par_each.rs\n@@ -149,8 +149,7 @@\n                                 Ok(v) => v,\n                                 Err(error) => Value::Error {\n                                     error: Box::new(chain_error_with_input(error, val_span)),\n-                                }\n-                                .into_pipeline_data(),\n+                                },\n                             }\n                         })\n                         .collect::<Vec<_>>()\n",
+   "path": "crates/nu-command/src/filters/par_each.rs",
+   "removed": [
+    "                                }",
+    "                                .into_pipeline_data(),"
+   ]
+  },
+  {
+   "added": [
+    "                                },"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 188,
+   "old_count": 2,
+   "old_start": 187,
+   "patch": "--- a/crates/nu-command/src/filters/par_each.rs\n+++ b/crates/nu-command/src/filters/par_each.rs\n@@ -184,8 +184,7 @@\n                                 Ok(v) => v,\n                                 Err(error) => Value::Error {\n                                     error: Box::new(chain_error_with_input(error, val_span)),\n-                                }\n-                                .into_pipeline_data(),\n+                                },\n                             }\n                         })\n                         .collect::<Vec<_>>()\n",
+   "path": "crates/nu-command/src/filters/par_each.rs",
+   "removed": [
+    "                                }",
+    "                                .into_pipeline_data(),"
+   ]
+  },
+  {
+   "added": [
+    "                            },"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 221,
+   "old_count": 2,
+   "old_start": 222,
+   "patch": "--- a/crates/nu-command/src/filters/par_each.rs\n+++ b/crates/nu-command/src/filters/par_each.rs\n@@ -219,8 +219,7 @@\n                             Ok(v) => v,\n                             Err(error) => Value::Error {\n                                 error: Box::new(chain_error_with_input(error, val_span)),\n-                            }\n-                            .into_pipeline_data(),\n+                            },\n                         }\n                     })\n                     .collect::<Vec<_>>()\n",
+   "path": "crates/nu-command/src/filters/par_each.rs",
+   "removed": [
+    "                            }",
+    "                            .into_pipeline_data(),"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 242,
+   "old_count": 1,
+   "old_start": 245,
+   "patch": "--- a/crates/nu-command/src/filters/par_each.rs\n+++ b/crates/nu-command/src/filters/par_each.rs\n@@ -242,7 +242,6 @@\n                                 return Value::Error {\n                                     error: Box::new(err),\n                                 }\n-                                .into_pipeline_data()\n                             }\n                         };\n \n",
+   "path": "crates/nu-command/src/filters/par_each.rs",
+   "removed": [
+    "                                .into_pipeline_data()"
+   ]
+  },
+  {
+   "added": [
+    "                            },"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 266,
+   "old_count": 2,
+   "old_start": 270,
+   "patch": "--- a/crates/nu-command/src/filters/par_each.rs\n+++ b/crates/nu-command/src/filters/par_each.rs\n@@ -267,8 +267,7 @@\n                             Ok(v) => v,\n                             Err(error) => Value::Error {\n                                 error: Box::new(error),\n-                            }\n-                            .into_pipeline_data(),\n+                            },\n                         }\n                     })\n                     .collect::<Vec<_>>()\n",
+   "path": "crates/nu-command/src/filters/par_each.rs",
+   "removed": [
+    "                            }",
+    "                            .into_pipeline_data(),"
+   ]
+  }
+ ],
+ "subject": "Fix unexpected flattening of data by par-each (Issue #8497) (#9007)",
+ "textually_identical": false,
+ "url": "https://github.com/nushell/nushell"
+}

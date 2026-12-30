@@ -1,0 +1,72 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "dd22647fcd636696ec5d46526f480839021f53a0",
+ "date": "2023-03-24T10:10:15-07:00",
+ "files": {
+  "tests/shell/mod.rs": "97a88f4cb1670e02bd66e6a9d219abb41d1518c5167bf1c35eb172123243a35e"
+ },
+ "id": "A-nushell-dd22647fcd-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "f66136bc86fd684489214e4bf57e2bd6a9ad996c",
+ "project": "nushell",
+ "signature": "<nothing>  =>  # [ cfg ( not ( windows ) ) ]",
+ "sites": [
+  {
+   "added": [
+    "#[cfg(not(windows))]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 204,
+   "old_count": 0,
+   "old_start": 204,
+   "patch": "--- a/tests/shell/mod.rs\n+++ b/tests/shell/mod.rs\n@@ -201,6 +201,7 @@\n }\n \n #[test]\n+#[cfg(not(windows))]\n fn run_in_login_mode() {\n     let child_output = std::process::Command::new(\"sh\")\n         .arg(\"-c\")\n",
+   "path": "tests/shell/mod.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[cfg(not(windows))]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 219,
+   "old_count": 0,
+   "old_start": 218,
+   "patch": "--- a/tests/shell/mod.rs\n+++ b/tests/shell/mod.rs\n@@ -215,6 +215,7 @@\n }\n \n #[test]\n+#[cfg(not(windows))]\n fn run_in_not_login_mode() {\n     let child_output = std::process::Command::new(\"sh\")\n         .arg(\"-c\")\n",
+   "path": "tests/shell/mod.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[cfg(not(windows))]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 234,
+   "old_count": 0,
+   "old_start": 232,
+   "patch": "--- a/tests/shell/mod.rs\n+++ b/tests/shell/mod.rs\n@@ -229,6 +229,7 @@\n }\n \n #[test]\n+#[cfg(not(windows))]\n fn run_in_interactive_mode() {\n     let child_output = std::process::Command::new(\"sh\")\n         .arg(\"-c\")\n",
+   "path": "tests/shell/mod.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "#[cfg(not(windows))]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 249,
+   "old_count": 0,
+   "old_start": 246,
+   "patch": "--- a/tests/shell/mod.rs\n+++ b/tests/shell/mod.rs\n@@ -243,6 +243,7 @@\n }\n \n #[test]\n+#[cfg(not(windows))]\n fn run_in_noninteractive_mode() {\n     let child_output = std::process::Command::new(\"sh\")\n         .arg(\"-c\")\n",
+   "path": "tests/shell/mod.rs",
+   "removed": []
+  }
+ ],
+ "subject": "Fix mode tests which use sh to not run on windows (#8601)",
+ "textually_identical": true,
+ "url": "https://github.com/nushell/nushell"
+}

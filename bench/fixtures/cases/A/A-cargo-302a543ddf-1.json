@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "302a543ddf3b7621c2f10623862029d35fae7e3c",
+ "date": "2023-01-10T14:36:34+01:00",
+ "files": {
+  "src/cargo/sources/git/known_hosts.rs": "c46518dfb5f4feda267dd6a5b902d2685f3fbef252a4d827583ebd75cbb1fab4",
+  "src/cargo/sources/git/mod.rs": "f408e2d34dc60d5a3fa615194ed7dde5eea7b0c1b748cda6d65712ec7e1debf1",
+  "src/cargo/sources/git/source.rs": "f54a9e9d335ed182781f1b2719182844ca57d6c1c3ec4676d8a3687a530764ac"
+ },
+ "id": "A-cargo-302a543ddf-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "026bda3fb5eddac0df111ee150706f756558a7b3",
+ "project": "cargo",
+ "signature": "git2 :: cert ::  =>  <nothing>",
+ "sites": [
+  {
+   "added": [
+    "        key_type: SshHostKeyType,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 52,
+   "old_count": 1,
+   "old_start": 52,
+   "patch": "--- a/src/cargo/sources/git/known_hosts.rs\n+++ b/src/cargo/sources/git/known_hosts.rs\n@@ -49,7 +49,7 @@\n     /// The host key was not found.\n     HostKeyNotFound {\n         hostname: String,\n-        key_type: git2::cert::SshHostKeyType,\n+        key_type: SshHostKeyType,\n         remote_host_key: String,\n         remote_fingerprint: String,\n         other_hosts: Vec<KnownHost>,\n",
+   "path": "src/cargo/sources/git/known_hosts.rs",
+   "removed": [
+    "        key_type: git2::cert::SshHostKeyType,"
+   ]
+  },
+  {
+   "added": [
+    "        key_type: SshHostKeyType,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 60,
+   "old_count": 1,
+   "old_start": 60,
+   "patch": "--- a/src/cargo/sources/git/known_hosts.rs\n+++ b/src/cargo/sources/git/known_hosts.rs\n@@ -57,7 +57,7 @@\n     /// The host key was found, but does not match the remote's key.\n     HostKeyHasChanged {\n         hostname: String,\n-        key_type: git2::cert::SshHostKeyType,\n+        key_type: SshHostKeyType,\n         old_known_host: KnownHost,\n         remote_host_key: String,\n         remote_fingerprint: String,\n",
+   "path": "src/cargo/sources/git/known_hosts.rs",
+   "removed": [
+    "        key_type: git2::cert::SshHostKeyType,"
+   ]
+  }
+ ],
+ "subject": "Add some known_hosts tests.",
+ "textually_identical": true,
+ "url": "https://github.com/rust-lang/cargo"
+}

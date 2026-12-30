@@ -1,0 +1,60 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "54911acf8dd5af091e91f215b6fca78e06ef5a9d",
+ "date": "2023-01-23T14:12:01+02:00",
+ "files": {
+  "src/_pytest/capture.py": "95d1424000d8d28798aead1ca9ae7ffe24b7eb34eb61c684024b749f321d92b4",
+  "testing/test_capture.py": "2de70c462edc20466f064138914662f307404ab5fc1a70c92f3511a1542196ca"
+ },
+ "id": "A-pytest-54911acf8d-3",
+ "language": "python",
+ "license": "MIT",
+ "parent": "c746d2b016a149338c68511d2c5bee8cc5a31325",
+ "project": "pytest",
+ "signature": "<nothing>  =>  assert $1 . $2 is not None",
+ "sites": [
+  {
+   "added": [
+    "            assert self.out is not None"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 618,
+   "old_count": 0,
+   "old_start": 580,
+   "patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -577,6 +577,7 @@\n         \"\"\"Pop current snapshot out/err capture and flush to orig streams.\"\"\"\n         out, err = self.readouterr()\n         if out:\n+            assert self.out is not None\n             self.out.writeorg(out)\n         if err:\n             self.err.writeorg(err)\n",
+   "path": "src/_pytest/capture.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "            assert self.err is not None"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 621,
+   "old_count": 0,
+   "old_start": 582,
+   "patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -579,6 +579,7 @@\n         if out:\n             self.out.writeorg(out)\n         if err:\n+            assert self.err is not None\n             self.err.writeorg(err)\n         return out, err\n \n",
+   "path": "src/_pytest/capture.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "            assert self.in_ is not None"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 642,
+   "old_count": 0,
+   "old_start": 602,
+   "patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -599,6 +599,7 @@\n         if self.err:\n             self.err.resume()\n         if self._in_suspended:\n+            assert self.in_ is not None\n             self.in_.resume()\n             self._in_suspended = False\n \n",
+   "path": "src/_pytest/capture.py",
+   "removed": []
+  }
+ ],
+ "subject": "capture: improve `captureclass` typing",
+ "textually_identical": false,
+ "url": "https://github.com/pytest-dev/pytest"
+}

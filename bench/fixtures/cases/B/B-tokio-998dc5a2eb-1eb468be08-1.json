@@ -1,0 +1,65 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2021-07-22T12:05:02+02:00",
+  "followup": "2021-07-22T15:26:31+02:00"
+ },
+ "days_between": 0,
+ "files": {
+  "tokio/src/runtime/tests/loom_basic_scheduler.rs": "350ec6da1f3402b5f00f4c42e7aecb2c29570432435d47c903713eb7bbda9008",
+  "tokio/src/runtime/tests/loom_blocking.rs": "2435b6e5165d09780156e78a2edcc5d43cd8f8f13136e9957a5d9c60cbf4ddf5",
+  "tokio/src/runtime/tests/loom_oneshot.rs": "cb0cb66e1014708a10a2236c2dbbac9441b6a6e36a49c419fa3a51af62b054ce",
+  "tokio/src/runtime/tests/loom_pool.rs": "a34edfd5f9418e65706112b1d1635443e4e964f75cda3205999873dfc0ae56fa",
+  "tokio/src/runtime/tests/loom_shutdown_join.rs": "2f48626eb0a4135d480aa5bf72e514c4abf39aa17711c96d3829f93c03758557",
+  "tokio/src/runtime/tests/mod.rs": "b956d7b089bab6197f89c15321ac7e16d35dfaeff36aaf115a80a5e878a00fbd",
+  "tokio/src/task/local.rs": "6c3ce2dd54703d49c6208b2e717d680b807f16f22ff3db41aa7c73b26aea554f",
+  "tokio/src/task/unconstrained.rs": "a39131550205cbc0b0ad5e4cdc1f3326ab243774a31fc986cc4ab0f27f356459"
+ },
+ "first_commit": "998dc5a2eb48bd0937b10bf0638b2f8346b5f9f5",
+ "first_parent": "ced7992f6555d884cac452d177b094eb44a58a29",
+ "followup_commit": "1eb468be080fb955d66b953ade24289b915c4abd",
+ "followup_parent": "378409d15df3a5a009aa2925d01f8cd95246f91f",
+ "id": "B-tokio-998dc5a2eb-1eb468be08-1",
+ "language": "rust",
+ "license": "MIT",
+ "project": "tokio",
+ "seed_patch": "diff --git a/tokio/src/task/local.rs b/tokio/src/task/local.rs\nindex c74c8b43..f05e0eba 100644\n--- a/tokio/src/task/local.rs\n+++ b/tokio/src/task/local.rs\n@@ -241,7 +241,7 @@ struct Tasks {\n /// LocalSet state shared between threads.\n struct Shared {\n     /// Remote run queue sender\n-    queue: Mutex<VecDeque<task::Notified<Arc<Shared>>>>,\n+    queue: Mutex<Option<VecDeque<task::Notified<Arc<Shared>>>>>,\n \n     /// Wake the `LocalSet` task\n     waker: AtomicWaker,\n@@ -339,7 +339,7 @@ impl LocalSet {\n                     queue: VecDeque::with_capacity(INITIAL_CAPACITY),\n                 }),\n                 shared: Arc::new(Shared {\n-                    queue: Mutex::new(VecDeque::with_capacity(INITIAL_CAPACITY)),\n+                    queue: Mutex::new(Some(VecDeque::with_capacity(INITIAL_CAPACITY))),\n                     waker: AtomicWaker::new(),\n                 }),\n             },\n@@ -549,7 +549,8 @@ impl LocalSet {\n                 .shared\n                 .queue\n                 .lock()\n-                .pop_front()\n+                .as_mut()\n+                .and_then(|queue| queue.pop_front())\n                 .or_else(|| self.context.tasks.borrow_mut().queue.pop_front())\n         } else {\n             self.context\n@@ -557,7 +558,14 @@ impl LocalSet {\n                 .borrow_mut()\n                 .queue\n                 .pop_front()\n-                .or_else(|| self.context.shared.queue.lock().pop_front())\n+                .or_else(|| {\n+                    self.context\n+                        .shared\n+                        .queue\n+                        .lock()\n+                        .as_mut()\n+                        .and_then(|queue| queue.pop_front())\n+                })\n         }\n     }\n \n@@ -627,7 +635,10 @@ impl Drop for LocalSet {\n                 task.shutdown();\n             }\n \n-            for task in self.context.shared.queue.lock().drain(..) {\n+            // Take the queue from the Shared object to prevent pushing\n+            // notifications to it in the future.\n+            let queue = self.context.shared.queue.lock().take().unwrap();\n+            for task in queue {\n                 task.shutdown();\n             }\n \n@@ -677,8 +688,16 @@ impl Shared {\n                 cx.tasks.borrow_mut().queue.push_back(task);\n             }\n             _ => {\n-                self.queue.lock().push_back(task);\n-                self.waker.wake();\n+                // First check whether the queue is still there (if not, the\n+                // LocalSet is dropped). Then push to it if so, and if not,\n+                // do nothing.\n+                let mut lock = self.queue.lock();\n+\n+                if let Some(queue) = lock.as_mut() {\n+                    queue.push_back(task);\n+                    drop(lock);\n+                    self.waker.wake();\n+                }\n             }\n         });\n     }\n",
+ "seed_sites": [
+  {
+   "added": [
+    "                .as_mut()",
+    "                .and_then(|queue| queue.pop_front())"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 552,
+   "old_count": 1,
+   "old_start": 552,
+   "path": "tokio/src/task/local.rs",
+   "removed": [
+    "                .pop_front()"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  . as_mut ( ) . and_then ( | $1 | $1 )",
+ "subjects": {
+  "first": "task: fix leak in LocalSet (#3978)",
+  "followup": "task: fix leak in LocalSet (#3978)"
+ },
+ "target": {
+  "added": [
+   "                .as_mut()",
+   "                .and_then(|queue| queue.pop_front())"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 559,
+  "path": "tokio/src/task/local.rs",
+  "removed": [
+   "                .pop_front()"
+  ]
+ },
+ "textually_identical": true,
+ "url": "https://github.com/tokio-rs/tokio"
+}

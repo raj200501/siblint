@@ -1,0 +1,54 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "8fd8741009a3ed7845c89bfe2fb3eaa2119b2d15",
+ "date": "2026-06-22T17:21:50+02:00",
+ "files": {
+  "lib/rules/accessor-pairs.js": "439750646e07ee9c79639515fbb58d9c5bc81cf7bc2a0e494b028189c376ccfa",
+  "lib/rules/array-bracket-newline.js": "06242f151bba2e6518f5d8afbc952fcd30f0904a2eea532f4de203712b67cd9e",
+  "lib/rules/array-bracket-spacing.js": "1f0dad480ca0b7c76ed3e2938917909709fd27f18405b927703aa7a45a895e8d",
+  "lib/rules/radix.js": "19950cc35cfbab606b31597bfbb366b0844aef21f470dfceb5353f9f4c72d82e",
+  "tests/lib/rules/radix.js": "27ae7414e942f628baf791bf4752e7cc620793563ebf4a49c2ea824c0675e58e"
+ },
+ "id": "A-eslint-8fd8741009-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "5784980ce8ba99556db98907895d82ef49cd0a27",
+ "project": "eslint",
+ "signature": "<nothing>  =>  , sourceCode",
+ "sites": [
+  {
+   "added": [
+    "function isValidRadix(radix, sourceCode) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 63,
+   "old_count": 1,
+   "old_start": 62,
+   "patch": "--- a/lib/rules/radix.js\n+++ b/lib/rules/radix.js\n@@ -59,7 +59,7 @@\n  * @param {ASTNode} radix A node of radix to check.\n  * @returns {boolean} `true` if the node is valid.\n  */\n-function isValidRadix(radix) {\n+function isValidRadix(radix, sourceCode) {\n \treturn !(\n \t\t(radix.type === \"Literal\" && !validRadixValues.has(radix.value)) ||\n \t\t(radix.type === \"Identifier\" && radix.name === \"undefined\")\n",
+   "path": "lib/rules/radix.js",
+   "removed": [
+    "function isValidRadix(radix) {"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\t\t\tif (!isValidRadix(args[1], sourceCode)) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 154,
+   "old_count": 1,
+   "old_start": 151,
+   "patch": "--- a/lib/rules/radix.js\n+++ b/lib/rules/radix.js\n@@ -148,7 +148,7 @@\n \t\t\t\t\tbreak;\n \n \t\t\t\tdefault:\n-\t\t\t\t\tif (!isValidRadix(args[1])) {\n+\t\t\t\t\tif (!isValidRadix(args[1], sourceCode)) {\n \t\t\t\t\t\tcontext.report({\n \t\t\t\t\t\t\tnode,\n \t\t\t\t\t\t\tmessageId: \"invalidRadix\",\n",
+   "path": "lib/rules/radix.js",
+   "removed": [
+    "\t\t\t\t\tif (!isValidRadix(args[1])) {"
+   ]
+  }
+ ],
+ "subject": "fix: don't report shadowed undefined in `radix` rule (#21011)",
+ "textually_identical": false,
+ "url": "https://github.com/eslint/eslint"
+}

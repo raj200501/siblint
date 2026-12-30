@@ -1,0 +1,60 @@
+{
+ "benchmark": "B",
+ "category": "replace",
+ "dates": {
+  "first": "2024-10-07T15:41:54+02:00",
+  "followup": "2024-10-07T16:59:07+02:00"
+ },
+ "days_between": 0,
+ "files": {
+  "model/textparse/benchmark_test.go": "dfd77b0e65f62e90d502a1593ca884728cc4161d46c1fc4502e1c70bcb8bb3fe",
+  "model/textparse/interface.go": "a9fd88a717ec3a4130c3a0c7c566ad44c7166ec196b023a9cf1c45652ba5f3ac",
+  "model/textparse/interface_test.go": "00c284f555eab9a3125d87e0aad9d090000ecf1847df2154cb9fa7ee38b32e13",
+  "model/textparse/nhcbparse.go": "1bf6ab4eb170449f696f490e854fedd3359b3a437cd5956e91187c3cdc71ca03",
+  "model/textparse/nhcbparse_test.go": "dd9e764a131b5e93addf78313577c3e5ba77c29e521ac58d279d5e0ca858cacd"
+ },
+ "first_commit": "6bebeaf41be6fff4ba08da67e50507da9e4d130f",
+ "first_parent": "2a3aa500e9b9d692f06f868557efe43e60ece39b",
+ "followup_commit": "16f28be7132d125faf346b629941794c7d62466d",
+ "followup_parent": "6bebeaf41be6fff4ba08da67e50507da9e4d130f",
+ "id": "B-prometheus-6bebeaf41b-16f28be713-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "project": "prometheus",
+ "seed_patch": "diff --git a/model/textparse/nhcbparse.go b/model/textparse/nhcbparse.go\nindex b8bf99f5e..b9d258d74 100644\n--- a/model/textparse/nhcbparse.go\n+++ b/model/textparse/nhcbparse.go\n@@ -68,11 +68,11 @@ type NHCBParser struct {\n \n \t// Remembers the last native histogram name so we can ignore\n \t// conversions to NHCB when the name is the same.\n-\tlastNativeHistName string\n+\tlastNativeHistLabels labels.Labels\n \t// Remembers the last base histogram metric name (assuming it's\n \t// a classic histogram) so we can tell if the next float series\n \t// is part of the same classic histogram.\n-\tlastBaseHistName string\n+\tlastBaseHistLabels labels.Labels\n }\n \n func NewNHCBParser(p Parser, keepClassicHistograms bool) Parser {\n@@ -132,7 +132,7 @@ func (p *NHCBParser) Next() (Entry, error) {\n \tif p.justInsertedNHCB {\n \t\tp.justInsertedNHCB = false\n \t\tif p.entry == EntrySeries {\n-\t\t\tif isNHCB := p.handleClassicHistogramSeries(p.lset); isNHCB && !p.keepClassicHistograms {\n+\t\t\tif !p.keepClassicHistograms && p.handleClassicHistogramSeries(p.lset) {\n \t\t\t\treturn p.Next()\n \t\t\t}\n \t\t}\n@@ -151,12 +151,34 @@ func (p *NHCBParser) Next() (Entry, error) {\n \tcase EntrySeries:\n \t\tp.bytes, p.ts, p.value = p.parser.Series()\n \t\tp.metricString = p.parser.Metric(&p.lset)\n-\t\thistBaseName := convertnhcb.GetHistogramMetricBaseName(p.lset.Get(labels.MetricName))\n-\t\tif histBaseName == p.lastNativeHistName {\n-\t\t\tbreak\n+\t\t// Check the label set to see if we can continue or need to emit the NHCB.\n+\t\tshouldInsertNHCB := false\n+\t\tif len(p.lastBaseHistLabels) > 0 {\n+\t\tInnerCompare:\n+\t\t\tfor _, l := range p.lset {\n+\t\t\t\tif l.Name == labels.MetricName {\n+\t\t\t\t\tbaseName := convertnhcb.GetHistogramMetricBaseName(l.Value)\n+\t\t\t\t\tif baseName != p.lastBaseHistLabels.Get(labels.MetricName) {\n+\t\t\t\t\t\tp.storeBaseLabels()\n+\t\t\t\t\t\tshouldInsertNHCB = true\n+\t\t\t\t\t\tbreak InnerCompare\n+\t\t\t\t\t}\n+\t\t\t\t\tcontinue InnerCompare\n+\t\t\t\t}\n+\t\t\t\tif l.Name == labels.BucketLabel {\n+\t\t\t\t\t// Ignore.\n+\t\t\t\t\tcontinue InnerCompare\n+\t\t\t\t}\n+\t\t\t\tif l.Value != p.lastBaseHistLabels.Get(l.Name) {\n+\t\t\t\t\t// Different label value.\n+\t\t\t\t\tp.storeBaseLabels()\n+\t\t\t\t\tshouldInsertNHCB = true\n+\t\t\t\t\tbreak InnerCompare\n+\t\t\t\t}\n+\t\t\t}\n+\t\t} else {\n+\t\t\tp.storeBaseLabels()\n \t\t}\n-\t\tshouldInsertNHCB := p.lastBaseHistName != \"\" && p.lastBaseHistName != histBaseName\n-\t\tp.lastBaseHistName = histBaseName\n \t\tif shouldInsertNHCB && p.processNHCB() {\n \t\t\tp.entry = et\n \t\t\treturn EntryHistogram, nil\n@@ -168,7 +190,7 @@ func (p *NHCBParser) Next() (Entry, error) {\n \tcase EntryHistogram:\n \t\tp.bytes, p.ts, p.h, p.fh = p.parser.Histogram()\n \t\tp.metricString = p.parser.Metric(&p.lset)\n-\t\tp.lastNativeHistName = p.lset.Get(labels.MetricName)\n+\t\tp.lastNativeHistLabels.CopyFrom(p.lset)\n \tcase EntryType:\n \t\tp.bName, p.typ = p.parser.Type()\n \t}\n@@ -179,6 +201,23 @@ func (p *NHCBParser) Next() (Entry, error) {\n \treturn et, err\n }\n \n+// Save the label set of the classic histogram without suffix and bucket `le` label.\n+func (p *NHCBParser) storeBaseLabels() {\n+\tbuilder := labels.Builder{}\n+\tfor _, l := range p.lset {\n+\t\tif l.Name == labels.MetricName {\n+\t\t\tbuilder.Set(l.Name, convertnhcb.GetHistogramMetricBaseName(l.Value))\n+\t\t\tcontinue\n+\t\t}\n+\t\tif l.Name == labels.BucketLabel {\n+\t\t\t// Ignore.\n+\t\t\tcontinue\n+\t\t}\n+\t\tbuilder.Set(l.Name, l.Value)\n+\t}\n+\tp.lastBaseHistLabels = builder.Labels()\n+}\n+\n // handleClassicHistogramSeries collates the classic histogram series to be converted to NHCB\n // if it is actually a classic histogram series (and not a normal float series) and if there\n // isn't already a native histogram with the same name (assuming it is always processed\n@@ -188,6 +227,7 @@ func (p *NHCBParser) handleClassicHistogramSeries(lset labels.Labels) bool {\n \t\treturn false\n \t}\n \tmName := lset.Get(labels.MetricName)\n+\t// Sanity check to ensure that the TYPE metadata entry name is the same as the base name.\n \tif convertnhcb.GetHistogramMetricBaseName(mName) != string(p.bName) {\n \t\treturn false\n \t}\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\t\t\tif !p.keepClassicHistograms && p.handleClassicHistogramSeries(p.lset) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 135,
+   "old_count": 1,
+   "old_start": 135,
+   "path": "model/textparse/nhcbparse.go",
+   "removed": [
+    "\t\t\tif isNHCB := p.handleClassicHistogramSeries(p.lset); isNHCB && !p.keepClassicHistograms {"
+   ]
+  }
+ ],
+ "signature": "isNHCB := ; isNHCB && ! $1 . $2  =>  ! $1 . $2 &&",
+ "subjects": {
+  "first": "Fix not checking all labels before deciding to store NHCB",
+  "followup": "Fix CT handling"
+ },
+ "target": {
+  "added": [
+   "\t\tif !p.keepClassicHistograms && p.handleClassicHistogramSeries(p.lset) {"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 164,
+  "path": "model/textparse/nhcbparse.go",
+  "removed": [
+   "\t\tif isNHCB := p.handleClassicHistogramSeries(p.lset); isNHCB && !p.keepClassicHistograms {"
+  ]
+ },
+ "textually_identical": true,
+ "url": "https://github.com/prometheus/prometheus"
+}

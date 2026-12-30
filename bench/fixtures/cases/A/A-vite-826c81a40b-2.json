@@ -1,0 +1,48 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "826c81a40bb25914d55cd2e96b548f1a2c384a19",
+ "date": "2024-10-31T08:48:12+01:00",
+ "files": {
+  "packages/vite/src/node/optimizer/index.ts": "03532326ef257b1368af798bbc6486a8bf2a2e901888afda5ae52da024fa2e4e",
+  "packages/vite/src/node/optimizer/resolve.ts": "b896fa65ee925179b290c61d6b70ea5e267dfa2cb6089ae89e5d5a4272f12120",
+  "packages/vite/src/node/plugins/resolve.ts": "bd9f74209f283afab698336043448fad3484130e9d570660ecd4b46c2c330785"
+ },
+ "id": "A-vite-826c81a40b-2",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "28cefcaf2861b72901abe1f047d9ec6298b745f8",
+ "project": "vite",
+ "signature": "depsOptimizerOptions ? : DepOptimizationOptions ,  =>  <nothing>",
+ "sites": [
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 731,
+   "old_count": 1,
+   "old_start": 745,
+   "patch": "--- a/packages/vite/src/node/plugins/resolve.ts\n+++ b/packages/vite/src/node/plugins/resolve.ts\n@@ -742,7 +742,6 @@\n   depsOptimizer?: DepsOptimizer,\n   externalize?: boolean,\n   allowLinkedExternal: boolean = true,\n-  depsOptimizerOptions?: DepOptimizationOptions,\n ): PartialResolvedId | undefined {\n   const { root, dedupe, isBuild, preserveSymlinks, packageCache } = options\n \n",
+   "path": "packages/vite/src/node/plugins/resolve.ts",
+   "removed": [
+    "  depsOptimizerOptions?: DepOptimizationOptions,"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 1144,
+   "old_count": 1,
+   "old_start": 1189,
+   "patch": "--- a/packages/vite/src/node/plugins/resolve.ts\n+++ b/packages/vite/src/node/plugins/resolve.ts\n@@ -1186,7 +1186,6 @@\n   options: InternalResolveOptions,\n   isFilePath: boolean,\n   externalize?: boolean,\n-  depsOptimizerOptions?: DepOptimizationOptions,\n ) {\n   let res: string | undefined\n   const pkg =\n",
+   "path": "packages/vite/src/node/plugins/resolve.ts",
+   "removed": [
+    "  depsOptimizerOptions?: DepOptimizationOptions,"
+   ]
+  }
+ ],
+ "subject": "fix: allow nested dependency selector to be used for `optimizeDeps.include` for SSR (#18506)",
+ "textually_identical": true,
+ "url": "https://github.com/vitejs/vite"
+}

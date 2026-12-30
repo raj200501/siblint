@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "7a1390611410167ee7a576c32dc3bf369112eed0",
+ "date": "2022-06-29T16:44:51+03:00",
+ "files": {
+  "src/controllers/controller.bar.js": "b23ad4d47db9185b7ce4d16d6bd5a95a2b23f296830c7d2abcba78b32c22a6ad",
+  "src/controllers/controller.bubble.js": "2135013eae6a14daa1d80e00ad46e4280a864aef54461cc7c086946419c8c18f",
+  "src/controllers/controller.doughnut.js": "fbf597158ed8ef2cfc663fafbf18b1cfc4c3e59e5389f1ddd5fdd29f97ccf072",
+  "src/controllers/controller.line.js": "5198755a855599f4a0799e0eb9734d01c62274b99a2565511612627b79837b8a",
+  "src/core/core.datasetController.js": "201fe3b8726e2b9c0d90803072633b3d8c9258ffe97b7160e89184ea1ed58428"
+ },
+ "id": "A-chartjs-7a13906114-2",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "88f96659545945ffd1b4793bee155cae900793cc",
+ "project": "chartjs",
+ "signature": "this . updateSharedOptions ( sharedOptions , $1 , firstOpts ) ;  =>  <nothing>",
+ "sites": [
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 111,
+   "old_count": 2,
+   "old_start": 113,
+   "patch": "--- a/src/controllers/controller.bubble.js\n+++ b/src/controllers/controller.bubble.js\n@@ -110,8 +110,6 @@\n \n       this.updateElement(point, i, properties, mode);\n     }\n-\n-    this.updateSharedOptions(sharedOptions, mode, firstOpts);\n   }\n \n   /**\n",
+   "path": "src/controllers/controller.bubble.js",
+   "removed": [
+    "",
+    "    this.updateSharedOptions(sharedOptions, mode, firstOpts);"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 200,
+   "old_count": 1,
+   "old_start": 202,
+   "patch": "--- a/src/controllers/controller.doughnut.js\n+++ b/src/controllers/controller.doughnut.js\n@@ -199,7 +199,6 @@\n \n       this.updateElement(arc, i, properties, mode);\n     }\n-    this.updateSharedOptions(sharedOptions, mode, firstOpts);\n   }\n \n   calculateTotal() {\n",
+   "path": "src/controllers/controller.doughnut.js",
+   "removed": [
+    "    this.updateSharedOptions(sharedOptions, mode, firstOpts);"
+   ]
+  }
+ ],
+ "subject": "Fix options update when changing to shared opts (#10451)",
+ "textually_identical": false,
+ "url": "https://github.com/chartjs/Chart.js"
+}

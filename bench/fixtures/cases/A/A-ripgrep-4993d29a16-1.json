@@ -1,0 +1,63 @@
+{
+ "benchmark": "A",
+ "category": "update-operator",
+ "commit": "4993d29a16b26b016b498765cc5636e73b479367",
+ "date": "2023-07-08T18:52:42-04:00",
+ "files": {
+  "crates/globset/src/glob.rs": "1cada451320ba6fa2158e94dabe34de99ea1dcd1adf301322865ebe312a5507c",
+  "crates/globset/src/lib.rs": "750ae845513d38f40e2fea2f21e8f39006172816a2f03fd8da3e2392b239980c"
+ },
+ "id": "A-ripgrep-4993d29a16-1",
+ "language": "rust",
+ "license": "MIT OR Unlicense",
+ "parent": "23adbd6795d4b0a7fbbb606d58fa82e3df0dabc2",
+ "project": "ripgrep",
+ "signature": "<nothing>  =>  ,",
+ "sites": [
+  {
+   "added": [
+    "    const NOBSESC: Options = Options {",
+    "        casei: None,",
+    "        litsep: None,",
+    "        bsesc: Some(false),",
+    "        ealtre: None,",
+    "    };"
+   ],
+   "is_test": false,
+   "new_count": 6,
+   "new_start": 1225,
+   "old_count": 2,
+   "old_start": 1225,
+   "patch": "--- a/crates/globset/src/glob.rs\n+++ b/crates/globset/src/glob.rs\n@@ -1222,8 +1222,12 @@\n         Options { casei: Some(true), litsep: None, bsesc: None, ealtre: None };\n     const SLASHLIT: Options =\n         Options { casei: None, litsep: Some(true), bsesc: None, ealtre: None };\n-    const NOBSESC: Options =\n-        Options { casei: None, litsep: None, bsesc: Some(false), ealtre: None };\n+    const NOBSESC: Options = Options {\n+        casei: None,\n+        litsep: None,\n+        bsesc: Some(false),\n+        ealtre: None,\n+    };\n     const BSESC: Options =\n         Options { casei: None, litsep: None, bsesc: Some(true), ealtre: None };\n     const EALTRE: Options =\n",
+   "path": "crates/globset/src/glob.rs",
+   "removed": [
+    "    const NOBSESC: Options =",
+    "        Options { casei: None, litsep: None, bsesc: Some(false), ealtre: None };"
+   ]
+  },
+  {
+   "added": [
+    "    const EALTRE: Options = Options {",
+    "        casei: None,",
+    "        litsep: None,",
+    "        bsesc: Some(true),",
+    "        ealtre: Some(true),",
+    "    };"
+   ],
+   "is_test": false,
+   "new_count": 6,
+   "new_start": 1233,
+   "old_count": 2,
+   "old_start": 1229,
+   "patch": "--- a/crates/globset/src/glob.rs\n+++ b/crates/globset/src/glob.rs\n@@ -1226,8 +1226,12 @@\n         Options { casei: None, litsep: None, bsesc: Some(false), ealtre: None };\n     const BSESC: Options =\n         Options { casei: None, litsep: None, bsesc: Some(true), ealtre: None };\n-    const EALTRE: Options =\n-        Options { casei: None, litsep: None, bsesc: Some(true), ealtre: Some(true) };\n+    const EALTRE: Options = Options {\n+        casei: None,\n+        litsep: None,\n+        bsesc: Some(true),\n+        ealtre: Some(true),\n+    };\n \n     toregex!(re_casei, \"a\", \"(?i)^a$\", &CASEI);\n \n",
+   "path": "crates/globset/src/glob.rs",
+   "removed": [
+    "    const EALTRE: Options =",
+    "        Options { casei: None, litsep: None, bsesc: Some(true), ealtre: Some(true) };"
+   ]
+  }
+ ],
+ "subject": "globset: add 'escape' routine",
+ "textually_identical": false,
+ "url": "https://github.com/BurntSushi/ripgrep"
+}

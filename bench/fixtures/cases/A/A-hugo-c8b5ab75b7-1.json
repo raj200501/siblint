@@ -1,0 +1,57 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "c8b5ab75b743914f89b51046eee8e3daa2eb1eec",
+ "date": "2022-01-06T12:27:04+01:00",
+ "files": {
+  "commands/check.go": "8d2a6c0c456b8fad57c3e2c8e4155b7085ad63bf85b6635e1e27706d8ea931e5",
+  "commands/check_darwin.go": "5cd6a0e2a7084ce2c388d22a4db605d72a3814100570aa43a3b48c7e8d13b560",
+  "commands/commands.go": "eb922cc7c1ad3bca091980745ceef492111cf4fd14a930c2adace5eab18d5fad",
+  "commands/deploy.go": "293f4c5dd3e446d959e88216d393143ce447fcb601a19a53ff814428164c1451",
+  "commands/helpers.go": "c877a00cf3f9bfd0105877d2a33cde7c59d3e4915710611b6bb6a56d999b0bbd",
+  "commands/limit_others.go": "821311c6666e150be3e24fd0c132f0bf1c63c81e2b08d0ce714a615abe11f2c4",
+  "common/loggers/loggers.go": "f6c7c40a4e8904517a4ddc3240f3fc8094153801467df034f31ce1a9d01828a6",
+  "helpers/general.go": "e6b184136f0746665b356e72d319fc1627361235af7b9794cb116b53ec2844f6"
+ },
+ "id": "A-hugo-c8b5ab75b7-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "85c5b895939031334e2b9caa598cdee45e14dd5b",
+ "project": "hugo",
+ "signature": "<nothing>  =>  if PanicOnWarning { panic ( panicOnWarningMessage ) }",
+ "sites": [
+  {
+   "added": [
+    "\tif PanicOnWarning {",
+    "\t\tpanic(panicOnWarningMessage)",
+    "\t}"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 140,
+   "old_count": 0,
+   "old_start": 135,
+   "patch": "--- a/common/loggers/loggers.go\n+++ b/common/loggers/loggers.go\n@@ -132,6 +132,9 @@\n \n func (l *logger) Warnf(format string, v ...interface{}) {\n \tl.WARN.Printf(format, v...)\n+\tif PanicOnWarning {\n+\t\tpanic(panicOnWarningMessage)\n+\t}\n }\n \n func (l *logger) Warnln(v ...interface{}) {\n",
+   "path": "common/loggers/loggers.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\tif PanicOnWarning {",
+    "\t\tpanic(panicOnWarningMessage)",
+    "\t}"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 147,
+   "old_count": 0,
+   "old_start": 139,
+   "patch": "--- a/common/loggers/loggers.go\n+++ b/common/loggers/loggers.go\n@@ -136,6 +136,9 @@\n \n func (l *logger) Warnln(v ...interface{}) {\n \tl.WARN.Println(v...)\n+\tif PanicOnWarning {\n+\t\tpanic(panicOnWarningMessage)\n+\t}\n }\n \n func (l *logger) Warn() *log.Logger {\n",
+   "path": "common/loggers/loggers.go",
+   "removed": []
+  }
+ ],
+ "subject": "Add --panicOnWarning flag",
+ "textually_identical": true,
+ "url": "https://github.com/gohugoio/hugo"
+}

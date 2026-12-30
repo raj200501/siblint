@@ -1,0 +1,59 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "37255cd58b0a7298e18eb0439b844f5656a04035",
+ "date": "2026-06-03T05:52:34+08:00",
+ "files": {
+  "src/language-js/comments/can-attach-comment.js": "b37831064a593d855690c62462d31db495249ce3949c206fbc5fbccbc9bb53bd",
+  "src/language-js/comments/handle-comments.js": "7faf9c445e76264759ac3a785ee2ff051178f8d8ede7410004eec6485abcade6",
+  "src/language-js/comments/is-gap.js": "3d7cdaa90769d204565ae60ca23acf5af0abe4ab536b327ac0dede7c5d81721d",
+  "tests/config/format-test/consistent-end-of-line.js": "6dd0d0cbfbfcc31404fc545dcecda1d3da3fffb2e5ff6a507fdaf579401043eb",
+  "tests/config/format-test/constants.js": "d8d42071a21aa5d3f754e8f4b3dac84feb3c7f0261cf64f62cd2df610fc5ac90",
+  "tests/config/format-test/failed-format-tests.js": "be90542378104e89e66be7e3d788221890a17bfdf599216dffee0d607fe09c0a",
+  "tests/config/format-test/index.js": "4db62de505ac74f383ec0879150c27f8bc36c194dbc39e691075674d2b855f5f",
+  "tests/config/format-test/stringify-options-for-title.js": "3d7abefb75d44b3e50b06be2d57cfca80a1c0efa49645cc24e21ff0f2b07637f"
+ },
+ "id": "A-prettier-37255cd58b-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "0926c3e9c40ccf9699598a5abf079a3f1634ec39",
+ "project": "prettier",
+ "signature": "handleArrowBodySequenceExpressionTrailingComment handleArrowBodyAssignmentExpressionTrailingComment ,  =>  handleParenthesizedExpressionTrailingComment",
+ "sites": [
+  {
+   "added": [
+    "    handleParenthesizedExpressionTrailingComment,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 115,
+   "old_count": 2,
+   "old_start": 115,
+   "patch": "--- a/src/language-js/comments/handle-comments.js\n+++ b/src/language-js/comments/handle-comments.js\n@@ -112,8 +112,7 @@\n     handleLastBinaryOperatorOperand,\n     handleTSMappedTypeComments,\n     handleArrowExpressionComments,\n-    handleArrowBodySequenceExpressionTrailingComment,\n-    handleArrowBodyAssignmentExpressionTrailingComment,\n+    handleParenthesizedExpressionTrailingComment,\n     handlePropertySignatureComments,\n     handleBinaryCastExpressionComment,\n   ].some((fn) => fn(context));\n",
+   "path": "src/language-js/comments/handle-comments.js",
+   "removed": [
+    "    handleArrowBodySequenceExpressionTrailingComment,",
+    "    handleArrowBodyAssignmentExpressionTrailingComment,"
+   ]
+  },
+  {
+   "added": [
+    "    handleParenthesizedExpressionTrailingComment,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 138,
+   "old_count": 2,
+   "old_start": 139,
+   "patch": "--- a/src/language-js/comments/handle-comments.js\n+++ b/src/language-js/comments/handle-comments.js\n@@ -136,8 +136,7 @@\n     handleCommentAfterArrowParams,\n     handleFunctionNameComments,\n     handleTSFunctionTrailingComments,\n-    handleArrowBodySequenceExpressionTrailingComment,\n-    handleArrowBodyAssignmentExpressionTrailingComment,\n+    handleParenthesizedExpressionTrailingComment,\n     handleBinaryCastExpressionComment,\n   ].some((fn) => fn(context));\n }\n",
+   "path": "src/language-js/comments/handle-comments.js",
+   "removed": [
+    "    handleArrowBodySequenceExpressionTrailingComment,",
+    "    handleArrowBodyAssignmentExpressionTrailingComment,"
+   ]
+  }
+ ],
+ "subject": "Fix unstable trailing comment in parenthesized sequence or assignment expression (#19263)",
+ "textually_identical": true,
+ "url": "https://github.com/prettier/prettier"
+}

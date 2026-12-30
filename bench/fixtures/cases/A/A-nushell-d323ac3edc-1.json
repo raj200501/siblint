@@ -1,0 +1,131 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "d323ac3edcbab237030462a919200c3a0bbd2fdf",
+ "date": "2022-09-23T11:47:52-05:00",
+ "files": {
+  "crates/nu-command/src/system/benchmark.rs": "62173198807d60033b636a5c65951500cc26fa00f82a9760654c77caa7178c47",
+  "crates/nu-command/src/system/complete.rs": "f6015bff9e12a5e05adf7db5bf5cff0fc57d3c4aa8690157b0949d0e367621da",
+  "crates/nu-command/src/system/exec.rs": "3db5639fbb53bab2710aae317aed4a4741b49e78f68220292c42cd33bacd3bde",
+  "crates/nu-command/src/system/mod.rs": "ec8b2be4fca5000ff34bec813c9e65cd8dbd0a4c7550bf74461685778ac75ac5",
+  "crates/nu-command/src/system/nu_check.rs": "8cac979a6ff3818ab54c4324d5564286041dad9699fb4188f5b00efe0efffc51",
+  "crates/nu-command/src/system/ps.rs": "499a16c6ed0de92e1ff06a2a188878aa78ec0df12728e65994efcc6361956ef5",
+  "crates/nu-command/src/system/sys.rs": "162a6a0e4cb56d0b98efb9cac87819d62d548f534ead55129e27378074f19acf"
+ },
+ "id": "A-nushell-d323ac3edc-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "2e23d4d7341ccda2edcd738ae9b055ddf3c3ce3c",
+ "project": "nushell",
+ "signature": "* 1000  =>  <nothing>",
+ "sites": [
+  {
+   "added": [
+    "        val: total_mem as i64,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 279,
+   "old_count": 1,
+   "old_start": 279,
+   "patch": "--- a/crates/nu-command/src/system/sys.rs\n+++ b/crates/nu-command/src/system/sys.rs\n@@ -276,7 +276,7 @@\n \n     cols.push(\"total\".into());\n     vals.push(Value::Filesize {\n-        val: total_mem as i64 * 1000,\n+        val: total_mem as i64,\n         span,\n     });\n \n",
+   "path": "crates/nu-command/src/system/sys.rs",
+   "removed": [
+    "        val: total_mem as i64 * 1000,"
+   ]
+  },
+  {
+   "added": [
+    "        val: free_mem as i64,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 285,
+   "old_count": 1,
+   "old_start": 285,
+   "patch": "--- a/crates/nu-command/src/system/sys.rs\n+++ b/crates/nu-command/src/system/sys.rs\n@@ -282,7 +282,7 @@\n \n     cols.push(\"free\".into());\n     vals.push(Value::Filesize {\n-        val: free_mem as i64 * 1000,\n+        val: free_mem as i64,\n         span,\n     });\n \n",
+   "path": "crates/nu-command/src/system/sys.rs",
+   "removed": [
+    "        val: free_mem as i64 * 1000,"
+   ]
+  },
+  {
+   "added": [
+    "        val: used_mem as i64,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 291,
+   "old_count": 1,
+   "old_start": 291,
+   "patch": "--- a/crates/nu-command/src/system/sys.rs\n+++ b/crates/nu-command/src/system/sys.rs\n@@ -288,7 +288,7 @@\n \n     cols.push(\"used\".into());\n     vals.push(Value::Filesize {\n-        val: used_mem as i64 * 1000,\n+        val: used_mem as i64,\n         span,\n     });\n \n",
+   "path": "crates/nu-command/src/system/sys.rs",
+   "removed": [
+    "        val: used_mem as i64 * 1000,"
+   ]
+  },
+  {
+   "added": [
+    "        val: avail_mem as i64,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 297,
+   "old_count": 1,
+   "old_start": 297,
+   "patch": "--- a/crates/nu-command/src/system/sys.rs\n+++ b/crates/nu-command/src/system/sys.rs\n@@ -294,7 +294,7 @@\n \n     cols.push(\"available\".into());\n     vals.push(Value::Filesize {\n-        val: avail_mem as i64 * 1000,\n+        val: avail_mem as i64,\n         span,\n     });\n \n",
+   "path": "crates/nu-command/src/system/sys.rs",
+   "removed": [
+    "        val: avail_mem as i64 * 1000,"
+   ]
+  },
+  {
+   "added": [
+    "        val: total_swap as i64,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 303,
+   "old_count": 1,
+   "old_start": 303,
+   "patch": "--- a/crates/nu-command/src/system/sys.rs\n+++ b/crates/nu-command/src/system/sys.rs\n@@ -300,7 +300,7 @@\n \n     cols.push(\"swap total\".into());\n     vals.push(Value::Filesize {\n-        val: total_swap as i64 * 1000,\n+        val: total_swap as i64,\n         span,\n     });\n \n",
+   "path": "crates/nu-command/src/system/sys.rs",
+   "removed": [
+    "        val: total_swap as i64 * 1000,"
+   ]
+  },
+  {
+   "added": [
+    "        val: free_swap as i64,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 309,
+   "old_count": 1,
+   "old_start": 309,
+   "patch": "--- a/crates/nu-command/src/system/sys.rs\n+++ b/crates/nu-command/src/system/sys.rs\n@@ -306,7 +306,7 @@\n \n     cols.push(\"swap free\".into());\n     vals.push(Value::Filesize {\n-        val: free_swap as i64 * 1000,\n+        val: free_swap as i64,\n         span,\n     });\n \n",
+   "path": "crates/nu-command/src/system/sys.rs",
+   "removed": [
+    "        val: free_swap as i64 * 1000,"
+   ]
+  },
+  {
+   "added": [
+    "        val: used_swap as i64,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 315,
+   "old_count": 1,
+   "old_start": 315,
+   "patch": "--- a/crates/nu-command/src/system/sys.rs\n+++ b/crates/nu-command/src/system/sys.rs\n@@ -312,7 +312,7 @@\n \n     cols.push(\"swap used\".into());\n     vals.push(Value::Filesize {\n-        val: used_swap as i64 * 1000,\n+        val: used_swap as i64,\n         span,\n     });\n \n",
+   "path": "crates/nu-command/src/system/sys.rs",
+   "removed": [
+    "        val: used_swap as i64 * 1000,"
+   ]
+  }
+ ],
+ "subject": "fix sys info mem usage (#6607)",
+ "textually_identical": false,
+ "url": "https://github.com/nushell/nushell"
+}

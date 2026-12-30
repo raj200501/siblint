@@ -1,0 +1,100 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "ed83efaf4bd802a0c96d8be0c841d1d508fbffd5",
+ "date": "2022-01-09T00:13:40+02:00",
+ "files": {
+  "testing/conftest.py": "54cd99cf92ba74a10668894c83742f867d4090463ca50e7a7c853abcff5a9c93",
+  "testing/deprecated_test.py": "1cf35aef53bcbf33854c86252ffe6a9b820410af5748d3976cc0e8f175b8afea",
+  "testing/test_argcomplete.py": "c54368415d7c0c26731cf0e6b862c7719823a193673eeac2a193a2bb226acd32",
+  "testing/test_compat.py": "694392c638b5130cb6306d1fc20e8bdff147ae5ece2a6531b6b824a309b6b6dd",
+  "testing/test_entry_points.py": "8c07107086a33b18f4df3507d27efb0eebe25923240e1b90dc6fda64ad577b2d",
+  "testing/test_link_resolve.py": "5a6ad3f4761ab5b1a2fd7a6c4b4d224d40672dd0f7f7ffc734ed9c8b9cc4897c",
+  "testing/test_meta.py": "9e5bbebd0e4afe9688c366ad65d2b9b015e5f409941d3d94323bb63be9558f01",
+  "testing/test_monkeypatch.py": "c1151edf3b78b185c66f80a61d6f711327639fdf7d1cf318ca21ae3523f7b5a7",
+  "testing/typing_checks.py": "da807596e127895f9439c79d013f91a2155ae9ede3b2452e906e327675dd05db"
+ },
+ "id": "A-pytest-ed83efaf4b-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "0c98f1923101e5905c54ba07650a043fca374f4b",
+ "project": "pytest",
+ "signature": "<nothing>  =>  with . context ( ) as mp : mp",
+ "sites": [
+  {
+   "added": [
+    "        with monkeypatch.context() as mp:",
+    "            mp.setattr(\"os.path.abspath\", lambda x: \"hello2\")",
+    "            assert os.path.abspath(\"123\") == \"hello2\""
+   ],
+   "is_test": true,
+   "new_count": 3,
+   "new_start": 53,
+   "old_count": 2,
+   "old_start": 53,
+   "patch": "--- a/testing/test_monkeypatch.py\n+++ b/testing/test_monkeypatch.py\n@@ -50,8 +50,9 @@\n \n class TestSetattrWithImportPath:\n     def test_string_expression(self, monkeypatch: MonkeyPatch) -> None:\n-        monkeypatch.setattr(\"os.path.abspath\", lambda x: \"hello2\")\n-        assert os.path.abspath(\"123\") == \"hello2\"\n+        with monkeypatch.context() as mp:\n+            mp.setattr(\"os.path.abspath\", lambda x: \"hello2\")\n+            assert os.path.abspath(\"123\") == \"hello2\"\n \n     def test_string_expression_class(self, monkeypatch: MonkeyPatch) -> None:\n         monkeypatch.setattr(\"_pytest.config.Config\", 42)\n",
+   "path": "testing/test_monkeypatch.py",
+   "removed": [
+    "        monkeypatch.setattr(\"os.path.abspath\", lambda x: \"hello2\")",
+    "        assert os.path.abspath(\"123\") == \"hello2\""
+   ]
+  },
+  {
+   "added": [
+    "        with monkeypatch.context() as mp:",
+    "            mp.setattr(\"_pytest.config.Config\", 42)",
+    "            import _pytest"
+   ],
+   "is_test": true,
+   "new_count": 3,
+   "new_start": 58,
+   "old_count": 2,
+   "old_start": 57,
+   "patch": "--- a/testing/test_monkeypatch.py\n+++ b/testing/test_monkeypatch.py\n@@ -54,8 +54,9 @@\n         assert os.path.abspath(\"123\") == \"hello2\"\n \n     def test_string_expression_class(self, monkeypatch: MonkeyPatch) -> None:\n-        monkeypatch.setattr(\"_pytest.config.Config\", 42)\n-        import _pytest\n+        with monkeypatch.context() as mp:\n+            mp.setattr(\"_pytest.config.Config\", 42)\n+            import _pytest\n \n         assert _pytest.config.Config == 42  # type: ignore\n \n",
+   "path": "testing/test_monkeypatch.py",
+   "removed": [
+    "        monkeypatch.setattr(\"_pytest.config.Config\", 42)",
+    "        import _pytest"
+   ]
+  },
+  {
+   "added": [
+    "        with monkeypatch.context() as mp:",
+    "            mp.setattr(\"_pytest.config.Config\", 42)",
+    "            import _pytest"
+   ],
+   "is_test": true,
+   "new_count": 3,
+   "new_start": 65,
+   "old_count": 2,
+   "old_start": 63,
+   "patch": "--- a/testing/test_monkeypatch.py\n+++ b/testing/test_monkeypatch.py\n@@ -60,8 +60,9 @@\n         assert _pytest.config.Config == 42  # type: ignore\n \n     def test_unicode_string(self, monkeypatch: MonkeyPatch) -> None:\n-        monkeypatch.setattr(\"_pytest.config.Config\", 42)\n-        import _pytest\n+        with monkeypatch.context() as mp:\n+            mp.setattr(\"_pytest.config.Config\", 42)\n+            import _pytest\n \n         assert _pytest.config.Config == 42  # type: ignore\n         monkeypatch.delattr(\"_pytest.config.Config\")\n",
+   "path": "testing/test_monkeypatch.py",
+   "removed": [
+    "        monkeypatch.setattr(\"_pytest.config.Config\", 42)",
+    "        import _pytest"
+   ]
+  },
+  {
+   "added": [
+    "        with monkeypatch.context() as mp:",
+    "            mp.setattr(\"os.path.qweqwe\", 42, raising=False)",
+    "            assert os.path.qweqwe == 42  # type: ignore"
+   ],
+   "is_test": true,
+   "new_count": 3,
+   "new_start": 86,
+   "old_count": 2,
+   "old_start": 83,
+   "patch": "--- a/testing/test_monkeypatch.py\n+++ b/testing/test_monkeypatch.py\n@@ -80,8 +80,9 @@\n \n     def test_unknown_attr_non_raising(self, monkeypatch: MonkeyPatch) -> None:\n         # https://github.com/pytest-dev/pytest/issues/746\n-        monkeypatch.setattr(\"os.path.qweqwe\", 42, raising=False)\n-        assert os.path.qweqwe == 42  # type: ignore\n+        with monkeypatch.context() as mp:\n+            mp.setattr(\"os.path.qweqwe\", 42, raising=False)\n+            assert os.path.qweqwe == 42  # type: ignore\n \n     def test_delattr(self, monkeypatch: MonkeyPatch) -> None:\n         monkeypatch.delattr(\"os.path.abspath\")\n",
+   "path": "testing/test_monkeypatch.py",
+   "removed": [
+    "        monkeypatch.setattr(\"os.path.qweqwe\", 42, raising=False)",
+    "        assert os.path.qweqwe == 42  # type: ignore"
+   ]
+  }
+ ],
+ "subject": "testing/test_monkeypatch: fix some patches leaking into pytest code",
+ "textually_identical": false,
+ "url": "https://github.com/pytest-dev/pytest"
+}

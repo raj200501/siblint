@@ -1,0 +1,127 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "4cc7ff5ab594ff8c3834b8dc277d190f0a938066",
+ "date": "2024-12-18T11:32:54-06:00",
+ "files": {
+  "tests/testsuite/advanced_env.rs": "944119d59d0848b4a90420d278900a03823a8abb7fd0dec007e69881cb9dd851",
+  "tests/testsuite/artifact_dir.rs": "334add7c7a5821fa54de46094e26fcd9596c7b16f1a98bc7759e3920c5e3ca52",
+  "tests/testsuite/cargo_targets.rs": "b266ca05bd8499ed70399e13186d24b4ec07b0da5f33a0a0472f59043e008d49",
+  "tests/testsuite/diagnostics.rs": "0bad137075374814fe87e549ec8f1e88d6deda603e45826f7bf8617b2bf4091e",
+  "tests/testsuite/error.rs": "ebba9a07e615193945c877afcbd5989a1e4b59c244bc4beeb2824278838c9924",
+  "tests/testsuite/git_shallow.rs": "b2e2ae39f76d00f2d3ce7f7f47597c447ed6a80b519100d7be67c5ba4fc98e0e"
+ },
+ "id": "A-cargo-4cc7ff5ab5-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "89b89bde65eb0c687e19dba575ade0c9cc9f0f3a",
+ "project": "cargo",
+ "signature": "\"unstable features must be available for -Z gitoxide and -Z git\"  =>  \"gitoxide=fetch\" \"git=shallow-deps\"",
+ "sites": [
+  {
+   "added": [
+    "        .masquerade_as_nightly_cargo(&[\"gitoxide=fetch\", \"git=shallow-deps\"])"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 105,
+   "old_count": 3,
+   "old_start": 105,
+   "patch": "--- a/tests/testsuite/git_shallow.rs\n+++ b/tests/testsuite/git_shallow.rs\n@@ -102,9 +102,7 @@\n         RepoMode::Shallow => \"build -v -Zgitoxide=fetch -Zgit=shallow-deps\",\n     };\n     foo.cargo(args)\n-        .masquerade_as_nightly_cargo(&[\n-            \"unstable features must be available for -Z gitoxide and -Z git\",\n-        ])\n+        .masquerade_as_nightly_cargo(&[\"gitoxide=fetch\", \"git=shallow-deps\"])\n         .run();\n     assert!(foo.bin(\"foo\").is_file());\n     foo.process(&foo.bin(\"foo\")).run();\n",
+   "path": "tests/testsuite/git_shallow.rs",
+   "removed": [
+    "        .masquerade_as_nightly_cargo(&[",
+    "            \"unstable features must be available for -Z gitoxide and -Z git\",",
+    "        ])"
+   ]
+  },
+  {
+   "added": [
+    "        .masquerade_as_nightly_cargo(&[\"gitoxide=fetch\", \"git=shallow-deps\"])"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 213,
+   "old_count": 3,
+   "old_start": 217,
+   "patch": "--- a/tests/testsuite/git_shallow.rs\n+++ b/tests/testsuite/git_shallow.rs\n@@ -214,9 +214,7 @@\n     p.cargo(\"update\")\n         .arg(\"-Zgitoxide=fetch\")\n         .arg(\"-Zgit=shallow-deps\")\n-        .masquerade_as_nightly_cargo(&[\n-            \"unstable features must be available for -Z gitoxide and -Z git\",\n-        ])\n+        .masquerade_as_nightly_cargo(&[\"gitoxide=fetch\", \"git=shallow-deps\"])\n         .run();\n \n     let db_clone = gix::open_opts(\n",
+   "path": "tests/testsuite/git_shallow.rs",
+   "removed": [
+    "        .masquerade_as_nightly_cargo(&[",
+    "            \"unstable features must be available for -Z gitoxide and -Z git\",",
+    "        ])"
+   ]
+  },
+  {
+   "added": [
+    "        .masquerade_as_nightly_cargo(&[\"gitoxide=fetch\", \"git=shallow-deps\"])"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 349,
+   "old_count": 3,
+   "old_start": 355,
+   "patch": "--- a/tests/testsuite/git_shallow.rs\n+++ b/tests/testsuite/git_shallow.rs\n@@ -352,9 +352,7 @@\n     p.cargo(\"update\")\n         .arg(\"-Zgitoxide=fetch\")\n         .arg(\"-Zgit=shallow-deps\")\n-        .masquerade_as_nightly_cargo(&[\n-            \"unstable features must be available for -Z gitoxide and -Z git\",\n-        ])\n+        .masquerade_as_nightly_cargo(&[\"gitoxide=fetch\", \"git=shallow-deps\"])\n         .run();\n \n     let shallow_db_clone = gix::open_opts(\n",
+   "path": "tests/testsuite/git_shallow.rs",
+   "removed": [
+    "        .masquerade_as_nightly_cargo(&[",
+    "            \"unstable features must be available for -Z gitoxide and -Z git\",",
+    "        ])"
+   ]
+  },
+  {
+   "added": [
+    "        .masquerade_as_nightly_cargo(&[\"gitoxide=fetch\", \"git=shallow-deps\"])"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 647,
+   "old_count": 3,
+   "old_start": 665,
+   "patch": "--- a/tests/testsuite/git_shallow.rs\n+++ b/tests/testsuite/git_shallow.rs\n@@ -662,9 +662,7 @@\n     p.cargo(\"check\")\n         .arg(\"-Zgitoxide=fetch\")\n         .arg(\"-Zgit=shallow-deps\")\n-        .masquerade_as_nightly_cargo(&[\n-            \"unstable features must be available for -Z gitoxide and -Z git\",\n-        ])\n+        .masquerade_as_nightly_cargo(&[\"gitoxide=fetch\", \"git=shallow-deps\"])\n         .run();\n \n     let db_clone = gix::open_opts(\n",
+   "path": "tests/testsuite/git_shallow.rs",
+   "removed": [
+    "        .masquerade_as_nightly_cargo(&[",
+    "            \"unstable features must be available for -Z gitoxide and -Z git\",",
+    "        ])"
+   ]
+  },
+  {
+   "added": [
+    "        .masquerade_as_nightly_cargo(&[\"gitoxide=fetch\", \"git=shallow-deps\"])"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 678,
+   "old_count": 3,
+   "old_start": 698,
+   "patch": "--- a/tests/testsuite/git_shallow.rs\n+++ b/tests/testsuite/git_shallow.rs\n@@ -695,9 +695,7 @@\n     p.cargo(\"check\")\n         .arg(\"-Zgitoxide=fetch\")\n         .arg(\"-Zgit=shallow-deps\")\n-        .masquerade_as_nightly_cargo(&[\n-            \"unstable features must be available for -Z gitoxide and -Z git\",\n-        ])\n+        .masquerade_as_nightly_cargo(&[\"gitoxide=fetch\", \"git=shallow-deps\"])\n         .run();\n \n     assert!(\n",
+   "path": "tests/testsuite/git_shallow.rs",
+   "removed": [
+    "        .masquerade_as_nightly_cargo(&[",
+    "            \"unstable features must be available for -Z gitoxide and -Z git\",",
+    "        ])"
+   ]
+  },
+  {
+   "added": [
+    "        .masquerade_as_nightly_cargo(&[\"gitoxide=fetch\", \"git=shallow-deps\"])"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 727,
+   "old_count": 3,
+   "old_start": 749,
+   "patch": "--- a/tests/testsuite/git_shallow.rs\n+++ b/tests/testsuite/git_shallow.rs\n@@ -746,9 +746,7 @@\n     p.cargo(\"check\")\n         .arg(\"-Zgitoxide=fetch\")\n         .arg(\"-Zgit=shallow-deps\")\n-        .masquerade_as_nightly_cargo(&[\n-            \"unstable features must be available for -Z gitoxide and -Z git\",\n-        ])\n+        .masquerade_as_nightly_cargo(&[\"gitoxide=fetch\", \"git=shallow-deps\"])\n         .run();\n \n     let db_paths = glob::glob(paths::home().join(\".cargo/git/db/bar-*\").to_str().unwrap())?\n",
+   "path": "tests/testsuite/git_shallow.rs",
+   "removed": [
+    "        .masquerade_as_nightly_cargo(&[",
+    "            \"unstable features must be available for -Z gitoxide and -Z git\",",
+    "        ])"
+   ]
+  }
+ ],
+ "subject": "test(git): Fix masquerade feature list for shallow fetch",
+ "textually_identical": true,
+ "url": "https://github.com/rust-lang/cargo"
+}

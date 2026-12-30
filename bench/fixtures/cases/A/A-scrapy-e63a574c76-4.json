@@ -1,0 +1,54 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "e63a574c767d7a9438c21db158f605f1c44c6e6a",
+ "date": "2026-11-13T19:45:54+05:00",
+ "files": {
+  "scrapy/downloadermiddlewares/robotstxt.py": "9f6743073376b4bf862bf5be660c92321f22ffdcbaff4a256008d4dc67752f04",
+  "scrapy/spiders/sitemap.py": "f3d544b625082c191ced4a3086183783def001e5afd50fac6a775f90a6a5e451",
+  "scrapy/utils/url.py": "983045513428ffb03b927692e5df2d3e18a1c8cbb3c4c2251a44e91315463c7f",
+  "tests/test_downloadermiddleware_robotstxt.py": "9f484a9a4d4d1c75d3e382325b444f6a13ff11181ac2aaa2e3e3c3f5814cdeb1",
+  "tests/test_spider_sitemap.py": "669f46d8544a363f42f0e815cdb838a84b64f83497d8fe2b996edeef39177dc6"
+ },
+ "id": "A-scrapy-e63a574c76-4",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "0dceca59e134d0cc0fccf313b23d0f5207175414",
+ "project": "scrapy",
+ "signature": "_signal_only_netlocs  =>  _signal_only_origins ( \"http\" , )",
+ "sites": [
+  {
+   "added": [
+    "        spider._signal_only_origins.add((\"http\", \"www.example.com\"))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 227,
+   "old_count": 1,
+   "old_start": 206,
+   "patch": "--- a/tests/test_spider_sitemap.py\n+++ b/tests/test_spider_sitemap.py\n@@ -203,7 +203,7 @@\n         crawler = get_crawler(_Spider, settings_dict={\"ROBOTSTXT_OBEY\": True})\n         spider = _Spider.from_crawler(crawler, \"example.com\")\n         crawler.engine = mock.MagicMock()\n-        spider._signal_only_netlocs.add(\"www.example.com\")\n+        spider._signal_only_origins.add((\"http\", \"www.example.com\"))\n \n         class FakeRobotParser:\n             def sitemaps(self):\n",
+   "path": "tests/test_spider_sitemap.py",
+   "removed": [
+    "        spider._signal_only_netlocs.add(\"www.example.com\")"
+   ]
+  },
+  {
+   "added": [
+    "        spider._signal_only_origins.add((\"http\", \"www.example.com\"))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 259,
+   "old_count": 1,
+   "old_start": 238,
+   "patch": "--- a/tests/test_spider_sitemap.py\n+++ b/tests/test_spider_sitemap.py\n@@ -235,7 +235,7 @@\n         crawler = get_crawler(_FollowSpider, settings_dict={\"ROBOTSTXT_OBEY\": True})\n         spider = _FollowSpider.from_crawler(crawler, \"example.com\")\n         crawler.engine = mock.MagicMock()\n-        spider._signal_only_netlocs.add(\"www.example.com\")\n+        spider._signal_only_origins.add((\"http\", \"www.example.com\"))\n \n         class FakeRobotParser:\n             def sitemaps(self):\n",
+   "path": "tests/test_spider_sitemap.py",
+   "removed": [
+    "        spider._signal_only_netlocs.add(\"www.example.com\")"
+   ]
+  }
+ ],
+ "subject": "Keep robots.txt rules of HTTP and HTTPS URLs apart (#8435)",
+ "textually_identical": true,
+ "url": "https://github.com/scrapy/scrapy"
+}

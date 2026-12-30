@@ -1,0 +1,83 @@
+{
+ "benchmark": "B",
+ "category": "delete",
+ "dates": {
+  "first": "2022-07-21T12:57:17-05:00",
+  "followup": "2022-07-22T12:33:31-05:00"
+ },
+ "days_between": 0,
+ "files": {
+  "clap_derive/src/derives/into_app.rs": "02c36d403ad35e3d49de6042cacecf2a724561b5e3948b5aec4b45646e031877",
+  "clap_derive/src/derives/mod.rs": "ff7947fddee4b3d8365e29459a02458382e13df022aee822e09bce1ac255d3bb",
+  "clap_derive/src/derives/parser.rs": "9ca609e6e5bfb303e22b4ecb8aca9035571179920b0df91031e9f987559252e0",
+  "clap_derive/src/derives/value_enum.rs": "27b87ccb6829925f6ffa631109217bffd81b74f61519841678bd6d8c5cfcbe40",
+  "clap_derive/src/dummies.rs": "02f111bbd84b8f0525faeb9189c59cb2fd2df05ae6c7b014735c82feac5ff23f",
+  "clap_derive/src/lib.rs": "e4be47e8db06a6555a2a4cd1802d17c16a3b51ae0ec291b3ec75ef2b6517eb0e",
+  "src/_features.rs": "fab634274aacdbad582ca49b0a0a1824dcbbb25a44c1150e793791781abf89cb",
+  "src/derive.rs": "11eaddc27a06229322a6bbce4458cb1424e6a5805c79166cba342c2905093b51"
+ },
+ "first_commit": "6428618bf27411effa5ea6c00fb9bd298f54299c",
+ "first_parent": "ff0796b014b9a11683a6a6580d0d27a41b411841",
+ "followup_commit": "8b064cfee9b5bcedc3394a9fe864f7a07acd8f7e",
+ "followup_parent": "50019cacdc937b1680f860e308f248af62ca46b8",
+ "id": "B-clap-6428618bf2-8b064cfee9-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "project": "clap",
+ "seed_patch": "diff --git a/clap_derive/src/derives/into_app.rs b/clap_derive/src/derives/into_app.rs\nindex 31973575..435299e8 100644\n--- a/clap_derive/src/derives/into_app.rs\n+++ b/clap_derive/src/derives/into_app.rs\n@@ -56,14 +56,13 @@ pub fn gen_for_struct(\n             clippy::suspicious_else_formatting,\n         )]\n         #[deny(clippy::correctness)]\n-        #[allow(deprecated)]\n         impl #impl_generics clap::CommandFactory for #struct_name #ty_generics #where_clause {\n-            fn into_app<'b>() -> clap::Command<'b> {\n+            fn command<'b>() -> clap::Command<'b> {\n                 let #app_var = clap::Command::new(#name);\n                 <Self as clap::Args>::augment_args(#app_var)\n             }\n \n-            fn into_app_for_update<'b>() -> clap::Command<'b> {\n+            fn command_for_update<'b>() -> clap::Command<'b> {\n                 let #app_var = clap::Command::new(#name);\n                 <Self as clap::Args>::augment_args_for_update(#app_var)\n             }\n@@ -103,14 +102,14 @@ pub fn gen_for_enum(enum_name: &Ident, generics: &Generics, attrs: &[Attribute])\n         )]\n         #[deny(clippy::correctness)]\n         impl #impl_generics clap::CommandFactory for #enum_name #ty_generics #where_clause {\n-            fn into_app<'b>() -> clap::Command<'b> {\n+            fn command<'b>() -> clap::Command<'b> {\n                 #[allow(deprecated)]\n                 let #app_var = clap::Command::new(#name)\n                     .setting(clap::AppSettings::SubcommandRequiredElseHelp);\n                 <Self as clap::Subcommand>::augment_subcommands(#app_var)\n             }\n \n-            fn into_app_for_update<'b>() -> clap::Command<'b> {\n+            fn command_for_update<'b>() -> clap::Command<'b> {\n                 let #app_var = clap::Command::new(#name);\n                 <Self as clap::Subcommand>::augment_subcommands_for_update(#app_var)\n             }\ndiff --git a/clap_derive/src/dummies.rs b/clap_derive/src/dummies.rs\nindex 74b7def1..ed163e81 100644\n--- a/clap_derive/src/dummies.rs\n+++ b/clap_derive/src/dummies.rs\n@@ -18,12 +18,11 @@ pub fn parser_enum(name: &Ident) {\n \n pub fn into_app(name: &Ident) {\n     append_dummy(quote! {\n-        #[allow(deprecated)]\n         impl clap::CommandFactory for #name {\n-            fn into_app<'b>() -> clap::Command<'b> {\n+            fn command<'b>() -> clap::Command<'b> {\n                 unimplemented!()\n             }\n-            fn into_app_for_update<'b>() -> clap::Command<'b> {\n+            fn command_for_update<'b>() -> clap::Command<'b> {\n                 unimplemented!()\n             }\n         }\ndiff --git a/src/derive.rs b/src/derive.rs\nindex b6ac04df..fc008761 100644\n--- a/src/derive.rs\n+++ b/src/derive.rs\n@@ -153,95 +153,6 @@ pub trait Parser: FromArgMatches + CommandFactory + Sized {\n         <Self as FromArgMatches>::update_from_arg_matches_mut(self, &mut matches)\n             .map_err(format_error::<Self>)\n     }\n-\n-    /// Deprecated, `StructOpt::clap` replaced with [`CommandFactory::command`] (derive as part of\n-    /// [`Parser`])\n-    #[cfg_attr(\n-        feature = \"deprecated\",\n-        deprecated(\n-            since = \"3.0.0\",\n-            note = \"`StructOpt::clap` is replaced with `CommandFactory::command` (derived as part of `Parser`)\"\n-        )\n-    )]\n-    #[doc(hidden)]\n-    fn clap<'help>() -> Command<'help> {\n-        <Self as CommandFactory>::command()\n-    }\n-\n-    /// Deprecated, `StructOpt::from_clap` replaced with [`FromArgMatches::from_arg_matches_mut`] (derive as part of\n-    /// [`Parser`])\n-    #[cfg_attr(\n-        feature = \"deprecated\",\n-        deprecated(\n-            since = \"3.0.0\",\n-            note = \"`StructOpt::from_clap` is replaced with `FromArgMatches::from_arg_matches_mut` (derived as part of `Parser`)\"\n-        )\n-    )]\n-    #[doc(hidden)]\n-    fn from_clap(matches: &ArgMatches) -> Self {\n-        <Self as FromArgMatches>::from_arg_matches(matches).unwrap()\n-    }\n-\n-    /// Deprecated, `StructOpt::from_args` replaced with `Parser::parse` (note the change in derives)\n-    #[cfg_attr(\n-        feature = \"deprecated\",\n-        deprecated(\n-            since = \"3.0.0\",\n-            note = \"`StructOpt::from_args` is replaced with `Parser::parse` (note the change in derives)\"\n-        )\n-    )]\n-    #[doc(hidden)]\n-    fn from_args() -> Self {\n-        Self::parse()\n-    }\n-\n-    /// Deprecated, `StructOpt::from_args_safe` replaced with `Parser::try_parse` (note the change in derives)\n-    #[cfg_attr(\n-        feature = \"deprecated\",\n-        deprecated(\n-            since = \"3.0.0\",\n-            note = \"`StructOpt::from_args_safe` is replaced with `Parser::try_parse` (note the change in derives)\"\n-        )\n-    )]\n-    #[doc(hidden)]\n-    fn from_args_safe() -> Result<Self, Error> {\n-        Self::try_parse()\n-    }\n-\n-    /// Deprecated, `StructOpt::from_iter` replaced with `Parser::parse_from` (note the change in derives)\n-    #[cfg_attr(\n-        feature = \"deprecated\",\n-        deprecated(\n-            since = \"3.0.0\",\n-            note = \"`StructOpt::from_iter` is replaced with `Parser::parse_from` (note the change in derives)\"\n-        )\n-    )]\n-    #[doc(hidden)]\n-    fn from_iter<I, T>(itr: I) -> Self\n-    where\n-        I: IntoIterator<Item = T>,\n-        T: Into<OsString> + Clone,\n-    {\n-        Self::parse_from(itr)\n-    }\n-\n-    /// Deprecated, `StructOpt::from_iter_safe` replaced with `Parser::try_parse_from` (note the\n-    /// change in derives)\n-    #[cfg_attr(\n-        feature = \"deprecated\",\n-        deprecated(\n-            since = \"3.0.0\",\n-            note = \"`StructOpt::from_iter_safe` is replaced with `Parser::try_parse_from` (note the change in derives)\"\n-        )\n-    )]\n-    #[doc(hidden)]\n-    fn from_iter_safe<I, T>(itr: I) -> Result<Self, Error>\n-    where\n-        I: IntoIterator<Item = T>,\n-        T: Into<OsString> + Clone,\n-    {\n-        Self::try_parse_from(itr)\n-    }\n }\n \n /// Create a [`Command`] relevant for a user-defined container.\n@@ -251,32 +162,11 @@ pub trait CommandFactory: Sized {\n     /// Build a [`Command`] that can instantiate `Self`.\n     ///\n     /// See [`FromArgMatches::from_arg_matches_mut`] for instantiating `Self`.\n-    fn command<'help>() -> Command<'help> {\n-        #[allow(deprecated)]\n-        Self::into_app()\n-    }\n-    /// Deprecated, replaced with `CommandFactory::command`\n-    #[cfg_attr(\n-        feature = \"deprecated\",\n-        deprecated(since = \"3.1.0\", note = \"Replaced with `CommandFactory::command\")\n-    )]\n-    fn into_app<'help>() -> Command<'help>;\n+    fn command<'help>() -> Command<'help>;\n     /// Build a [`Command`] that can update `self`.\n     ///\n     /// See [`FromArgMatches::update_from_arg_matches_mut`] for updating `self`.\n-    fn command_for_update<'help>() -> Command<'help> {\n-        #[allow(deprecated)]\n-        Self::into_app_for_update()\n-    }\n-    /// Deprecated, replaced with `CommandFactory::command_for_update`\n-    #[cfg_attr(\n-        feature = \"deprecated\",\n-        deprecated(\n-            since = \"3.1.0\",\n-            note = \"Replaced with `CommandFactory::command_for_update\"\n-        )\n-    )]\n-    fn into_app_for_update<'help>() -> Command<'help>;\n+    fn command_for_update<'help>() -> Command<'help>;\n }\n \n /// Converts an instance of [`ArgMatches`] to a user-defined container.\n@@ -525,13 +415,12 @@ impl<T: Parser> Parser for Box<T> {\n     }\n }\n \n-#[allow(deprecated)]\n impl<T: CommandFactory> CommandFactory for Box<T> {\n-    fn into_app<'help>() -> Command<'help> {\n-        <T as CommandFactory>::into_app()\n+    fn command<'help>() -> Command<'help> {\n+        <T as CommandFactory>::command()\n     }\n-    fn into_app_for_update<'help>() -> Command<'help> {\n-        <T as CommandFactory>::into_app_for_update()\n+    fn command_for_update<'help>() -> Command<'help> {\n+        <T as CommandFactory>::command_for_update()\n     }\n }\n \n",
+ "seed_sites": [
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 59,
+   "old_count": 1,
+   "old_start": 59,
+   "path": "clap_derive/src/derives/into_app.rs",
+   "removed": [
+    "        #[allow(deprecated)]"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 21,
+   "old_count": 1,
+   "old_start": 21,
+   "path": "clap_derive/src/dummies.rs",
+   "removed": [
+    "        #[allow(deprecated)]"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 418,
+   "old_count": 1,
+   "old_start": 528,
+   "path": "src/derive.rs",
+   "removed": [
+    "#[allow(deprecated)]"
+   ]
+  }
+ ],
+ "signature": "# [ allow ( deprecated ) ]  =>  <nothing>",
+ "subjects": {
+  "first": "fix(derive)!: Remove deprecated trait methods",
+  "followup": "fix(derive): Move off of SubcommandRequiredElseHelp"
+ },
+ "target": {
+  "added": [],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 107,
+  "path": "clap_derive/src/derives/into_app.rs",
+  "removed": [
+   "                #[allow(deprecated)]"
+  ]
+ },
+ "textually_identical": true,
+ "url": "https://github.com/clap-rs/clap"
+}

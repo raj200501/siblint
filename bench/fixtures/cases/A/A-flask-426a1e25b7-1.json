@@ -1,0 +1,77 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "426a1e25b77e760b4f54bf94aee3e3617850569f",
+ "date": "2022-02-08T12:26:25-08:00",
+ "files": {
+  "tests/test_basic.py": "9e10b1f2ad067dde6d9f57f551339d7436377ec48610ca23dc108bfd8b7bccd8",
+  "tests/test_reqctx.py": "5509dc53f0dd7739ffc6e3a32261138179dd60e07ab176509aa064965c968e31"
+ },
+ "id": "A-flask-426a1e25b7-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "6f7d99ce4b7dc2bad52683e64fec7008dd0b580f",
+ "project": "flask",
+ "signature": "pytest warns None  =>  warnings catch_warnings warnings . filterwarnings ( \"ignore\" , \"Current server name\" , UserWarning , \"flask.app\" )",
+ "sites": [
+  {
+   "added": [
+    "    # suppress Werkzeug 0.15 warning about name mismatch",
+    "    with warnings.catch_warnings():",
+    "        warnings.filterwarnings(",
+    "            \"ignore\", \"Current server name\", UserWarning, \"flask.app\"",
+    "        )"
+   ],
+   "is_test": true,
+   "new_count": 5,
+   "new_start": 1531,
+   "old_count": 2,
+   "old_start": 1530,
+   "patch": "--- a/tests/test_basic.py\n+++ b/tests/test_basic.py\n@@ -1527,8 +1527,11 @@\n     rv = client.get(\"/\", \"https://dev.local\")\n     assert rv.data == b\"default\"\n \n-    # suppress Werkzeug 1.0 warning about name mismatch\n-    with pytest.warns(None):\n+    # suppress Werkzeug 0.15 warning about name mismatch\n+    with warnings.catch_warnings():\n+        warnings.filterwarnings(\n+            \"ignore\", \"Current server name\", UserWarning, \"flask.app\"\n+        )\n         rv = client.get(\"/\", \"http://foo.localhost\")\n         assert rv.status_code == 404\n \n",
+   "path": "tests/test_basic.py",
+   "removed": [
+    "    # suppress Werkzeug 1.0 warning about name mismatch",
+    "    with pytest.warns(None):"
+   ]
+  },
+  {
+   "added": [
+    "    with warnings.catch_warnings():",
+    "        warnings.filterwarnings(",
+    "            \"ignore\", \"Current server name\", UserWarning, \"flask.app\"",
+    "        )"
+   ],
+   "is_test": true,
+   "new_count": 4,
+   "new_start": 1902,
+   "old_count": 1,
+   "old_start": 1898,
+   "patch": "--- a/tests/test_basic.py\n+++ b/tests/test_basic.py\n@@ -1895,7 +1895,10 @@\n         return \"\", 204\n \n     # suppress Werkzeug 0.15 warning about name mismatch\n-    with pytest.warns(None):\n+    with warnings.catch_warnings():\n+        warnings.filterwarnings(\n+            \"ignore\", \"Current server name\", UserWarning, \"flask.app\"\n+        )\n         # ip address can't match name\n         rv = client.get(\"/\", \"http://127.0.0.1:3000/\")\n         assert rv.status_code == 404 if matching else 204\n",
+   "path": "tests/test_basic.py",
+   "removed": [
+    "    with pytest.warns(None):"
+   ]
+  },
+  {
+   "added": [
+    "    with warnings.catch_warnings():",
+    "        warnings.filterwarnings(",
+    "            \"ignore\", \"Current server name\", UserWarning, \"flask.app\"",
+    "        )"
+   ],
+   "is_test": true,
+   "new_count": 4,
+   "new_start": 86,
+   "old_count": 1,
+   "old_start": 84,
+   "patch": "--- a/tests/test_reqctx.py\n+++ b/tests/test_reqctx.py\n@@ -81,7 +81,10 @@\n         )\n \n     # suppress Werkzeug 0.15 warning about name mismatch\n-    with pytest.warns(None):\n+    with warnings.catch_warnings():\n+        warnings.filterwarnings(\n+            \"ignore\", \"Current server name\", UserWarning, \"flask.app\"\n+        )\n         with app.test_request_context(\n             \"/\", environ_overrides={\"HTTP_HOST\": \"localhost\"}\n         ):\n",
+   "path": "tests/test_reqctx.py",
+   "removed": [
+    "    with pytest.warns(None):"
+   ]
+  }
+ ],
+ "subject": "fix pytest 7 warnings",
+ "textually_identical": false,
+ "url": "https://github.com/pallets/flask"
+}

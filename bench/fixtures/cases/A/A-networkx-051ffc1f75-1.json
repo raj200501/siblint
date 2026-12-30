@@ -1,0 +1,68 @@
+{
+ "benchmark": "A",
+ "category": "update-operator",
+ "commit": "051ffc1f75d63ff685141e8afc131a0e03325091",
+ "date": "2024-02-28T15:03:49-05:00",
+ "files": {
+  "networkx/utils/decorators.py": "5d099a80b99bd772ded00720f8e7c13ef6c40e619d0d0447e29beaee7fec693d",
+  "networkx/utils/misc.py": "8e933879a8687c3f08cdc228d1fc0424a402d5ed651ae9372415fc0572e21d39",
+  "networkx/utils/tests/test_decorators.py": "8570c970696324f5d4e7ded2205961d853559096b62e4481cb760278833c8dbd",
+  "networkx/utils/tests/test_misc.py": "45f5a3e811155ca762148f8746085ff3f5c8030474fb7ea5e925e7e164f75c05"
+ },
+ "id": "A-networkx-051ffc1f75-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "26cbde337f65301faa03037eea2825cce4a43414",
+ "project": "networkx",
+ "signature": ",  =>  ==",
+ "sites": [
+  {
+   "added": [
+    "        assert rval == rval_expected"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 254,
+   "old_count": 1,
+   "old_start": 252,
+   "patch": "--- a/networkx/utils/tests/test_decorators.py\n+++ b/networkx/utils/tests/test_decorators.py\n@@ -249,7 +249,7 @@\n         seed = 1\n         rval = self.instantiate_np_random_state(seed)\n         rval_expected = np.random.RandomState(seed).rand()\n-        assert rval, rval_expected\n+        assert rval == rval_expected\n         # test that global seed wasn't changed in function\n         assert np_rv == np.random.random_sample()\n \n",
+   "path": "networkx/utils/tests/test_decorators.py",
+   "removed": [
+    "        assert rval, rval_expected"
+   ]
+  },
+  {
+   "added": [
+    "        assert rval == rval_expected"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 261,
+   "old_count": 1,
+   "old_start": 259,
+   "patch": "--- a/networkx/utils/tests/test_decorators.py\n+++ b/networkx/utils/tests/test_decorators.py\n@@ -256,7 +256,7 @@\n         random.seed(42)\n         rval = self.instantiate_py_random_state(seed)\n         rval_expected = random.Random(seed).random()\n-        assert rval, rval_expected\n+        assert rval == rval_expected\n         # test that global seed wasn't changed in function\n         assert py_rv == random.random()\n \n",
+   "path": "networkx/utils/tests/test_decorators.py",
+   "removed": [
+    "        assert rval, rval_expected"
+   ]
+  },
+  {
+   "added": [
+    "        assert rv == random.Random(seed).random()"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 303,
+   "old_count": 1,
+   "old_start": 284,
+   "patch": "--- a/networkx/utils/tests/test_decorators.py\n+++ b/networkx/utils/tests/test_decorators.py\n@@ -281,7 +281,7 @@\n         seed = 1\n         rng = random.Random(seed)\n         rv = self.instantiate_py_random_state(rng)\n-        assert rv, random.Random(seed).random()\n+        assert rv == random.Random(seed).random()\n \n         pytest.raises(ValueError, self.instantiate_np_random_state, rng)\n \n",
+   "path": "networkx/utils/tests/test_decorators.py",
+   "removed": [
+    "        assert rv, random.Random(seed).random()"
+   ]
+  }
+ ],
+ "subject": "Allow seed of np.random instance to exactly produce arbitrarily large integers (#6869)",
+ "textually_identical": false,
+ "url": "https://github.com/networkx/networkx"
+}

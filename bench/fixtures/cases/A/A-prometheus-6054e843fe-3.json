@@ -1,0 +1,77 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "6054e843fee061d86c68ae74d8add980fd3a5078",
+ "date": "2025-03-05T12:20:12+01:00",
+ "files": {
+  "cmd/prometheus/main_test.go": "d445e8753b5d4b02bcc0c151af23bbb4b081d82f52f5f9fc9a277e042b795c2c",
+  "cmd/prometheus/main_unix_test.go": "2c80746ca76191f42b73479bc17a3a2502b0c4dff137f57771d53e090dbd79b5",
+  "cmd/prometheus/query_log_test.go": "613b2da5c5fe5d5ecba6ff6b0cd06089a2d7efd4597d56ab4c3f9f5c91d8a83f",
+  "cmd/prometheus/reload_test.go": "77454a8fc31005b381bb50a4ccd1ad8fb959d1ce068e476ac852cd6812377ebc"
+ },
+ "id": "A-prometheus-6054e843fe-3",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "9e5d59b77708ca88fd6808555218577b1e15d103",
+ "project": "prometheus",
+ "signature": "<nothing>  =>  wg . Wait ( )",
+ "sites": [
+  {
+   "added": [
+    "\t\t\t\twg.Wait()"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 273,
+   "old_count": 0,
+   "old_start": 267,
+   "patch": "--- a/cmd/prometheus/main_test.go\n+++ b/cmd/prometheus/main_test.go\n@@ -264,6 +264,7 @@\n \t\t\t\t\tprom.Process.Kill()\n \t\t\t\t\t<-done\n \t\t\t\t}\n+\t\t\t\twg.Wait()\n \t\t\t\treturn\n \t\t\t}\n \n",
+   "path": "cmd/prometheus/main_test.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "",
+    "\t\t\twg.Wait()"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 283,
+   "old_count": 0,
+   "old_start": 276,
+   "patch": "--- a/cmd/prometheus/main_test.go\n+++ b/cmd/prometheus/main_test.go\n@@ -273,6 +273,8 @@\n \t\t\trequire.ErrorAs(t, err, &exitError)\n \t\t\tstatus := exitError.Sys().(syscall.WaitStatus)\n \t\t\trequire.Equal(t, tc.exitCode, status.ExitStatus())\n+\n+\t\t\twg.Wait()\n \t\t})\n \t}\n }\n",
+   "path": "cmd/prometheus/main_test.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\t\t\twg.Wait()"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 532,
+   "old_count": 0,
+   "old_start": 518,
+   "patch": "--- a/cmd/prometheus/main_test.go\n+++ b/cmd/prometheus/main_test.go\n@@ -515,6 +515,7 @@\n \t\t\t\t\tprom.Process.Kill()\n \t\t\t\t\t<-done\n \t\t\t\t}\n+\t\t\t\twg.Wait()\n \t\t\t\treturn\n \t\t\t}\n \n",
+   "path": "cmd/prometheus/main_test.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "",
+    "\t\t\twg.Wait()"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 545,
+   "old_count": 0,
+   "old_start": 530,
+   "patch": "--- a/cmd/prometheus/main_test.go\n+++ b/cmd/prometheus/main_test.go\n@@ -527,6 +527,8 @@\n \t\t\t} else {\n \t\t\t\tt.Errorf(\"unable to retrieve the exit status for prometheus: %v\", err)\n \t\t\t}\n+\n+\t\t\twg.Wait()\n \t\t})\n \t}\n }\n",
+   "path": "cmd/prometheus/main_test.go",
+   "removed": []
+  }
+ ],
+ "subject": "Fix test race by not calling t.Log() after test completion",
+ "textually_identical": false,
+ "url": "https://github.com/prometheus/prometheus"
+}

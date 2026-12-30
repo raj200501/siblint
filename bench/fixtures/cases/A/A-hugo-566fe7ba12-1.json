@@ -1,0 +1,71 @@
+{
+ "benchmark": "A",
+ "category": "update-operator",
+ "commit": "566fe7ba12e7ecabadffa9ec76b319d04063c78b",
+ "date": "2024-08-01T12:14:29+02:00",
+ "files": {
+  "common/hreflect/helpers.go": "37a1c2506b468cac34cc4921996068f4c040a75a14df98b3f3fab1738c347674",
+  "common/maps/cache.go": "7965caf87e80a78264d4e26040961d3c7fa8e54d386c31fc605b0d17f956a7d7",
+  "hugolib/page__paths.go": "7b4c4aa4e644e81e96cbccf2d5867211b6efb08ba9f4b1cd3695b1dbad36f6f7",
+  "hugolib/page_permalink_test.go": "72c8034810644174b6d5beeb66ec40022e96a80562856a828b368229659acd9d",
+  "resources/page/permalinks.go": "33ac0ca13d49d0937c00eacd5a3af33247083b87dada8dfc0f650b9452450d65",
+  "resources/page/permalinks_integration_test.go": "4bea89926a33ec05089353ce62a696d9cd70ca9d8daaac4afc99aac5ac0eb720",
+  "tpl/templates/templates.go": "a58223a9f74d489bd6782964af563b49625746d2694c399551f807a018588721"
+ },
+ "id": "A-hugo-566fe7ba12-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "92573012e83bf8d71a247027d2f7f7f43a9c42b7",
+ "project": "hugo",
+ "signature": "<nothing>  =>  , nil",
+ "sites": [
+  {
+   "added": [
+    "\t\treturn v, nil"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 48,
+   "old_count": 1,
+   "old_start": 48,
+   "patch": "--- a/common/maps/cache.go\n+++ b/common/maps/cache.go\n@@ -45,7 +45,7 @@\n \tv, found := c.m[key]\n \tc.RUnlock()\n \tif found {\n-\t\treturn v\n+\t\treturn v, nil\n \t}\n \tc.Lock()\n \tdefer c.Unlock()\n",
+   "path": "common/maps/cache.go",
+   "removed": [
+    "\t\treturn v"
+   ]
+  },
+  {
+   "added": [
+    "\treturn v, nil"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 61,
+   "old_count": 1,
+   "old_start": 58,
+   "patch": "--- a/common/maps/cache.go\n+++ b/common/maps/cache.go\n@@ -55,7 +55,7 @@\n \t}\n \tv = create()\n \tc.m[key] = v\n-\treturn v\n+\treturn v, nil\n }\n \n // Set sets the given key to the given value.\n",
+   "path": "common/maps/cache.go",
+   "removed": [
+    "\treturn v"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\t}, nil"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 100,
+   "old_count": 1,
+   "old_start": 100,
+   "patch": "--- a/tpl/templates/templates.go\n+++ b/tpl/templates/templates.go\n@@ -97,7 +97,7 @@\n \t\t\t\tCtx:          ctx,\n \t\t\t\tData:         opts.Data,\n \t\t\t\tExecuted:     false,\n-\t\t\t}\n+\t\t\t}, nil\n \t\t})\n \n \treturn id\n",
+   "path": "tpl/templates/templates.go",
+   "removed": [
+    "\t\t\t}"
+   ]
+  }
+ ],
+ "subject": "resources/page: Expand parmalinks tokens in `url`",
+ "textually_identical": false,
+ "url": "https://github.com/gohugoio/hugo"
+}

@@ -1,0 +1,47 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "cc2f6f722c896a0e854231d8d4956af889d48d8e",
+ "date": "2021-10-20T15:41:09+01:00",
+ "files": {
+  "backend/filefabric/filefabric.go": "ec2500c7e6ee7156b05e62d1e405afd251fa8244423165cae6bf4595ccce9839",
+  "backend/filefabric/filefabric_test.go": "c7601cfac0046f8031bf11bc0f1acb4bba9432b9f610d491ac8718bc53962c00"
+ },
+ "id": "A-rclone-cc2f6f722c-2",
+ "language": "go",
+ "license": "MIT",
+ "parent": "6cda4c2c3c6de4fbf873a15473af467ea2c16267",
+ "project": "rclone",
+ "signature": "<nothing>  =>  try ++",
+ "sites": [
+  {
+   "added": [
+    "\t\ttry++"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 407,
+   "old_count": 0,
+   "old_start": 404,
+   "patch": "--- a/backend/filefabric/filefabric.go\n+++ b/backend/filefabric/filefabric.go\n@@ -401,6 +401,7 @@\n \t\tOptions:     options,\n \t}\n \terr = f.pacer.Call(func() (bool, error) {\n+\t\ttry++\n \t\t// Refresh the body each retry\n \t\topts.Body = strings.NewReader(data.Encode())\n \t\tresp, err = f.srv.CallJSON(ctx, &opts, nil, result)\n",
+   "path": "backend/filefabric/filefabric.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\ttry++"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1287,
+   "old_count": 0,
+   "old_start": 1282,
+   "patch": "--- a/backend/filefabric/filefabric.go\n+++ b/backend/filefabric/filefabric.go\n@@ -1279,6 +1279,7 @@\n \t\topts.ContentLength = &contentLength // NB CallJSON scribbles on this which is naughty\n \t}\n \terr = o.fs.pacer.CallNoRetry(func() (bool, error) {\n+\t\ttry++\n \t\tresp, err := o.fs.srv.CallJSON(ctx, &opts, nil, &uploader)\n \t\treturn o.fs.shouldRetry(ctx, resp, err, nil)\n \t})\n",
+   "path": "backend/filefabric/filefabric.go",
+   "removed": []
+  }
+ ],
+ "subject": "filefabric: make backoff exponential for error_background to fix errors",
+ "textually_identical": true,
+ "url": "https://github.com/rclone/rclone"
+}

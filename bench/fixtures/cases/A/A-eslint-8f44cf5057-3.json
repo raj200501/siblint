@@ -1,0 +1,67 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "8f44cf505765b663e371412ab57f0f1dbbe78513",
+ "date": "2021-12-01T17:21:15-08:00",
+ "files": {
+  "lib/rules/accessor-pairs.js": "ae2c5f9497f11965f31e2dd984855b5db898eddbf6f39519ccdc842cbe76dab1",
+  "lib/rules/arrow-spacing.js": "172802e589d7e29cb084cff37a73ba986554fac85f0ac83a6bf7f25a865412c7",
+  "lib/rules/max-lines-per-function.js": "732039f93fba4c699c1c3102286f1c9a88cd79ddc88fdf6f549ed732d93f8668",
+  "tests/lib/rules/max-lines-per-function.js": "6bbfe7e4ac6a8613129a676baff7e43fb8744488094796e7263649ffa726fd07"
+ },
+ "id": "A-eslint-8f44cf5057-3",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "fa0423af7f8453f6c97b915b3b026f258b76a600",
+ "project": "eslint",
+ "signature": "lineCount 4  =>  linesExceed $1 , line : 6 , column : 1 , endLine : 7 , endColumn : $1",
+ "sites": [
+  {
+   "added": [
+    "                {",
+    "                    messageId: \"exceed\",",
+    "                    data: { name: \"Function 'name'\", linesExceed: 2, maxLines: 2 },",
+    "                    line: 6,",
+    "                    column: 1,",
+    "                    endLine: 7,",
+    "                    endColumn: 2",
+    "                }"
+   ],
+   "is_test": true,
+   "new_count": 8,
+   "new_start": 314,
+   "old_count": 1,
+   "old_start": 265,
+   "patch": "--- a/tests/lib/rules/max-lines-per-function.js\n+++ b/tests/lib/rules/max-lines-per-function.js\n@@ -262,7 +262,14 @@\n             code: \"function name() {\\nvar x = 5;\\n\\t\\n \\n\\nvar x = 2;\\n}\",\n             options: [{ max: 2, skipComments: true, skipBlankLines: true }],\n             errors: [\n-                { messageId: \"exceed\", data: { name: \"Function 'name'\", lineCount: 4, maxLines: 2 } }\n+                {\n+                    messageId: \"exceed\",\n+                    data: { name: \"Function 'name'\", linesExceed: 2, maxLines: 2 },\n+                    line: 6,\n+                    column: 1,\n+                    endLine: 7,\n+                    endColumn: 2\n+                }\n             ]\n         },\n \n",
+   "path": "tests/lib/rules/max-lines-per-function.js",
+   "removed": [
+    "                { messageId: \"exceed\", data: { name: \"Function 'name'\", lineCount: 4, maxLines: 2 } }"
+   ]
+  },
+  {
+   "added": [
+    "                {",
+    "                    messageId: \"exceed\",",
+    "                    data: { name: \"Function 'name'\", linesExceed: 2, maxLines: 2 },",
+    "                    line: 6,",
+    "                    column: 1,",
+    "                    endLine: 7,",
+    "                    endColumn: 2",
+    "                }"
+   ],
+   "is_test": true,
+   "new_count": 8,
+   "new_start": 330,
+   "old_count": 1,
+   "old_start": 274,
+   "patch": "--- a/tests/lib/rules/max-lines-per-function.js\n+++ b/tests/lib/rules/max-lines-per-function.js\n@@ -271,7 +271,14 @@\n             code: \"function name() {\\r\\nvar x = 5;\\r\\n\\t\\r\\n \\r\\n\\r\\nvar x = 2;\\r\\n}\",\n             options: [{ max: 2, skipComments: true, skipBlankLines: true }],\n             errors: [\n-                { messageId: \"exceed\", data: { name: \"Function 'name'\", lineCount: 4, maxLines: 2 } }\n+                {\n+                    messageId: \"exceed\",\n+                    data: { name: \"Function 'name'\", linesExceed: 2, maxLines: 2 },\n+                    line: 6,\n+                    column: 1,\n+                    endLine: 7,\n+                    endColumn: 2\n+                }\n             ]\n         },\n \n",
+   "path": "tests/lib/rules/max-lines-per-function.js",
+   "removed": [
+    "                { messageId: \"exceed\", data: { name: \"Function 'name'\", lineCount: 4, maxLines: 2 } }"
+   ]
+  }
+ ],
+ "subject": "feat: report only lines that exceed the limit in max-lines-per-function (#15140)",
+ "textually_identical": true,
+ "url": "https://github.com/eslint/eslint"
+}

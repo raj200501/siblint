@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "d44468de11b0f3545a796ea1666660de8e577cda",
+ "date": "2025-12-04T18:08:58-05:00",
+ "files": {
+  "src/cargo/core/compiler/timings/mod.rs": "da7fd23ffa5fc3580387461f3d01233c176ae3c8f2ab9736a218fad432e4ab77",
+  "src/cargo/core/compiler/timings/timings.js": "5529aab87b4926fef97f0753bc4e5ef6fbde7901905c940781078a1038d68817"
+ },
+ "id": "A-cargo-d44468de11-1",
+ "language": "javascript",
+ "license": "MIT OR Apache-2.0",
+ "parent": "4e0b40de37b963efb52efe352b74dd7547cedba7",
+ "project": "cargo",
+ "signature": "n  =>  $1 . i",
+ "sites": [
+  {
+   "added": [
+    "    REVERSE_UNIT_DEPS[unblocked] = unit.i;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 83,
+   "old_count": 1,
+   "old_start": 82,
+   "patch": "--- a/src/cargo/core/compiler/timings/timings.js\n+++ b/src/cargo/core/compiler/timings/timings.js\n@@ -79,7 +79,7 @@\n for (let n=0; n<UNIT_DATA.length; n++) {\n   let unit = UNIT_DATA[n];\n   for (let unblocked of unit.unblocked_units) {\n-    REVERSE_UNIT_DEPS[unblocked] = n;\n+    REVERSE_UNIT_DEPS[unblocked] = unit.i;\n   }\n   for (let unblocked of unit.unblocked_rmeta_units) {\n     REVERSE_UNIT_RMETA_DEPS[unblocked] = n;\n",
+   "path": "src/cargo/core/compiler/timings/timings.js",
+   "removed": [
+    "    REVERSE_UNIT_DEPS[unblocked] = n;"
+   ]
+  },
+  {
+   "added": [
+    "    REVERSE_UNIT_RMETA_DEPS[unblocked] = unit.i;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 86,
+   "old_count": 1,
+   "old_start": 85,
+   "patch": "--- a/src/cargo/core/compiler/timings/timings.js\n+++ b/src/cargo/core/compiler/timings/timings.js\n@@ -82,7 +82,7 @@\n     REVERSE_UNIT_DEPS[unblocked] = n;\n   }\n   for (let unblocked of unit.unblocked_rmeta_units) {\n-    REVERSE_UNIT_RMETA_DEPS[unblocked] = n;\n+    REVERSE_UNIT_RMETA_DEPS[unblocked] = unit.i;\n   }\n }\n \n",
+   "path": "src/cargo/core/compiler/timings/timings.js",
+   "removed": [
+    "    REVERSE_UNIT_RMETA_DEPS[unblocked] = n;"
+   ]
+  }
+ ],
+ "subject": "fix(timings): unit index is not assigned sequentially",
+ "textually_identical": false,
+ "url": "https://github.com/rust-lang/cargo"
+}

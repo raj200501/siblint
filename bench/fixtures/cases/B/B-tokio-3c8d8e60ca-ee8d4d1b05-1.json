@@ -1,0 +1,67 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2024-05-03T11:23:25+02:00",
+  "followup": "2024-07-25T20:30:23+02:00"
+ },
+ "days_between": 83,
+ "files": {
+  "tokio/src/process/unix/orphan.rs": "57bd954838f9b044cbee983922aea3f79736504761436c7dda3135314c5ea600",
+  "tokio/src/runtime/scheduler/multi_thread/worker.rs": "e1e6cd653c1ee174d72e935ed4531c0a4e1fd4699522c9a39234fd2a8fdc1504",
+  "tokio/src/runtime/tests/queue.rs": "56ea2b3c8f3a1a01091c3e624259b03a57ab555e52ee77931ad9edaf5d6db329",
+  "tokio/src/util/markers.rs": "97de9f29932c21b8df08b77485051d5fb3c29df1ac035acdcb4833d45df034b5"
+ },
+ "first_commit": "3c8d8e60ca6ffa4a7669f35b098e454893a6a9a6",
+ "first_parent": "e971a5e7d73757f3631738c8e32c94bbd78f8e26",
+ "followup_commit": "ee8d4d1b0546c67198af3cd053d6b7b8b4fd26c3",
+ "followup_parent": "32970527633bb72fc4f01d02523484a9376ac26a",
+ "id": "B-tokio-3c8d8e60ca-ee8d4d1b05-1",
+ "language": "rust",
+ "license": "MIT",
+ "project": "tokio",
+ "seed_patch": "diff --git a/tokio/src/process/unix/orphan.rs b/tokio/src/process/unix/orphan.rs\nindex b6ca7da2..a89555f5 100644\n--- a/tokio/src/process/unix/orphan.rs\n+++ b/tokio/src/process/unix/orphan.rs\n@@ -8,6 +8,7 @@ use std::process::ExitStatus;\n /// An interface for waiting on a process to exit.\n pub(crate) trait Wait {\n     /// Get the identifier for this process or diagnostics.\n+    #[allow(dead_code)]\n     fn id(&self) -> u32;\n     /// Try waiting for a process to exit in a non-blocking manner.\n     fn try_wait(&mut self) -> io::Result<Option<ExitStatus>>;\ndiff --git a/tokio/src/runtime/scheduler/multi_thread/worker.rs b/tokio/src/runtime/scheduler/multi_thread/worker.rs\nindex f07fb856..83e70795 100644\n--- a/tokio/src/runtime/scheduler/multi_thread/worker.rs\n+++ b/tokio/src/runtime/scheduler/multi_thread/worker.rs\n@@ -450,6 +450,7 @@ impl Launch {\n }\n \n fn run(worker: Arc<Worker>) {\n+    #[allow(dead_code)]\n     struct AbortOnPanic;\n \n     impl Drop for AbortOnPanic {\ndiff --git a/tokio/src/util/markers.rs b/tokio/src/util/markers.rs\nindex c16ebdf0..fee1d1cc 100644\n--- a/tokio/src/util/markers.rs\n+++ b/tokio/src/util/markers.rs\n@@ -1,4 +1,5 @@\n /// Marker for types that are `Sync` but not `Send`\n+#[allow(dead_code)]\n pub(crate) struct SyncNotSend(#[allow(dead_code)] *mut ());\n \n unsafe impl Sync for SyncNotSend {}\n",
+ "seed_sites": [
+  {
+   "added": [
+    "    #[allow(dead_code)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 11,
+   "old_count": 0,
+   "old_start": 11,
+   "path": "tokio/src/process/unix/orphan.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "    #[allow(dead_code)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 453,
+   "old_count": 0,
+   "old_start": 453,
+   "path": "tokio/src/runtime/scheduler/multi_thread/worker.rs",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  # [ allow ( dead_code ) ]",
+ "subjects": {
+  "first": "chore: fix latest rust-1.78.0 warnings (#6528)",
+  "followup": "chore: fix ci failures (#6725)"
+ },
+ "target": {
+  "added": [
+   "#[allow(dead_code)]"
+  ],
+  "is_test": true,
+  "old_count": 0,
+  "old_start": 273,
+  "path": "tokio/src/runtime/tests/queue.rs",
+  "removed": []
+ },
+ "textually_identical": true,
+ "url": "https://github.com/tokio-rs/tokio"
+}

@@ -1,0 +1,61 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "7ec3a3661ff4203593001c94ffa0116a0dea19f5",
+ "date": "2026-10-21T11:01:09+02:00",
+ "files": {
+  "resources/page/hugoinfo.go": "5a4372da2343736064a42d4e707113377c4617dba9f881cb1ffad6e83e23fa42",
+  "resources/page/hugoinfo_test.go": "466c024e0d32099533aa53e591be8930d2c63a95772d45cc1af0212b1fe48647",
+  "resources/page/page_data.go": "7aba2d56a527eaa1aec3a90ed8f0022daa2945ea8d6d7dcd0f8b5f1199c728a4",
+  "resources/page/page_data_test.go": "a7f3785b4cdf6715cd7096dfd76cd5a31c3fd83424cc5413629a182b303fa2fe",
+  "resources/page/page_integration_test.go": "9727a45ef216260f78272e8c2fdb895e1d418462f94021db44a4ee868cb941d5",
+  "resources/page/page_kinds.go": "6ff575071eca56d365cf98950012c65b254254ba8d493bcbc6d9b462fc8be4f0",
+  "resources/page/page_markup.go": "b2b40937c86bf75637c8b847e2e5182149af0080416dee1a95ce394296f592e1",
+  "resources/page/page_marshaljson.autogen.go": "9fa8d857fa0e444ec830de352c596d4263e10b582e4b113540cccbd0eba56c40",
+  "resources/page/page_paths_test.go": "e996677c0700968afe9fede20f14d5e7fc79886c77786857dda0869dd5d8d37b",
+  "tpl/internal/go_templates/htmltemplate/hugo_template.go": "46f6abb969b7a57f31afb9e47401ebcd8d0eb8434ae5d82966c50933cbf24162",
+  "tpl/template.go": "954ce62320b4874718d45e90524c997c45a0a7b87c3c4d430e1731f943c9abeb",
+  "tpl/template_test.go": "4b4838b08d5d57db7cd813b5c25b815f461e3ac24c19ed83c479ca603bc49e7a"
+ },
+ "id": "A-hugo-7ec3a3661f-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "895f583702161450b88ca4e5facf5fd9b241a764",
+ "project": "hugo",
+ "signature": "name , end next  =>  t Next",
+ "sites": [
+  {
+   "added": [
+    "\t\tt, ok := sc.Next(high)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 272,
+   "old_count": 1,
+   "old_start": 271,
+   "patch": "--- a/resources/page/page_markup.go\n+++ b/resources/page/page_markup.go\n@@ -268,7 +268,7 @@\n \tsc := htmlTagScanner{s: input, pos: low}\n \n \tfor {\n-\t\tname, end, ok := sc.next(high)\n+\t\tt, ok := sc.Next(high)\n \t\tif !ok {\n \t\t\tbreak\n \t\t}\n",
+   "path": "resources/page/page_markup.go",
+   "removed": [
+    "\t\tname, end, ok := sc.next(high)"
+   ]
+  },
+  {
+   "added": [
+    "\t\tt, ok := sc.Next(maxHigh)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 284,
+   "old_count": 1,
+   "old_start": 283,
+   "patch": "--- a/resources/page/page_markup.go\n+++ b/resources/page/page_markup.go\n@@ -280,7 +280,7 @@\n \t}\n \n \tfor {\n-\t\tname, end, ok := sc.next(maxHigh)\n+\t\tt, ok := sc.Next(maxHigh)\n \t\tif !ok {\n \t\t\treturn high\n \t\t}\n",
+   "path": "resources/page/page_markup.go",
+   "removed": [
+    "\t\tname, end, ok := sc.next(maxHigh)"
+   ]
+  }
+ ],
+ "subject": "tpl: Make StripHTML (plainify) more robust and faster",
+ "textually_identical": false,
+ "url": "https://github.com/gohugoio/hugo"
+}

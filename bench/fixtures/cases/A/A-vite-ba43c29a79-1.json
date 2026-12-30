@@ -1,0 +1,55 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "ba43c29a7920ab8356b3fcb16ca3a11dc7e5713e",
+ "date": "2022-04-22T08:18:07+02:00",
+ "files": {
+  "packages/playground/worker/__tests__/es/es-worker.spec.ts": "54d3a5e45b0a308126bce16d84231e00501de420890903fd191983ce50a23a72",
+  "packages/playground/worker/__tests__/iife/worker.spec.ts": "f6e64174ef2d1c412135633c890d4e5d75e3672f8d71b5d9074556590ba3fef6",
+  "packages/playground/worker/__tests__/sourcemap-hidden/sourcemap-hidden-worker.spec.ts": "6ac15deaede7aa58fd493c6df6e807570a72258bf9b750bd0eb46bf069ba5c9b",
+  "packages/playground/worker/__tests__/sourcemap-inline/sourcemap-inline-worker.spec.ts": "eadd649fb7c2fa30a243143273ce93a9931991a6a2b7452ac154d6633580a14d",
+  "packages/playground/worker/__tests__/sourcemap/sourcemap-worker.spec.ts": "651abf16143b550d6d569b23608f02b3db92fe77b4a38e37ce578b87397a4a48",
+  "packages/vite/src/node/plugins/html.ts": "dd15255e7315eebba5d79a3ab14f1a09b60ba9a3c52fc278d7cdcc5e57859fdc"
+ },
+ "id": "A-vite-ba43c29a79-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "d7540c8bd43c889253dc1e8ed040a20f9959e083",
+ "project": "vite",
+ "signature": "13  =>  12",
+ "sites": [
+  {
+   "added": [
+    "    expect(files.length).toBe(12)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 66,
+   "old_count": 1,
+   "old_start": 66,
+   "patch": "--- a/packages/playground/worker/__tests__/iife/worker.spec.ts\n+++ b/packages/playground/worker/__tests__/iife/worker.spec.ts\n@@ -63,7 +63,7 @@\n   // assert correct files\n   test('inlined code generation', async () => {\n     const files = fs.readdirSync(assetsDir)\n-    expect(files.length).toBe(13)\n+    expect(files.length).toBe(12)\n     const index = files.find((f) => f.includes('main-module'))\n     const content = fs.readFileSync(path.resolve(assetsDir, index), 'utf-8')\n     const worker = files.find((f) => f.includes('my-worker'))\n",
+   "path": "packages/playground/worker/__tests__/iife/worker.spec.ts",
+   "removed": [
+    "    expect(files.length).toBe(13)"
+   ]
+  },
+  {
+   "added": [
+    "    expect(files.length).toBe(12)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 12,
+   "old_count": 1,
+   "old_start": 12,
+   "patch": "--- a/packages/playground/worker/__tests__/sourcemap-inline/sourcemap-inline-worker.spec.ts\n+++ b/packages/playground/worker/__tests__/sourcemap-inline/sourcemap-inline-worker.spec.ts\n@@ -9,7 +9,7 @@\n   test('sourcemap generation for web workers', async () => {\n     const files = fs.readdirSync(assetsDir)\n     // should have 2 worker chunk\n-    expect(files.length).toBe(13)\n+    expect(files.length).toBe(12)\n     const index = files.find((f) => f.includes('main-module'))\n     const content = fs.readFileSync(path.resolve(assetsDir, index), 'utf-8')\n     const indexSourcemap = getSourceMapUrl(content)\n",
+   "path": "packages/playground/worker/__tests__/sourcemap-inline/sourcemap-inline-worker.spec.ts",
+   "removed": [
+    "    expect(files.length).toBe(13)"
+   ]
+  }
+ ],
+ "subject": "fix: style use string instead of js import (#7786)",
+ "textually_identical": true,
+ "url": "https://github.com/vitejs/vite"
+}

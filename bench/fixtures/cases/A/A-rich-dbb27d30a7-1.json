@@ -1,0 +1,64 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "dbb27d30a7fde4f888506b7cbba79301344fedb5",
+ "date": "2022-06-15T14:49:15+01:00",
+ "files": {
+  "rich/__init__.py": "debc545a619210778182e0bf6077be47a8cd515d9dfa1f868d9cc796e64aaaa4",
+  "rich/__main__.py": "e53ca39a509c2079de69254b119fb58ccd323dc6f00cf87442f5070276a82973",
+  "rich/_emoji_replace.py": "9fe91c7adb04531d99526850adf78c35cfad79e1a1a6e490e45f153c1b32bc3a",
+  "rich/_export_format.py": "9c702ba8e963225627e8daee856b00b21f9f1e8ee8242df2f410c9c806be4184",
+  "rich/_extension.py": "1bae8f91b1ff41d4c987a8c3f89db6f0eefa0a6027af684b42fef60a03cfbb31",
+  "rich/_inspect.py": "f272a549214edb8238dda4ad250c765c3d413daadba316d63fbc9364b00d9333",
+  "rich/_pick.py": "7af0edf10378945e428b0ad421794e2429ed8ad0423ac23764b3c42005512c95",
+  "rich/_stack.py": "f82f0e2bbaf19f7b0851d570c59041a5e1e12335f4788f9533731e9987da5e6d",
+  "rich/cells.py": "776fa1945b217a6eb790daae92846c3f6593b5f2da79bc7311b83de2ba604889",
+  "rich/region.py": "acd4fdc59ad56536085d90b43589f8d42250c1835b47e29e70f3b14e042f07c6",
+  "rich/rule.py": "5946eb5a66c08578352dcaa5e46204cbd91e3279d83a417a38f7f605c5ac79d6",
+  "rich/themes.py": "d318132e8cdf69b79b62d709b43742e50917e4855411abe2a83509261e185459",
+  "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/test_rule.py": "c808a25017cdde9db448e2d78fe4d92c5e3b68f841aab8b11df7ecc29a1433a0",
+  "tests/test_spinner.py": "6318e245395d00e7298e197dfe342541706e763cf3d7278029a0d480cba1eeec"
+ },
+ "id": "A-rich-dbb27d30a7-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "d9a0d479464d27ee180aad8297774775e26e764e",
+ "project": "rich",
+ "signature": "$1 - 2  =>  truncate_width",
+ "sites": [
+  {
+   "added": [
+    "            title_text.truncate(truncate_width, overflow=\"ellipsis\")"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 96,
+   "old_count": 1,
+   "old_start": 93,
+   "patch": "--- a/rich/rule.py\n+++ b/rich/rule.py\n@@ -90,7 +90,7 @@\n             rule_text.append(title_text)\n             rule_text.append(\" \" + right.plain, self.style)\n         elif self.align == \"left\":\n-            title_text.truncate(width - 2, overflow=\"ellipsis\")\n+            title_text.truncate(truncate_width, overflow=\"ellipsis\")\n             rule_text.append(title_text)\n             rule_text.append(\" \")\n             rule_text.append(characters * (width - rule_text.cell_len), self.style)\n",
+   "path": "rich/rule.py",
+   "removed": [
+    "            title_text.truncate(width - 2, overflow=\"ellipsis\")"
+   ]
+  },
+  {
+   "added": [
+    "            title_text.truncate(truncate_width, overflow=\"ellipsis\")"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 101,
+   "old_count": 1,
+   "old_start": 98,
+   "patch": "--- a/rich/rule.py\n+++ b/rich/rule.py\n@@ -95,7 +95,7 @@\n             rule_text.append(\" \")\n             rule_text.append(characters * (width - rule_text.cell_len), self.style)\n         elif self.align == \"right\":\n-            title_text.truncate(width - 2, overflow=\"ellipsis\")\n+            title_text.truncate(truncate_width, overflow=\"ellipsis\")\n             rule_text.append(characters * (width - title_text.cell_len - 1), self.style)\n             rule_text.append(\" \")\n             rule_text.append(title_text)\n",
+   "path": "rich/rule.py",
+   "removed": [
+    "            title_text.truncate(width - 2, overflow=\"ellipsis\")"
+   ]
+  }
+ ],
+ "subject": "Fix hang when Rule title greater than required space",
+ "textually_identical": true,
+ "url": "https://github.com/Textualize/rich"
+}

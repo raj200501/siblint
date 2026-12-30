@@ -1,0 +1,57 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "83de8560ee7cc5f82ba11187e471991d23d74926",
+ "date": "2025-03-16T20:15:02+01:00",
+ "files": {
+  "crates/nu-command/src/formats/to/json.rs": "39ca2cafde181c0b9d33b6301577fa37687616fb7d37f90f8047e8b482923feb",
+  "crates/nu-command/src/formats/to/msgpack.rs": "d54e288b4cfc0f4e5a91049334e2eeea1dadc15ea58cfd155c94b63f40693fe2",
+  "crates/nu-command/src/formats/to/msgpackz.rs": "d2ed5afc0aa84926eff0ec6dc2cc814447062e0dfa5a2a61988215c007fe1bd0",
+  "crates/nu-command/src/formats/to/nuon.rs": "40642cee432fdf2783defd94950e23a8b750fd716c58a3b53ac71240be410b68",
+  "crates/nu-command/src/network/http/client.rs": "6f5e12170246f1c4457cd541e798c78cd066ad7596360843b371033e5596256e",
+  "crates/nu-protocol/src/engine/capture_block.rs": "1c6080fda6430b01532e76cebd20d7c90a32b0bc9895416cedff2eb28fa81f46",
+  "crates/nu-protocol/src/engine/mod.rs": "42b1fc546d30ee42cca3249908400f1e1ee6532befa65547ea72464c756a9767",
+  "crates/nuon/src/to.rs": "f0a32b5b557069480fd204912ee00edb5359348228aaf8ed973c140382bc1713"
+ },
+ "id": "A-nushell-83de8560ee-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "00e5e6d719e0cf2c76c2e14115fbed7290228251",
+ "project": "nushell",
+ "signature": "<nothing>  =>  $1 ,",
+ "sites": [
+  {
+   "added": [
+    "        let json_value = value_to_json_value(engine_state, &value, span, serialize_types)?;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 60,
+   "old_count": 1,
+   "old_start": 60,
+   "patch": "--- a/crates/nu-command/src/formats/to/json.rs\n+++ b/crates/nu-command/src/formats/to/json.rs\n@@ -57,7 +57,7 @@\n         // allow ranges to expand and turn into array\n         let input = input.try_expand_range()?;\n         let value = input.into_value(span)?;\n-        let json_value = value_to_json_value(engine_state, &value, serialize_types)?;\n+        let json_value = value_to_json_value(engine_state, &value, span, serialize_types)?;\n \n         let json_result = if raw {\n             nu_json::to_string_raw(&json_value)\n",
+   "path": "crates/nu-command/src/formats/to/json.rs",
+   "removed": [
+    "        let json_value = value_to_json_value(engine_state, &value, serialize_types)?;"
+   ]
+  },
+  {
+   "added": [
+    "            let data = value_to_json_value(engine_state, &body, span, serialize_types)?;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 279,
+   "old_count": 1,
+   "old_start": 279,
+   "patch": "--- a/crates/nu-command/src/network/http/client.rs\n+++ b/crates/nu-command/src/network/http/client.rs\n@@ -276,7 +276,7 @@\n ) -> Result<Response, ShellErrorOrRequestError> {\n     match body {\n         Value::Int { .. } | Value::Float { .. } | Value::List { .. } | Value::Record { .. } => {\n-            let data = value_to_json_value(engine_state, &body, serialize_types)?;\n+            let data = value_to_json_value(engine_state, &body, span, serialize_types)?;\n             send_cancellable_request(request_url, Box::new(|| req.send_json(data)), span, signals)\n         }\n         // If the body type is string, assume it is string json content.\n",
+   "path": "crates/nu-command/src/network/http/client.rs",
+   "removed": [
+    "            let data = value_to_json_value(engine_state, &body, serialize_types)?;"
+   ]
+  }
+ ],
+ "subject": "Unify closure serializing logic for `to nuon`, `to msgpack`, and `to json` (#15285)",
+ "textually_identical": false,
+ "url": "https://github.com/nushell/nushell"
+}

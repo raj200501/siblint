@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "e633c8f84fa01b92dcefb0e6d161dffab41e2361",
+ "date": "2026-11-09T12:57:17+01:00",
+ "files": {
+  "tokio/src/process/unix/mod.rs": "bcc0b776e1597466c4bb867a09eebad0f5157954d231dd37854092ad4010e39c",
+  "tokio/src/process/unix/orphan.rs": "10197e250c97546222de21f5f3d3f0cdab0dbfc004cdcb00f6ee0f6840355d27",
+  "tokio/src/process/unix/pidfd_reaper.rs": "3addb7051f2673ec0741ff0c284cdbc34603c968a14a67fac73c92a40f1ba100"
+ },
+ "id": "A-tokio-e633c8f84f-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "a99332abcf588dea2453230f93f6171219a04a26",
+ "project": "tokio",
+ "signature": "<nothing>  =>  assert_eq ! ( $1 . get ( ) , 1 ) ;",
+ "sites": [
+  {
+   "added": [
+    "        // `push_orphan` waits on the orphan once.",
+    "        assert_eq!(waits.get(), 1);",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 299,
+   "old_count": 0,
+   "old_start": 272,
+   "patch": "--- a/tokio/src/process/unix/orphan.rs\n+++ b/tokio/src/process/unix/orphan.rs\n@@ -269,6 +269,9 @@\n         let waits = orphan.total_waits.clone();\n         orphanage.push_orphan(orphan);\n \n+        // `push_orphan` waits on the orphan once.\n+        assert_eq!(waits.get(), 1);\n+\n         orphanage.reap_orphans(&handle);\n         assert_eq!(waits.get(), 0);\n \n",
+   "path": "tokio/src/process/unix/orphan.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "        // `push_orphan` waits on the orphan once.",
+    "        assert_eq!(waits.get(), 1);",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 324,
+   "old_count": 0,
+   "old_start": 294,
+   "patch": "--- a/tokio/src/process/unix/orphan.rs\n+++ b/tokio/src/process/unix/orphan.rs\n@@ -291,6 +291,9 @@\n         let waits = orphan.total_waits.clone();\n         orphanage.push_orphan(orphan);\n \n+        // `push_orphan` waits on the orphan once.\n+        assert_eq!(waits.get(), 1);\n+\n         orphanage.reap_orphans(&handle);\n         assert_eq!(waits.get(), 0);\n \n",
+   "path": "tokio/src/process/unix/orphan.rs",
+   "removed": []
+  }
+ ],
+ "subject": "process: reap already-exited children in push_orphan (#8750)",
+ "textually_identical": true,
+ "url": "https://github.com/tokio-rs/tokio"
+}

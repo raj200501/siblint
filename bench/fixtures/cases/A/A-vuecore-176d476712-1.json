@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "176d47671271b1abc21b1508e9a493c7efca6451",
+ "date": "2023-11-10T16:56:29+08:00",
+ "files": {
+  "packages/reactivity/src/baseHandlers.ts": "852788aef0b1f98bc316081ba0db7f633d9a7a0a496e0fd376389d1155c97cf2",
+  "packages/reactivity/src/collectionHandlers.ts": "145a536b5998a740a4cb14425c5bab9401f318aa0fb4d2089ef5e4151d153548",
+  "packages/reactivity/src/computed.ts": "6e35cb8d83066cac77e1c403a8212d1b9b23fe3b2c53dbea406dfe9483ee5ae7",
+  "packages/reactivity/src/deferredComputed.ts": "bfed76c30ddc001a9342de4ecdca92d346264ed83c5ff0e6c3f45410ee64eae5",
+  "packages/reactivity/src/dep.ts": "0ab169b5f320fb3f91d76b9d186057766541b38a9f6f7cdbd112bafae5353ff1",
+  "packages/reactivity/src/operations.ts": "bfad86f6efbac4a578b0bd682be42bd3a51a81793540826526448d88b792308f",
+  "packages/reactivity/src/ref.ts": "5ed03e1c9cdc6ed29e26a3e0a288357ba205b3e0a058f0b52eca24749d8721b8"
+ },
+ "id": "A-vuecore-176d476712-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "73fd810eebdd383a2b4629f67736c4db1f428abd",
+ "project": "vuecore",
+ "signature": "<nothing>  =>  | ComputedRef < $1 >",
+ "sites": [
+  {
+   "added": [
+    "export function unref<T>(ref: MaybeRef<T> | ComputedRef<T>): T {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 214,
+   "old_count": 1,
+   "old_start": 213,
+   "patch": "--- a/packages/reactivity/src/ref.ts\n+++ b/packages/reactivity/src/ref.ts\n@@ -210,7 +210,7 @@\n  * @param ref - Ref or plain value to be converted into the plain value.\n  * @see {@link https://vuejs.org/api/reactivity-utilities.html#unref}\n  */\n-export function unref<T>(ref: MaybeRef<T>): T {\n+export function unref<T>(ref: MaybeRef<T> | ComputedRef<T>): T {\n   return isRef(ref) ? ref.value : ref\n }\n \n",
+   "path": "packages/reactivity/src/ref.ts",
+   "removed": [
+    "export function unref<T>(ref: MaybeRef<T>): T {"
+   ]
+  },
+  {
+   "added": [
+    "export function toValue<T>(source: MaybeRefOrGetter<T> | ComputedRef<T>): T {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 234,
+   "old_count": 1,
+   "old_start": 233,
+   "patch": "--- a/packages/reactivity/src/ref.ts\n+++ b/packages/reactivity/src/ref.ts\n@@ -230,7 +230,7 @@\n  * @param source - A getter, an existing ref, or a non-function value.\n  * @see {@link https://vuejs.org/api/reactivity-utilities.html#tovalue}\n  */\n-export function toValue<T>(source: MaybeRefOrGetter<T>): T {\n+export function toValue<T>(source: MaybeRefOrGetter<T> | ComputedRef<T>): T {\n   return isFunction(source) ? source() : unref(source)\n }\n \n",
+   "path": "packages/reactivity/src/ref.ts",
+   "removed": [
+    "export function toValue<T>(source: MaybeRefOrGetter<T>): T {"
+   ]
+  }
+ ],
+ "subject": "fix(types): fix `unref` and `toValue` when input union type contains ComputedRef (#8748)",
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

@@ -1,0 +1,55 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "32e25497a36e6222cc64a758c98275b450dac28d",
+ "date": "2023-04-26T09:34:33+02:00",
+ "files": {
+  "httpx/__init__.py": "a02c5502c78f132e4313d78b846000abd1f744119950369444eb46132cdb051a",
+  "httpx/__version__.py": "f469392a3fdcefbf178ece1625bbda835b3f0d5597aa5eb8a91ca771dddaea40",
+  "httpx/_api.py": "71553d12bcda5ef7b9aeaa0fa121ebf7225ba2f1ed202adcc51ef206835278ec",
+  "httpx/_compat.py": "9506b84a76614be90d43c1caa52c0aae6274d2761028355a5b0c2739812f8cc2",
+  "httpx/_status_codes.py": "5ca02b32b4a8a3ca0a050087745180fb0b0cd8f7124da1c4f2cbc360e51cc169",
+  "httpx/_utils.py": "5dedb9864ea39dc888909fcb2ab83801081da19b6f1baf96601fc3fb3b3ab497"
+ },
+ "id": "A-httpx-32e25497a3-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "472597fb6b63fc112f2e6ab52bab871a10b08929",
+ "project": "httpx",
+ "signature": "<nothing>  =>  Exception",
+ "sites": [
+  {
+   "added": [
+    "    except Exception:"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 467,
+   "old_count": 1,
+   "old_start": 467,
+   "patch": "--- a/httpx/_utils.py\n+++ b/httpx/_utils.py\n@@ -464,7 +464,7 @@\n def is_ipv4_hostname(hostname: str) -> bool:\n     try:\n         ipaddress.IPv4Address(hostname.split(\"/\")[0])\n-    except:\n+    except Exception:\n         return False\n     return True\n \n",
+   "path": "httpx/_utils.py",
+   "removed": [
+    "    except:"
+   ]
+  },
+  {
+   "added": [
+    "    except Exception:"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 475,
+   "old_count": 1,
+   "old_start": 475,
+   "patch": "--- a/httpx/_utils.py\n+++ b/httpx/_utils.py\n@@ -472,6 +472,6 @@\n def is_ipv6_hostname(hostname: str) -> bool:\n     try:\n         ipaddress.IPv6Address(hostname.split(\"/\")[0])\n-    except:\n+    except Exception:\n         return False\n     return True\n",
+   "path": "httpx/_utils.py",
+   "removed": [
+    "    except:"
+   ]
+  }
+ ],
+ "subject": "Fix ruff error and script (#2680)",
+ "textually_identical": true,
+ "url": "https://github.com/encode/httpx"
+}

@@ -1,0 +1,59 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "4e3b6fc043b997806e2cd5f74dda0f8b7ffaea2b",
+ "date": "2022-03-05T20:45:55+01:00",
+ "files": {
+  "web/ui/react-app/src/App.test.tsx": "8b7014012c50222729c8b89b9e48298150cbd7b90b097998eaf6e1ebb6129152",
+  "web/ui/react-app/src/Navbar.test.tsx": "5cfc2209868421e1797af35d796dcde746333c02a717762ceb07231431bdfdfc",
+  "web/ui/react-app/src/components/CustomInfiniteScroll.tsx": "6027af67350389ddb3c770cf5c66b193e787b1b942b3e8c76c8f55cae8c3ecab",
+  "web/ui/react-app/src/pages/graph/ExpressionInput.tsx": "c9d263bacd24d4add5c6f77151e22d465eb7c4e5d72c6d073eec2b9c103f64a1",
+  "web/ui/react-app/src/pages/graph/GraphControls.test.tsx": "104215d4d89d1f58f4e4a2919b744472139c3ee197f27611462f87e2dc0ad491",
+  "web/ui/react-app/src/pages/graph/GraphHelpers.test.ts": "451dce84680330b062224ec2f4729804533b1b9415e36841724bdfb2b722f9fd",
+  "web/ui/react-app/src/pages/graph/Panel.test.tsx": "972704729ea1f30d2b6e5b11dcb49e2c7d4a57f5a192e1e18c0543df489812b2",
+  "web/ui/react-app/src/pages/graph/TimeInput.test.tsx": "856444ecc6ca5a88a0009bce75c57b98f4efd473b7bb1c0de8a98f5bfb192c59",
+  "web/ui/react-app/src/pages/targets/Targets.test.tsx": "f340b7ecd8cd69fb1e315b5637432ae2ed3d860dd00968b938edfa9f59c5a6d5",
+  "web/ui/react-app/src/pages/targets/__testdata__/testdata.ts": "b7b680431c36b4a8284e10a4a56db118de529df9e5513f29ae10617a6021919e"
+ },
+ "id": "A-prometheus-4e3b6fc043-1",
+ "language": "typescript",
+ "license": "Apache-2.0",
+ "parent": "edfe657b54057e427469a2151153d305270662a4",
+ "project": "prometheus",
+ "signature": "pathPrefix = \"/path/prefix\"  =>  agentMode = { false }",
+ "sites": [
+  {
+   "added": [
+    "    const app = shallow(<Navigation consolesLink=\"/path/consoles\" agentMode={false} />);"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 8,
+   "old_count": 1,
+   "old_start": 8,
+   "patch": "--- a/web/ui/react-app/src/Navbar.test.tsx\n+++ b/web/ui/react-app/src/Navbar.test.tsx\n@@ -5,7 +5,7 @@\n \n describe('Navbar should contain console Link', () => {\n   it('with non-empty consoleslink', () => {\n-    const app = shallow(<Navigation pathPrefix=\"/path/prefix\" consolesLink=\"/path/consoles\" />);\n+    const app = shallow(<Navigation consolesLink=\"/path/consoles\" agentMode={false} />);\n     expect(\n       app.contains(\n         <NavItem>\n",
+   "path": "web/ui/react-app/src/Navbar.test.tsx",
+   "removed": [
+    "    const app = shallow(<Navigation pathPrefix=\"/path/prefix\" consolesLink=\"/path/consoles\" />);"
+   ]
+  },
+  {
+   "added": [
+    "    const app = shallow(<Navigation consolesLink={null} agentMode={false} />);"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 21,
+   "old_count": 1,
+   "old_start": 21,
+   "patch": "--- a/web/ui/react-app/src/Navbar.test.tsx\n+++ b/web/ui/react-app/src/Navbar.test.tsx\n@@ -18,7 +18,7 @@\n \n describe('Navbar should not contain consoles link', () => {\n   it('with empty string in consolesLink', () => {\n-    const app = shallow(<Navigation pathPrefix=\"/path/prefix\" consolesLink={null} />);\n+    const app = shallow(<Navigation consolesLink={null} agentMode={false} />);\n     expect(\n       app.contains(\n         <NavItem>\n",
+   "path": "web/ui/react-app/src/Navbar.test.tsx",
+   "removed": [
+    "    const app = shallow(<Navigation pathPrefix=\"/path/prefix\" consolesLink={null} />);"
+   ]
+  }
+ ],
+ "subject": "Upgrade create-react-app to v5 (#10396)",
+ "textually_identical": false,
+ "url": "https://github.com/prometheus/prometheus"
+}

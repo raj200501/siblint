@@ -1,0 +1,53 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "87c0050dea008120aad79cf23acca7dfd41cd72e",
+ "date": "2021-11-11T13:42:33+01:00",
+ "files": {
+  "packages/vite/src/node/plugins/index.ts": "7769ba5b966808e9f86f2fc764aa0f81c7fc9a1a961a2fde71f21cb7cbf3e426",
+  "packages/vite/src/node/plugins/resolve.ts": "330088fdd8669c04ab92c85dc88a8644f5431c1e3a59822271eaa4ba98ff0ed4",
+  "packages/vite/src/node/ssr/ssrExternal.ts": "ddc6d7888ae7994088e21792338b330c3ea4d8589af2689b936de78dac47941a",
+  "packages/vite/src/node/ssr/ssrModuleLoader.ts": "ea50a134ec13494d4299743cad578efaf8586779709cf35858a880f3bd7a6e39"
+ },
+ "id": "A-vite-87c0050dea-3",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "9d50df8198d7cf339e95095580775a5bf8e93948",
+ "project": "vite",
+ "signature": "<nothing>  =>  $1 .",
+ "sites": [
+  {
+   "added": [
+    "        options.preserveSymlinks"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 543,
+   "old_count": 1,
+   "old_start": 544,
+   "patch": "--- a/packages/vite/src/node/plugins/resolve.ts\n+++ b/packages/vite/src/node/plugins/resolve.ts\n@@ -541,7 +541,7 @@\n         pkg,\n         options,\n         targetWeb,\n-        preserveSymlinks\n+        options.preserveSymlinks\n       )\n     : resolvePackageEntry(id, pkg, options, targetWeb, preserveSymlinks)\n   if (!resolved) {\n",
+   "path": "packages/vite/src/node/plugins/resolve.ts",
+   "removed": [
+    "        preserveSymlinks"
+   ]
+  },
+  {
+   "added": [
+    "    : resolvePackageEntry(id, pkg, options, targetWeb, options.preserveSymlinks)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 545,
+   "old_count": 1,
+   "old_start": 546,
+   "patch": "--- a/packages/vite/src/node/plugins/resolve.ts\n+++ b/packages/vite/src/node/plugins/resolve.ts\n@@ -543,7 +543,7 @@\n         targetWeb,\n         preserveSymlinks\n       )\n-    : resolvePackageEntry(id, pkg, options, targetWeb, preserveSymlinks)\n+    : resolvePackageEntry(id, pkg, options, targetWeb, options.preserveSymlinks)\n   if (!resolved) {\n     return\n   }\n",
+   "path": "packages/vite/src/node/plugins/resolve.ts",
+   "removed": [
+    "    : resolvePackageEntry(id, pkg, options, targetWeb, preserveSymlinks)"
+   ]
+  }
+ ],
+ "subject": "fix(ssr): use `tryNodeResolve` instead of `resolveFrom` (#3951)",
+ "textually_identical": false,
+ "url": "https://github.com/vitejs/vite"
+}

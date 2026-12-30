@@ -1,0 +1,114 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "dd6d68e27bd8cc626c17e7e8e3231a972c171460",
+ "date": "2023-12-13T17:04:26+04:00",
+ "files": {
+  "networkx/algorithms/centrality/reaching.py": "9cc2803846e91da8e418a218c4660484eef47c8d8a5de45e56c260691a653741",
+  "networkx/algorithms/shortest_paths/generic.py": "b8dd7e7945f3ea7f51d165b00a0a62ca72537f2632a7945880251eae87a2cd6a",
+  "networkx/algorithms/shortest_paths/tests/test_generic.py": "f79c95de6a5f744dbcffc4e72d60b10eedafd07be7bb408bbebe8b9345e90f42",
+  "networkx/algorithms/shortest_paths/tests/test_unweighted.py": "7e3a43929dfc0e65bc476aa92d1c118dc6d8669e1a9f47f4c88ab8d17b05289f",
+  "networkx/algorithms/shortest_paths/unweighted.py": "12e89988711010eac5669994326e764e100d8f27d679684a60522b9efbbd1bfb"
+ },
+ "id": "A-networkx-dd6d68e27b-2",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "d85f3a49d99fc439a1d01f8cb1b1bfb1062d4874",
+ "project": "networkx",
+ "signature": "<nothing>  =>  $1 ( )",
+ "sites": [
+  {
+   "added": [
+    "        p = dict(nx.shortest_path(self.cycle))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 215,
+   "old_count": 1,
+   "old_start": 215,
+   "patch": "--- a/networkx/algorithms/shortest_paths/tests/test_generic.py\n+++ b/networkx/algorithms/shortest_paths/tests/test_generic.py\n@@ -212,7 +212,7 @@\n         assert sorted(ans[4]) == [[4]]\n \n     def test_all_pairs_shortest_path(self):\n-        p = nx.shortest_path(self.cycle)\n+        p = dict(nx.shortest_path(self.cycle))\n         assert p[0][3] == [0, 1, 2, 3]\n         assert p == dict(nx.all_pairs_shortest_path(self.cycle))\n         p = nx.shortest_path(self.grid)\n",
+   "path": "networkx/algorithms/shortest_paths/tests/test_generic.py",
+   "removed": [
+    "        p = nx.shortest_path(self.cycle)"
+   ]
+  },
+  {
+   "added": [
+    "        p = dict(nx.shortest_path(self.grid))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 218,
+   "old_count": 1,
+   "old_start": 218,
+   "patch": "--- a/networkx/algorithms/shortest_paths/tests/test_generic.py\n+++ b/networkx/algorithms/shortest_paths/tests/test_generic.py\n@@ -215,7 +215,7 @@\n         p = nx.shortest_path(self.cycle)\n         assert p[0][3] == [0, 1, 2, 3]\n         assert p == dict(nx.all_pairs_shortest_path(self.cycle))\n-        p = nx.shortest_path(self.grid)\n+        p = dict(nx.shortest_path(self.grid))\n         validate_grid_path(4, 4, 1, 12, p[1][12])\n         # now with weights\n         p = nx.shortest_path(self.cycle, weight=\"weight\")\n",
+   "path": "networkx/algorithms/shortest_paths/tests/test_generic.py",
+   "removed": [
+    "        p = nx.shortest_path(self.grid)"
+   ]
+  },
+  {
+   "added": [
+    "        p = dict(nx.shortest_path(self.cycle, weight=\"weight\"))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 221,
+   "old_count": 1,
+   "old_start": 221,
+   "patch": "--- a/networkx/algorithms/shortest_paths/tests/test_generic.py\n+++ b/networkx/algorithms/shortest_paths/tests/test_generic.py\n@@ -218,7 +218,7 @@\n         p = nx.shortest_path(self.grid)\n         validate_grid_path(4, 4, 1, 12, p[1][12])\n         # now with weights\n-        p = nx.shortest_path(self.cycle, weight=\"weight\")\n+        p = dict(nx.shortest_path(self.cycle, weight=\"weight\"))\n         assert p[0][3] == [0, 1, 2, 3]\n         assert p == dict(nx.all_pairs_dijkstra_path(self.cycle))\n         p = nx.shortest_path(self.grid, weight=\"weight\")\n",
+   "path": "networkx/algorithms/shortest_paths/tests/test_generic.py",
+   "removed": [
+    "        p = nx.shortest_path(self.cycle, weight=\"weight\")"
+   ]
+  },
+  {
+   "added": [
+    "        p = dict(nx.shortest_path(self.grid, weight=\"weight\"))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 224,
+   "old_count": 1,
+   "old_start": 224,
+   "patch": "--- a/networkx/algorithms/shortest_paths/tests/test_generic.py\n+++ b/networkx/algorithms/shortest_paths/tests/test_generic.py\n@@ -221,7 +221,7 @@\n         p = nx.shortest_path(self.cycle, weight=\"weight\")\n         assert p[0][3] == [0, 1, 2, 3]\n         assert p == dict(nx.all_pairs_dijkstra_path(self.cycle))\n-        p = nx.shortest_path(self.grid, weight=\"weight\")\n+        p = dict(nx.shortest_path(self.grid, weight=\"weight\"))\n         validate_grid_path(4, 4, 1, 12, p[1][12])\n         # weights and method specified\n         p = nx.shortest_path(self.cycle, weight=\"weight\", method=\"dijkstra\")\n",
+   "path": "networkx/algorithms/shortest_paths/tests/test_generic.py",
+   "removed": [
+    "        p = nx.shortest_path(self.grid, weight=\"weight\")"
+   ]
+  },
+  {
+   "added": [
+    "        p = dict(nx.shortest_path(self.cycle, weight=\"weight\", method=\"dijkstra\"))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 227,
+   "old_count": 1,
+   "old_start": 227,
+   "patch": "--- a/networkx/algorithms/shortest_paths/tests/test_generic.py\n+++ b/networkx/algorithms/shortest_paths/tests/test_generic.py\n@@ -224,7 +224,7 @@\n         p = nx.shortest_path(self.grid, weight=\"weight\")\n         validate_grid_path(4, 4, 1, 12, p[1][12])\n         # weights and method specified\n-        p = nx.shortest_path(self.cycle, weight=\"weight\", method=\"dijkstra\")\n+        p = dict(nx.shortest_path(self.cycle, weight=\"weight\", method=\"dijkstra\"))\n         assert p[0][3] == [0, 1, 2, 3]\n         assert p == dict(nx.all_pairs_dijkstra_path(self.cycle))\n         p = nx.shortest_path(self.cycle, weight=\"weight\", method=\"bellman-ford\")\n",
+   "path": "networkx/algorithms/shortest_paths/tests/test_generic.py",
+   "removed": [
+    "        p = nx.shortest_path(self.cycle, weight=\"weight\", method=\"dijkstra\")"
+   ]
+  },
+  {
+   "added": [
+    "        p = dict(nx.shortest_path(self.cycle, weight=\"weight\", method=\"bellman-ford\"))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 230,
+   "old_count": 1,
+   "old_start": 230,
+   "patch": "--- a/networkx/algorithms/shortest_paths/tests/test_generic.py\n+++ b/networkx/algorithms/shortest_paths/tests/test_generic.py\n@@ -227,7 +227,7 @@\n         p = nx.shortest_path(self.cycle, weight=\"weight\", method=\"dijkstra\")\n         assert p[0][3] == [0, 1, 2, 3]\n         assert p == dict(nx.all_pairs_dijkstra_path(self.cycle))\n-        p = nx.shortest_path(self.cycle, weight=\"weight\", method=\"bellman-ford\")\n+        p = dict(nx.shortest_path(self.cycle, weight=\"weight\", method=\"bellman-ford\"))\n         assert p[0][3] == [0, 1, 2, 3]\n         assert p == dict(nx.all_pairs_bellman_ford_path(self.cycle))\n \n",
+   "path": "networkx/algorithms/shortest_paths/tests/test_generic.py",
+   "removed": [
+    "        p = nx.shortest_path(self.cycle, weight=\"weight\", method=\"bellman-ford\")"
+   ]
+  }
+ ],
+ "subject": "Changed return types of shortest path methods to improve consistency (#6584)",
+ "textually_identical": false,
+ "url": "https://github.com/networkx/networkx"
+}

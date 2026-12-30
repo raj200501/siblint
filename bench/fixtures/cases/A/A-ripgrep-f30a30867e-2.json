@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "f30a30867e2ad79ca7b556e5c0dbbe8c58a89267",
+ "date": "2023-07-08T18:52:42-04:00",
+ "files": {
+  "crates/ignore/src/default_types.rs": "882191698a23bfb824b3247fbb9a01a7619d29a4587ce5871948d6cc1e17e297",
+  "crates/ignore/src/pathutil.rs": "146b00e5dcb80dd9d9f43b9f42fe5600c3e72a31b47cba8f7ce3f6d2dc877fc1",
+  "crates/ignore/src/types.rs": "635ed3fad2b8360c8fc12f0b455a154c28642e3acf61457d40dd689b62359643"
+ },
+ "id": "A-ripgrep-f30a30867e-2",
+ "language": "rust",
+ "license": "MIT OR Unlicense",
+ "parent": "7313dca47286f5c71bf720172656cf2c14d8f756",
+ "project": "ripgrep",
+ "signature": "<nothing>  =>  & [ ]",
+ "sites": [
+  {
+   "added": [
+    "    (&[\"vimscript\"], &["
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 294,
+   "old_count": 1,
+   "old_start": 304,
+   "patch": "--- a/crates/ignore/src/default_types.rs\n+++ b/crates/ignore/src/default_types.rs\n@@ -301,7 +301,7 @@\n     (\"vim\", &[\n         \"*.vim\", \".vimrc\", \".gvimrc\", \"vimrc\", \"gvimrc\", \"_vimrc\", \"_gvimrc\",\n     ]),\n-    (\"vimscript\", &[\n+    (&[\"vimscript\"], &[\n         \"*.vim\", \".vimrc\", \".gvimrc\", \"vimrc\", \"gvimrc\", \"_vimrc\", \"_gvimrc\",\n     ]),\n     (\"webidl\", &[\"*.idl\", \"*.webidl\", \"*.widl\"]),\n",
+   "path": "crates/ignore/src/default_types.rs",
+   "removed": [
+    "    (\"vimscript\", &["
+   ]
+  },
+  {
+   "added": [
+    "    (&[\"zstd\"], &[\"*.zst\", \"*.zstd\"]),"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 317,
+   "old_count": 1,
+   "old_start": 327,
+   "patch": "--- a/crates/ignore/src/default_types.rs\n+++ b/crates/ignore/src/default_types.rs\n@@ -324,7 +324,7 @@\n         \".zshrc\", \"zshrc\",\n         \"*.zsh\",\n     ]),\n-    (\"zstd\", &[\"*.zst\", \"*.zstd\"]),\n+    (&[\"zstd\"], &[\"*.zst\", \"*.zstd\"]),\n ];\n \n #[cfg(test)]\n",
+   "path": "crates/ignore/src/default_types.rs",
+   "removed": [
+    "    (\"zstd\", &[\"*.zst\", \"*.zstd\"]),"
+   ]
+  }
+ ],
+ "subject": "ignore/types: name aliases for file types",
+ "textually_identical": false,
+ "url": "https://github.com/BurntSushi/ripgrep"
+}

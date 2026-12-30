@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "3e08d246dfd8523c54fb8e7a4a6fd5506ffb1bcc",
+ "date": "2023-11-10T16:23:47+08:00",
+ "files": {
+  "packages/compiler-sfc/__tests__/compileScript/defineExpose.spec.ts": "bd5123690a0776382a3f164d8f1fea2e56bf96caaeda77bee73f49cd525e4dce",
+  "packages/compiler-sfc/__tests__/compileScript/defineProps.spec.ts": "09ea9d3c2328f5b69d822b198fa83a47ba1ae4cd73ed619d757074347c14127d",
+  "packages/compiler-sfc/__tests__/compileScript/defineSlots.spec.ts": "4eabc3b8573e8244641339be613bcbac8ff12e448faf5ed719e11e853fd131cf",
+  "packages/compiler-sfc/src/script/defineExpose.ts": "f2fb1eb6ab5f799cd6deddc30d68d08a2b73d6ac9563205296bdbb8db9fb7a5a",
+  "packages/compiler-sfc/src/script/defineProps.ts": "822a70f860486642a7f4829f221b40ecb980c11286b76511c3bf874d804ed982",
+  "packages/compiler-sfc/src/script/utils.ts": "43879fa179e1e03b166dac460fcb6431dbc2c0788defaf53ca3c4278953aa3b8",
+  "packages/compiler-sfc/src/style/cssVars.ts": "1af849725254b6489459ec1919b9da8b84b8b03d22d7581133f0622eb0a7bd4a"
+ },
+ "id": "A-vuecore-3e08d246df-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "9e1b74bcd5fa4151f5d1bc02c69fbbfa4762f577",
+ "project": "vuecore",
+ "signature": "getEscapedKey  =>  getEscapedPropName",
+ "sites": [
+  {
+   "added": [
+    "        const finalKey = getEscapedPropName(key)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 138,
+   "old_count": 1,
+   "old_start": 138,
+   "patch": "--- a/packages/compiler-sfc/src/script/defineProps.ts\n+++ b/packages/compiler-sfc/src/script/defineProps.ts\n@@ -135,7 +135,7 @@\n       const defaults: string[] = []\n       for (const key in ctx.propsDestructuredBindings) {\n         const d = genDestructuredDefaultValue(ctx, key)\n-        const finalKey = getEscapedKey(key)\n+        const finalKey = getEscapedPropName(key)\n         if (d)\n           defaults.push(\n             `${finalKey}: ${d.valueString}${\n",
+   "path": "packages/compiler-sfc/src/script/defineProps.ts",
+   "removed": [
+    "        const finalKey = getEscapedKey(key)"
+   ]
+  },
+  {
+   "added": [
+    "  const finalKey = getEscapedPropName(key)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 254,
+   "old_count": 1,
+   "old_start": 254,
+   "patch": "--- a/packages/compiler-sfc/src/script/defineProps.ts\n+++ b/packages/compiler-sfc/src/script/defineProps.ts\n@@ -251,7 +251,7 @@\n     }\n   }\n \n-  const finalKey = getEscapedKey(key)\n+  const finalKey = getEscapedPropName(key)\n   if (!ctx.options.isProd) {\n     return `${finalKey}: { ${concatStrings([\n       `type: ${toRuntimeTypeString(type)}`,\n",
+   "path": "packages/compiler-sfc/src/script/defineProps.ts",
+   "removed": [
+    "  const finalKey = getEscapedKey(key)"
+   ]
+  }
+ ],
+ "subject": "fix(compiler-sfc): consistently escape type-only prop names (#8654)",
+ "textually_identical": true,
+ "url": "https://github.com/vuejs/core"
+}

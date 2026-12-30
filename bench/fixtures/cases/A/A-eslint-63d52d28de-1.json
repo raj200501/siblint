@@ -1,0 +1,57 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "63d52d28de705ec46f328d18166e8b7170b3f024",
+ "date": "2026-06-20T16:22:01+02:00",
+ "files": {
+  "lib/rules/accessor-pairs.js": "439750646e07ee9c79639515fbb58d9c5bc81cf7bc2a0e494b028189c376ccfa",
+  "lib/rules/array-bracket-newline.js": "06242f151bba2e6518f5d8afbc952fcd30f0904a2eea532f4de203712b67cd9e",
+  "lib/rules/array-bracket-spacing.js": "1f0dad480ca0b7c76ed3e2938917909709fd27f18405b927703aa7a45a895e8d",
+  "lib/rules/arrow-parens.js": "934061b074bbac6801e6c2901924b16c983b4001e1b9b57c6f7c99bdb9be5bfd",
+  "lib/rules/max-classes-per-file.js": "f0ab852d421a20359fecded9c89f451cd7f164e04f7b8199c4ce38eb95250be4",
+  "tests/lib/rules/max-classes-per-file.js": "2d737b116ccf22edd71c66324afdef98a9023f9d7feaec94129d421ae64d42d1"
+ },
+ "id": "A-eslint-63d52d28de-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "bea49f7b2899ebf708482f977ef2ada41fd2c3f0",
+ "project": "eslint",
+ "signature": "<nothing>  =>  line : $1 , column : $1 , endLine : $2 , endColumn : 18 ,",
+ "sites": [
+  {
+   "added": [
+    "\t\t\t\t\tline: 1,",
+    "\t\t\t\t\tcolumn: 1,",
+    "\t\t\t\t\tendLine: 2,",
+    "\t\t\t\t\tendColumn: 18,"
+   ],
+   "is_test": true,
+   "new_count": 4,
+   "new_start": 94,
+   "old_count": 0,
+   "old_start": 85,
+   "patch": "--- a/tests/lib/rules/max-classes-per-file.js\n+++ b/tests/lib/rules/max-classes-per-file.js\n@@ -82,6 +82,10 @@\n \t\t\t\t{\n \t\t\t\t\tmessageId: \"maximumExceeded\",\n \t\t\t\t\tdata: { classCount: 2, max: 1 },\n+\t\t\t\t\tline: 1,\n+\t\t\t\t\tcolumn: 1,\n+\t\t\t\t\tendLine: 2,\n+\t\t\t\t\tendColumn: 18,\n \t\t\t\t},\n \t\t\t],\n \t\t},\n",
+   "path": "tests/lib/rules/max-classes-per-file.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\t\t\t\tline: 1,",
+    "\t\t\t\t\tcolumn: 1,",
+    "\t\t\t\t\tendLine: 2,",
+    "\t\t\t\t\tendColumn: 18,"
+   ],
+   "is_test": true,
+   "new_count": 4,
+   "new_start": 107,
+   "old_count": 0,
+   "old_start": 94,
+   "patch": "--- a/tests/lib/rules/max-classes-per-file.js\n+++ b/tests/lib/rules/max-classes-per-file.js\n@@ -91,6 +91,10 @@\n \t\t\t\t{\n \t\t\t\t\tmessageId: \"maximumExceeded\",\n \t\t\t\t\tdata: { classCount: 2, max: 1 },\n+\t\t\t\t\tline: 1,\n+\t\t\t\t\tcolumn: 1,\n+\t\t\t\t\tendLine: 2,\n+\t\t\t\t\tendColumn: 18,\n \t\t\t\t},\n \t\t\t],\n \t\t},\n",
+   "path": "tests/lib/rules/max-classes-per-file.js",
+   "removed": []
+  }
+ ],
+ "subject": "fix: restore max-classes-per-file report range (#21002)",
+ "textually_identical": true,
+ "url": "https://github.com/eslint/eslint"
+}

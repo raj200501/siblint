@@ -1,0 +1,53 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "8ca50b8d12d7df9b1346f53072c3d9f2970e378c",
+ "date": "2026-08-16T22:08:06+03:00",
+ "files": {
+  "discovery/ionos/ionos.go": "549084fee75e0682f6ab2e33b897d860e577561e03da2e6cdcf7db517ab57ace",
+  "discovery/ionos/metrics.go": "1be0c86f9253dd4e434bfbe8e987ab703c0770d32696fa75964a95046a1c48a0",
+  "discovery/ionos/server.go": "c82fbf5139251a1cb3d02c7013e4a8108b4ff7f4d6bfe76533ec8e16c324a134",
+  "discovery/ionos/server_test.go": "48b308037e385255bca472d795bd5975aaca8c943e89fc78439e6ba6ccf1c3f7"
+ },
+ "id": "A-prometheus-8ca50b8d12-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "d9d666c95838ed69c22b239dc8b45db5a30e49ad",
+ "project": "prometheus",
+ "signature": "<nothing>  =>  && $1 . $2 . $3 . $4 != nil",
+ "sites": [
+  {
+   "added": [
+    "\t\tif server.Entities != nil && server.Entities.Nics != nil && server.Entities.Nics.Items != nil {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 107,
+   "old_count": 1,
+   "old_start": 101,
+   "patch": "--- a/discovery/ionos/server.go\n+++ b/discovery/ionos/server.go\n@@ -98,7 +98,7 @@\n \t\tvar ips []string\n \t\tipsByNICName := make(map[string][]string)\n \n-\t\tif server.Entities != nil && server.Entities.Nics != nil {\n+\t\tif server.Entities != nil && server.Entities.Nics != nil && server.Entities.Nics.Items != nil {\n \t\t\tfor _, nic := range *server.Entities.Nics.Items {\n \t\t\t\tnicName := nicDefaultName\n \t\t\t\tif name := nic.Properties.Name; name != nil {\n",
+   "path": "discovery/ionos/server.go",
+   "removed": [
+    "\t\tif server.Entities != nil && server.Entities.Nics != nil {"
+   ]
+  },
+  {
+   "added": [
+    "\t\tif server.Entities != nil && server.Entities.Volumes != nil && server.Entities.Volumes.Items != nil {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 185,
+   "old_count": 1,
+   "old_start": 163,
+   "patch": "--- a/discovery/ionos/server.go\n+++ b/discovery/ionos/server.go\n@@ -160,7 +160,7 @@\n \t\t\tlabels[serverBootVolumeIDLabel] = model.LabelValue(*server.Properties.BootVolume.Id)\n \t\t}\n \n-\t\tif server.Entities != nil && server.Entities.Volumes != nil {\n+\t\tif server.Entities != nil && server.Entities.Volumes != nil && server.Entities.Volumes.Items != nil {\n \t\t\tvolumes := *server.Entities.Volumes.Items\n \t\t\tif len(volumes) > 0 {\n \t\t\t\timage := volumes[0].Properties.Image\n",
+   "path": "discovery/ionos/server.go",
+   "removed": [
+    "\t\tif server.Entities != nil && server.Entities.Volumes != nil {"
+   ]
+  }
+ ],
+ "subject": "fix(discovery/ionos): don't panic on absent response containers",
+ "textually_identical": false,
+ "url": "https://github.com/prometheus/prometheus"
+}

@@ -1,0 +1,58 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "d826ab94452494f5afee5ca379d1d8f4aab897cf",
+ "date": "2022-05-16T15:16:51-05:00",
+ "files": {
+  "clap_derive/src/derives/arg_enum.rs": "ac0a6fec28abc953fb9ecbc6a8676cfafb9df88f7183729c80514f2136e21dc6",
+  "clap_derive/src/derives/args.rs": "eabd8609be8249e261b03a7baab39b47cdcb44b255aab1b90be8599f49b72a44",
+  "clap_derive/src/derives/mod.rs": "189329bad2bad9e543317a5b01e4bf90aa5ae34320d4631bb17737006d1a8adb",
+  "tests/derive/boxed.rs": "6a83ff1c1b85938ae2aed1a1382db12ad1e6454aa7b1fda3b9cb08172bb84672",
+  "tests/derive/options.rs": "51a3cddb4a10fb7dac5ff5e5e34c74d69790a6bf31186d03a2200aa4229b986e"
+ },
+ "id": "A-clap-d826ab9445-2",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "72c44a32e507a6c6331717aae2cf228312de57fd",
+ "project": "clap",
+ "signature": "value_of_os values_of_os  =>  get_one :: < :: $1 :: ffi :: OsString > get_many :: < :: $1 :: ffi :: OsString >",
+ "sites": [
+  {
+   "added": [
+    "            quote_spanned!(span=> get_one::<::std::ffi::OsString>),",
+    "            quote_spanned!(span=> get_many::<::std::ffi::OsString>),"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 544,
+   "old_count": 2,
+   "old_start": 544,
+   "patch": "--- a/clap_derive/src/derives/args.rs\n+++ b/clap_derive/src/derives/args.rs\n@@ -541,8 +541,8 @@\n             quote_spanned!(func.span()=> |s| #func(s).map_err(|err| clap::Error::raw(clap::ErrorKind::ValueValidation, format!(\"Invalid value for {}: {}\", #id, err)))),\n         ),\n         FromOsStr => (\n-            quote_spanned!(span=> value_of_os),\n-            quote_spanned!(span=> values_of_os),\n+            quote_spanned!(span=> get_one::<::std::ffi::OsString>),\n+            quote_spanned!(span=> get_many::<::std::ffi::OsString>),\n             quote_spanned!(func.span()=> |s| ::std::result::Result::Ok::<_, clap::Error>(#func(s))),\n         ),\n         TryFromOsStr => (\n",
+   "path": "clap_derive/src/derives/args.rs",
+   "removed": [
+    "            quote_spanned!(span=> value_of_os),",
+    "            quote_spanned!(span=> values_of_os),"
+   ]
+  },
+  {
+   "added": [
+    "            quote_spanned!(span=> get_one::<::std::ffi::OsString>),",
+    "            quote_spanned!(span=> get_many::<::std::ffi::OsString>),"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 549,
+   "old_count": 2,
+   "old_start": 549,
+   "patch": "--- a/clap_derive/src/derives/args.rs\n+++ b/clap_derive/src/derives/args.rs\n@@ -546,8 +546,8 @@\n             quote_spanned!(func.span()=> |s| ::std::result::Result::Ok::<_, clap::Error>(#func(s))),\n         ),\n         TryFromOsStr => (\n-            quote_spanned!(span=> value_of_os),\n-            quote_spanned!(span=> values_of_os),\n+            quote_spanned!(span=> get_one::<::std::ffi::OsString>),\n+            quote_spanned!(span=> get_many::<::std::ffi::OsString>),\n             quote_spanned!(func.span()=> |s| #func(s).map_err(|err| clap::Error::raw(clap::ErrorKind::ValueValidation, format!(\"Invalid value for {}: {}\", #id, err)))),\n         ),\n         FromOccurrences => (\n",
+   "path": "clap_derive/src/derives/args.rs",
+   "removed": [
+    "            quote_spanned!(span=> value_of_os),",
+    "            quote_spanned!(span=> values_of_os),"
+   ]
+  }
+ ],
+ "subject": "fix(derive): Move args to new 'get_one'/'get_many' API",
+ "textually_identical": true,
+ "url": "https://github.com/clap-rs/clap"
+}

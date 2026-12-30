@@ -1,0 +1,60 @@
+{
+ "benchmark": "A",
+ "category": "update-operator",
+ "commit": "4c54800d6be6611399be01cf830ed0f743e47d11",
+ "date": "2022-05-11T12:37:29+02:00",
+ "files": {
+  "packages/plugin-vue/src/compiler.ts": "81aa7258a5aba103315a7021357346d67edeb180db0ffa4a20aea38194625245",
+  "packages/plugin-vue/src/handleHotUpdate.ts": "df75141a47715d16c7ef03abb89c5739c273fbc377948b057b41479d55f35ca1",
+  "packages/plugin-vue/src/helper.ts": "1f9ed70bfb219382bae3e01e09ecc121bb3d37a9ea4ae8ed1c9e47cf371fc0d3",
+  "packages/plugin-vue/src/index.ts": "5665774d844a42a00ddc66df6c98f64bf853263dccbd50ac135317d15b13ff1e",
+  "packages/plugin-vue/src/main.ts": "9f4960f97435ccaf3fb8f78496f5eac55b800168bb52200dc9b12d792255ef72",
+  "packages/plugin-vue/src/script.ts": "ba5fe6e2be23d866e5a137cb28423125b7dbf47fd5dc189194fa5dd0829179aa",
+  "packages/plugin-vue/src/style.ts": "69d79e328f2e1cac794cba87926d3db7a8b2524da8b5eb6626203d277bea25e9",
+  "packages/plugin-vue/src/utils/descriptorCache.ts": "98d85da6da8f354a4bf8b286e21ec22e996f4597bfa14f56e35c9fd6feca643a",
+  "packages/plugin-vue/src/utils/error.ts": "2f3891c675b2b0dff6f440322768a98f7bbab33cec9c1f1bcb1ee7f1229d567b",
+  "packages/plugin-vue/src/utils/query.ts": "731f4cba4b2d224f2d11882eade481892d10880bed8ff0828a5a82ea1b21e637",
+  "playground/vue/src-import/script.ts": "9727eda2945e9861e492b8cec81005997fc149d5832fd52c953cb17eda7bbd40"
+ },
+ "id": "A-vite-4c54800d6b-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "79ef186b40c98d1988576e21610fe78e1aa3a93c",
+ "project": "vite",
+ "signature": "<nothing>  =>  , false",
+ "sites": [
+  {
+   "added": [
+    "        await linkSrcToDescriptor(script.src, descriptor, pluginContext, false)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 298,
+   "old_count": 1,
+   "old_start": 287,
+   "patch": "--- a/packages/plugin-vue/src/main.ts\n+++ b/packages/plugin-vue/src/main.ts\n@@ -284,7 +284,7 @@\n       map = script.map\n     } else {\n       if (script.src) {\n-        await linkSrcToDescriptor(script.src, descriptor, pluginContext)\n+        await linkSrcToDescriptor(script.src, descriptor, pluginContext, false)\n       }\n       const src = script.src || descriptor.filename\n       const langFallback = (script.src && path.extname(src).slice(1)) || 'js'\n",
+   "path": "packages/plugin-vue/src/main.ts",
+   "removed": [
+    "        await linkSrcToDescriptor(script.src, descriptor, pluginContext)"
+   ]
+  },
+  {
+   "added": [
+    "      await linkSrcToDescriptor(block.src, descriptor, pluginContext, false)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 413,
+   "old_count": 1,
+   "old_start": 393,
+   "patch": "--- a/packages/plugin-vue/src/main.ts\n+++ b/packages/plugin-vue/src/main.ts\n@@ -390,7 +390,7 @@\n   for (let index = 0; index < descriptor.customBlocks.length; index++) {\n     const block = descriptor.customBlocks[index]\n     if (block.src) {\n-      await linkSrcToDescriptor(block.src, descriptor, pluginContext)\n+      await linkSrcToDescriptor(block.src, descriptor, pluginContext, false)\n     }\n     const src = block.src || descriptor.filename\n     const attrsQuery = attrsToQuery(block.attrs, block.type)\n",
+   "path": "packages/plugin-vue/src/main.ts",
+   "removed": [
+    "      await linkSrcToDescriptor(block.src, descriptor, pluginContext)"
+   ]
+  }
+ ],
+ "subject": "fix(vue): same src file request same key (#8059)",
+ "textually_identical": false,
+ "url": "https://github.com/vitejs/vite"
+}

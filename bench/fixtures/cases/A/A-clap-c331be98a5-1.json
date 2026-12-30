@@ -1,0 +1,67 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "c331be98a50e6c2e8750abca0046fd63632484c4",
+ "date": "2022-05-16T15:08:47-05:00",
+ "files": {
+  "src/parser/matches/any_value.rs": "c5a3cc7a2f279efd04624662eb2c4baa0266efb26235d678383aef929fea84f6",
+  "src/parser/matches/arg_matches.rs": "5e3991578e58ea5bec9c860c48cd0fc45e6e2c4a8e59309fc9d657cd6ad0adc9",
+  "src/parser/mod.rs": "75389a59ebfc824105d553530cdc597e21d9509fdc12dc870f6511f407a1027d"
+ },
+ "id": "A-clap-c331be98a5-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "66570ee9d0f55e95fed184218727c7e7690a8e16",
+ "project": "clap",
+ "signature": "Error  =>  MatchesError",
+ "sites": [
+  {
+   "added": [
+    "    pub fn get_one<T: 'static>(&self, name: &str) -> Result<Option<&T>, MatchesError> {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 119,
+   "old_count": 1,
+   "old_start": 117,
+   "patch": "--- a/src/parser/matches/arg_matches.rs\n+++ b/src/parser/matches/arg_matches.rs\n@@ -114,7 +114,7 @@\n     /// [`ArgMatches::values_of`]: ArgMatches::values_of()\n     /// [`default_value`]: crate::Arg::default_value()\n     /// [`occurrences_of`]: crate::ArgMatches::occurrences_of()\n-    pub fn get_one<T: 'static>(&self, name: &str) -> Result<Option<&T>, Error> {\n+    pub fn get_one<T: 'static>(&self, name: &str) -> Result<Option<&T>, MatchesError> {\n         let id = Id::from(name);\n         let value = match self.get_arg(&id).and_then(|a| a.first()) {\n             Some(value) => value,\n",
+   "path": "src/parser/matches/arg_matches.rs",
+   "removed": [
+    "    pub fn get_one<T: 'static>(&self, name: &str) -> Result<Option<&T>, Error> {"
+   ]
+  },
+  {
+   "added": [
+    "    ) -> Result<Option<impl Iterator<Item = &T>>, MatchesError> {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 172,
+   "old_count": 1,
+   "old_start": 173,
+   "patch": "--- a/src/parser/matches/arg_matches.rs\n+++ b/src/parser/matches/arg_matches.rs\n@@ -170,7 +170,7 @@\n     pub fn get_many<T: 'static>(\n         &self,\n         name: &str,\n-    ) -> Result<Option<impl Iterator<Item = &T>>, Error> {\n+    ) -> Result<Option<impl Iterator<Item = &T>>, MatchesError> {\n         let id = Id::from(name);\n         let values = match self.get_arg(&id) {\n             Some(values) => values.vals_flatten(),\n",
+   "path": "src/parser/matches/arg_matches.rs",
+   "removed": [
+    "    ) -> Result<Option<impl Iterator<Item = &T>>, Error> {"
+   ]
+  },
+  {
+   "added": [
+    "        let values: Result<Vec<&T>, MatchesError> = values"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 181,
+   "old_count": 1,
+   "old_start": 182,
+   "patch": "--- a/src/parser/matches/arg_matches.rs\n+++ b/src/parser/matches/arg_matches.rs\n@@ -179,7 +179,7 @@\n             }\n         };\n         // HACK: Track the type id and report errors even when there are no values\n-        let values: Result<Vec<&T>, Error> = values\n+        let values: Result<Vec<&T>, MatchesError> = values\n             .map(|v| {\n                 v.downcast_ref::<T>().ok_or_else(|| {\n                     Error::raw(\n",
+   "path": "src/parser/matches/arg_matches.rs",
+   "removed": [
+    "        let values: Result<Vec<&T>, Error> = values"
+   ]
+  }
+ ],
+ "subject": "fix(parser): Separate dev errros from user errors",
+ "textually_identical": false,
+ "url": "https://github.com/clap-rs/clap"
+}

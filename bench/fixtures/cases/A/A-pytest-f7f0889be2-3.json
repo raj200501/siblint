@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "f7f0889be2be5f63557a8c564ab7d94b3a8636c0",
+ "date": "2026-04-09T18:41:05+03:00",
+ "files": {
+  "doc/en/conf.py": "ecd4579823d98169dded914bff3c8554da0b100bc18897fdbfa0a9a0f2ba0d06",
+  "src/_pytest/raises.py": "83116771f9b11fcb51bbc724a77c5936a90a3a81fb7194a48eb2b9508b35762e",
+  "src/_pytest/recwarn.py": "f8b60272a9f0a9e8c1f224df47107d8a1f5c1d2deb6c5265990a8ef04a4ccc46"
+ },
+ "id": "A-pytest-f7f0889be2-3",
+ "language": "python",
+ "license": "MIT",
+ "parent": "d42cef1e234c7ffedfe4dd38796b8829c955d345",
+ "project": "pytest",
+ "signature": "... Any Any  =>  P P . $1 P . $2",
+ "sites": [
+  {
+   "added": [
+    "def deprecated_call(func: Callable[P, T], *args: P.args, **kwargs: P.kwargs) -> T: ..."
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 55,
+   "old_count": 1,
+   "old_start": 52,
+   "patch": "--- a/src/_pytest/recwarn.py\n+++ b/src/_pytest/recwarn.py\n@@ -49,7 +49,7 @@\n \n \n @overload\n-def deprecated_call(func: Callable[..., T], *args: Any, **kwargs: Any) -> T: ...\n+def deprecated_call(func: Callable[P, T], *args: P.args, **kwargs: P.kwargs) -> T: ...\n \n \n def deprecated_call(\n",
+   "path": "src/_pytest/recwarn.py",
+   "removed": [
+    "def deprecated_call(func: Callable[..., T], *args: Any, **kwargs: Any) -> T: ..."
+   ]
+  },
+  {
+   "added": [
+    "    func: Callable[P, T],",
+    "    *args: P.args,",
+    "    **kwargs: P.kwargs,"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 103,
+   "old_count": 3,
+   "old_start": 99,
+   "patch": "--- a/src/_pytest/recwarn.py\n+++ b/src/_pytest/recwarn.py\n@@ -96,9 +96,9 @@\n @overload\n def warns(\n     expected_warning: type[Warning] | tuple[type[Warning], ...],\n-    func: Callable[..., T],\n-    *args: Any,\n-    **kwargs: Any,\n+    func: Callable[P, T],\n+    *args: P.args,\n+    **kwargs: P.kwargs,\n ) -> T: ...\n \n \n",
+   "path": "src/_pytest/recwarn.py",
+   "removed": [
+    "    func: Callable[..., T],",
+    "    *args: Any,",
+    "    **kwargs: Any,"
+   ]
+  }
+ ],
+ "subject": "Add `ParamSpec` to legacy callable forms of `raises`/`warns`/`deprecated_call`",
+ "textually_identical": false,
+ "url": "https://github.com/pytest-dev/pytest"
+}

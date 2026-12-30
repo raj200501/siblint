@@ -1,0 +1,74 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "3ca882fba86750199c2f41ef24b5495a4afa7988",
+ "date": "2025-03-20T17:02:10+05:00",
+ "files": {
+  "scrapy/settings/default_settings.py": "dee3af08bce6f3a9c71d6f2441a87c92a093197fc0da77a8ca4927efb2c05b4f",
+  "scrapy/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scrapy/utils/_compression.py": "49baf9f37fb609325e12fb56ebfe304286afe1939228c428e7b586029403e843",
+  "scrapy/utils/asyncgen.py": "aacfb7a8396421814a003e11a1853aefb5255691d9e46129bb33b1de201027ef",
+  "scrapy/utils/benchserver.py": "9824726c9f7f954ad11a5da04d10298d619ed0a43d4b47aaaa03b8b6f39100d0",
+  "scrapy/utils/boto.py": "843281d4b37f9e26794f6c5aa8f0355419c96875f6ef54b1953eb769e9abac48",
+  "scrapy/utils/console.py": "7d7bdaa8b4ef2fc48c06637549bbc9d3fa139ec7942c9ff732359ce0788a2070",
+  "scrapy/utils/job.py": "b0ad5b3ccabac352f8e082f7da501602c00d824975840df76477f1632676013a",
+  "scrapy/utils/misc.py": "2e8040e8613d57a8da913350fd4cdf1c4f57ef19ce4f2ae74dc001115737b82b",
+  "tests/test_utils_misc/test_return_with_argument_inside_generator.py": "09577b783c09ff0a89a34cef2b9e9adcb0150b1f6bccd8fe1ca82f1500a07d67"
+ },
+ "id": "A-scrapy-3ca882fba8-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "2ee01efe496db9ff8506ca37fe2571f5f4ac2849",
+ "project": "scrapy",
+ "signature": "<nothing>  =>  , mock_spider",
+ "sites": [
+  {
+   "added": [
+    "    def test_generators_return_none(self, mock_spider):"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 120,
+   "old_count": 1,
+   "old_start": 101,
+   "patch": "--- a/tests/test_utils_misc/test_return_with_argument_inside_generator.py\n+++ b/tests/test_utils_misc/test_return_with_argument_inside_generator.py\n@@ -98,7 +98,7 @@\n             assert len(w) == 1\n             assert 'The \"NoneType.i1\" method is a generator' in str(w[0].message)\n \n-    def test_generators_return_none(self):\n+    def test_generators_return_none(self, mock_spider):\n         def f2():\n             yield 1\n \n",
+   "path": "tests/test_utils_misc/test_return_with_argument_inside_generator.py",
+   "removed": [
+    "    def test_generators_return_none(self):"
+   ]
+  },
+  {
+   "added": [
+    "    def test_generators_return_none_with_decorator(self, mock_spider):"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 188,
+   "old_count": 1,
+   "old_start": 169,
+   "patch": "--- a/tests/test_utils_misc/test_return_with_argument_inside_generator.py\n+++ b/tests/test_utils_misc/test_return_with_argument_inside_generator.py\n@@ -166,7 +166,7 @@\n             warn_on_generator_with_return_value(None, l2)\n             assert len(w) == 0\n \n-    def test_generators_return_none_with_decorator(self):\n+    def test_generators_return_none_with_decorator(self, mock_spider):\n         def decorator(func):\n             def inner_func():\n                 func()\n",
+   "path": "tests/test_utils_misc/test_return_with_argument_inside_generator.py",
+   "removed": [
+    "    def test_generators_return_none_with_decorator(self):"
+   ]
+  },
+  {
+   "added": [
+    "    def test_indentation_error(self, mock_spider):"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 272,
+   "old_count": 1,
+   "old_start": 253,
+   "patch": "--- a/tests/test_utils_misc/test_return_with_argument_inside_generator.py\n+++ b/tests/test_utils_misc/test_return_with_argument_inside_generator.py\n@@ -250,7 +250,7 @@\n     @mock.patch(\n         \"scrapy.utils.misc.is_generator_with_return_value\", new=_indentation_error\n     )\n-    def test_indentation_error(self):\n+    def test_indentation_error(self, mock_spider):\n         with warnings.catch_warnings(record=True) as w:\n             warn_on_generator_with_return_value(None, top_level_return_none)\n             assert len(w) == 1\n",
+   "path": "tests/test_utils_misc/test_return_with_argument_inside_generator.py",
+   "removed": [
+    "    def test_indentation_error(self):"
+   ]
+  }
+ ],
+ "subject": "Syntax Error Fixed  (#6738)",
+ "textually_identical": false,
+ "url": "https://github.com/scrapy/scrapy"
+}

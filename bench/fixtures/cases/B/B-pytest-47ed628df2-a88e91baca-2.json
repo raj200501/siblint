@@ -1,0 +1,58 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2026-05-23T15:52:56+02:00",
+  "followup": "2026-08-20T15:58:49+08:00"
+ },
+ "days_between": 88,
+ "files": {
+  "src/_pytest/__init__.py": "e087512619d6e571b62a568990ec67e7f4c2f56790e6d5c3485eed6dbe2f12ca",
+  "src/_pytest/_argcomplete.py": "821d299daebaa782d56f60fc493e39ebc586c6f7489c64f8de6eac95886a36a5",
+  "src/_pytest/deprecated.py": "c5f1d59374a9a8a175fc1cf5fe0d9b13cec4331d53f18261c1cd4b5978e4aee9",
+  "src/_pytest/freeze_support.py": "5fde08c62a6a79b780fc7833261f1d6e3a869ebb44405b8c202e612bb486597c",
+  "src/_pytest/monkeypatch.py": "f0b169f126ae70c88186d3ae1eec4de09418e339673a4f5f2901ea67b8baa1e9",
+  "testing/test_entry_points.py": "d50931163356a62963c0dc00989d88ca19707ea80511b7d962730780ea84a524",
+  "testing/test_monkeypatch.py": "065c509c2aa8413b978c85151b9b443f4760991aae8320b92131d14d1ef4ba42"
+ },
+ "first_commit": "47ed628df2b39ff114c069e70a5cc4ccbdc89b97",
+ "first_parent": "fd90f701b3356998fc0562a1fae3c52afcf8e0dc",
+ "followup_commit": "a88e91bacaa98b68fe80e07a138ce40994bd8797",
+ "followup_parent": "efa117ad49ce197c5971b12310d53b73ed678d92",
+ "id": "B-pytest-47ed628df2-a88e91baca-2",
+ "language": "python",
+ "license": "MIT",
+ "project": "pytest",
+ "seed_patch": "diff --git a/src/_pytest/monkeypatch.py b/src/_pytest/monkeypatch.py\nindex 6c033f36..d6db7245 100644\n--- a/src/_pytest/monkeypatch.py\n+++ b/src/_pytest/monkeypatch.py\n@@ -244,8 +244,8 @@ class MonkeyPatch:\n         # avoid class descriptors like staticmethod/classmethod\n         if inspect.isclass(target):\n             oldval = target.__dict__.get(name, NOTSET)\n-        self._setattr.append((target, name, oldval))\n         setattr(target, name, value)\n+        self._setattr.append((target, name, oldval))\n \n     def delattr(\n         self,\n",
+ "seed_sites": [
+  {
+   "added": [
+    "        self._setattr.append((target, name, oldval))"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 248,
+   "old_count": 0,
+   "old_start": 249,
+   "path": "src/_pytest/monkeypatch.py",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  $1 . _setattr . append ( ( $2 , $3 , oldval ) )",
+ "subjects": {
+  "first": "Fix monkeypatch.setattr() teardown crash on failed setattr (#14161) (#14209)",
+  "followup": "fix(MonkeyPatch): register undo entry only after a successful mutation (delattr/setitem/delitem) (#14909)"
+ },
+ "target": {
+  "added": [
+   "            self._setattr.append((target, name, oldval))"
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 287,
+  "path": "src/_pytest/monkeypatch.py",
+  "removed": []
+ },
+ "textually_identical": true,
+ "url": "https://github.com/pytest-dev/pytest"
+}

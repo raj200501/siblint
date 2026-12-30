@@ -1,0 +1,89 @@
+{
+ "benchmark": "B",
+ "category": "replace",
+ "dates": {
+  "first": "2026-08-21T13:34:43-07:00",
+  "followup": "2026-12-13T23:05:04-08:00"
+ },
+ "days_between": 114,
+ "files": {
+  "networkx/algorithms/approximation/connectivity.py": "6955d27d4896106e2050bd11d6ee9667e87ec217ae2cfd7fb2e3bfa51141f0ce",
+  "networkx/algorithms/connectivity/connectivity.py": "d5ac55123ef08deaade964f5710642896a9e1cc30951793fd52fb03b09c6c9b2",
+  "networkx/algorithms/connectivity/cuts.py": "a3ee46450a2d3955ec36aecac7fc3bc81055b862dae7bc214b6605e4355bd4a4",
+  "networkx/algorithms/connectivity/tests/test_connectivity.py": "7929ac8bcb9093a308e7dd4982d4aed9e948bac6f4f1b992652d21f60c5befa2",
+  "networkx/algorithms/connectivity/tests/test_cuts.py": "abc771601027b06b480413d90a322f32ccd9bd7398493d9c555b0226f5db221c"
+ },
+ "first_commit": "416c3e26da0567c9242aa415810dcffca27d625f",
+ "first_parent": "1dda6d2fa692ce82521fa2536f9149d1433b4093",
+ "followup_commit": "084e8148d82d40a5631f360e0d0e0b858a8c70fb",
+ "followup_parent": "0c3f0e8d089917f505e518ac8d70a22c827a7420",
+ "id": "B-networkx-416c3e26da-084e8148d8-2",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "project": "networkx",
+ "seed_patch": "diff --git a/networkx/algorithms/connectivity/connectivity.py b/networkx/algorithms/connectivity/connectivity.py\nindex aa069d20..86d4c540 100644\n--- a/networkx/algorithms/connectivity/connectivity.py\n+++ b/networkx/algorithms/connectivity/connectivity.py\n@@ -280,6 +280,9 @@ def node_connectivity(G, s=None, t=None, flow_func=None):\n     :meth:`local_node_connectivity`. This implementation is based\n     on algorithm 11 in [1]_.\n \n+    The local node connectivity of an ordered pair of nodes of a digraph\n+    is not symmetric, so both orders of each pair are considered [2]_.\n+\n     See also\n     --------\n     :meth:`local_node_connectivity`\n@@ -294,6 +297,11 @@ def node_connectivity(G, s=None, t=None, flow_func=None):\n     .. [1] Abdol-Hossein Esfahanian. Connectivity Algorithms.\n         http://www.cse.msu.edu/~cse835/Papers/Graph_connectivity_revised.pdf\n \n+    .. [2] Shimon Even and R. Endre Tarjan. Network Flow and Testing Graph\n+        Connectivity. SIAM Journal on Computing, Volume 4, Issue 4,\n+        pp. 507-518, 1975.\n+        https://doi.org/10.1137/0204043\n+\n     \"\"\"\n     if (s is not None and t is None) or (s is None and t is not None):\n         raise nx.NetworkXError(\"Both source and target must be specified.\")\n@@ -317,26 +325,51 @@ def node_connectivity(G, s=None, t=None, flow_func=None):\n         def neighbors(v):\n             return itertools.chain.from_iterable([G.predecessors(v), G.successors(v)])\n \n+        # Isolating a node only requires removing all its predecessors or all\n+        # its successors, so the bound is the smaller of the two.\n+        def degree(v):\n+            return min(len(G.pred[v].keys() - {v}), len(G.succ[v].keys() - {v}))\n+\n+        # In a digraph the local node connectivity of an ordered pair is not\n+        # symmetric, and v has to lie on the source side of a minimum node cut\n+        # for its value to be the right one, so both orders are needed. Page\n+        # 513 of [2] states that for a digraph both N(v, w) and N(w, v) have to\n+        # be computed.\n+        def ordered_pairs(v, w):\n+            return ((v, w), (w, v))\n+\n     else:\n         if not nx.is_connected(G):\n             return 0\n         iter_func = itertools.combinations\n         neighbors = G.neighbors\n \n+        def degree(v):\n+            return len(G[v].keys() - {v})\n+\n+        def ordered_pairs(v, w):\n+            return ((v, w),)\n+\n     # Reuse the auxiliary digraph and the residual network\n     H = build_auxiliary_node_connectivity(G)\n     R = build_residual_network(H, \"capacity\")\n     kwargs = {\"flow_func\": flow_func, \"auxiliary\": H, \"residual\": R}\n \n-    # Pick a node with minimum degree\n-    # Node connectivity is bounded by degree.\n-    v, K = min(G.degree(), key=itemgetter(1))\n+    # Pick a node with minimum degree. Node connectivity is bounded by the\n+    # number of distinct neighbors. `G.degree` cannot be used here because\n+    # parallel edges do not add connectivity and self-loops are irrelevant\n+    # for it.\n+    v, K = min(((n, degree(n)) for n in G), key=itemgetter(1))\n+    # Neighbors of v, excluding v itself if it has a self-loop. For digraphs\n+    # this deduplicates the nodes that are both predecessors and successors.\n+    v_nbrs = set(neighbors(v)) - {v}\n     # compute local node connectivity with all its non-neighbors nodes\n-    for w in set(G) - set(neighbors(v)) - {v}:\n-        kwargs[\"cutoff\"] = K\n-        K = min(K, local_node_connectivity(G, v, w, **kwargs))\n+    for w in set(G) - v_nbrs - {v}:\n+        for s, t in ordered_pairs(v, w):\n+            kwargs[\"cutoff\"] = K\n+            K = min(K, local_node_connectivity(G, s, t, **kwargs))\n     # Also for non adjacent pairs of neighbors of v\n-    for x, y in iter_func(neighbors(v), 2):\n+    for x, y in iter_func(v_nbrs, 2):\n         if y in G[x]:\n             continue\n         kwargs[\"cutoff\"] = K\ndiff --git a/networkx/algorithms/connectivity/cuts.py b/networkx/algorithms/connectivity/cuts.py\nindex e7806e1e..9675cb2f 100644\n--- a/networkx/algorithms/connectivity/cuts.py\n+++ b/networkx/algorithms/connectivity/cuts.py\n@@ -208,8 +208,10 @@ def minimum_st_node_cut(G, s, t, flow_func=None, auxiliary=None, residual=None):\n         source and target in G.\n \n         Returns an empty set if source and target are either in different\n-        components or are directly connected by an edge, as no node removal\n-        can destroy the path.\n+        components or are joined by an edge from source to target, as no node\n+        removal can destroy that path. In a digraph an edge from target to\n+        source is not a source-target path, and does not stop source from\n+        being separated from target [2]_.\n \n     Examples\n     --------\n@@ -285,6 +287,11 @@ def minimum_st_node_cut(G, s, t, flow_func=None, auxiliary=None, residual=None):\n     .. [1] Abdol-Hossein Esfahanian. Connectivity Algorithms.\n         http://www.cse.msu.edu/~cse835/Papers/Graph_connectivity_revised.pdf\n \n+    .. [2] Shimon Even and R. Endre Tarjan. Network Flow and Testing Graph\n+        Connectivity. SIAM Journal on Computing, Volume 4, Issue 4,\n+        pp. 507-518, 1975.\n+        https://doi.org/10.1137/0204043\n+\n     \"\"\"\n     if auxiliary is None:\n         H = build_auxiliary_node_connectivity(G)\n@@ -294,7 +301,12 @@ def minimum_st_node_cut(G, s, t, flow_func=None, auxiliary=None, residual=None):\n     mapping = H.graph.get(\"mapping\", None)\n     if mapping is None:\n         raise nx.NetworkXError(\"Invalid auxiliary digraph.\")\n-    if G.has_edge(s, t) or G.has_edge(t, s):\n+    # No set of nodes other than s and t can destroy a direct s-t edge. In a\n+    # digraph an edge from t to s is irrelevant: it is not an s-t path, so s can\n+    # still be separated from t. The footnote on page 513 of [2] skips the pair\n+    # only in the direction of the edge, for this reason. `has_edge` is\n+    # symmetric for undirected graphs.\n+    if G.has_edge(s, t):\n         return set()\n     kwargs = {\"flow_func\": flow_func, \"residual\": residual, \"auxiliary\": H}\n \n@@ -381,6 +393,9 @@ def minimum_node_cut(G, s=None, t=None, flow_func=None):\n     and undirected graphs. This implementation is based on algorithm 11\n     in [1]_.\n \n+    A minimum node cut of a digraph separates an ordered pair of nodes,\n+    and the two orders need not agree, so both are considered [2]_.\n+\n     See also\n     --------\n     :meth:`minimum_st_node_cut`\n@@ -399,6 +414,11 @@ def minimum_node_cut(G, s=None, t=None, flow_func=None):\n     .. [1] Abdol-Hossein Esfahanian. Connectivity Algorithms.\n         http://www.cse.msu.edu/~cse835/Papers/Graph_connectivity_revised.pdf\n \n+    .. [2] Shimon Even and R. Endre Tarjan. Network Flow and Testing Graph\n+        Connectivity. SIAM Journal on Computing, Volume 4, Issue 4,\n+        pp. 507-518, 1975.\n+        https://doi.org/10.1137/0204043\n+\n     \"\"\"\n     if (s is not None and t is None) or (s is None and t is not None):\n         raise nx.NetworkXError(\"Both source and target must be specified.\")\n@@ -421,28 +441,53 @@ def minimum_node_cut(G, s=None, t=None, flow_func=None):\n         def neighbors(v):\n             return itertools.chain.from_iterable([G.predecessors(v), G.successors(v)])\n \n+        # Isolating a node only requires removing all its predecessors or all\n+        # its successors, so the smaller of the two is the better cutset.\n+        def isolating_cut(v):\n+            return min(G.pred[v].keys() - {v}, G.succ[v].keys() - {v}, key=len)\n+\n+        # A minimum node cut of a digraph separates an ordered pair, and the\n+        # two orders of a pair need not agree, so v has to lie on the source\n+        # side of a minimum node cut for the cut between the pair to be the\n+        # right one. Both orders are needed. Page 513 of [2] states that for a\n+        # digraph both N(v, w) and N(w, v) have to be computed.\n+        def ordered_pairs(v, w):\n+            return ((v, w), (w, v))\n+\n     else:\n         if not nx.is_connected(G):\n             raise nx.NetworkXError(\"Input graph is not connected\")\n         iter_func = itertools.combinations\n         neighbors = G.neighbors\n \n+        def isolating_cut(v):\n+            return G[v].keys() - {v}\n+\n+        def ordered_pairs(v, w):\n+            return ((v, w),)\n+\n     # Reuse the auxiliary digraph and the residual network.\n     H = build_auxiliary_node_connectivity(G)\n     R = build_residual_network(H, \"capacity\")\n     kwargs = {\"flow_func\": flow_func, \"auxiliary\": H, \"residual\": R}\n \n-    # Choose a node with minimum degree.\n-    v = min(G, key=G.degree)\n-    # Initial node cutset is all neighbors of the node with minimum degree.\n-    min_cut = set(G[v])\n+    # Choose a node with minimum degree, and take the nodes that isolate it as\n+    # the initial cutset. `G.degree` cannot be used here because parallel edges\n+    # do not add connectivity and self-loops are irrelevant for it.\n+    v, min_cut = min(((n, isolating_cut(n)) for n in G), key=lambda nc: len(nc[1]))\n+    # Neighbors of v, excluding v itself if it has a self-loop. For digraphs\n+    # this deduplicates the nodes that are both predecessors and successors.\n+    v_nbrs = set(neighbors(v)) - {v}\n     # Compute st node cuts between v and all its non-neighbors nodes in G.\n-    for w in set(G) - set(neighbors(v)) - {v}:\n-        this_cut = minimum_st_node_cut(G, v, w, **kwargs)\n-        if len(min_cut) >= len(this_cut):\n-            min_cut = this_cut\n+    for w in set(G) - v_nbrs - {v}:\n+        for s, t in ordered_pairs(v, w):\n+            this_cut = minimum_st_node_cut(G, s, t, **kwargs)\n+            if len(min_cut) >= len(this_cut):\n+                min_cut = this_cut\n     # Also for non adjacent pairs of neighbors of v.\n-    for x, y in iter_func(neighbors(v), 2):\n+    for x, y in iter_func(v_nbrs, 2):\n+        # `minimum_st_node_cut` returns an empty set when x and y cannot be\n+        # separated, which must not be taken for a smaller cut.\n         if y in G[x]:\n             continue\n         this_cut = minimum_st_node_cut(G, x, y, **kwargs)\n",
+ "seed_sites": [
+  {
+   "added": [
+    "    for w in set(G) - v_nbrs - {v}:",
+    "        for s, t in ordered_pairs(v, w):",
+    "            kwargs[\"cutoff\"] = K",
+    "            K = min(K, local_node_connectivity(G, s, t, **kwargs))"
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 367,
+   "old_count": 3,
+   "old_start": 335,
+   "path": "networkx/algorithms/connectivity/connectivity.py",
+   "removed": [
+    "    for w in set(G) - set(neighbors(v)) - {v}:",
+    "        kwargs[\"cutoff\"] = K",
+    "        K = min(K, local_node_connectivity(G, v, w, **kwargs))"
+   ]
+  },
+  {
+   "added": [
+    "    for w in set(G) - v_nbrs - {v}:",
+    "        for s, t in ordered_pairs(v, w):",
+    "            this_cut = minimum_st_node_cut(G, s, t, **kwargs)",
+    "            if len(min_cut) >= len(this_cut):",
+    "                min_cut = this_cut"
+   ],
+   "is_test": false,
+   "new_count": 5,
+   "new_start": 482,
+   "old_count": 4,
+   "old_start": 440,
+   "path": "networkx/algorithms/connectivity/cuts.py",
+   "removed": [
+    "    for w in set(G) - set(neighbors(v)) - {v}:",
+    "        this_cut = minimum_st_node_cut(G, v, w, **kwargs)",
+    "        if len(min_cut) >= len(this_cut):",
+    "            min_cut = this_cut"
+   ]
+  }
+ ],
+ "signature": "$1 ( neighbors ( $2 ) ) $2 $3  =>  v_nbrs : for s , t in ordered_pairs ( $2 , $3 ) s t",
+ "subjects": {
+  "first": "BUG: Fix node connectivity and node cuts for digraphs (#8837)",
+  "followup": "BUG: Fix approximate node connectivity for digraphs (#8863)"
+ },
+ "target": {
+  "added": [
+   "    for w in set(G) - v_nbrs - {v}:",
+   "        for s, t in ordered_pairs(v, w):",
+   "            K = min(K, local_node_connectivity(G, s, t, cutoff=K))"
+  ],
+  "is_test": false,
+  "old_count": 2,
+  "old_start": 208,
+  "path": "networkx/algorithms/approximation/connectivity.py",
+  "removed": [
+   "    for w in set(G) - set(neighbors(v)) - {v}:",
+   "        K = min(K, local_node_connectivity(G, v, w, cutoff=K))"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/networkx/networkx"
+}

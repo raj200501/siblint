@@ -1,0 +1,54 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "c9f6e4d4abc3645cb46824c870e4e1b4c098b765",
+ "date": "2026-10-11T16:31:05+02:00",
+ "files": {
+  "resources/images/codec.go": "7723371cb1ffe9ea436aae95d9966d550fe78bb94e104e13eec82b6d51698f82",
+  "resources/images/image.go": "9312a64ba66f188ffe336e3d05519ad62be46d507d824f6aae1030d7df5e5e62",
+  "resources/images/image_resource.go": "d7384e46539d9f9624926683987167317ecdcb9c84780353a2ebdc9656d9ad3f",
+  "resources/images/images_integration_test.go": "7dac23749b8db70ac162b787da5b794f6d6cd0ea0cd149e33046cb7a2b723c88",
+  "resources/transform.go": "601fd0fdd8093c0b1dffc2e8f7b1bd4d3a90727828a5649077237c4e5573ab5e"
+ },
+ "id": "A-hugo-c9f6e4d4ab-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "df8badea25f909ebf9a710d3288491bd7eecbe72",
+ "project": "hugo",
+ "signature": "$1  =>  io . SeekStart",
+ "sites": [
+  {
+   "added": [
+    "\t\trs.Seek(0, io.SeekStart)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 274,
+   "old_count": 1,
+   "old_start": 263,
+   "patch": "--- a/resources/images/codec.go\n+++ b/resources/images/codec.go\n@@ -260,7 +260,7 @@\n \t\tif err != nil {\n \t\t\treturn image.Config{}, \"\", err\n \t\t}\n-\t\trs.Seek(0, 0)\n+\t\trs.Seek(0, io.SeekStart)\n \t\tres, err := imagemeta.Decode(\n \t\t\timagemeta.Options{\n \t\t\t\tR:           rs,\n",
+   "path": "resources/images/codec.go",
+   "removed": [
+    "\t\trs.Seek(0, 0)"
+   ]
+  },
+  {
+   "added": [
+    "\t\trs.Seek(0, io.SeekStart)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 291,
+   "old_count": 1,
+   "old_start": 280,
+   "patch": "--- a/resources/images/codec.go\n+++ b/resources/images/codec.go\n@@ -277,7 +277,7 @@\n \t\t}\n \n \t\t// Fallback to the standard image.DecodeConfig.\n-\t\trs.Seek(0, 0)\n+\t\trs.Seek(0, io.SeekStart)\n \t\tr = rs\n \t}\n \n",
+   "path": "resources/images/codec.go",
+   "removed": [
+    "\t\trs.Seek(0, 0)"
+   ]
+  }
+ ],
+ "subject": "Add ImageResource.FrameCount",
+ "textually_identical": true,
+ "url": "https://github.com/gohugoio/hugo"
+}

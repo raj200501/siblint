@@ -1,0 +1,48 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "783599114760d09684bc5ed44f4209813d127484",
+ "date": "2024-01-22T16:46:26+00:00",
+ "files": {
+  "fs/filter/filter.go": "ea5ff72da3252ca4a88805feb2102131fd6e50362bf25d53e1e5a22a392a76de",
+  "fs/filter/glob.go": "046d6308b2afff9183ae1a73e325a018696327833107ee105897e3dba76d8fd2",
+  "fs/walk/walk.go": "532d261f8e0d959f12f10f1e84e675e8acf6f38a78b4d2a784d295de74eb78c0"
+ },
+ "id": "A-rclone-7835991147-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "810644e8735330db1cbd70745802284e8624b423",
+ "project": "rclone",
+ "signature": "<nothing>  =>  fs . Debugf ( remote , \"Excluded (ModTime Filter)\" )",
+ "sites": [
+  {
+   "added": [
+    "\t\tfs.Debugf(remote, \"Excluded (ModTime Filter)\")"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 344,
+   "old_count": 0,
+   "old_start": 341,
+   "patch": "--- a/fs/filter/filter.go\n+++ b/fs/filter/filter.go\n@@ -338,6 +338,7 @@\n \t\treturn include\n \t}\n \tif !f.ModTimeFrom.IsZero() && modTime.Before(f.ModTimeFrom) {\n+\t\tfs.Debugf(remote, \"Excluded (ModTime Filter)\")\n \t\treturn false\n \t}\n \tif !f.ModTimeTo.IsZero() && modTime.After(f.ModTimeTo) {\n",
+   "path": "fs/filter/filter.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\tfs.Debugf(remote, \"Excluded (ModTime Filter)\")"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 348,
+   "old_count": 0,
+   "old_start": 344,
+   "patch": "--- a/fs/filter/filter.go\n+++ b/fs/filter/filter.go\n@@ -341,6 +341,7 @@\n \t\treturn false\n \t}\n \tif !f.ModTimeTo.IsZero() && modTime.After(f.ModTimeTo) {\n+\t\tfs.Debugf(remote, \"Excluded (ModTime Filter)\")\n \t\treturn false\n \t}\n \tif f.Opt.MinSize >= 0 && size < int64(f.Opt.MinSize) {\n",
+   "path": "fs/filter/filter.go",
+   "removed": []
+  }
+ ],
+ "subject": "fs: add more detailed logging for file includes/excludes",
+ "textually_identical": true,
+ "url": "https://github.com/rclone/rclone"
+}

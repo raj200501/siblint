@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "update-operator",
+ "commit": "edd50e3d63358641c23873ea003d2c0d0f495307",
+ "date": "2023-09-22T20:19:17-04:00",
+ "files": {
+  "networkx/classes/reportviews.py": "75b7efbc4ac8938320faa41c24ec1b27751cfc23fcea4cbb845b9380a1b233c4",
+  "networkx/classes/tests/test_reportviews.py": "25165c5e562ebd00436066e15490b46b71177d0fa3447f65fdd849b158a0c720"
+ },
+ "id": "A-networkx-edd50e3d63-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "65b2d25a1c9e7b119fc725dd297eaa33879db885",
+ "project": "networkx",
+ "signature": "<nothing>  =>  * ,",
+ "sites": [
+  {
+   "added": [
+    "    def __init__(self, viewer, nbunch=None, data=False, *, default=None):"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 760,
+   "old_count": 1,
+   "old_start": 760,
+   "patch": "--- a/networkx/classes/reportviews.py\n+++ b/networkx/classes/reportviews.py\n@@ -757,7 +757,7 @@\n     def __setstate__(self, state):\n         self.__init__(**state)\n \n-    def __init__(self, viewer, nbunch=None, data=False, default=None):\n+    def __init__(self, viewer, nbunch=None, data=False, *, default=None):\n         self._viewer = viewer\n         adjdict = self._adjdict = viewer._adjdict\n         if nbunch is None:\n",
+   "path": "networkx/classes/reportviews.py",
+   "removed": [
+    "    def __init__(self, viewer, nbunch=None, data=False, default=None):"
+   ]
+  },
+  {
+   "added": [
+    "    def __call__(self, nbunch=None, data=False, *, default=None):"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1088,
+   "old_count": 1,
+   "old_start": 1088,
+   "patch": "--- a/networkx/classes/reportviews.py\n+++ b/networkx/classes/reportviews.py\n@@ -1085,7 +1085,7 @@\n         return self._adjdict[u][v]\n \n     # EdgeDataView methods\n-    def __call__(self, nbunch=None, data=False, default=None):\n+    def __call__(self, nbunch=None, data=False, *, default=None):\n         if nbunch is None and data is False:\n             return self\n         return self.dataview(self, nbunch, data, default)\n",
+   "path": "networkx/classes/reportviews.py",
+   "removed": [
+    "    def __call__(self, nbunch=None, data=False, default=None):"
+   ]
+  }
+ ],
+ "subject": "Patch view signature (#6267)",
+ "textually_identical": false,
+ "url": "https://github.com/networkx/networkx"
+}

@@ -1,0 +1,104 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "5a90b711630824f451f800c8c91fea70abdd30fe",
+ "date": "2022-11-04T18:55:27-04:00",
+ "files": {
+  "src/controllers/controller.bar.js": "c4a9984a2d7ba80c1d464e364e324fa9e40492baae5569a234da94063e7865af",
+  "src/controllers/controller.doughnut.js": "b317740cde744dcdedd4492f05a89632d2fb6a62350276349c5e87b3e5a304a2",
+  "src/controllers/controller.polarArea.js": "b09975193b7c7336a65a92ef65a6a3dd97e598fc631f1213df10f480834563af",
+  "test/specs/global.defaults.tests.js": "79b6d7d30d509cd58f4b0170da7bae9a92aae59ed1b5dc8dff72208fb59b9718",
+  "test/specs/mixed.tests.js": "20ab16fcbf34d15e817f31adade88692d8626a28590a892da0015eece79c9020",
+  "test/specs/plugin.colors.tests.js": "8591c99a1f8a75a0d8b6d26fd275446b1e23e2d57f50b46bf396b1a76d48e8d9",
+  "test/specs/plugin.subtitle.tests.js": "dbd5436e82e259a022bddfb2c7322395e43260ea67b9aebe36d7f2d892be202d"
+ },
+ "id": "A-chartjs-5a90b71163-3",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "b271b5098ae1c979a070e533f7812d1971e83eda",
+ "project": "chartjs",
+ "signature": "<nothing>  =>  fontColor : '#666' ,",
+ "sites": [
+  {
+   "added": [
+    "        fontColor: '#666',"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 20,
+   "old_count": 0,
+   "old_start": 20,
+   "patch": "--- a/test/specs/global.defaults.tests.js\n+++ b/test/specs/global.defaults.tests.js\n@@ -17,6 +17,7 @@\n       var expected = [{\n         text: 'label1',\n         fillStyle: 'red',\n+        fontColor: '#666',\n         hidden: false,\n         index: 0,\n         strokeStyle: '#000',\n",
+   "path": "test/specs/global.defaults.tests.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "        fontColor: '#666',"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 30,
+   "old_count": 0,
+   "old_start": 29,
+   "patch": "--- a/test/specs/global.defaults.tests.js\n+++ b/test/specs/global.defaults.tests.js\n@@ -26,6 +26,7 @@\n       }, {\n         text: 'label2',\n         fillStyle: 'green',\n+        fontColor: '#666',\n         hidden: false,\n         index: 1,\n         strokeStyle: '#000',\n",
+   "path": "test/specs/global.defaults.tests.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "        fontColor: '#666',"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 40,
+   "old_count": 0,
+   "old_start": 38,
+   "patch": "--- a/test/specs/global.defaults.tests.js\n+++ b/test/specs/global.defaults.tests.js\n@@ -35,6 +35,7 @@\n       }, {\n         text: 'label3',\n         fillStyle: 'blue',\n+        fontColor: '#666',\n         hidden: false,\n         index: 2,\n         strokeStyle: '#000',\n",
+   "path": "test/specs/global.defaults.tests.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "        fontColor: '#666',"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 96,
+   "old_count": 0,
+   "old_start": 93,
+   "patch": "--- a/test/specs/global.defaults.tests.js\n+++ b/test/specs/global.defaults.tests.js\n@@ -90,6 +90,7 @@\n       var expected = [{\n         text: 'label1',\n         fillStyle: 'red',\n+        fontColor: '#666',\n         hidden: false,\n         index: 0,\n         strokeStyle: '#000',\n",
+   "path": "test/specs/global.defaults.tests.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "        fontColor: '#666',"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 106,
+   "old_count": 0,
+   "old_start": 102,
+   "patch": "--- a/test/specs/global.defaults.tests.js\n+++ b/test/specs/global.defaults.tests.js\n@@ -99,6 +99,7 @@\n       }, {\n         text: 'label2',\n         fillStyle: 'green',\n+        fontColor: '#666',\n         hidden: false,\n         index: 1,\n         strokeStyle: '#000',\n",
+   "path": "test/specs/global.defaults.tests.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "        fontColor: '#666',"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 116,
+   "old_count": 0,
+   "old_start": 111,
+   "patch": "--- a/test/specs/global.defaults.tests.js\n+++ b/test/specs/global.defaults.tests.js\n@@ -108,6 +108,7 @@\n       }, {\n         text: 'label3',\n         fillStyle: 'blue',\n+        fontColor: '#666',\n         hidden: false,\n         index: 2,\n         strokeStyle: '#000',\n",
+   "path": "test/specs/global.defaults.tests.js",
+   "removed": []
+  }
+ ],
+ "subject": "Fix the missing apply for the color on the legend labels (#10855)",
+ "textually_identical": true,
+ "url": "https://github.com/chartjs/Chart.js"
+}

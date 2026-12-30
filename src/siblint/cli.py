@@ -99,6 +99,10 @@ def build_parser() -> argparse.ArgumentParser:
     index = sub.add_parser("index", help="build or refresh the search index under .siblint/")
     index.add_argument("--repo", default=".", metavar="DIR", help="repository root (default: .)")
     index.add_argument("--rebuild", action="store_true", help="discard the existing index first")
+
+    from siblint.bench.cli import add_parser as add_bench_parser
+
+    add_bench_parser(sub)
     return parser
 
 
@@ -270,6 +274,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_apply(args)
         if args.command == "index":
             return _cmd_index(args)
+        if args.command == "bench":
+            from siblint.bench.cli import main as bench_main
+
+            return bench_main(args)
     except BrokenPipeError:
         return EXIT_ERROR
     except KeyboardInterrupt:

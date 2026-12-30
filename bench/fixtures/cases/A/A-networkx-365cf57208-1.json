@@ -1,0 +1,139 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "365cf572089909f5498cda404fbc4455cac8ee7a",
+ "date": "2021-10-24T18:54:04-07:00",
+ "files": {
+  "networkx/algorithms/approximation/tests/test_traveling_salesman.py": "325cc6ec0db16bdc0d39d9733cd308ae4a8c356728a5d32e51d5439439e15e85",
+  "networkx/algorithms/tests/test_tournament.py": "94d3d1e7a45174bdf2a8ce4f788ef3ded2c6e8e78b5df124694c04c5347b38ce",
+  "networkx/conftest.py": "73bcfdc57a463e2a2960453ef03f2792afa6f01e1e3a610d6e1b81899963ab10"
+ },
+ "id": "A-networkx-365cf57208-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "73ae7545dba0a466df8eb793e3d434de4b2415ca",
+ "project": "networkx",
+ "signature": "<nothing>  =>  $1 . $2 ( \"scipy\" )",
+ "sites": [
+  {
+   "added": [
+    "    pytest.importorskip(\"scipy\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 394,
+   "old_count": 0,
+   "old_start": 394,
+   "patch": "--- a/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n+++ b/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n@@ -391,6 +391,7 @@\n     import networkx.algorithms.approximation.traveling_salesman as tsp\n \n     np = pytest.importorskip(\"numpy\")\n+    pytest.importorskip(\"scipy\")\n \n     # Adjacency matrix from page 1153 of the 1970 Held and Karp paper\n     # which have been edited to be directional, but also symmetric\n",
+   "path": "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "    pytest.importorskip(\"scipy\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 431,
+   "old_count": 0,
+   "old_start": 430,
+   "patch": "--- a/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n+++ b/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n@@ -427,6 +427,7 @@\n     import networkx.algorithms.approximation.traveling_salesman as tsp\n \n     np = pytest.importorskip(\"numpy\")\n+    pytest.importorskip(\"scipy\")\n \n     # This version of Figure 2 has all of the edge weights multiplied by 100\n     # and is a complete directed graph with infinite edge weights for the\n",
+   "path": "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "    pytest.importorskip(\"scipy\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 487,
+   "old_count": 0,
+   "old_start": 485,
+   "patch": "--- a/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n+++ b/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n@@ -482,6 +482,7 @@\n     import networkx.algorithms.approximation.traveling_salesman as tsp\n \n     np = pytest.importorskip(\"numpy\")\n+    pytest.importorskip(\"scipy\")\n \n     G_array = np.array(\n         [\n",
+   "path": "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "    pytest.importorskip(\"scipy\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 522,
+   "old_count": 0,
+   "old_start": 519,
+   "patch": "--- a/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n+++ b/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n@@ -516,6 +516,7 @@\n     import networkx.algorithms.approximation.traveling_salesman as tsp\n \n     np = pytest.importorskip(\"numpy\")\n+    pytest.importorskip(\"scipy\")\n \n     G_array = np.array(\n         [\n",
+   "path": "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "    pytest.importorskip(\"scipy\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 562,
+   "old_count": 0,
+   "old_start": 558,
+   "patch": "--- a/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n+++ b/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n@@ -555,6 +555,7 @@\n     import networkx.algorithms.approximation.traveling_salesman as tsp\n \n     np = pytest.importorskip(\"numpy\")\n+    pytest.importorskip(\"scipy\")\n \n     G_array = np.array(\n         [\n",
+   "path": "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "    pytest.importorskip(\"scipy\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 601,
+   "old_count": 0,
+   "old_start": 596,
+   "patch": "--- a/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n+++ b/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n@@ -593,6 +593,7 @@\n     import networkx.algorithms.approximation.traveling_salesman as tsp\n \n     np = pytest.importorskip(\"numpy\")\n+    pytest.importorskip(\"scipy\")\n \n     G_array = np.array(\n         [\n",
+   "path": "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "    pytest.importorskip(\"scipy\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 660,
+   "old_count": 0,
+   "old_start": 654,
+   "patch": "--- a/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n+++ b/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n@@ -651,6 +651,7 @@\n     import networkx.algorithms.approximation.traveling_salesman as tsp\n \n     pytest.importorskip(\"numpy\")\n+    pytest.importorskip(\"scipy\")\n \n     z_star = {\n         (0, 1): 5 / 12,\n",
+   "path": "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "    pytest.importorskip(\"scipy\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 715,
+   "old_count": 0,
+   "old_start": 708,
+   "patch": "--- a/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n+++ b/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n@@ -705,6 +705,7 @@\n     from math import exp\n \n     pytest.importorskip(\"numpy\")\n+    pytest.importorskip(\"scipy\")\n \n     gamma = {\n         (0, 1): -0.6383,\n",
+   "path": "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "    pytest.importorskip(\"scipy\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 843,
+   "old_count": 0,
+   "old_start": 835,
+   "patch": "--- a/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n+++ b/networkx/algorithms/approximation/tests/test_traveling_salesman.py\n@@ -832,6 +832,7 @@\n     # This version of Figure 2 has all of the edge weights multiplied by 100\n     # and the 0 weight edges have a weight of 1.\n     pytest.importorskip(\"numpy\")\n+    pytest.importorskip(\"scipy\")\n \n     edge_list = [\n         (0, 1, 100),\n",
+   "path": "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "removed": []
+  }
+ ],
+ "subject": "Test on Python 3.10 (#4807)",
+ "textually_identical": true,
+ "url": "https://github.com/networkx/networkx"
+}

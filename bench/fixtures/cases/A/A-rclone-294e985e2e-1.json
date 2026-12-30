@@ -1,0 +1,53 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "294e985e2efce147604cda48937532bb0650579f",
+ "date": "2026-07-01T10:26:24+01:00",
+ "files": {
+  "fs/filter/filter.go": "dd01f1a9374f960c98987a474a20143df95b6d4b873b19708e7adc346060dea7",
+  "fs/filter/glob.go": "2b19bfe7884a2068c13462944be516490102f2f309a599e7318d4a2a52f6b1e5",
+  "fs/filter/glob_test.go": "95446357d0969aecde450e4638838ad384a130f9390e87acab3568ea9940cd96",
+  "fs/filter/rules.go": "06a52605ed2baabc59bc052a90fbf7c43a7ed697924d796ba0dd0f03de5390f0"
+ },
+ "id": "A-rclone-294e985e2e-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "b59a17e5e83a08fd45caec5ff8aed0177fd630d9",
+ "project": "rclone",
+ "signature": "`can't nest`  =>  $1",
+ "sites": [
+  {
+   "added": [
+    "\t\t{`ab{x{cd`, ``, `mismatched '{' and '}'`},"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 37,
+   "old_count": 1,
+   "old_start": 35,
+   "patch": "--- a/fs/filter/glob_test.go\n+++ b/fs/filter/glob_test.go\n@@ -32,7 +32,7 @@\n \t\t{`***`, ``, `too many stars`},\n \t\t{`ab]c`, ``, `mismatched ']'`},\n \t\t{`ab[c`, ``, `mismatched '[' and ']'`},\n-\t\t{`ab{x{cd`, ``, `can't nest`},\n+\t\t{`ab{x{cd`, ``, `mismatched '{' and '}'`},\n \t\t{`ab{}}cd`, ``, `mismatched '{' and '}'`},\n \t\t{`ab}c`, ``, `mismatched '{' and '}'`},\n \t\t{`ab{c`, ``, `mismatched '{' and '}'`},\n",
+   "path": "fs/filter/glob_test.go",
+   "removed": [
+    "\t\t{`ab{x{cd`, ``, `can't nest`},"
+   ]
+  },
+  {
+   "added": [
+    "\t\t{`ab{x{cd`, ``, `mismatched '{' and '}'`},"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 107,
+   "old_count": 1,
+   "old_start": 103,
+   "patch": "--- a/fs/filter/glob_test.go\n+++ b/fs/filter/glob_test.go\n@@ -100,7 +100,7 @@\n \t\t{`***`, ``, `too many stars`},\n \t\t{`ab]c`, ``, `mismatched ']'`},\n \t\t{`ab[c`, ``, `mismatched '[' and ']'`},\n-\t\t{`ab{x{cd`, ``, `can't nest`},\n+\t\t{`ab{x{cd`, ``, `mismatched '{' and '}'`},\n \t\t{`ab{}}cd`, ``, `mismatched '{' and '}'`},\n \t\t{`ab}c`, ``, `mismatched '{' and '}'`},\n \t\t{`ab{c`, ``, `mismatched '{' and '}'`},\n",
+   "path": "fs/filter/glob_test.go",
+   "removed": [
+    "\t\t{`ab{x{cd`, ``, `can't nest`},"
+   ]
+  }
+ ],
+ "subject": "filter: support nested {} alternates in glob filters - fixes #7220",
+ "textually_identical": true,
+ "url": "https://github.com/rclone/rclone"
+}

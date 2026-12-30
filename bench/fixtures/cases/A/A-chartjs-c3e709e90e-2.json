@@ -1,0 +1,66 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "c3e709e90e1a78c639a8d403e8c703077ccf5cb4",
+ "date": "2021-07-13T08:02:14-04:00",
+ "files": {
+  "src/controllers/controller.bar.js": "1365b75c2d5304c05af362aef7e9e56336f06df5ed0c9eafab049f3786e3968c",
+  "src/controllers/controller.bubble.js": "a8bc0486405d899daa5a009015ac52ea55100d7446c1f3e4851f8b82297c9612",
+  "src/controllers/controller.doughnut.js": "91f81ed5e087463ee7d9a8489f8db333379cd91d3c89b533817198826e921c1f",
+  "src/controllers/controller.pie.js": "3dfc6fafae7cd6214e22b0393b81e15fb74767d744f8b08d9dd66312590cab9b",
+  "src/controllers/controller.radar.js": "ea1b83c71f88d170ba2b7efb2b8d88b8314f38b59307bf2844ab7c91ba5c5a31",
+  "src/controllers/controller.scatter.js": "327a3a3786540712be99cd7592632b7549ed091c8b2e5407ec380f82c0384c88",
+  "src/controllers/index.js": "b3dfb6c95c2063a8675a9d0c5cb0cc117d62db930477c45556b56870dd63db73",
+  "test/fixtures/controller.bar/minBarLength/horizontal-neg.js": "f1cb9bb2614f9e9c9232b60fdf3132688aca3aa51287c0b5126c99ea272f205e",
+  "test/fixtures/controller.bar/minBarLength/horizontal-pos.js": "210755b8e3223800fd9af68caa994f081f3ad882cf72ca7976dcef6bef9e222c",
+  "test/fixtures/controller.bar/minBarLength/horizontal.js": "646b1d6dc50ca3300d6e75af49b48045acf53bf799e2a0ff2af1437d57450613",
+  "test/fixtures/controller.bar/minBarLength/vertical-neg.js": "5c2a28b87d8e777a977700f0f1eb6952dcfbd61cf03ba97a5cc0cac541fb9f98",
+  "test/fixtures/controller.bar/minBarLength/vertical-pos.js": "512a6789ef4e2676ebff81590b756e01084a58f4ad959fd3a11b70e3f39bb1cb",
+  "test/fixtures/controller.bar/minBarLength/vertical.js": "d9eed6f56c5f887319f7d3415ced3ba29faf477e61ce374c71ccd4983785a001"
+ },
+ "id": "A-chartjs-c3e709e90e-2",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "31be6100015fbca3b639bcd63f9d03b52f21e171",
+ "project": "chartjs",
+ "signature": "$1  =>  borderColor : '#000' , borderSkipped : ctx => ctx . raw === $1 ? false : 'start' , 4",
+ "sites": [
+  {
+   "added": [
+    "          borderColor: '#000',",
+    "          borderSkipped: ctx => ctx.raw === 0 ? false : 'start',",
+    "          borderWidth: 4,"
+   ],
+   "is_test": true,
+   "new_count": 3,
+   "new_start": 10,
+   "old_count": 1,
+   "old_start": 10,
+   "patch": "--- a/test/fixtures/controller.bar/minBarLength/horizontal.js\n+++ b/test/fixtures/controller.bar/minBarLength/horizontal.js\n@@ -7,7 +7,9 @@\n         {\n           data: [0, -0.01, 0.01, 30, -30],\n           backgroundColor: '#00ff00',\n-          borderWidth: 0,\n+          borderColor: '#000',\n+          borderSkipped: ctx => ctx.raw === 0 ? false : 'start',\n+          borderWidth: 4,\n           minBarLength: 20\n         }\n       ]\n",
+   "path": "test/fixtures/controller.bar/minBarLength/horizontal.js",
+   "removed": [
+    "          borderWidth: 0,"
+   ]
+  },
+  {
+   "added": [
+    "          borderColor: '#000',",
+    "          borderSkipped: ctx => ctx.raw === 0 ? false : 'start',",
+    "          borderWidth: 4,"
+   ],
+   "is_test": true,
+   "new_count": 3,
+   "new_start": 10,
+   "old_count": 1,
+   "old_start": 10,
+   "patch": "--- a/test/fixtures/controller.bar/minBarLength/vertical.js\n+++ b/test/fixtures/controller.bar/minBarLength/vertical.js\n@@ -7,7 +7,9 @@\n         {\n           data: [0, -0.01, 0.01, 30, -30],\n           backgroundColor: '#00ff00',\n-          borderWidth: 0,\n+          borderColor: '#000',\n+          borderSkipped: ctx => ctx.raw === 0 ? false : 'start',\n+          borderWidth: 4,\n           minBarLength: 20\n         }\n       ]\n",
+   "path": "test/fixtures/controller.bar/minBarLength/vertical.js",
+   "removed": [
+    "          borderWidth: 0,"
+   ]
+  }
+ ],
+ "subject": "Fix bar direction when minBarLength is applied (#9400)",
+ "textually_identical": true,
+ "url": "https://github.com/chartjs/Chart.js"
+}

@@ -1,0 +1,60 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2025-10-05T17:15:32+05:30",
+  "followup": "2025-10-08T22:56:35+05:30"
+ },
+ "days_between": 3,
+ "files": {
+  "rules/alerting.go": "d9086c3fe62e9c35acf3a81058639d12a78290923b176a995ae1a498fa4c6916",
+  "rules/group_test.go": "90ab35502373e60286c1ab95cbb2a4b86c2f9c55978b759de7c6b8dc689c58d9",
+  "web/ui/mantine-ui/src/api/responseTypes/alertmanagers.ts": "53025170c92773336e2861ee46c27420c3c002326bf76c5ae7068ed14583f722",
+  "web/ui/mantine-ui/src/api/responseTypes/config.ts": "255ea0953a9b199914381938b4f1e51ed9ae956faddc4112fbbc218ad1ee8832",
+  "web/ui/mantine-ui/src/api/responseTypes/rules.ts": "69f66f91fca402adebb6f9f52d670b31bc8bb36ad52c39df6b67346cdde462a9",
+  "web/ui/mantine-ui/src/api/responseTypes/scrapePools.ts": "91b12d15d55cbd67a3d61b43cba461bc012321edd37281e482d92b6af6ef8814",
+  "web/ui/mantine-ui/src/pages/AlertsPage.tsx": "cb6dcd3395b8a714497b83387a39d6f62d4ad33f3e683496117ce132a1c2d6af"
+ },
+ "first_commit": "516afbea6768af89b8e2d4f32bc8d8690ad9602e",
+ "first_parent": "f4b8840f51bee8afa258e0d4e27fc7fc03358760",
+ "followup_commit": "8a3ec78ae8c0b5d4bec965c539761d96090afe71",
+ "followup_parent": "96425ea9841874ab7385753c0dc9be1e382859ec",
+ "id": "B-prometheus-516afbea67-8a3ec78ae8-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "project": "prometheus",
+ "seed_patch": "diff --git a/rules/alerting.go b/rules/alerting.go\nindex 9a6ff0a11..6af3a4617 100644\n--- a/rules/alerting.go\n+++ b/rules/alerting.go\n@@ -58,6 +58,8 @@ const (\n \t// StateFiring is the state of an alert that has been active for longer than\n \t// the configured threshold duration.\n \tStateFiring\n+\t// StateUnknown is the state of an alert that has not yet been evaluated.\n+\tStateUnknown\n )\n \n func (s AlertState) String() string {\n@@ -68,6 +70,8 @@ func (s AlertState) String() string {\n \t\treturn \"pending\"\n \tcase StateFiring:\n \t\treturn \"firing\"\n+\tcase StateUnknown:\n+\t\treturn \"unknown\"\n \t}\n \tpanic(fmt.Errorf(\"unknown alert state: %d\", s))\n }\n@@ -530,8 +534,13 @@ func (r *AlertingRule) Eval(ctx context.Context, queryOffset time.Duration, ts t\n }\n \n // State returns the maximum state of alert instances for this rule.\n-// StateFiring > StatePending > StateInactive.\n+// StateFiring > StatePending > StateInactive > StateUnknown.\n func (r *AlertingRule) State() AlertState {\n+\t// If the rule has never been evaluated, return StateUnknown\n+\tif r.GetEvaluationTimestamp().IsZero() {\n+\t\treturn StateUnknown\n+\t}\n+\n \tr.activeMtx.Lock()\n \tdefer r.activeMtx.Unlock()\n \ndiff --git a/web/ui/mantine-ui/src/api/responseTypes/rules.ts b/web/ui/mantine-ui/src/api/responseTypes/rules.ts\nindex ff04ad2cc..89ce0f4ac 100644\n--- a/web/ui/mantine-ui/src/api/responseTypes/rules.ts\n+++ b/web/ui/mantine-ui/src/api/responseTypes/rules.ts\n@@ -1,4 +1,4 @@\n-type RuleState = \"pending\" | \"firing\" | \"inactive\";\n+type RuleState = \"pending\" | \"firing\" | \"inactive\" | \"unknown\";\n \n export interface Alert {\n   labels: Record<string, string>;\ndiff --git a/web/ui/mantine-ui/src/pages/AlertsPage.tsx b/web/ui/mantine-ui/src/pages/AlertsPage.tsx\nindex 00e6595fd..2608117c8 100644\n--- a/web/ui/mantine-ui/src/pages/AlertsPage.tsx\n+++ b/web/ui/mantine-ui/src/pages/AlertsPage.tsx\n@@ -45,6 +45,7 @@ type AlertsPageData = {\n     inactive: number;\n     pending: number;\n     firing: number;\n+    unknown: number;\n   };\n   groups: {\n     name: string;\n@@ -55,6 +56,7 @@ type AlertsPageData = {\n       inactive: number;\n       pending: number;\n       firing: number;\n+      unknown: number;\n     };\n     rules: {\n       rule: AlertingRule;\n@@ -82,6 +84,7 @@ const buildAlertsPageData = (\n       inactive: 0,\n       pending: 0,\n       firing: 0,\n+      unknown: 0,\n     },\n     groups: [],\n   };\n@@ -92,6 +95,7 @@ const buildAlertsPageData = (\n       inactive: 0,\n       pending: 0,\n       firing: 0,\n+      unknown: 0,\n     };\n \n     for (const r of group.rules) {\n@@ -109,6 +113,10 @@ const buildAlertsPageData = (\n           pageData.globalCounts.pending++;\n           groupCounts.pending++;\n           break;\n+        case \"unknown\":\n+          pageData.globalCounts.unknown++;\n+          groupCounts.unknown++;\n+          break;\n         default:\n           throw new Error(`Unknown rule state: ${r.state}`);\n       }\n@@ -239,6 +247,11 @@ export default function AlertsPage() {\n                   pending ({g.counts.pending})\n                 </Badge>\n               )}\n+              {g.counts.unknown > 0 && (\n+                <Badge className={badgeClasses.healthUnknown}>\n+                  unknown ({g.counts.unknown})\n+                </Badge>\n+              )}\n               {g.counts.inactive > 0 && (\n                 <Badge className={badgeClasses.healthOk}>\n                   inactive ({g.counts.inactive})\n@@ -285,7 +298,9 @@ export default function AlertsPage() {\n                             ? panelClasses.panelHealthErr\n                             : r.counts.pending > 0\n                               ? panelClasses.panelHealthWarn\n-                              : panelClasses.panelHealthOk\n+                              : r.rule.state === \"unknown\"\n+                                ? panelClasses.panelHealthUnknown\n+                                : panelClasses.panelHealthOk\n                         }\n                       >\n                         <Accordion.Control\n@@ -401,13 +416,15 @@ export default function AlertsPage() {\n     <Stack mt=\"xs\">\n       <Group>\n         <StateMultiSelect\n-          options={[\"inactive\", \"pending\", \"firing\"]}\n+          options={[\"inactive\", \"pending\", \"firing\", \"unknown\"]}\n           optionClass={(o) =>\n             o === \"inactive\"\n               ? badgeClasses.healthOk\n               : o === \"pending\"\n                 ? badgeClasses.healthWarn\n-                : badgeClasses.healthErr\n+                : o === \"firing\"\n+                  ? badgeClasses.healthErr\n+                  : badgeClasses.healthUnknown\n           }\n           optionCount={(o) =>\n             alertsPageData.globalCounts[\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\tcase StateUnknown:",
+    "\t\treturn \"unknown\""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 73,
+   "old_count": 0,
+   "old_start": 71,
+   "path": "rules/alerting.go",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  case StateUnknown : return \"unknown\"",
+ "subjects": {
+  "first": "Init Commit: fix for issue #4510",
+  "followup": "fix: reorder AlertState constants to start with StateUnknown, reorder String method to match constant order."
+ },
+ "target": {
+  "added": [
+   "\tcase StateUnknown:",
+   "\t\treturn \"unknown\""
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 65,
+  "path": "rules/alerting.go",
+  "removed": []
+ },
+ "textually_identical": true,
+ "url": "https://github.com/prometheus/prometheus"
+}

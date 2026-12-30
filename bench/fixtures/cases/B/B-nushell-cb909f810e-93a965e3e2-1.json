@@ -1,0 +1,59 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2022-06-03T07:46:36-05:00",
+  "followup": "2022-07-12T20:56:36+03:00"
+ },
+ "days_between": 39,
+ "files": {
+  "crates/nu-table/src/lib.rs": "ded19b803a311fd2addeeae299936bff081f4d3f31ce34016113b19b61f60fc2",
+  "crates/nu-table/src/main.rs": "e7d2ccb75e8c49603fc3f8b2250dfe890769a4cbde5c7459245678935236e107",
+  "crates/nu-table/src/table.rs": "9a175ee9c31b09eeeb98e71f64026a7b88b34ac5e158c3d4ecca44e316c37bc4",
+  "crates/nu-table/src/table_theme.rs": "625e5e39602b10593246da9f9329e4cc2dd146a2374352706d58fa5f4bb0864b"
+ },
+ "first_commit": "cb909f810ee6bfdc8be90299b90472e1f16a1073",
+ "first_parent": "a75318d7e8bc8d88043d2e982b26dcb58308acb6",
+ "followup_commit": "93a965e3e23781be474052fe54219ff3c3bef8ff",
+ "followup_parent": "217c2bae9947f4c8242908db9c6af5ed8ce1bb28",
+ "id": "B-nushell-cb909f810e-93a965e3e2-1",
+ "language": "rust",
+ "license": "MIT",
+ "project": "nushell",
+ "seed_patch": "diff --git a/crates/nu-table/src/table.rs b/crates/nu-table/src/table.rs\nindex 3c0cd4016..9b22243f1 100644\n--- a/crates/nu-table/src/table.rs\n+++ b/crates/nu-table/src/table.rs\n@@ -503,6 +503,7 @@ pub fn draw_table(\n         return format!(\"Couldn't fit table into {} columns!\", termwidth);\n     }\n \n+    let raw_termwidth = termwidth;\n     let termwidth = termwidth - edges_width;\n \n     let mut processed_table = process_table(table);\n@@ -533,12 +534,15 @@ pub fn draw_table(\n     let max_column_width = column_space.max_width(termwidth);\n \n     // This width isn't quite right, as we're rounding off some of our space\n-    let column_space = column_space.fix_almost_column_width(\n-        &max_per_column,\n-        max_naive_column_width,\n-        max_column_width,\n-        headers_len,\n-    );\n+    let column_space = match max_column_width {\n+        None => return format!(\"Couldn't fit table into {} columns!\", raw_termwidth),\n+        Some(max_column_width) => column_space.fix_almost_column_width(\n+            &max_per_column,\n+            max_naive_column_width,\n+            max_column_width,\n+            headers_len,\n+        ),\n+    };\n \n     // This should give us the final max column width\n     let max_column_width = column_space.max_width(termwidth);\n@@ -547,13 +551,16 @@ pub fn draw_table(\n     let re_trailing =\n         regex::Regex::new(r\"(?P<endsp>\\s+$)\").expect(\"error with trailing space regex\");\n \n-    let wrapped_table = wrap_cells(\n-        processed_table,\n-        max_column_width,\n-        color_hm,\n-        &re_leading,\n-        &re_trailing,\n-    );\n+    let wrapped_table = match max_column_width {\n+        None => return format!(\"Couldn't fit table into {} columns!\", raw_termwidth),\n+        Some(max_column_width) => wrap_cells(\n+            processed_table,\n+            max_column_width,\n+            color_hm,\n+            &re_leading,\n+            &re_trailing,\n+        ),\n+    };\n \n     wrapped_table.print_table(color_hm, config)\n }\n@@ -743,7 +750,7 @@ impl ColumnSpace {\n         }\n     }\n \n-    fn max_width(&self, termwidth: usize) -> usize {\n+    fn max_width(&self, termwidth: usize) -> Option<usize> {\n         let ColumnSpace {\n             num_overages,\n             underage_sum,\n@@ -751,9 +758,13 @@ impl ColumnSpace {\n         } = self;\n \n         if *num_overages > 0 {\n-            (termwidth - 1 - *underage_sum - *overage_separator_sum) / *num_overages\n+            termwidth\n+                .checked_sub(1)?\n+                .checked_sub(*underage_sum)?\n+                .checked_sub(*overage_separator_sum)?\n+                .checked_div(*num_overages)\n         } else {\n-            99999\n+            Some(99999)\n         }\n     }\n }\n",
+ "seed_sites": [
+  {
+   "added": [
+    "            Some(99999)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 767,
+   "old_count": 1,
+   "old_start": 756,
+   "path": "crates/nu-table/src/table.rs",
+   "removed": [
+    "            99999"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  Some ( )",
+ "subjects": {
+  "first": "fix[table]: Panic when passthru small number of `table -w`. (#5705)",
+  "followup": "nu_table: Fix style of tables with no header (#6025)"
+ },
+ "target": {
+  "added": [
+   "    let table = Table::new(Some(headers), vec![rows; 3], TableTheme::rounded());"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 26,
+  "path": "crates/nu-table/src/main.rs",
+  "removed": [
+   "    let table = Table::new(headers, vec![rows; 3], TableTheme::rounded());"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/nushell/nushell"
+}

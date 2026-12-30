@@ -1,0 +1,111 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "39a6424373d915fa9de0d7b0caba9a4dc3da9b53",
+ "date": "2025-11-10T09:42:43+01:00",
+ "files": {
+  "lib/linter/apply-disable-directives.js": "a144ea4ce3620c65b097296fd71e7dace388732405809ec4e4ff330ef65f8c7e",
+  "lib/linter/file-context.js": "622d8885bb3b3f858b5c08688721977e69bb658b133af332ac50f4244673a95d",
+  "lib/linter/index.js": "ada3e0c54cdec48875435d74386c8a3e7b5438153ca41bc99a3a83dcd652c7aa",
+  "lib/linter/interpolate.js": "3df4f52eadbd14ac55a29dabaf57a45bf3d7ce05c902ee4540cca12fb1c95eb7",
+  "lib/linter/rule-fixer.js": "2c95bb5e4ae6a85e03ff288858b41fb05317da04d3587afdb600f760fbf669f8",
+  "lib/rules/default-case-last.js": "f72bd7f92215f1d38f32a322bbae0dcbdb66a3922c3ae3e0b4cf98769e7084e4",
+  "lib/rules/dot-notation.js": "226dd7eafccc4c960124d17cd3609ebb3083d4ef1ee26ea6938353775355933f",
+  "tests/lib/linter/rule-fixer.js": "8074ab8dc36e9c17b9674b0e1c0fceca70d28c41355c0da0b38261500ae17ddd"
+ },
+ "id": "A-eslint-39a6424373-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "f28fbf846244e043c92b355b224d121b06140b44",
+ "project": "eslint",
+ "signature": "<nothing>  =>  assertIsString ( $1 ) ;",
+ "sites": [
+  {
+   "added": [
+    "\t\tassertIsString(text);",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 85,
+   "old_count": 0,
+   "old_start": 72,
+   "patch": "--- a/lib/linter/rule-fixer.js\n+++ b/lib/linter/rule-fixer.js\n@@ -69,6 +69,8 @@\n \t * @returns {Object} The fix command.\n \t */\n \tinsertTextAfter(nodeOrToken, text) {\n+\t\tassertIsString(text);\n+\n \t\tconst range = this.#sourceCode.getRange(nodeOrToken);\n \n \t\treturn this.insertTextAfterRange(range, text);\n",
+   "path": "lib/linter/rule-fixer.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\tassertIsString(text);",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 102,
+   "old_count": 0,
+   "old_start": 86,
+   "patch": "--- a/lib/linter/rule-fixer.js\n+++ b/lib/linter/rule-fixer.js\n@@ -83,6 +83,8 @@\n \t * @returns {Object} The fix command.\n \t */\n \tinsertTextAfterRange(range, text) {\n+\t\tassertIsString(text);\n+\n \t\treturn insertTextAt(range[1], text);\n \t}\n \n",
+   "path": "lib/linter/rule-fixer.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\tassertIsString(text);",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 116,
+   "old_count": 0,
+   "old_start": 97,
+   "patch": "--- a/lib/linter/rule-fixer.js\n+++ b/lib/linter/rule-fixer.js\n@@ -94,6 +94,8 @@\n \t * @returns {Object} The fix command.\n \t */\n \tinsertTextBefore(nodeOrToken, text) {\n+\t\tassertIsString(text);\n+\n \t\tconst range = this.#sourceCode.getRange(nodeOrToken);\n \n \t\treturn this.insertTextBeforeRange(range, text);\n",
+   "path": "lib/linter/rule-fixer.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\tassertIsString(text);",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 133,
+   "old_count": 0,
+   "old_start": 111,
+   "patch": "--- a/lib/linter/rule-fixer.js\n+++ b/lib/linter/rule-fixer.js\n@@ -108,6 +108,8 @@\n \t * @returns {Object} The fix command.\n \t */\n \tinsertTextBeforeRange(range, text) {\n+\t\tassertIsString(text);\n+\n \t\treturn insertTextAt(range[0], text);\n \t}\n \n",
+   "path": "lib/linter/rule-fixer.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\tassertIsString(text);",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 147,
+   "old_count": 0,
+   "old_start": 122,
+   "patch": "--- a/lib/linter/rule-fixer.js\n+++ b/lib/linter/rule-fixer.js\n@@ -119,6 +119,8 @@\n \t * @returns {Object} The fix command.\n \t */\n \treplaceText(nodeOrToken, text) {\n+\t\tassertIsString(text);\n+\n \t\tconst range = this.#sourceCode.getRange(nodeOrToken);\n \n \t\treturn this.replaceTextRange(range, text);\n",
+   "path": "lib/linter/rule-fixer.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\tassertIsString(text);",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 164,
+   "old_count": 0,
+   "old_start": 136,
+   "patch": "--- a/lib/linter/rule-fixer.js\n+++ b/lib/linter/rule-fixer.js\n@@ -133,6 +133,8 @@\n \t * @returns {Object} The fix command.\n \t */\n \treplaceTextRange(range, text) {\n+\t\tassertIsString(text);\n+\n \t\treturn {\n \t\t\trange,\n \t\t\ttext,\n",
+   "path": "lib/linter/rule-fixer.js",
+   "removed": []
+  }
+ ],
+ "subject": "fix!: assert 'text' is a string across all RuleFixer methods (#20082)",
+ "textually_identical": true,
+ "url": "https://github.com/eslint/eslint"
+}

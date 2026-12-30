@@ -1,0 +1,118 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2023-03-04T17:19:14+01:00",
+  "followup": "2023-07-11T12:11:39+02:00"
+ },
+ "days_between": 128,
+ "files": {
+  "deps/deps.go": "bc4b3e77a1ee8b6018a09bba5809f1f428c8e206499d0120a57704bbe1421be8",
+  "langs/i18n/i18n.go": "24b3d74c4a547bbc2a3b11cde211913d0cea7d701739ad4bfbbbc901ec345823",
+  "langs/i18n/i18n_test.go": "caf5d7f8f64e36a864123e47826e685ee93ad10cc7104eb3635ee9f58da58249",
+  "langs/i18n/integration_test.go": "dc6d5d1cb11df384c0006d094a65a2b16bcfcfd20d8856f31593fd75cb548ab5",
+  "resources/page/page.go": "6deeb84aa3d08725c10e5a0846b7d6151c070f9dc43090a5aa1ae9a630cb4972",
+  "tpl/collections/sort.go": "527358b49a2b0248baa3bf6c2760ec50e71ad772fba240e2e3ce39b3dc11181b",
+  "tpl/lang/lang.go": "1b90e6ee2efa1a77c2cccd7925abed1a4b402f8acde0191b8a72b2c758d197fa"
+ },
+ "first_commit": "6c798eba607a7e019cc1dfce6fd68be7f770c5bd",
+ "first_parent": "ec1c97e7e9d62ce5245135e0906fdedf14af0cae",
+ "followup_commit": "5bec50838c9d5ce097a82d91b7924f22453de1a9",
+ "followup_parent": "f650e4d751d83566a88f7fd78d264730b5d06262",
+ "id": "B-hugo-6c798eba60-5bec50838c-3",
+ "language": "go",
+ "license": "Apache-2.0",
+ "project": "hugo",
+ "seed_patch": "diff --git a/deps/deps.go b/deps/deps.go\nindex 6842c733..7b252d02 100644\n--- a/deps/deps.go\n+++ b/deps/deps.go\n@@ -1,6 +1,7 @@\n package deps\n \n import (\n+\t\"context\"\n \t\"fmt\"\n \t\"path/filepath\"\n \t\"strings\"\n@@ -71,7 +72,7 @@ type Deps struct {\n \tFileCaches filecache.Caches\n \n \t// The translation func to use\n-\tTranslate func(translationID string, templateData any) string `json:\"-\"`\n+\tTranslate func(ctx context.Context, translationID string, templateData any) string `json:\"-\"`\n \n \t// The language in use. TODO(bep) consolidate with site\n \tLanguage *langs.Language\ndiff --git a/langs/i18n/i18n.go b/langs/i18n/i18n.go\nindex 5594c84c..b7fdc106 100644\n--- a/langs/i18n/i18n.go\n+++ b/langs/i18n/i18n.go\n@@ -14,6 +14,7 @@\n package i18n\n \n import (\n+\t\"context\"\n \t\"fmt\"\n \t\"reflect\"\n \t\"strings\"\n@@ -24,11 +25,12 @@ import (\n \t\"github.com/gohugoio/hugo/common/loggers\"\n \t\"github.com/gohugoio/hugo/config\"\n \t\"github.com/gohugoio/hugo/helpers\"\n+\t\"github.com/gohugoio/hugo/resources/page\"\n \n \t\"github.com/gohugoio/go-i18n/v2/i18n\"\n )\n \n-type translateFunc func(translationID string, templateData any) string\n+type translateFunc func(ctx context.Context, translationID string, templateData any) string\n \n var i18nWarningLogger = helpers.NewDistinctErrorLogger()\n \n@@ -58,7 +60,7 @@ func (t Translator) Func(lang string) translateFunc {\n \t}\n \n \tt.logger.Infoln(\"i18n not initialized; if you need string translations, check that you have a bundle in /i18n that matches the site language or the default language.\")\n-\treturn func(translationID string, args any) string {\n+\treturn func(ctx context.Context, translationID string, args any) string {\n \t\treturn \"\"\n \t}\n }\n@@ -71,7 +73,7 @@ func (t Translator) initFuncs(bndl *i18n.Bundle) {\n \t\t// This may be pt-BR; make it case insensitive.\n \t\tcurrentLangKey := strings.ToLower(strings.TrimPrefix(currentLangStr, artificialLangTagPrefix))\n \t\tlocalizer := i18n.NewLocalizer(bndl, currentLangStr)\n-\t\tt.translateFuncs[currentLangKey] = func(translationID string, templateData any) string {\n+\t\tt.translateFuncs[currentLangKey] = func(ctx context.Context, translationID string, templateData any) string {\n \t\t\tpluralCount := getPluralCount(templateData)\n \n \t\t\tif templateData != nil {\n@@ -81,6 +83,16 @@ func (t Translator) initFuncs(bndl *i18n.Bundle) {\n \t\t\t\t\t// and we keep it like this to avoid breaking\n \t\t\t\t\t// lots of sites in the wild.\n \t\t\t\t\ttemplateData = intCount(cast.ToInt(templateData))\n+\t\t\t\t} else {\n+\t\t\t\t\tif p, ok := templateData.(page.Page); ok {\n+\t\t\t\t\t\t// See issue 10782.\n+\t\t\t\t\t\t// The i18n has its own template handling and does not know about\n+\t\t\t\t\t\t// the context.Context.\n+\t\t\t\t\t\t// A common pattern is to pass Page to i18n, and use .ReadingTime etc.\n+\t\t\t\t\t\t// We need to improve this, but that requires some upstream changes.\n+\t\t\t\t\t\t// For now, just creata a wrepper.\n+\t\t\t\t\t\ttemplateData = page.PageWithContext{Page: p, Ctx: ctx}\n+\t\t\t\t\t}\n \t\t\t\t}\n \t\t\t}\n \ndiff --git a/resources/page/page.go b/resources/page/page.go\nindex 84153b8c..8f89142b 100644\n--- a/resources/page/page.go\n+++ b/resources/page/page.go\n@@ -471,3 +471,45 @@ type DeprecatedWarningPageMethods any // This was emptied in Hugo 0.93.0.\n // Move here to trigger ERROR instead of WARNING.\n // TODO(bep) create wrappers and put into the Page once it has some methods.\n type DeprecatedErrorPageMethods any\n+\n+// PageWithContext is a Page with a context.Context.\n+type PageWithContext struct {\n+\tPage\n+\tCtx context.Context\n+}\n+\n+func (p PageWithContext) Content() (any, error) {\n+\treturn p.Page.Content(p.Ctx)\n+}\n+\n+func (p PageWithContext) Plain() string {\n+\treturn p.Page.Plain(p.Ctx)\n+}\n+\n+func (p PageWithContext) PlainWords() []string {\n+\treturn p.Page.PlainWords(p.Ctx)\n+}\n+\n+func (p PageWithContext) Summary() template.HTML {\n+\treturn p.Page.Summary(p.Ctx)\n+}\n+\n+func (p PageWithContext) Truncated() bool {\n+\treturn p.Page.Truncated(p.Ctx)\n+}\n+\n+func (p PageWithContext) FuzzyWordCount() int {\n+\treturn p.Page.FuzzyWordCount(p.Ctx)\n+}\n+\n+func (p PageWithContext) WordCount() int {\n+\treturn p.Page.WordCount(p.Ctx)\n+}\n+\n+func (p PageWithContext) ReadingTime() int {\n+\treturn p.Page.ReadingTime(p.Ctx)\n+}\n+\n+func (p PageWithContext) Len() int {\n+\treturn p.Page.Len(p.Ctx)\n+}\ndiff --git a/tpl/lang/lang.go b/tpl/lang/lang.go\nindex 17d37faa..d2de243d 100644\n--- a/tpl/lang/lang.go\n+++ b/tpl/lang/lang.go\n@@ -15,6 +15,7 @@\n package lang\n \n import (\n+\t\"context\"\n \t\"fmt\"\n \t\"math\"\n \t\"strconv\"\n@@ -45,7 +46,7 @@ type Namespace struct {\n }\n \n // Translate returns a translated string for id.\n-func (ns *Namespace) Translate(id any, args ...any) (string, error) {\n+func (ns *Namespace) Translate(ctx context.Context, id any, args ...any) (string, error) {\n \tvar templateData any\n \n \tif len(args) > 0 {\n@@ -60,7 +61,7 @@ func (ns *Namespace) Translate(id any, args ...any) (string, error) {\n \t\treturn \"\", nil\n \t}\n \n-\treturn ns.deps.Translate(sid, templateData), nil\n+\treturn ns.deps.Translate(ctx, sid, templateData), nil\n }\n \n // FormatNumber formats number with the given precision for the current language.\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\tTranslate func(ctx context.Context, translationID string, templateData any) string `json:\"-\"`"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 75,
+   "old_count": 1,
+   "old_start": 74,
+   "path": "deps/deps.go",
+   "removed": [
+    "\tTranslate func(translationID string, templateData any) string `json:\"-\"`"
+   ]
+  },
+  {
+   "added": [
+    "type translateFunc func(ctx context.Context, translationID string, templateData any) string"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 33,
+   "old_count": 1,
+   "old_start": 31,
+   "path": "langs/i18n/i18n.go",
+   "removed": [
+    "type translateFunc func(translationID string, templateData any) string"
+   ]
+  },
+  {
+   "added": [
+    "\treturn func(ctx context.Context, translationID string, args any) string {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 63,
+   "old_count": 1,
+   "old_start": 61,
+   "path": "langs/i18n/i18n.go",
+   "removed": [
+    "\treturn func(translationID string, args any) string {"
+   ]
+  },
+  {
+   "added": [
+    "\t\tt.translateFuncs[currentLangKey] = func(ctx context.Context, translationID string, templateData any) string {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 76,
+   "old_count": 1,
+   "old_start": 74,
+   "path": "langs/i18n/i18n.go",
+   "removed": [
+    "\t\tt.translateFuncs[currentLangKey] = func(translationID string, templateData any) string {"
+   ]
+  },
+  {
+   "added": [
+    "func (ns *Namespace) Translate(ctx context.Context, id any, args ...any) (string, error) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 49,
+   "old_count": 1,
+   "old_start": 48,
+   "path": "tpl/lang/lang.go",
+   "removed": [
+    "func (ns *Namespace) Translate(id any, args ...any) (string, error) {"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  ctx context . Context ,",
+ "subjects": {
+  "first": "Page context handling in i18n",
+  "followup": "tpl/collections: Fix WordCount (etc.) regression in Where, Sort, Delimit"
+ },
+ "target": {
+  "added": [
+   "func (ns *Namespace) Sort(ctx context.Context, l any, args ...any) (any, error) {"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 29,
+  "path": "tpl/collections/sort.go",
+  "removed": [
+   "func (ns *Namespace) Sort(l any, args ...any) (any, error) {"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/gohugoio/hugo"
+}

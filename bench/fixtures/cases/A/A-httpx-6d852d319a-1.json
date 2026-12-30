@@ -1,0 +1,49 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "6d852d319acd5d97caf14037dff15ede04b37542",
+ "date": "2024-02-26T16:36:58+00:00",
+ "files": {
+  "httpx/_client.py": "9f1b9b6b730bc39f85e9fd94319b44b257a7ce962c1e604e3ba9a14404b7b80b",
+  "tests/test_timeouts.py": "3f8480cd3ff88506f7553ca12121e14160ab18ece1acbb5bf5b16060d005fb29"
+ },
+ "id": "A-httpx-6d852d319a-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "df5345140e09ac6c2de0d9589bcd6f3e31c6aa3f",
+ "project": "httpx",
+ "signature": "<nothing>  =>  $1 . _set_timeout ( $2 )",
+ "sites": [
+  {
+   "added": [
+    "        self._set_timeout(request)",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 923,
+   "old_count": 0,
+   "old_start": 914,
+   "patch": "--- a/httpx/_client.py\n+++ b/httpx/_client.py\n@@ -911,6 +911,8 @@\n             else follow_redirects\n         )\n \n+        self._set_timeout(request)\n+\n         auth = self._build_request_auth(request, auth)\n \n         response = self._send_handling_auth(\n",
+   "path": "httpx/_client.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "        self._set_timeout(request)",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 1672,
+   "old_count": 0,
+   "old_start": 1661,
+   "patch": "--- a/httpx/_client.py\n+++ b/httpx/_client.py\n@@ -1658,6 +1658,8 @@\n             else follow_redirects\n         )\n \n+        self._set_timeout(request)\n+\n         auth = self._build_request_auth(request, auth)\n \n         response = await self._send_handling_auth(\n",
+   "path": "httpx/_client.py",
+   "removed": []
+  }
+ ],
+ "subject": "Fix client.send() timeout new Request instance (#3116)",
+ "textually_identical": true,
+ "url": "https://github.com/encode/httpx"
+}

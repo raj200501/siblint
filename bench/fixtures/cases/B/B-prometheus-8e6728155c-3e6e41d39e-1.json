@@ -1,0 +1,56 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2026-06-27T13:05:28+00:00",
+  "followup": "2026-06-30T13:10:27+00:00"
+ },
+ "days_between": 3,
+ "files": {
+  "web/ui/mantine-ui/src/pages/AgentPage.tsx": "cdbe28c35e643833b747a08c7af365fcdbb907983f8e023c1e272fa4bfe3728e",
+  "web/ui/mantine-ui/src/pages/AlertmanagerDiscoveryPage.tsx": "011bc1005d67698d9617f78e95370c822171c3d2e6dd793ccf2fae4a1239d244",
+  "web/ui/mantine-ui/src/pages/AlertsPage.tsx": "269b10a33d832b2499ca48181bcc5ef7c9a9634e9010dbd6475ffc04ae13ed3e",
+  "web/ui/mantine-ui/src/pages/ConfigPage.tsx": "91f2aee46c289e9a408f7209d21820a7ef6bede8b89ef80041b8f7d4bc2559ac",
+  "web/ui/mantine-ui/src/pages/RulesPage.tsx": "b3011dab6a45fa5c264dc2c22be30dd471eae2979791b179462eafdb450247a8"
+ },
+ "first_commit": "8e6728155c07f7910c03e26c9f6104d82c7ed046",
+ "first_parent": "676fd9c2aa0d03bdff33ce38d8275fff7b007f8e",
+ "followup_commit": "3e6e41d39eced248d7caf06526994425019e2c70",
+ "followup_parent": "8e6728155c07f7910c03e26c9f6104d82c7ed046",
+ "id": "B-prometheus-8e6728155c-3e6e41d39e-1",
+ "language": "typescript",
+ "license": "Apache-2.0",
+ "project": "prometheus",
+ "seed_patch": "diff --git a/web/ui/mantine-ui/src/pages/RulesPage.tsx b/web/ui/mantine-ui/src/pages/RulesPage.tsx\nindex e0dcbc7eb..609feb906 100644\n--- a/web/ui/mantine-ui/src/pages/RulesPage.tsx\n+++ b/web/ui/mantine-ui/src/pages/RulesPage.tsx\n@@ -251,6 +251,7 @@ export default function RulesPage() {\n                       }}\n                     >\n                       <Accordion.Control\n+                        className={classes.ruleControl}\n                         styles={{ label: { paddingBlock: rem(10) } }}\n                       >\n                         <Group justify=\"space-between\" mr=\"lg\">\n@@ -272,8 +273,9 @@ export default function RulesPage() {\n                             <CopyButton value={r.name}>\n                               {({ copied, copy }) => (\n                                 <ActionIcon\n+                                  className={classes.copyRuleNameButton}\n                                   variant=\"subtle\"\n-                                  color={copied ? 'teal' : 'gray'}\n+                                  color=\"gray\"\n                                   onClick={(e) => {\n                                     e.stopPropagation(); copy();\n                                   }}\n",
+ "seed_sites": [
+  {
+   "added": [
+    "                        className={classes.ruleControl}"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 254,
+   "old_count": 0,
+   "old_start": 254,
+   "path": "web/ui/mantine-ui/src/pages/RulesPage.tsx",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  className = { classes . ruleControl }",
+ "subjects": {
+  "first": "fix: show copy rules button only on hover or focus-within",
+  "followup": "fix: show copy alert button only on hover or focus-within"
+ },
+ "target": {
+  "added": [
+   "                          className={classes.ruleControl}"
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 310,
+  "path": "web/ui/mantine-ui/src/pages/AlertsPage.tsx",
+  "removed": []
+ },
+ "textually_identical": true,
+ "url": "https://github.com/prometheus/prometheus"
+}

@@ -1,0 +1,54 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "b9e30bf878b78886ea20610e3eef9eaa10c11c90",
+ "date": "2023-06-07T19:54:09-05:00",
+ "files": {
+  "server/etcdserver/corrupt.go": "a193d22e5174584a2d03a6ac43d451a4c9b6eddaf7a0639cfb3634ed126fbd11",
+  "server/storage/mvcc/kvstore.go": "facd2016c6fa5af57c1038c9953a2adc15e4b5f64c145aff718e3af7e1595bbb",
+  "server/storage/mvcc/kvstore_test.go": "9038b33bb85cc916e47f104531c2071a0f72166682755a30b8b637f23ccd4607",
+  "tests/e2e/corrupt_test.go": "f368f2aab6ba7a29cbc16cb91a9015abfbd7849c8425eb52726face12e4b85d3",
+  "tests/framework/e2e/cluster.go": "0f6a7c93deb2eb4416505b3da5b0ca76a567732da3e9670fd2912ed394c72ba7"
+ },
+ "id": "A-etcd-b9e30bf878-2",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "bd5d0a5bbb4b5494e4e3630a4fa45912b3e743d6",
+ "project": "etcd",
+ "signature": "<nothing>  =>  , prevCompactionCompleted",
+ "sites": [
+  {
+   "added": [
+    "\treturn s.compact(traceutil.TODO(), rev, prevCompactRev, prevCompactionCompleted)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 273,
+   "old_count": 1,
+   "old_start": 256,
+   "patch": "--- a/server/storage/mvcc/kvstore.go\n+++ b/server/storage/mvcc/kvstore.go\n@@ -253,7 +253,7 @@\n \t\treturn ch, err\n \t}\n \n-\treturn s.compact(traceutil.TODO(), rev, prevCompactRev)\n+\treturn s.compact(traceutil.TODO(), rev, prevCompactRev, prevCompactionCompleted)\n }\n \n func (s *store) Compact(trace *traceutil.Trace, rev int64) (<-chan struct{}, error) {\n",
+   "path": "server/storage/mvcc/kvstore.go",
+   "removed": [
+    "\treturn s.compact(traceutil.TODO(), rev, prevCompactRev)"
+   ]
+  },
+  {
+   "added": [
+    "\treturn s.compact(trace, rev, prevCompactRev, prevCompactionCompleted)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 287,
+   "old_count": 1,
+   "old_start": 270,
+   "patch": "--- a/server/storage/mvcc/kvstore.go\n+++ b/server/storage/mvcc/kvstore.go\n@@ -267,7 +267,7 @@\n \t}\n \ts.mu.Unlock()\n \n-\treturn s.compact(trace, rev, prevCompactRev)\n+\treturn s.compact(trace, rev, prevCompactRev, prevCompactionCompleted)\n }\n \n func (s *store) Commit() {\n",
+   "path": "server/storage/mvcc/kvstore.go",
+   "removed": [
+    "\treturn s.compact(trace, rev, prevCompactRev)"
+   ]
+  }
+ ],
+ "subject": "etcdserver: add e2e test to reproduce the incorrect hash issue when resuming scheduled compaction.",
+ "textually_identical": false,
+ "url": "https://github.com/etcd-io/etcd"
+}

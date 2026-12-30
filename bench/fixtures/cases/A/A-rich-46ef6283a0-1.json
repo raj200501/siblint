@@ -1,0 +1,93 @@
+{
+ "benchmark": "A",
+ "category": "update-operator",
+ "commit": "46ef6283a05b0e31c5bddce92252e0b3fde7ce82",
+ "date": "2022-09-08T10:13:11+01:00",
+ "files": {
+  "rich/__init__.py": "debc545a619210778182e0bf6077be47a8cd515d9dfa1f868d9cc796e64aaaa4",
+  "rich/__main__.py": "e53ca39a509c2079de69254b119fb58ccd323dc6f00cf87442f5070276a82973",
+  "rich/_emoji_replace.py": "9fe91c7adb04531d99526850adf78c35cfad79e1a1a6e490e45f153c1b32bc3a",
+  "rich/_export_format.py": "9c702ba8e963225627e8daee856b00b21f9f1e8ee8242df2f410c9c806be4184",
+  "rich/_extension.py": "1bae8f91b1ff41d4c987a8c3f89db6f0eefa0a6027af684b42fef60a03cfbb31",
+  "rich/_inspect.py": "a19246c37d5eeb87705d20a6ac39ef65bc156f564a8567d4f30237556a218c99",
+  "rich/_log_render.py": "c41282c6a88ee05664f1e1b9e9ff1cac576b989c45ac9b1013757717e7c57a47",
+  "rich/_loop.py": "855ffa08b7683e6d2f6b6d96a70e332aa334458b33dd36715e3d0fa12fbd7834",
+  "rich/_null_file.py": "cbce903dfd03b2950782039e9108c08d3b7fe91a6affa49dca8df1bacc7d96ea",
+  "rich/_pick.py": "7af0edf10378945e428b0ad421794e2429ed8ad0423ac23764b3c42005512c95",
+  "rich/_ratio.py": "e9d047c62c3f49835145d719f600ca2391a701e1d9f16be64e072d36972eb665",
+  "rich/_stack.py": "f82f0e2bbaf19f7b0851d570c59041a5e1e12335f4788f9533731e9987da5e6d",
+  "rich/region.py": "acd4fdc59ad56536085d90b43589f8d42250c1835b47e29e70f3b14e042f07c6",
+  "rich/themes.py": "d318132e8cdf69b79b62d709b43742e50917e4855411abe2a83509261e185459"
+ },
+ "id": "A-rich-46ef6283a0-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "934c7743793b017080c37d40c9f9b14c9f151435",
+ "project": "rich",
+ "signature": "pass  =>  return False",
+ "sites": [
+  {
+   "added": [
+    "        return False"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 24,
+   "old_count": 1,
+   "old_start": 10,
+   "patch": "--- a/rich/_null_file.py\n+++ b/rich/_null_file.py\n@@ -7,7 +7,7 @@\n         pass\n \n     def isatty(self) -> bool:\n-        pass\n+        return False\n \n     def read(self, __n: int = ...) -> AnyStr:\n         pass\n",
+   "path": "rich/_null_file.py",
+   "removed": [
+    "        pass"
+   ]
+  },
+  {
+   "added": [
+    "        return False"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 30,
+   "old_count": 1,
+   "old_start": 16,
+   "patch": "--- a/rich/_null_file.py\n+++ b/rich/_null_file.py\n@@ -13,7 +13,7 @@\n         pass\n \n     def readable(self) -> bool:\n-        pass\n+        return False\n \n     def readline(self, __limit: int = ...) -> AnyStr:\n         pass\n",
+   "path": "rich/_null_file.py",
+   "removed": [
+    "        pass"
+   ]
+  },
+  {
+   "added": [
+    "        return False"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 42,
+   "old_count": 1,
+   "old_start": 28,
+   "patch": "--- a/rich/_null_file.py\n+++ b/rich/_null_file.py\n@@ -25,7 +25,7 @@\n         pass\n \n     def seekable(self) -> bool:\n-        pass\n+        return False\n \n     def tell(self) -> int:\n         pass\n",
+   "path": "rich/_null_file.py",
+   "removed": [
+    "        pass"
+   ]
+  },
+  {
+   "added": [
+    "        return False"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 51,
+   "old_count": 1,
+   "old_start": 37,
+   "patch": "--- a/rich/_null_file.py\n+++ b/rich/_null_file.py\n@@ -34,7 +34,7 @@\n         pass\n \n     def writable(self) -> bool:\n-        pass\n+        return False\n \n     def writelines(self, __lines: Iterable[AnyStr]) -> None:\n         pass\n",
+   "path": "rich/_null_file.py",
+   "removed": [
+    "        pass"
+   ]
+  }
+ ],
+ "subject": "Fix Python 3.6 support",
+ "textually_identical": true,
+ "url": "https://github.com/Textualize/rich"
+}

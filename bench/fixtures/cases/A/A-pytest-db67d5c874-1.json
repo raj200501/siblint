@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "db67d5c8749273ebed23788526ad511e342d8b8d",
+ "date": "2024-05-29T14:36:01+02:00",
+ "files": {
+  "src/_pytest/_py/path.py": "b65ecd5b06c7ffcf3ccf1f1e63bfaf70acea12f223861e57f3ae38bbf2388d81"
+ },
+ "id": "A-pytest-db67d5c874-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "383659d0be02e8ce5cb47f70961877dcec943018",
+ "project": "pytest",
+ "signature": "for $1 in : yield $1  =>  yield from",
+ "sites": [
+  {
+   "added": [
+    "                yield from self.gen(subdir)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 164,
+   "old_count": 2,
+   "old_start": 164,
+   "patch": "--- a/src/_pytest/_py/path.py\n+++ b/src/_pytest/_py/path.py\n@@ -161,8 +161,7 @@\n         )\n         if not self.breadthfirst:\n             for subdir in dirs:\n-                for p in self.gen(subdir):\n-                    yield p\n+                yield from self.gen(subdir)\n         for p in self.optsort(entries):\n             if self.fil is None or self.fil(p):\n                 yield p\n",
+   "path": "src/_pytest/_py/path.py",
+   "removed": [
+    "                for p in self.gen(subdir):",
+    "                    yield p"
+   ]
+  },
+  {
+   "added": [
+    "                yield from self.gen(subdir)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 170,
+   "old_count": 2,
+   "old_start": 171,
+   "patch": "--- a/src/_pytest/_py/path.py\n+++ b/src/_pytest/_py/path.py\n@@ -168,8 +168,7 @@\n                 yield p\n         if self.breadthfirst:\n             for subdir in dirs:\n-                for p in self.gen(subdir):\n-                    yield p\n+                yield from self.gen(subdir)\n \n \n class FNMatcher:\n",
+   "path": "src/_pytest/_py/path.py",
+   "removed": [
+    "                for p in self.gen(subdir):",
+    "                    yield p"
+   ]
+  }
+ ],
+ "subject": "[pylint 'use-yield-from'] Fix all occurences in existing code",
+ "textually_identical": true,
+ "url": "https://github.com/pytest-dev/pytest"
+}

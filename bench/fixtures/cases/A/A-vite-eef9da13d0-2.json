@@ -1,0 +1,59 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "eef9da13d0028161eacc0ea699988814f29a56e4",
+ "date": "2024-03-06T20:03:33+09:00",
+ "files": {
+  "packages/vite/src/node/config.ts": "ffc73645285e57ff957fb5a7e4f54c2a09c8dfb4e6032e305dbd7a918ac4a7d7",
+  "packages/vite/src/node/plugins/worker.ts": "209684222a21443983a449a812eb657a026b0f0f8f2f23dcd029a7bd8801cdf8",
+  "packages/vite/src/node/plugins/workerImportMetaUrl.ts": "7ac79d045d25a968e3cbf7a496bfa3d560ba1bbe5ad152757b1a5784b80333f3",
+  "playground/worker/__tests__/es/worker-es.spec.ts": "d0c38ad5cdd244167fdb43bf7fe4710f3434cafc0fc59563fb5b4fbe3883683a",
+  "playground/worker/__tests__/iife/worker-iife.spec.ts": "81aaf800ebb6e86a6f27bce1a11381d5e6f792c833af7de1d0247cc12114690e",
+  "playground/worker/__tests__/relative-base/worker-relative-base.spec.ts": "de57f52ba7e6c3033a255ea54a61d75c21a163fbac654166f48a9f7ec6f94b0b",
+  "playground/worker/__tests__/sourcemap-hidden/worker-sourcemap-hidden.spec.ts": "d96f1a07d465d595c89117fe71e84f232cadb38af2d0a04f3c6fa2568d10eb2d",
+  "playground/worker/__tests__/sourcemap-inline/worker-sourcemap-inline.spec.ts": "c34bb293da503b0c1165059843302cee4edf65e5e62d2e6eee8723d0dcda7b40",
+  "playground/worker/__tests__/sourcemap/worker-sourcemap.spec.ts": "3ae0a077583fe3d6528ab5f7c8f2808a6ba0777f9e6ad7b6346d6897963241e8",
+  "playground/worker/worker/main-module.js": "b7bb597e442a618786b58e9c27080fca854cc351fccb5ea25f14950cf60ab645"
+ },
+ "id": "A-vite-eef9da13d0-2",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "e92abe58164682c2e468318c05023bfb4ecdfa02",
+ "project": "vite",
+ "signature": "20  =>  22",
+ "sites": [
+  {
+   "added": [
+    "    expect(files.length).toBe(22)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 78,
+   "old_count": 1,
+   "old_start": 77,
+   "patch": "--- a/playground/worker/__tests__/iife/worker-iife.spec.ts\n+++ b/playground/worker/__tests__/iife/worker-iife.spec.ts\n@@ -74,7 +74,7 @@\n   test('inlined code generation', async () => {\n     const assetsDir = path.resolve(testDir, 'dist/iife/assets')\n     const files = fs.readdirSync(assetsDir)\n-    expect(files.length).toBe(20)\n+    expect(files.length).toBe(22)\n     const index = files.find((f) => f.includes('main-module'))\n     const content = fs.readFileSync(path.resolve(assetsDir, index), 'utf-8')\n     const worker = files.find((f) => f.includes('worker_entry-my-worker'))\n",
+   "path": "playground/worker/__tests__/iife/worker-iife.spec.ts",
+   "removed": [
+    "    expect(files.length).toBe(20)"
+   ]
+  },
+  {
+   "added": [
+    "    expect(files.length).toBe(22)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 13,
+   "old_count": 1,
+   "old_start": 13,
+   "patch": "--- a/playground/worker/__tests__/sourcemap-inline/worker-sourcemap-inline.spec.ts\n+++ b/playground/worker/__tests__/sourcemap-inline/worker-sourcemap-inline.spec.ts\n@@ -10,7 +10,7 @@\n \n     const files = fs.readdirSync(assetsDir)\n     // should have 2 worker chunk\n-    expect(files.length).toBe(20)\n+    expect(files.length).toBe(22)\n     const index = files.find((f) => f.includes('main-module'))\n     const content = fs.readFileSync(path.resolve(assetsDir, index), 'utf-8')\n     const indexSourcemap = getSourceMapUrl(content)\n",
+   "path": "playground/worker/__tests__/sourcemap-inline/worker-sourcemap-inline.spec.ts",
+   "removed": [
+    "    expect(files.length).toBe(20)"
+   ]
+  }
+ ],
+ "subject": "fix(worker): throw error when circular worker import is detected and support self referencing worker (#16103)",
+ "textually_identical": true,
+ "url": "https://github.com/vitejs/vite"
+}

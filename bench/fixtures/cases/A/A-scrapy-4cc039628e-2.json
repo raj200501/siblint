@@ -1,0 +1,65 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "4cc039628eb4861f98f7997e90125745e30f8687",
+ "date": "2021-11-26T19:52:03+05:00",
+ "files": {
+  "scrapy/__init__.py": "7475adbaf719c469fc87259416b2d1a2a5bc42d05f127afa8fc8b330690db591",
+  "scrapy/__main__.py": "d2907d6ecd0c23029810b0afdb58a6b1933395f69c5511afeaae3d5676dc96fc",
+  "scrapy/cmdline.py": "c1f8e55fbe6e622fff854890ee5cc6c7496e78189448507c7947358c8052255c",
+  "scrapy/core/__init__.py": "a96ad97827da3b4adcd2183e316d856a6935dd2f94e55701aa627347110bf267",
+  "scrapy/core/downloader/__init__.py": "80e7ced9caa0a6ca8e2ee8ffcb583aef80321804c64aa7f7b16e73dd7af61a98",
+  "scrapy/core/downloader/contextfactory.py": "ebb08c1e192d22b82c84e0b927350c4263701725a4e715ce9f979972d4336b20",
+  "scrapy/core/downloader/middleware.py": "b2e5b035cc5dd9525646616379ce26422b950751415290eb522a65281c32f7d2",
+  "scrapy/core/spidermw.py": "7a07161a7086f92f74282f6704e50b07e9bd00a23d5b918cb12452341f7f2939",
+  "scrapy/dupefilters.py": "2ac22f0b96ba77aadc0fad0f5cf0e680c7c7d6e23f05a0e5e5da86035bc012d7",
+  "scrapy/exceptions.py": "f40c19cf526166cefadbf6312ce525dad50bb9289f70ae9b57add7f2810b3703",
+  "scrapy/extension.py": "36355d4e8182bf32a461e3e7760c3f9e9582032b543aea8fa34bf842ccf84fb6",
+  "scrapy/interfaces.py": "66fe95197b76bf339ee8ee45c7428655e9095ca1d37d25b4c12b317418a959b8",
+  "scrapy/middleware.py": "880822485cdf32a97ea24e647cedacaab6ba622e58d265bcb61a71e3c4f8fb39",
+  "scrapy/signals.py": "e3de6b4dd07f36ead846651b58f320495883d8ff82c2bcf5197d64fb686ac257"
+ },
+ "id": "A-scrapy-4cc039628e-2",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "c316ca45a5b1b19622c96049c9378d8c45adba60",
+ "project": "scrapy",
+ "signature": "return $1  =>  $2 = cast Iterable [ Callable ] , ) return $1 ( $2",
+ "sites": [
+  {
+   "added": [
+    "        methods = cast(Iterable[Callable], self.methods[methodname])",
+    "        return process_parallel(methods, obj, *args)"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 68,
+   "old_count": 1,
+   "old_start": 67,
+   "patch": "--- a/scrapy/middleware.py\n+++ b/scrapy/middleware.py\n@@ -64,7 +64,8 @@\n             self.methods['close_spider'].appendleft(mw.close_spider)\n \n     def _process_parallel(self, methodname: str, obj, *args) -> Deferred:\n-        return process_parallel(self.methods[methodname], obj, *args)\n+        methods = cast(Iterable[Callable], self.methods[methodname])\n+        return process_parallel(methods, obj, *args)\n \n     def _process_chain(self, methodname: str, obj, *args) -> Deferred:\n         return process_chain(self.methods[methodname], obj, *args)\n",
+   "path": "scrapy/middleware.py",
+   "removed": [
+    "        return process_parallel(self.methods[methodname], obj, *args)"
+   ]
+  },
+  {
+   "added": [
+    "        methods = cast(Iterable[Callable], self.methods[methodname])",
+    "        return process_chain(methods, obj, *args)"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 72,
+   "old_count": 1,
+   "old_start": 70,
+   "patch": "--- a/scrapy/middleware.py\n+++ b/scrapy/middleware.py\n@@ -67,7 +67,8 @@\n         return process_parallel(self.methods[methodname], obj, *args)\n \n     def _process_chain(self, methodname: str, obj, *args) -> Deferred:\n-        return process_chain(self.methods[methodname], obj, *args)\n+        methods = cast(Iterable[Callable], self.methods[methodname])\n+        return process_chain(methods, obj, *args)\n \n     def _process_chain_both(self, cb_methodname: str, eb_methodname: str, obj, *args) -> Deferred:\n         return process_chain_both(self.methods[cb_methodname],\n",
+   "path": "scrapy/middleware.py",
+   "removed": [
+    "        return process_chain(self.methods[methodname], obj, *args)"
+   ]
+  }
+ ],
+ "subject": "Fix typing of middleware methods.",
+ "textually_identical": false,
+ "url": "https://github.com/scrapy/scrapy"
+}

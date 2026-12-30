@@ -1,0 +1,79 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "f15dc3ea0b59d5fc04341d3f634f0e61c05a84db",
+ "date": "2022-02-01T15:11:53+01:00",
+ "files": {
+  "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/_exception_render.py": "94ce6a4e31912b8209d88f73e743cbf79f957d0f0de5c3f8ba962a14a4d0f1ba",
+  "tests/render.py": "4a07780f57139c20750707f6eaf2540695f48aa55e7c973a2f890c518a40f23a",
+  "tests/test_align.py": "8ea0fcac298b5d96a8c58c7f9b8392024b79006a132abcc8cbb615ff53521c28",
+  "tests/test_ansi.py": "19f7bcf555ea8b86225dd201e90506ab9bbe53c87e63631f4fda9f9394ee7c34",
+  "tests/test_bar.py": "1a17cfdd1892a46f78b9c31162cef1d1208a5f3466bb1ec79ea4216692ba59d3",
+  "tests/test_constrain.py": "670a716bd5a22927ecc7ae3ee143300ad958027015e7b264350effd30ba118c7",
+  "tests/test_inspect.py": "e5305b50d06c5d601580a4fcadf425433179cb2676f0fcb112fdcc4a797a3980"
+ },
+ "id": "A-rich-f15dc3ea0b-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "8e3a0be6fbb9186fa45cc42ec833d0895d2313ba",
+ "project": "rich",
+ "signature": "<nothing>  =>  @ skip_pypy3",
+ "sites": [
+  {
+   "added": [
+    "@skip_pypy3"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 89,
+   "old_count": 0,
+   "old_start": 84,
+   "patch": "--- a/tests/test_inspect.py\n+++ b/tests/test_inspect.py\n@@ -81,6 +81,7 @@\n     assert expected == result\n \n \n+@skip_pypy3\n def test_inspect_text():\n     expected = (\n         \"\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 <class 'str'> \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\\n\"\n",
+   "path": "tests/test_inspect.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "@skip_pypy3"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 107,
+   "old_count": 0,
+   "old_start": 101,
+   "patch": "--- a/tests/test_inspect.py\n+++ b/tests/test_inspect.py\n@@ -98,6 +98,7 @@\n \n @skip_py36\n @skip_py37\n+@skip_pypy3\n def test_inspect_empty_dict():\n     expected = (\n         \"\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 <class 'dict'> \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\\n\"\n",
+   "path": "tests/test_inspect.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "@skip_pypy3"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 129,
+   "old_count": 0,
+   "old_start": 122,
+   "patch": "--- a/tests/test_inspect.py\n+++ b/tests/test_inspect.py\n@@ -119,6 +119,7 @@\n     assert render({}).startswith(expected)\n \n \n+@skip_pypy3\n def test_inspect_builtin_function():\n     expected = (\n         \"\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 <built-in function print> \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\\n\"\n",
+   "path": "tests/test_inspect.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "@skip_pypy3"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 248,
+   "old_count": 0,
+   "old_start": 240,
+   "patch": "--- a/tests/test_inspect.py\n+++ b/tests/test_inspect.py\n@@ -237,6 +237,7 @@\n \n @skip_py36\n @skip_py37\n+@skip_pypy3\n def test_broken_call_attr():\n     class NotCallable:\n         __call__ = 5  # Passes callable() but isn't really callable\n",
+   "path": "tests/test_inspect.py",
+   "removed": []
+  }
+ ],
+ "subject": "Fix test_inspect failures on PyPy3",
+ "textually_identical": true,
+ "url": "https://github.com/Textualize/rich"
+}

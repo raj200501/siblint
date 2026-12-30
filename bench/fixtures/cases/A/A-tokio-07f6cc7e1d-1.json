@@ -1,0 +1,62 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "07f6cc7e1d9b319be02960074c885a7eb423c3b8",
+ "date": "2025-10-15T00:29:11+08:00",
+ "files": {
+  "tokio/src/macros/addr_of.rs": "cbd020a07ffba2b1c608856081499645cf606cb45444dc53d94457381a94bc33",
+  "tokio/src/macros/join.rs": "03a7477d86467e27db4790a2cf6fd664db9a29ed2343e1b6fd78c0ed646f49ca",
+  "tokio/src/macros/loom.rs": "bee8a86b0b96697cc21e4b5e9f1a3403c1f9dbc8c4e591a2ea91f51c2469d3d0",
+  "tokio/src/macros/mod.rs": "b223651ad1aa5e4fa41db463fabae4c8c6f7e1bfb43d6be2100db247fc6ef2b7",
+  "tokio/src/macros/pin.rs": "294e5644061e41801dcee5494b7334439e09af0b6219ce164090feb624864631",
+  "tokio/src/macros/support.rs": "e814714720361e3b64f310f1ff0098b09d945beb9b92b089fa9245efaaffd3c3",
+  "tokio/src/macros/thread_local.rs": "c03b4bd975825f89feb0a138aaa5e3413ee8dbd6959a3d25ebdef8780126464c",
+  "tokio/src/macros/trace.rs": "33befd4533a3b2b4b22e246033f2bea8930174a7da58adaa57dbf20931275bcd",
+  "tokio/src/macros/try_join.rs": "ec4774158e1a0f0bf5f36734643903f4d219a85660b3287cebccea7db9ab159e",
+  "tokio/tests/_require_full.rs": "1f58c8125018bd88b9f21647cee3d957b716bcce70f9144af1de58ee6712908f",
+  "tokio/tests/io_async_read.rs": "a590efe9bb01986f067118640a3b55f6760186e554f8e8f2404231d4e96f61b9",
+  "tokio/tests/macros_join.rs": "2611ee51126ab277a4f4ab4e88a9d9defe61fd2412926ebc32c67e1c379a0912",
+  "tokio/tests/macros_try_join.rs": "9a927365b47d0bbb650cb1f0e6c7c4285ccb872e4cf269b89d21368e950c5725"
+ },
+ "id": "A-tokio-07f6cc7e1d-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "308e3e68715ffa10ffb95a0b430ca063e08a6c9a",
+ "project": "tokio",
+ "signature": "rotator rotator  =>  rotator_select rotator_select",
+ "sites": [
+  {
+   "added": [
+    "        rotator_select=$rotator_select:ty;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 116,
+   "old_count": 1,
+   "old_start": 116,
+   "patch": "--- a/tokio/src/macros/join.rs\n+++ b/tokio/src/macros/join.rs\n@@ -113,7 +113,7 @@\n     (@ {\n         // Type of rotator that controls which inner future to start with\n         // when polling our output future.\n-        rotator=$rotator:ty;\n+        rotator_select=$rotator_select:ty;\n \n         // One `_` for each branch in the `join!` macro. This is not used once\n         // normalization is complete.\n",
+   "path": "tokio/src/macros/join.rs",
+   "removed": [
+    "        rotator=$rotator:ty;"
+   ]
+  },
+  {
+   "added": [
+    "        rotator_select=$rotator_select:ty;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 169,
+   "old_count": 1,
+   "old_start": 169,
+   "patch": "--- a/tokio/src/macros/try_join.rs\n+++ b/tokio/src/macros/try_join.rs\n@@ -166,7 +166,7 @@\n     (@ {\n         // Type of rotator that controls which inner future to start with\n         // when polling our output future.\n-        rotator=$rotator:ty;\n+        rotator_select=$rotator_select:ty;\n \n         // One `_` for each branch in the `try_join!` macro. This is not used once\n         // normalization is complete.\n",
+   "path": "tokio/src/macros/try_join.rs",
+   "removed": [
+    "        rotator=$rotator:ty;"
+   ]
+  }
+ ],
+ "subject": "macros: fix the hygiene issue of `join!` and `try_join!` (#7638)",
+ "textually_identical": true,
+ "url": "https://github.com/tokio-rs/tokio"
+}

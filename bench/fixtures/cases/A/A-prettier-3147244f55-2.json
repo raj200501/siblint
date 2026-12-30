@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "3147244f55e6e0aafd2cc6fa5875f7c8cfa8e4e3",
+ "date": "2022-05-27T01:46:31+09:00",
+ "files": {
+  "src/language-js/parse/postprocess/index.js": "d1095bb367f2c9ff7d34fbe66743277a56a7c9a80a62211526af6a0692fb7303",
+  "src/language-js/parse/postprocess/typescript.js": "b49c1b76b706acecc2f7dd926eaf11be201b5127773e8d6e1828f35fbe4a16ef",
+  "src/language-js/parse/postprocess/visit-node.js": "337a8a87d05b05e662e040191b236e9397343693416ec9741726df1305f9a61c",
+  "src/language-js/print/angular.js": "bcdbeecc8d8cce02f74572ec9f06927236b83bad27c109373face259d171cef3",
+  "src/language-js/print/html-binding.js": "88c738e110c57b97b09a9df24e5e92514c63f3987578e86c7128a4578d3e73bd",
+  "src/language-js/print/type-annotation.js": "f14e053498b7dd0761dfb4ec5994a9778cabeb0c9369964e309e0b3fea695a9b",
+  "src/language-js/print/typescript.js": "9989bcdd61567708510d3dc52e26b9f37b9b24bf70e04cd48461664eb3798921"
+ },
+ "id": "A-prettier-3147244f55-2",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "5b113e71b1808d6916f446c3aa49c3c53e3bdb98",
+ "project": "prettier",
+ "signature": "[ $1 ( \"typeAnnotation\" ]  =>  printJSDocType ( path , $1",
+ "sites": [
+  {
+   "added": [
+    "      return printJSDocType(path, print, /* token */ \"?\");"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 521,
+   "old_count": 1,
+   "old_start": 520,
+   "patch": "--- a/src/language-js/print/typescript.js\n+++ b/src/language-js/print/typescript.js\n@@ -517,7 +517,7 @@\n     case \"TSJSDocUnknownType\":\n       return \"?\";\n     case \"TSJSDocNullableType\":\n-      return [\"?\", print(\"typeAnnotation\")];\n+      return printJSDocType(path, print, /* token */ \"?\");\n     case \"TSJSDocNonNullableType\":\n       return [\"!\", print(\"typeAnnotation\")];\n     case \"TSInstantiationExpression\":\n",
+   "path": "src/language-js/print/typescript.js",
+   "removed": [
+    "      return [\"?\", print(\"typeAnnotation\")];"
+   ]
+  },
+  {
+   "added": [
+    "      return printJSDocType(path, print, /* token */ \"!\");"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 523,
+   "old_count": 1,
+   "old_start": 522,
+   "patch": "--- a/src/language-js/print/typescript.js\n+++ b/src/language-js/print/typescript.js\n@@ -519,7 +519,7 @@\n     case \"TSJSDocNullableType\":\n       return [\"?\", print(\"typeAnnotation\")];\n     case \"TSJSDocNonNullableType\":\n-      return [\"!\", print(\"typeAnnotation\")];\n+      return printJSDocType(path, print, /* token */ \"!\");\n     case \"TSInstantiationExpression\":\n       return [print(\"expression\"), print(\"typeParameters\")];\n     default:\n",
+   "path": "src/language-js/print/typescript.js",
+   "removed": [
+    "      return [\"!\", print(\"typeAnnotation\")];"
+   ]
+  }
+ ],
+ "subject": "Update dependencies to support TypeScript 4.7 (#12921)",
+ "textually_identical": false,
+ "url": "https://github.com/prettier/prettier"
+}

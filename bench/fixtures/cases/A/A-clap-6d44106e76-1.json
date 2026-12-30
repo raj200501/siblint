@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "6d44106e762a5c9a81325c91c975cd802945f914",
+ "date": "2022-09-02T09:58:08-05:00",
+ "files": {
+  "clap_derive/src/attr.rs": "173f78e18888fcac7a22044a3ca9c72acf7d6e161ccaf425f5fff99a3957c018",
+  "clap_derive/src/item.rs": "946fc50e6fccbe23afffee98f20f8abbb841e71f32e32506fe3e25fe3351f1ca"
+ },
+ "id": "A-clap-6d44106e76-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "5e69f92efc0f41ac8a59001ea46275a118db3b89",
+ "project": "clap",
+ "signature": "help_heading ) * # ( #  =>  <nothing>",
+ "sites": [
+  {
+   "added": [
+    "                quote!( #(#doc_comment)* #(#methods)* )"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 867,
+   "old_count": 1,
+   "old_start": 876,
+   "patch": "--- a/clap_derive/src/item.rs\n+++ b/clap_derive/src/item.rs\n@@ -873,7 +873,7 @@\n         match supports_long_help {\n             true => {\n                 let doc_comment = &self.doc_comment;\n-                quote!( #(#doc_comment)* #(#help_heading)* #(#methods)* )\n+                quote!( #(#doc_comment)* #(#methods)* )\n             }\n             false => {\n                 let doc_comment = self\n",
+   "path": "clap_derive/src/item.rs",
+   "removed": [
+    "                quote!( #(#doc_comment)* #(#help_heading)* #(#methods)* )"
+   ]
+  },
+  {
+   "added": [
+    "                quote!( #(#doc_comment)* #(#methods)* )"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 874,
+   "old_count": 1,
+   "old_start": 883,
+   "patch": "--- a/clap_derive/src/item.rs\n+++ b/clap_derive/src/item.rs\n@@ -880,7 +880,7 @@\n                     .doc_comment\n                     .iter()\n                     .filter(|mth| mth.name != \"long_help\");\n-                quote!( #(#doc_comment)* #(#help_heading)* #(#methods)* )\n+                quote!( #(#doc_comment)* #(#methods)* )\n             }\n         }\n     }\n",
+   "path": "clap_derive/src/item.rs",
+   "removed": [
+    "                quote!( #(#doc_comment)* #(#help_heading)* #(#methods)* )"
+   ]
+  }
+ ],
+ "subject": "fix(derive): Remove helper for removed help_heading",
+ "textually_identical": true,
+ "url": "https://github.com/clap-rs/clap"
+}

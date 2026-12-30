@@ -1,0 +1,55 @@
+{
+ "benchmark": "A",
+ "category": "update-operator",
+ "commit": "3639ef47c0deebbeeefd8b364afbb876dbcf83be",
+ "date": "2025-04-17T12:41:50+02:00",
+ "files": {
+  "networkx/generators/__init__.py": "128601e5ce59138aec34a66f9754d1432d95a360f74f61fe62e9f20f68bab1ad",
+  "networkx/generators/degree_seq.py": "f7b5d402981066ba52c725ce0e054b3fd76b5f9ac417e5dbe346d8a9a0464a3d",
+  "networkx/generators/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "networkx/generators/tests/test_cographs.py": "2a1aafc75e553561e336431e129b22a37a09022f0aa2262a7d3a8a55b4164fd5",
+  "networkx/generators/tests/test_degree_seq.py": "8a7ea5835a70700835374f0c03795076bde59e6dbe6a8532dc1466e988ff3814",
+  "networkx/generators/tests/test_intersection.py": "85c222b797ca7ce9f7563321cfd2aaa2f64af6dcf165f982e9ecef03b81902f3"
+ },
+ "id": "A-networkx-3639ef47c0-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "d1e8c3f1e58fde0162457179229dfea41476cb05",
+ "project": "networkx",
+ "signature": "( )  =>  [ ]",
+ "sites": [
+  {
+   "added": [
+    "    d1 = [d for n, d in G1.degree()]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 227,
+   "old_count": 1,
+   "old_start": 227,
+   "patch": "--- a/networkx/generators/tests/test_degree_seq.py\n+++ b/networkx/generators/tests/test_degree_seq.py\n@@ -224,7 +224,7 @@\n \n def test_random_degree_sequence_large():\n     G1 = nx.fast_gnp_random_graph(100, 0.1, seed=42)\n-    d1 = (d for n, d in G1.degree())\n+    d1 = [d for n, d in G1.degree()]\n     G2 = nx.random_degree_sequence_graph(d1, seed=42)\n     d2 = (d for n, d in G2.degree())\n     assert sorted(d1) == sorted(d2)\n",
+   "path": "networkx/generators/tests/test_degree_seq.py",
+   "removed": [
+    "    d1 = (d for n, d in G1.degree())"
+   ]
+  },
+  {
+   "added": [
+    "    d2 = [d for n, d in G2.degree()]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 229,
+   "old_count": 1,
+   "old_start": 229,
+   "patch": "--- a/networkx/generators/tests/test_degree_seq.py\n+++ b/networkx/generators/tests/test_degree_seq.py\n@@ -226,5 +226,5 @@\n     G1 = nx.fast_gnp_random_graph(100, 0.1, seed=42)\n     d1 = (d for n, d in G1.degree())\n     G2 = nx.random_degree_sequence_graph(d1, seed=42)\n-    d2 = (d for n, d in G2.degree())\n+    d2 = [d for n, d in G2.degree()]\n     assert sorted(d1) == sorted(d2)\n",
+   "path": "networkx/generators/tests/test_degree_seq.py",
+   "removed": [
+    "    d2 = (d for n, d in G2.degree())"
+   ]
+  }
+ ],
+ "subject": "Fix `random_degree_sequence_graph` when input is an iterator (#7979)",
+ "textually_identical": false,
+ "url": "https://github.com/networkx/networkx"
+}

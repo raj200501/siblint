@@ -1,0 +1,123 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "b7d0b0cc8f7395dc9668d25379f3615752112c20",
+ "date": "2023-12-21T14:01:10+04:00",
+ "files": {
+  "networkx/algorithms/approximation/maxcut.py": "ad61c494c26fcb9838632fd3935d6d945170435e80574ecaeab5b56c8c161d35",
+  "networkx/algorithms/approximation/tests/test_maxcut.py": "1c314dc7cf7a5988bb768e363fa0b9b464d9b01a62ab1eec5169bfdab884de79",
+  "networkx/algorithms/community/asyn_fluid.py": "dd2ecd875ca67c691e8c6168bbd53c306d996699c04b917ffbc706a45ae4e32e",
+  "networkx/algorithms/community/tests/test_asyn_fluid.py": "e430c0ae0094491557ae51b6d51e58bba1a0f7ac6c8afaaf1226f5ed518e64b3",
+  "networkx/algorithms/distance_regular.py": "b61667ddac37bc1aa42eec8307249d8ffdb4ee6bc18e1054432efe946186bb9c",
+  "networkx/algorithms/isomorphism/tests/test_tree_isomorphism.py": "ca3dc2f190618b9ec8ea4c5eb5f9de1a94ec7bd86b601bc941f19bd2a92cfc6d",
+  "networkx/algorithms/isomorphism/tree_isomorphism.py": "1ca3d40d4d6809809f120c8d60dd1edf52bd3ea13786ca8764c5fc22eabb8b54",
+  "networkx/algorithms/tests/test_distance_regular.py": "e4d56a6a4aa85075d3eb10ce955e241dfb658eb6b4ed5892fcb756c4b1ba86e1"
+ },
+ "id": "A-networkx-b7d0b0cc8f-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "d042db56312193f3f397877cffba00eb951dcd43",
+ "project": "networkx",
+ "signature": ",  =>  ) @ $1 (",
+ "sites": [
+  {
+   "added": [
+    "@not_implemented_for(\"directed\")",
+    "@not_implemented_for(\"multigraph\")"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 7,
+   "old_count": 1,
+   "old_start": 7,
+   "patch": "--- a/networkx/algorithms/approximation/maxcut.py\n+++ b/networkx/algorithms/approximation/maxcut.py\n@@ -4,7 +4,8 @@\n __all__ = [\"randomized_partitioning\", \"one_exchange\"]\n \n \n-@not_implemented_for(\"directed\", \"multigraph\")\n+@not_implemented_for(\"directed\")\n+@not_implemented_for(\"multigraph\")\n @py_random_state(1)\n @nx._dispatch(edge_attrs=\"weight\")\n def randomized_partitioning(G, seed=None, p=0.5, weight=None):\n",
+   "path": "networkx/algorithms/approximation/maxcut.py",
+   "removed": [
+    "@not_implemented_for(\"directed\", \"multigraph\")"
+   ]
+  },
+  {
+   "added": [
+    "@not_implemented_for(\"directed\")",
+    "@not_implemented_for(\"multigraph\")"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 53,
+   "old_count": 1,
+   "old_start": 52,
+   "patch": "--- a/networkx/algorithms/approximation/maxcut.py\n+++ b/networkx/algorithms/approximation/maxcut.py\n@@ -49,7 +49,8 @@\n     return cut - {node} if node in cut else cut.union({node})\n \n \n-@not_implemented_for(\"directed\", \"multigraph\")\n+@not_implemented_for(\"directed\")\n+@not_implemented_for(\"multigraph\")\n @py_random_state(2)\n @nx._dispatch(edge_attrs=\"weight\")\n def one_exchange(G, initial_cut=None, seed=None, weight=None):\n",
+   "path": "networkx/algorithms/approximation/maxcut.py",
+   "removed": [
+    "@not_implemented_for(\"directed\", \"multigraph\")"
+   ]
+  },
+  {
+   "added": [
+    "@not_implemented_for(\"directed\")",
+    "@not_implemented_for(\"multigraph\")"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 13,
+   "old_count": 1,
+   "old_start": 13,
+   "patch": "--- a/networkx/algorithms/community/asyn_fluid.py\n+++ b/networkx/algorithms/community/asyn_fluid.py\n@@ -10,7 +10,8 @@\n __all__ = [\"asyn_fluidc\"]\n \n \n-@not_implemented_for(\"directed\", \"multigraph\")\n+@not_implemented_for(\"directed\")\n+@not_implemented_for(\"multigraph\")\n @py_random_state(3)\n @nx._dispatch\n def asyn_fluidc(G, k, max_iter=100, seed=None):\n",
+   "path": "networkx/algorithms/community/asyn_fluid.py",
+   "removed": [
+    "@not_implemented_for(\"directed\", \"multigraph\")"
+   ]
+  },
+  {
+   "added": [
+    "@not_implemented_for(\"directed\")",
+    "@not_implemented_for(\"multigraph\")"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 112,
+   "old_count": 1,
+   "old_start": 112,
+   "patch": "--- a/networkx/algorithms/distance_regular.py\n+++ b/networkx/algorithms/distance_regular.py\n@@ -109,7 +109,8 @@\n     return ((y, b[0] - x - y, x) for x, y in zip(b + [0], [0] + c))\n \n \n-@not_implemented_for(\"directed\", \"multigraph\")\n+@not_implemented_for(\"directed\")\n+@not_implemented_for(\"multigraph\")\n @nx._dispatch\n def intersection_array(G):\n     \"\"\"Returns the intersection array of a distance-regular graph.\n",
+   "path": "networkx/algorithms/distance_regular.py",
+   "removed": [
+    "@not_implemented_for(\"directed\", \"multigraph\")"
+   ]
+  },
+  {
+   "added": [
+    "@not_implemented_for(\"directed\")",
+    "@not_implemented_for(\"multigraph\")"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 185,
+   "old_count": 1,
+   "old_start": 184,
+   "patch": "--- a/networkx/algorithms/distance_regular.py\n+++ b/networkx/algorithms/distance_regular.py\n@@ -181,7 +181,8 @@\n \n \n # TODO There is a definition for directed strongly regular graphs.\n-@not_implemented_for(\"directed\", \"multigraph\")\n+@not_implemented_for(\"directed\")\n+@not_implemented_for(\"multigraph\")\n @nx._dispatch\n def is_strongly_regular(G):\n     \"\"\"Returns True if and only if the given graph is strongly\n",
+   "path": "networkx/algorithms/distance_regular.py",
+   "removed": [
+    "@not_implemented_for(\"directed\", \"multigraph\")"
+   ]
+  },
+  {
+   "added": [
+    "@not_implemented_for(\"directed\")",
+    "@not_implemented_for(\"multigraph\")"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 212,
+   "old_count": 1,
+   "old_start": 212,
+   "patch": "--- a/networkx/algorithms/isomorphism/tree_isomorphism.py\n+++ b/networkx/algorithms/isomorphism/tree_isomorphism.py\n@@ -209,7 +209,8 @@\n     return isomorphism\n \n \n-@not_implemented_for(\"directed\", \"multigraph\")\n+@not_implemented_for(\"directed\")\n+@not_implemented_for(\"multigraph\")\n @nx._dispatch(graphs={\"t1\": 0, \"t2\": 1})\n def tree_isomorphism(t1, t2):\n     \"\"\"\n",
+   "path": "networkx/algorithms/isomorphism/tree_isomorphism.py",
+   "removed": [
+    "@not_implemented_for(\"directed\", \"multigraph\")"
+   ]
+  }
+ ],
+ "subject": "Fix not_implemented_for decorator for is_regular and related functions (#7182)",
+ "textually_identical": true,
+ "url": "https://github.com/networkx/networkx"
+}

@@ -1,0 +1,53 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "a9de1a9742b474712f43d5737c00b7cd3e09c14c",
+ "date": "2026-12-25T14:49:16+00:00",
+ "files": {
+  "tokio/src/io/poll_evented.rs": "334619a06d840de8d5d7037bee6d6f48accf5e8e1252460841637a512fa233f8",
+  "tokio/src/net/unix/pipe.rs": "59492aa01fc56c290bf4c6c02ac38d164f3a4bd6891ed86312c11455a09ca032",
+  "tokio/src/process/unix/mod.rs": "6c084b4a1821ee5cb6008226c39df65a88ca7615c6b5b114102fa6627fd4250b",
+  "tokio/tests/net_unix_pipe.rs": "6137a9ab5b17bdf6fb39d1126a2e3c81fe7e37c47ad14b8b429916e50afb6648"
+ },
+ "id": "A-tokio-a9de1a9742-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "4c75c0fdcfdb9ab6b70e2f5aac9d5c2c4d2c9bcc",
+ "project": "tokio",
+ "signature": "poll_read  =>  poll_read_pipe",
+ "sites": [
+  {
+   "added": [
+    "        unsafe { self.io.poll_read_pipe(cx, buf) }"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1352,
+   "old_count": 1,
+   "old_start": 1352,
+   "patch": "--- a/tokio/src/net/unix/pipe.rs\n+++ b/tokio/src/net/unix/pipe.rs\n@@ -1349,7 +1349,7 @@\n     ) -> Poll<io::Result<()>> {\n         // Safety: `mio_pipe::Receiver` uses a `std::fs::File` underneath,\n         // which correctly handles reads into uninitialized memory.\n-        unsafe { self.io.poll_read(cx, buf) }\n+        unsafe { self.io.poll_read_pipe(cx, buf) }\n     }\n }\n \n",
+   "path": "tokio/src/net/unix/pipe.rs",
+   "removed": [
+    "        unsafe { self.io.poll_read(cx, buf) }"
+   ]
+  },
+  {
+   "added": [
+    "        unsafe { self.inner.poll_read_pipe(cx, buf) }"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 338,
+   "old_count": 1,
+   "old_start": 338,
+   "patch": "--- a/tokio/src/process/unix/mod.rs\n+++ b/tokio/src/process/unix/mod.rs\n@@ -335,7 +335,7 @@\n         buf: &mut ReadBuf<'_>,\n     ) -> Poll<io::Result<()>> {\n         // Safety: pipes support reading into uninitialized memory\n-        unsafe { self.inner.poll_read(cx, buf) }\n+        unsafe { self.inner.poll_read_pipe(cx, buf) }\n     }\n }\n \n",
+   "path": "tokio/src/process/unix/mod.rs",
+   "removed": [
+    "        unsafe { self.inner.poll_read(cx, buf) }"
+   ]
+  }
+ ],
+ "subject": "io: don't clear readiness after a short read on pipes (#8593)",
+ "textually_identical": false,
+ "url": "https://github.com/tokio-rs/tokio"
+}

@@ -1,0 +1,77 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "d90b7953dd51001d26ffd19429ed69536b18cbbf",
+ "date": "2022-03-03T10:38:31+02:00",
+ "files": {
+  "crates/nu-command/src/system/benchmark.rs": "62173198807d60033b636a5c65951500cc26fa00f82a9760654c77caa7178c47",
+  "crates/nu-command/src/system/complete.rs": "8bd2a69c6d77a6dfa962f3b7e1da3b2f8e5c692c5fb22999079a912f15793dc5",
+  "crates/nu-command/src/system/exec.rs": "b76767e74f8b1c468733ad8c1d66bf97342ebaa98c33163d412310f9337e524f",
+  "crates/nu-command/src/system/mod.rs": "802e20a6cb602f8abae2367f8a371848cdc761d65961695453c8487c742fead7",
+  "crates/nu-command/src/system/ps.rs": "9a868a7ee2aef34b10c667e33382a9e8fc77f18af2432ca88712a29abfaa8d27",
+  "crates/nu-command/src/system/sys.rs": "616d9c92cee3e4ccbb49403ac8f0431e5ae8c6ea06fb8efa4c3f454d571ebb8b",
+  "crates/nu-command/src/system/which_.rs": "ed2cb5b633b2bd4c0111c7c6b72721c541389286b42b9f3b6912e855ee933c89",
+  "crates/nu-command/tests/commands/all.rs": "618942e2dd6ca21daa75b3872f7ca2347388db06c33e72a2a39bad568d6e0335",
+  "crates/nu-command/tests/commands/any.rs": "9a6cf1668fc77faad11e6c7529d6fe818a8240c9866ac1915fac588d1c1eb6bb",
+  "crates/nu-command/tests/commands/which.rs": "4510b974020ce7cf8b6605d75a4b04ce621a11a9d41b78f0cff4ddf3456bd6a5",
+  "crates/nu-engine/src/env.rs": "2d7546138d4dbb49759a5edae19d3237680375215e80797ed4dd442f67d8db1e"
+ },
+ "id": "A-nushell-d90b7953dd-2",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "50399c349f191c82cefd34681055cf82e2c7e24b",
+ "project": "nushell",
+ "signature": "<nothing>  =>  , cwd , paths",
+ "sites": [
+  {
+   "added": [
+    "        (true, true) => get_all_entries_in_path(&prog_name, application.span, cwd, paths),"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 220,
+   "old_count": 1,
+   "old_start": 190,
+   "patch": "--- a/crates/nu-command/src/system/which_.rs\n+++ b/crates/nu-command/src/system/which_.rs\n@@ -187,7 +187,7 @@\n     //program\n     //This match handles all different cases\n     match (all, external) {\n-        (true, true) => get_all_entries_in_path(&prog_name, application.span),\n+        (true, true) => get_all_entries_in_path(&prog_name, application.span, cwd, paths),\n         (true, false) => {\n             let mut output: Vec<Value> = vec![];\n             output.extend(get_entries_in_nu(\n",
+   "path": "crates/nu-command/src/system/which_.rs",
+   "removed": [
+    "        (true, true) => get_all_entries_in_path(&prog_name, application.span),"
+   ]
+  },
+  {
+   "added": [
+    "            if let Some(entry) = get_first_entry_in_path(&prog_name, application.span, cwd, paths) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 238,
+   "old_count": 1,
+   "old_start": 203,
+   "patch": "--- a/crates/nu-command/src/system/which_.rs\n+++ b/crates/nu-command/src/system/which_.rs\n@@ -200,7 +200,7 @@\n             output\n         }\n         (false, true) => {\n-            if let Some(entry) = get_first_entry_in_path(&prog_name, application.span) {\n+            if let Some(entry) = get_first_entry_in_path(&prog_name, application.span, cwd, paths) {\n                 return vec![entry];\n             }\n             vec![]\n",
+   "path": "crates/nu-command/src/system/which_.rs",
+   "removed": [
+    "            if let Some(entry) = get_first_entry_in_path(&prog_name, application.span) {"
+   ]
+  },
+  {
+   "added": [
+    "            } else if let Some(entry) =",
+    "                get_first_entry_in_path(&prog_name, application.span, cwd, paths)",
+    "            {"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 247,
+   "old_count": 1,
+   "old_start": 212,
+   "patch": "--- a/crates/nu-command/src/system/which_.rs\n+++ b/crates/nu-command/src/system/which_.rs\n@@ -209,7 +209,9 @@\n             let nu_entries = get_entries_in_nu(engine_state, &prog_name, application.span, true);\n             if !nu_entries.is_empty() {\n                 return vec![nu_entries[0].clone()];\n-            } else if let Some(entry) = get_first_entry_in_path(&prog_name, application.span) {\n+            } else if let Some(entry) =\n+                get_first_entry_in_path(&prog_name, application.span, cwd, paths)\n+            {\n                 return vec![entry];\n             }\n             vec![]\n",
+   "path": "crates/nu-command/src/system/which_.rs",
+   "removed": [
+    "            } else if let Some(entry) = get_first_entry_in_path(&prog_name, application.span) {"
+   ]
+  }
+ ],
+ "subject": "Use Nushell's PATH in which (#4690)",
+ "textually_identical": false,
+ "url": "https://github.com/nushell/nushell"
+}

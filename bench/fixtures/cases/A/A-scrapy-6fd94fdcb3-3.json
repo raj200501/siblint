@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "6fd94fdcb3d633015372f8834308b7a0dcde5bf7",
+ "date": "2023-06-28T19:55:33+03:00",
+ "files": {
+  "tests/__init__.py": "b954c74b0625ee6241541a2a6229add95ae476b548f1a7ddf64b026d791c118d",
+  "tests/ftpserver.py": "cdbdd3a613895a58126d470386105dd79f8436afb4d14e91b3af2c4b3c5bd884",
+  "tests/mockserver.py": "7df015a0a3165e90a782f380922fb3fc7be74994b51dc28b779e15f6bde18fc4",
+  "tests/pipelines.py": "b74d5d8bcfd636017ae9c615761b600c404605f92c45e07cd06fc052d5818e4a",
+  "tests/spiders.py": "9cc0affa47fbed716dd08eda8e58e4f6030cfdd6b79f0815576039c5be900fd5",
+  "tests/test_closespider.py": "c054afc0647b6b51942be26dc66120346de652dbf3dc822efc35481fc5388ceb",
+  "tests/test_extension_periodic_log.py": "719a2a3cd5d73c8480b59d662d8975007108381b990573d49714f4628d31f0ae"
+ },
+ "id": "A-scrapy-6fd94fdcb3-3",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "56c38231b49f4f49fe5e215e46ec80c71755d44e",
+ "project": "scrapy",
+ "signature": "<nothing>  =>  $1 . spider_closed ( spider , reason = \"finished\" )",
+ "sites": [
+  {
+   "added": [
+    "            ext.spider_closed(spider, reason=\"finished\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 96,
+   "old_count": 0,
+   "old_start": 143,
+   "patch": "--- a/tests/test_extension_periodic_log.py\n+++ b/tests/test_extension_periodic_log.py\n@@ -140,6 +140,7 @@\n             a = ext.log_delta()\n             ext.set_a()\n             b = ext.log_delta()\n+            ext.spider_closed(spider, reason=\"finished\")\n             return ext, a, b\n \n         def check(settings: dict, condition: callable):\n",
+   "path": "tests/test_extension_periodic_log.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "            ext.spider_closed(spider, reason=\"finished\")"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 153,
+   "old_count": 0,
+   "old_start": 198,
+   "patch": "--- a/tests/test_extension_periodic_log.py\n+++ b/tests/test_extension_periodic_log.py\n@@ -195,6 +195,7 @@\n             a = ext.log_crawler_stats()\n             ext.set_a()\n             b = ext.log_crawler_stats()\n+            ext.spider_closed(spider, reason=\"finished\")\n             return ext, a, b\n \n         def check(settings: dict, condition: callable):\n",
+   "path": "tests/test_extension_periodic_log.py",
+   "removed": []
+  }
+ ],
+ "subject": "periodic_log: tests updated (errors fixed)",
+ "textually_identical": true,
+ "url": "https://github.com/scrapy/scrapy"
+}

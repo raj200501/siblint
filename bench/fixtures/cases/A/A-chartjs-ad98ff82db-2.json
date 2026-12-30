@@ -1,0 +1,83 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "ad98ff82db3b064065b0a445a5629846fc820a1e",
+ "date": "2026-12-28T11:08:44-05:00",
+ "files": {
+  "src/core/core.config.js": "e8dfceb8cd9ad1f51a9971a9f38b6ad73da55f81cc493e1af9d698b3b4a0e8ef",
+  "src/core/core.controller.js": "d3b9bdbb636bbf75e9ffce6c318f7de983d16425d06588b60ef8e49089eb7a4d",
+  "src/helpers/helpers.collection.ts": "ac018a513617042bd73825f3bb6d6cea1cbe8093fedf53fc4c0ddbf1e3f64894",
+  "src/helpers/helpers.config.ts": "c9ec63a3aff716f9e9a56d5b629ae3dfe53c7ad3d612a9173663fa324f87e067"
+ },
+ "id": "A-chartjs-ad98ff82db-2",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "17d78318bedfa1deea01dc85e7d26d4bb1464ab8",
+ "project": "chartjs",
+ "signature": "Array . from ( )  =>  [ ... ]",
+ "sites": [
+  {
+   "added": [
+    "  return [...set];"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 244,
+   "old_count": 1,
+   "old_start": 244,
+   "patch": "--- a/src/helpers/helpers.collection.ts\n+++ b/src/helpers/helpers.collection.ts\n@@ -241,5 +241,5 @@\n     return items;\n   }\n \n-  return Array.from(set);\n-}\n+  return [...set];\n+}\n",
+   "path": "src/helpers/helpers.collection.ts",
+   "removed": [
+    "  return Array.from(set);"
+   ]
+  },
+  {
+   "added": [
+    "    throw new Error('Recursion detected: ' + [..._stack].join('->') + '->' + prop);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 269,
+   "old_count": 1,
+   "old_start": 269,
+   "patch": "--- a/src/helpers/helpers.config.ts\n+++ b/src/helpers/helpers.config.ts\n@@ -266,7 +266,7 @@\n ) {\n   const {_proxy, _context, _subProxy, _stack} = target;\n   if (_stack.has(prop)) {\n-    throw new Error('Recursion detected: ' + Array.from(_stack).join('->') + '->' + prop);\n+    throw new Error('Recursion detected: ' + [..._stack].join('->') + '->' + prop);\n   }\n   _stack.add(prop);\n   let value = getValue(_context, _subProxy || receiver);\n",
+   "path": "src/helpers/helpers.config.ts",
+   "removed": [
+    "    throw new Error('Recursion detected: ' + Array.from(_stack).join('->') + '->' + prop);"
+   ]
+  },
+  {
+   "added": [
+    "  return _createResolver([...set], [''], rootScopes, fallback,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 368,
+   "old_count": 1,
+   "old_start": 368,
+   "patch": "--- a/src/helpers/helpers.config.ts\n+++ b/src/helpers/helpers.config.ts\n@@ -365,7 +365,7 @@\n       return false;\n     }\n   }\n-  return _createResolver(Array.from(set), [''], rootScopes, fallback,\n+  return _createResolver([...set], [''], rootScopes, fallback,\n     () => subGetTarget(resolver, prop as string, value));\n }\n \n",
+   "path": "src/helpers/helpers.config.ts",
+   "removed": [
+    "  return _createResolver(Array.from(set), [''], rootScopes, fallback,"
+   ]
+  },
+  {
+   "added": [
+    "  return [...set];"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 452,
+   "old_count": 1,
+   "old_start": 452,
+   "patch": "--- a/src/helpers/helpers.config.ts\n+++ b/src/helpers/helpers.config.ts\n@@ -449,7 +449,7 @@\n       set.add(key);\n     }\n   }\n-  return Array.from(set);\n+  return [...set];\n }\n \n export function _parseObjectDataRadialScale(\n",
+   "path": "src/helpers/helpers.config.ts",
+   "removed": [
+    "  return Array.from(set);"
+   ]
+  }
+ ],
+ "subject": "fix: avoid Array.from on Sets for prototype.js compatibility (#12807)",
+ "textually_identical": false,
+ "url": "https://github.com/chartjs/Chart.js"
+}

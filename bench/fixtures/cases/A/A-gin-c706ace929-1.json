@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "c706ace9298fe6440041ba0cb099ea4b3acda980",
+ "date": "2022-04-23T18:01:03+08:00",
+ "files": {
+  "binding/binding_test.go": "61c2176562e48755ab41c5df2638975c506c11de9754e2cf0afaf7bd14ed78c9",
+  "githubapi_test.go": "a86e4c2e2f6e227c54e631e404d3aa20319c349b7f893c6621dd5e3973f28670"
+ },
+ "id": "A-gin-c706ace929-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "444e156fb1ec2943af5308a790315833c74fdc5a",
+ "project": "gin",
+ "signature": "invalid_obj  =>  invalidobj",
+ "sites": [
+  {
+   "added": [
+    "\tinvalidobj := FooStruct{}"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 1342,
+   "old_count": 1,
+   "old_start": 1342,
+   "patch": "--- a/binding/binding_test.go\n+++ b/binding/binding_test.go\n@@ -1339,7 +1339,7 @@\n \terr := b.Bind(req, &obj)\n \tassert.Error(t, err)\n \n-\tinvalid_obj := FooStruct{}\n+\tinvalidobj := FooStruct{}\n \treq.Body = ioutil.NopCloser(strings.NewReader(`{\"msg\":\"hello\"}`))\n \treq.Header.Add(\"Content-Type\", MIMEPROTOBUF)\n \terr = b.Bind(req, &invalid_obj)\n",
+   "path": "binding/binding_test.go",
+   "removed": [
+    "\tinvalid_obj := FooStruct{}"
+   ]
+  },
+  {
+   "added": [
+    "\terr = b.Bind(req, &invalidobj)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 1345,
+   "old_count": 1,
+   "old_start": 1345,
+   "patch": "--- a/binding/binding_test.go\n+++ b/binding/binding_test.go\n@@ -1342,7 +1342,7 @@\n \tinvalid_obj := FooStruct{}\n \treq.Body = ioutil.NopCloser(strings.NewReader(`{\"msg\":\"hello\"}`))\n \treq.Header.Add(\"Content-Type\", MIMEPROTOBUF)\n-\terr = b.Bind(req, &invalid_obj)\n+\terr = b.Bind(req, &invalidobj)\n \tassert.Error(t, err)\n \tassert.Equal(t, err.Error(), \"obj is not ProtoMessage\")\n \n",
+   "path": "binding/binding_test.go",
+   "removed": [
+    "\terr = b.Bind(req, &invalid_obj)"
+   ]
+  }
+ ],
+ "subject": "fix: removed YODA conditions, removed blank identifier from `invalid_obj` (#3129)",
+ "textually_identical": false,
+ "url": "https://github.com/gin-gonic/gin"
+}

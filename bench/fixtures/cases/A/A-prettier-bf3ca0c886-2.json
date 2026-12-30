@@ -1,0 +1,48 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "bf3ca0c8866614ebfe6db30d8b36ec1a7a6af78f",
+ "date": "2026-06-23T16:04:39+08:00",
+ "files": {
+  "src/language-markdown/parse/micromark/mdast-util-gfm.js": "c983ed77a23b56f3259691fa5a3cfc7ad8afedd82b4c6089b341f11e8e7ff0ba",
+  "src/language-markdown/parse/micromark/micromark-extension-html-text.js": "ed3e16c6d0a961133b175e481275501d17574bb36ce8872ddcebc11e99c2ead3",
+  "src/language-markdown/parse/micromark/micromark-extension-liquid.js": "9610d696ac473de7015833e134b03ae99d220ec2e6ee98ae17f1aa3b98d8515d"
+ },
+ "id": "A-prettier-bf3ca0c886-2",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "5df081bc31bf683d18a08f9c22d1b47eb72d83df",
+ "project": "prettier",
+ "signature": "<nothing>  =>  $1 . $2 ( $3 . data ) ;",
+ "sites": [
+  {
+   "added": [
+    "            effects.exit(types.data);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 87,
+   "old_count": 0,
+   "old_start": 88,
+   "patch": "--- a/src/language-markdown/parse/micromark/micromark-extension-liquid.js\n+++ b/src/language-markdown/parse/micromark/micromark-extension-liquid.js\n@@ -85,6 +85,7 @@\n           return nok;\n         default:\n           if (markdownLineEnding(code)) {\n+            effects.exit(types.data);\n             effects.enter(types.lineEnding);\n             effects.consume(code);\n             effects.exit(types.lineEnding);\n",
+   "path": "src/language-markdown/parse/micromark/micromark-extension-liquid.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "            effects.enter(types.data);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 91,
+   "old_count": 0,
+   "old_start": 91,
+   "patch": "--- a/src/language-markdown/parse/micromark/micromark-extension-liquid.js\n+++ b/src/language-markdown/parse/micromark/micromark-extension-liquid.js\n@@ -88,6 +88,7 @@\n             effects.enter(types.lineEnding);\n             effects.consume(code);\n             effects.exit(types.lineEnding);\n+            effects.enter(types.data);\n             return inside;\n           }\n           effects.consume(code);\n",
+   "path": "src/language-markdown/parse/micromark/micromark-extension-liquid.js",
+   "removed": []
+  }
+ ],
+ "subject": "Markdown: Fix parse error in liquid plugin (#19411)",
+ "textually_identical": false,
+ "url": "https://github.com/prettier/prettier"
+}

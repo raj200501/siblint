@@ -1,0 +1,112 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "b07fa41923805d00db7777041857f79fe9f2ae3a",
+ "date": "2021-07-04T17:16:15+01:00",
+ "files": {
+  "rich/__init__.py": "5182891bc3567019b4677a066c81692074cbbc9ddfbf0fe9011540fc23f8faac",
+  "rich/__main__.py": "8191c7a1d714c62c61d81a677c9aae15e31c73b72de17a41bd125843e072bebd",
+  "rich/_emoji_replace.py": "9544f5eda952de54af4c650a2c917e5a810f5d359b2af28e279163952ee61559",
+  "rich/_extension.py": "1bae8f91b1ff41d4c987a8c3f89db6f0eefa0a6027af684b42fef60a03cfbb31",
+  "rich/_log_render.py": "24f79703bd2c0bb10fe7e891459998b3ec41ac5b38e6096bc9998f95364ec743",
+  "rich/_loop.py": "855ffa08b7683e6d2f6b6d96a70e332aa334458b33dd36715e3d0fa12fbd7834",
+  "rich/_pick.py": "7af0edf10378945e428b0ad421794e2429ed8ad0423ac23764b3c42005512c95",
+  "rich/segment.py": "7d63570d63b140bb4aa429a141f851d30bb31ed71b05143ba69ea348a92800a5"
+ },
+ "id": "A-rich-b07fa41923-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "783a4379ef0be74b61296074f8e8f4eaeb17e045",
+ "project": "rich",
+ "signature": "Segment Segment  =>  _Segment _Segment",
+ "sites": [
+  {
+   "added": [
+    "                _Segment(before, style, control),",
+    "                _Segment(text[pos:], style, control),"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 106,
+   "old_count": 2,
+   "old_start": 104,
+   "patch": "--- a/rich/segment.py\n+++ b/rich/segment.py\n@@ -101,8 +101,8 @@\n         cell_pos = cell_len(before)\n         if cell_pos == cut:\n             return (\n-                Segment(before, style, control),\n-                Segment(text[pos:], style, control),\n+                _Segment(before, style, control),\n+                _Segment(text[pos:], style, control),\n             )\n         if cell_pos < cut:\n             while True:\n",
+   "path": "rich/segment.py",
+   "removed": [
+    "                Segment(before, style, control),",
+    "                Segment(text[pos:], style, control),"
+   ]
+  },
+  {
+   "added": [
+    "                        _Segment(before, style, control),",
+    "                        _Segment(text[pos:], style, control),"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 118,
+   "old_count": 2,
+   "old_start": 117,
+   "patch": "--- a/rich/segment.py\n+++ b/rich/segment.py\n@@ -114,8 +114,8 @@\n \n                 if cell_pos == cut:\n                     return (\n-                        Segment(before, style, control),\n-                        Segment(text[pos:], style, control),\n+                        _Segment(before, style, control),\n+                        _Segment(text[pos:], style, control),\n                     )\n                 if cell_pos > cut:\n                     return (\n",
+   "path": "rich/segment.py",
+   "removed": [
+    "                        Segment(before, style, control),",
+    "                        Segment(text[pos:], style, control),"
+   ]
+  },
+  {
+   "added": [
+    "                        _Segment(before[: pos - 1] + \" \", style, control),",
+    "                        _Segment(\" \" + text[pos:], style, control),"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 123,
+   "old_count": 2,
+   "old_start": 122,
+   "patch": "--- a/rich/segment.py\n+++ b/rich/segment.py\n@@ -119,8 +119,8 @@\n                     )\n                 if cell_pos > cut:\n                     return (\n-                        Segment(before[: pos - 1] + \" \", style, control),\n-                        Segment(\" \" + text[pos:], style, control),\n+                        _Segment(before[: pos - 1] + \" \", style, control),\n+                        _Segment(\" \" + text[pos:], style, control),\n                     )\n         elif cell_pos > cut:\n             while pos:\n",
+   "path": "rich/segment.py",
+   "removed": [
+    "                        Segment(before[: pos - 1] + \" \", style, control),",
+    "                        Segment(\" \" + text[pos:], style, control),"
+   ]
+  },
+  {
+   "added": [
+    "                        _Segment(before, style, control),",
+    "                        _Segment(text[pos:], style, control),"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 133,
+   "old_count": 2,
+   "old_start": 134,
+   "patch": "--- a/rich/segment.py\n+++ b/rich/segment.py\n@@ -131,8 +131,8 @@\n                 before = text[:pos]\n                 if cell_pos == cut:\n                     return (\n-                        Segment(before, style, control),\n-                        Segment(text[pos:], style, control),\n+                        _Segment(before, style, control),\n+                        _Segment(text[pos:], style, control),\n                     )\n                 if cell_pos < cut:\n                     return (\n",
+   "path": "rich/segment.py",
+   "removed": [
+    "                        Segment(before, style, control),",
+    "                        Segment(text[pos:], style, control),"
+   ]
+  },
+  {
+   "added": [
+    "                        _Segment(before[:pos] + \" \", style, control),",
+    "                        _Segment(\" \" + text[pos + 1 :], style, control),"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 138,
+   "old_count": 2,
+   "old_start": 139,
+   "patch": "--- a/rich/segment.py\n+++ b/rich/segment.py\n@@ -136,8 +136,8 @@\n                     )\n                 if cell_pos < cut:\n                     return (\n-                        Segment(before[:pos] + \" \", style, control),\n-                        Segment(\" \" + text[pos + 1 :], style, control),\n+                        _Segment(before[:pos] + \" \", style, control),\n+                        _Segment(\" \" + text[pos + 1 :], style, control),\n                     )\n \n     @classmethod\n",
+   "path": "rich/segment.py",
+   "removed": [
+    "                        Segment(before[:pos] + \" \", style, control),",
+    "                        Segment(\" \" + text[pos + 1 :], style, control),"
+   ]
+  }
+ ],
+ "subject": "fix split cells",
+ "textually_identical": false,
+ "url": "https://github.com/Textualize/rich"
+}

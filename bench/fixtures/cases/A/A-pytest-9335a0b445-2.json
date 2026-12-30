@@ -1,0 +1,66 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "9335a0b4453dbb08a07b6ac1b33d1ed3d17c45a5",
+ "date": "2023-06-07T17:05:52+03:00",
+ "files": {
+  "src/_pytest/assertion/rewrite.py": "dfaafb11d185c7c1641686dbe18be38209e017c24f7deb7e964e74fc171bb53a",
+  "src/_pytest/mark/expression.py": "b1b413ba96a286402867c690c33b6619ae61c5bfd1520af87204897def401fda"
+ },
+ "id": "A-pytest-9335a0b445-2",
+ "language": "python",
+ "license": "MIT",
+ "parent": "0ded3297a9749aabad7d3c2447dce98321741dda",
+ "project": "pytest",
+ "signature": "ast . Str  =>  astStr",
+ "sites": [
+  {
+   "added": [
+    "                assertmsg = astStr(\"\")"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 887,
+   "old_count": 1,
+   "old_start": 878,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -875,7 +875,7 @@\n                 assertmsg = self.helper(\"_format_assertmsg\", assert_.msg)\n                 gluestr = \"\\n>assert \"\n             else:\n-                assertmsg = ast.Str(\"\")\n+                assertmsg = astStr(\"\")\n                 gluestr = \"assert \"\n             err_explanation = ast.BinOp(ast.Str(gluestr), ast.Add(), msg)\n             err_msg = ast.BinOp(assertmsg, ast.Add(), err_explanation)\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "                assertmsg = ast.Str(\"\")"
+   ]
+  },
+  {
+   "added": [
+    "                assertmsg = astStr(\"\")"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 936,
+   "old_count": 1,
+   "old_start": 927,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -924,7 +924,7 @@\n                 assertmsg = self.helper(\"_format_assertmsg\", assert_.msg)\n                 explanation = \"\\n>assert \" + explanation\n             else:\n-                assertmsg = ast.Str(\"\")\n+                assertmsg = astStr(\"\")\n                 explanation = \"assert \" + explanation\n             template = ast.BinOp(assertmsg, ast.Add(), ast.Str(explanation))\n             msg = self.pop_format_context(template)\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "                assertmsg = ast.Str(\"\")"
+   ]
+  },
+  {
+   "added": [
+    "            syms.append(astStr(sym))"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1130,
+   "old_count": 1,
+   "old_start": 1121,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -1118,7 +1118,7 @@\n                 next_expl = f\"({next_expl})\"\n             results.append(next_res)\n             sym = BINOP_MAP[op.__class__]\n-            syms.append(ast.Str(sym))\n+            syms.append(astStr(sym))\n             expl = f\"{left_expl} {sym} {next_expl}\"\n             expls.append(ast.Str(expl))\n             res_expr = ast.Compare(left_res, [op], [next_res])\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "            syms.append(ast.Str(sym))"
+   ]
+  }
+ ],
+ "subject": "Avoid ast deprecation warnings on Python 3.12",
+ "textually_identical": false,
+ "url": "https://github.com/pytest-dev/pytest"
+}

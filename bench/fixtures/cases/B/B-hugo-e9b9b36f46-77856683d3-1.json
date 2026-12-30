@@ -1,0 +1,78 @@
+{
+ "benchmark": "B",
+ "category": "update-identifier",
+ "dates": {
+  "first": "2026-01-02T17:06:10+01:00",
+  "followup": "2026-09-01T15:37:18+02:00"
+ },
+ "days_between": 241,
+ "files": {
+  "internal/warpc/katex.go": "ba83941196bff81577fbf5eeb2fdfe17a3052d6f673c72b72c23a1dc6bf941aa",
+  "internal/warpc/webp.go": "a55f516792a5d429ecf631926408ad18cb2d2cc292785786c74a7f1480e24433",
+  "resources/images/auto_orient.go": "0546a45bc53ca486e6db5f3ae413eb765fd4c0e87c8e9d920163ed3283a9a2fe",
+  "resources/images/color.go": "eb477f99b003dfe3583358b4b2832580fb38715d6be024001d9b6619eff3cd6a",
+  "resources/images/filters_test.go": "f40f5f5a98d26a38a1107a73616f0d01da954fa26e57fb689ee2e571d6a4cc56",
+  "resources/images/images_golden_integration_test.go": "c7c3e17cca59e5d8d85a53a4b53676a8afeea4283b9f8af0fe3e04b4173d3a8c"
+ },
+ "first_commit": "e9b9b36f46ccc6250ffa72188c8a5c52f96b119e",
+ "first_parent": "b8a2c10d06d815cdaf61ef2f03fb37267612da2e",
+ "followup_commit": "77856683d34f1de999546dacd0bff7bd130b2f64",
+ "followup_parent": "62e24b7ed747699f1d952a7787ae39730dfb4c1f",
+ "id": "B-hugo-e9b9b36f46-77856683d3-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "project": "hugo",
+ "seed_patch": "diff --git a/internal/warpc/webp.go b/internal/warpc/webp.go\nindex ea834092..bc5d9973 100644\n--- a/internal/warpc/webp.go\n+++ b/internal/warpc/webp.go\n@@ -142,7 +142,7 @@ func (d *WebpCodec) Decode(r io.Reader) (image.Image, error) {\n \t\tframes := make([]image.Image, len(destination.Bytes())/frameSize)\n \t\tfor i := 0; i < len(frames); i++ {\n \t\t\tframeBytes := destination.Bytes()[i*frameSize : (i+1)*frameSize]\n-\t\t\tframeImg := &image.RGBA{\n+\t\t\tframeImg := &image.NRGBA{\n \t\t\t\tPix:    frameBytes,\n \t\t\t\tStride: stride,\n \t\t\t\tRect:   image.Rect(0, 0, w, h),\n@@ -153,7 +153,7 @@ func (d *WebpCodec) Decode(r io.Reader) (image.Image, error) {\n \t\treturn img, nil\n \t}\n \n-\timg := &image.RGBA{\n+\timg := &image.NRGBA{\n \t\tPix:    destination.Bytes(),\n \t\tStride: stride,\n \t\tRect:   image.Rect(0, 0, w, h),\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\t\t\tframeImg := &image.NRGBA{"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 145,
+   "old_count": 1,
+   "old_start": 145,
+   "path": "internal/warpc/webp.go",
+   "removed": [
+    "\t\t\tframeImg := &image.RGBA{"
+   ]
+  },
+  {
+   "added": [
+    "\timg := &image.NRGBA{"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 156,
+   "old_count": 1,
+   "old_start": 156,
+   "path": "internal/warpc/webp.go",
+   "removed": [
+    "\timg := &image.RGBA{"
+   ]
+  }
+ ],
+ "signature": "RGBA  =>  NRGBA",
+ "subjects": {
+  "first": "Fix alpha/fuzzy border issue with new webp decoder for images with with transparent background",
+  "followup": "resources/images: Fix filters on transparent colors and paletted images"
+ },
+ "target": {
+  "added": [
+   "\t// Hex notation is not alpha-premultiplied, so this must be a color.NRGBA;",
+   "\t// as a color.RGBA any transparent color would be invalid (component > alpha)",
+   "\t// and corrupted when drawn onto an alpha-premultiplied image. See issue 12536.",
+   "\treturn color.NRGBA{b[0], b[1], b[2], b[3]}, nil"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 201,
+  "path": "resources/images/color.go",
+  "removed": [
+   "\treturn color.RGBA{b[0], b[1], b[2], b[3]}, nil"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/gohugoio/hugo"
+}

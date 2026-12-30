@@ -1,0 +1,65 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2026-09-12T09:55:29+08:00",
+  "followup": "2026-09-16T15:44:38+08:00"
+ },
+ "days_between": 4,
+ "files": {
+  "src/language-markdown/print/children.js": "d977b47b41a2eedae9f296839c5cb465fc2bf14ceca7df502bcd25d973c58cad",
+  "src/language-markdown/print/code.js": "d0c151f303131d8314ca6b9fa9ef6fec05b95c50df11ea6240659ecd8b86b86f",
+  "src/language-markdown/print/heading.js": "064749b9c600517fd938f236141e161376181001de207548342f78caa0838c28",
+  "src/language-markdown/print/ignored.js": "528dfc334e3a0ef04d34d6350b7e5e208aba3393dfe921904d7beaff0f97de40",
+  "src/language-markdown/print/index.js": "932a2790e21d875394b4cc74cfcd703325f5d412a24029605fd8baa698b982e4",
+  "src/language-markdown/print/list.js": "535a8340ed0540d1428bc54a2a282d2900e174abc30b05448f6fd6258818d487",
+  "src/language-markdown/print/mdast.js": "8f0541c6b8de28c434e1a2676102d101de941472a1a5b84c11a29de2c5d9db0c",
+  "src/language-markdown/print/paragraph.js": "fd437a424c1c8ba2e0e9d934976dd9676f9dc16c27ad6fbedf8058ed04c57a35",
+  "src/language-markdown/print/sentence.js": "3dc262311b4958de685bb5cf91cdd6f3db0ad01182f8533f9cb2ee37bded2f17",
+  "src/language-markdown/print/table.js": "0104c5eb7ac20b4b68f6dd0380f9b0a8433221ca94693410f7f3711b4664e1ab"
+ },
+ "first_commit": "54756273d7423282150c96f4651626669118b11f",
+ "first_parent": "1b68844e4d3965f233ef300b2a6d5b11c9bca043",
+ "followup_commit": "297117ab77d5d95dad620f2a8300161335efa128",
+ "followup_parent": "0df4e49f1430dab791788921cbbbde92817438bd",
+ "id": "B-prettier-54756273d7-297117ab77-1",
+ "language": "javascript",
+ "license": "MIT",
+ "project": "prettier",
+ "seed_patch": "diff --git a/src/language-markdown/print/list.js b/src/language-markdown/print/list.js\nindex eb4c5c673..755d76769 100644\n--- a/src/language-markdown/print/list.js\n+++ b/src/language-markdown/print/list.js\n@@ -99,7 +99,7 @@ function printListItem(path, options, print, listPrefix) {\n     prefix,\n     printChildren(path, options, print, {\n       processor({ node, isFirst }) {\n-        if (isFirst && node.type !== \"list\") {\n+        if ((isFirst && node.type !== \"list\") || node.type === \"html\") {\n           return align(\" \".repeat(prefix.length), print());\n         }\n \n",
+ "seed_sites": [
+  {
+   "added": [
+    "        if ((isFirst && node.type !== \"list\") || node.type === \"html\") {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 102,
+   "old_count": 1,
+   "old_start": 102,
+   "path": "src/language-markdown/print/list.js",
+   "removed": [
+    "        if (isFirst && node.type !== \"list\") {"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  ( || $1 . $2 === \"html\" )",
+ "subjects": {
+  "first": "Fix HTML block indentation drift in markdown list items (#19987)",
+  "followup": "Fix HTML block indentation drift in markdown list items (#19987)"
+ },
+ "target": {
+  "added": [
+   "        if ((isFirst && node.type !== \"list\") || node.type === \"html\") {"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 211,
+  "path": "src/language-markdown/print/list.js",
+  "removed": [
+   "        if (isFirst && node.type !== \"list\") {"
+  ]
+ },
+ "textually_identical": true,
+ "url": "https://github.com/prettier/prettier"
+}

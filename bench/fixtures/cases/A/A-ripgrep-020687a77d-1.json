@@ -1,0 +1,72 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "020687a77d13146923333f0beb274eeabd54a270",
+ "date": "2026-08-04T09:46:53-04:00",
+ "files": {
+  "crates/ignore/src/gitignore.rs": "928d8bb106bc408e4b9b6208b3ae8e31e669cf70e9a3d8c7eb5113e968c85161",
+  "crates/ignore/src/types.rs": "a8d515917dbcf21f6d92f42d9dacb75013a71c91394dfd68677c5d1c15cda706"
+ },
+ "id": "A-ripgrep-020687a77d-1",
+ "language": "rust",
+ "license": "MIT OR Unlicense",
+ "parent": "7525479a9576f1ca4c2d04339d78e47ff5ae9b05",
+ "project": "ripgrep",
+ "signature": "$1  =>  with_available_parallelism_capacity ,",
+ "sites": [
+  {
+   "added": [
+    "            matches: Some(Arc::new(",
+    "                Pool::with_available_parallelism_capacity(|| vec![]),",
+    "            )),"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 362,
+   "old_count": 1,
+   "old_start": 362,
+   "patch": "--- a/crates/ignore/src/gitignore.rs\n+++ b/crates/ignore/src/gitignore.rs\n@@ -359,7 +359,9 @@\n             globs: self.globs.clone(),\n             num_ignores: nignore as u64,\n             num_whitelists: nwhite as u64,\n-            matches: Some(Arc::new(Pool::new(|| vec![]))),\n+            matches: Some(Arc::new(\n+                Pool::with_available_parallelism_capacity(|| vec![]),\n+            )),\n         })\n     }\n \n",
+   "path": "crates/ignore/src/gitignore.rs",
+   "removed": [
+    "            matches: Some(Arc::new(Pool::new(|| vec![]))),"
+   ]
+  },
+  {
+   "added": [
+    "            matches: Arc::new(Pool::with_available_parallelism_capacity(",
+    "                || vec![],",
+    "            )),"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 234,
+   "old_count": 1,
+   "old_start": 234,
+   "patch": "--- a/crates/ignore/src/types.rs\n+++ b/crates/ignore/src/types.rs\n@@ -231,7 +231,9 @@\n             has_selected: false,\n             glob_to_selection: vec![],\n             set: GlobSetBuilder::new().build().unwrap(),\n-            matches: Arc::new(Pool::new(|| vec![])),\n+            matches: Arc::new(Pool::with_available_parallelism_capacity(\n+                || vec![],\n+            )),\n         }\n     }\n \n",
+   "path": "crates/ignore/src/types.rs",
+   "removed": [
+    "            matches: Arc::new(Pool::new(|| vec![])),"
+   ]
+  },
+  {
+   "added": [
+    "            matches: Arc::new(Pool::with_available_parallelism_capacity(",
+    "                || vec![],",
+    "            )),"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 362,
+   "old_count": 1,
+   "old_start": 360,
+   "patch": "--- a/crates/ignore/src/types.rs\n+++ b/crates/ignore/src/types.rs\n@@ -357,7 +357,9 @@\n             has_selected,\n             glob_to_selection,\n             set,\n-            matches: Arc::new(Pool::new(|| vec![])),\n+            matches: Arc::new(Pool::with_available_parallelism_capacity(\n+                || vec![],\n+            )),\n         })\n     }\n \n",
+   "path": "crates/ignore/src/types.rs",
+   "removed": [
+    "            matches: Arc::new(Pool::new(|| vec![])),"
+   ]
+  }
+ ],
+ "subject": "ignore,globset: increase pool capacity",
+ "textually_identical": false,
+ "url": "https://github.com/BurntSushi/ripgrep"
+}

@@ -1,0 +1,59 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2021-12-08T21:07:49+00:00",
+  "followup": "2021-12-10T10:41:55-06:00"
+ },
+ "days_between": 1,
+ "files": {
+  "clap_derive/src/derives/arg_enum.rs": "c20a4de167f91975bd1647de78858d51f10aa4591fabeff2961fc17da1dd95b6",
+  "clap_derive/src/derives/args.rs": "2d9a52f78a26982efa14ca2de48644561f0280ccc3873297f48f9c3422ed0a58",
+  "clap_derive/src/derives/subcommand.rs": "7fa513d039a16eb672e5341314d9dbea1f919cffe3c8f7b040561da59da05d26",
+  "clap_derive/src/dummies.rs": "bf8341962c5497f2368f8d5804da1dbd5dc13976f1faa6791aa2a017fc05d1f6"
+ },
+ "first_commit": "7b1ea308a094f1a2fbb3deafe447b48609a3fd97",
+ "first_parent": "02ed10b0f1dda5d10e41ee5dd3f9e88db09b2c99",
+ "followup_commit": "43d3ac37a6982ab7c37d82d740e11af200a398b2",
+ "followup_parent": "71a564de88cac2618c291060723b9984984b1f0d",
+ "id": "B-clap-7b1ea308a0-43d3ac37a6-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "project": "clap",
+ "seed_patch": "diff --git a/clap_derive/src/derives/args.rs b/clap_derive/src/derives/args.rs\nindex e513cbac..016a3d8f 100644\n--- a/clap_derive/src/derives/args.rs\n+++ b/clap_derive/src/derives/args.rs\n@@ -131,12 +131,12 @@ pub fn gen_from_arg_matches_for_struct(\n         )]\n         #[deny(clippy::correctness)]\n         impl #impl_generics clap::FromArgMatches for #struct_name #ty_generics #where_clause {\n-            fn from_arg_matches(__clap_arg_matches: &clap::ArgMatches) -> Result<Self, clap::Error> {\n+            fn from_arg_matches(__clap_arg_matches: &clap::ArgMatches) -> ::std::result::Result<Self, clap::Error> {\n                 let v = #struct_name #constructor;\n                 ::std::result::Result::Ok(v)\n             }\n \n-            fn update_from_arg_matches(&mut self, __clap_arg_matches: &clap::ArgMatches) -> Result<(), clap::Error> {\n+            fn update_from_arg_matches(&mut self, __clap_arg_matches: &clap::ArgMatches) -> ::std::result::Result<(), clap::Error> {\n                 #updater\n                 ::std::result::Result::Ok(())\n             }\ndiff --git a/clap_derive/src/derives/subcommand.rs b/clap_derive/src/derives/subcommand.rs\nindex bdd46309..5952ef9c 100644\n--- a/clap_derive/src/derives/subcommand.rs\n+++ b/clap_derive/src/derives/subcommand.rs\n@@ -524,7 +524,7 @@ fn gen_from_arg_matches(\n     };\n \n     quote! {\n-        fn from_arg_matches(__clap_arg_matches: &clap::ArgMatches) -> Result<Self, clap::Error> {\n+        fn from_arg_matches(__clap_arg_matches: &clap::ArgMatches) -> ::std::result::Result<Self, clap::Error> {\n             if let Some((#subcommand_name_var, #sub_arg_matches_var)) = __clap_arg_matches.subcommand() {\n                 {\n                     let __clap_arg_matches = #sub_arg_matches_var;\n@@ -640,7 +640,7 @@ fn gen_update_from_arg_matches(\n         fn update_from_arg_matches<'b>(\n             &mut self,\n             __clap_arg_matches: &clap::ArgMatches,\n-        ) -> Result<(), clap::Error> {\n+        ) -> ::std::result::Result<(), clap::Error> {\n             if let Some((__clap_name, __clap_sub_arg_matches)) = __clap_arg_matches.subcommand() {\n                 match self {\n                     #( #subcommands ),*\ndiff --git a/clap_derive/src/dummies.rs b/clap_derive/src/dummies.rs\nindex 49672dd2..291aba99 100644\n--- a/clap_derive/src/dummies.rs\n+++ b/clap_derive/src/dummies.rs\n@@ -32,10 +32,10 @@ pub fn into_app(name: &Ident) {\n pub fn from_arg_matches(name: &Ident) {\n     append_dummy(quote! {\n         impl clap::FromArgMatches for #name {\n-            fn from_arg_matches(_m: &clap::ArgMatches) -> Result<Self, clap::Error> {\n+            fn from_arg_matches(_m: &clap::ArgMatches) -> ::std::result::Result<Self, clap::Error> {\n                 unimplemented!()\n             }\n-            fn update_from_arg_matches(&mut self, matches: &clap::ArgMatches) -> Result<(), clap::Error>{\n+            fn update_from_arg_matches(&mut self, matches: &clap::ArgMatches) -> ::std::result::Result<(), clap::Error>{\n                 unimplemented!()\n             }\n         }\n@@ -79,10 +79,10 @@ pub fn arg_enum(name: &Ident) {\n             fn value_variants<'a>() -> &'a [Self]{\n                 unimplemented!()\n             }\n-            fn from_str(_input: &str, _ignore_case: bool) -> Result<Self, String> {\n+            fn from_str(_input: &str, _ignore_case: bool) -> ::std::result::Result<Self, String> {\n                 unimplemented!()\n             }\n-            fn to_possible_value<'a>(&self) -> Option<clap::PossibleValue<'a>>{\n+            fn to_possible_value<'a>(&self) -> ::std::option::Option<clap::PossibleValue<'a>>{\n                 unimplemented!()\n             }\n         }\n",
+ "seed_sites": [
+  {
+   "added": [
+    "            fn to_possible_value<'a>(&self) -> ::std::option::Option<clap::PossibleValue<'a>>{"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 85,
+   "old_count": 1,
+   "old_start": 85,
+   "path": "clap_derive/src/dummies.rs",
+   "removed": [
+    "            fn to_possible_value<'a>(&self) -> Option<clap::PossibleValue<'a>>{"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  :: std :: option ::",
+ "subjects": {
+  "first": "fix(derive): Use fully qualified types",
+  "followup": "fix(derive): Allow aliased Option with ArgEnum"
+ },
+ "target": {
+  "added": [
+   "        fn to_possible_value<'a>(&self) -> ::std::option::Option<clap::PossibleValue<'a>> {"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 117,
+  "path": "clap_derive/src/derives/arg_enum.rs",
+  "removed": [
+   "        fn to_possible_value<'a>(&self) -> Option<clap::PossibleValue<'a>> {"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/clap-rs/clap"
+}

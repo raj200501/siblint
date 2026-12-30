@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "f92597c664a6caec8b09703eb341af24307466be",
+ "date": "2024-10-13T17:38:39+02:00",
+ "files": {
+  "testing/test_debugging.py": "bb58e510e8ad473fd121ca0b83bb3536f262e252c5b90ce00e9fa687996c0e5f"
+ },
+ "id": "A-pytest-f92597c664-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "f373974707f57a0b28d12563e4d03c7cd54c70d9",
+ "project": "pytest",
+ "signature": "<nothing>  =>  if sys . version_info [ : 2 ] >= ( 3 , 13 ) : break_line = \"pytest.set_trace()\" else : break_line = \"x = 5\"",
+ "sites": [
+  {
+   "added": [
+    "        if sys.version_info[:2] >= (3, 13):",
+    "            break_line = \"pytest.set_trace()\"",
+    "        else:",
+    "            break_line = \"x = 5\""
+   ],
+   "is_test": true,
+   "new_count": 4,
+   "new_start": 774,
+   "old_count": 0,
+   "old_start": 774,
+   "patch": "--- a/testing/test_debugging.py\n+++ b/testing/test_debugging.py\n@@ -771,6 +771,10 @@\n             x = 5\n         \"\"\"\n         )\n+        if sys.version_info[:2] >= (3, 13):\n+            break_line = \"pytest.set_trace()\"\n+        else:\n+            break_line = \"x = 5\"\n         child = pytester.spawn(f\"{sys.executable} {p1}\")\n         child.expect(\"x = 5\")\n         child.expect(\"Pdb\")\n",
+   "path": "testing/test_debugging.py",
+   "removed": []
+  },
+  {
+   "added": [
+    "        if sys.version_info[:2] >= (3, 13):",
+    "            break_line = \"pytest.set_trace()\"",
+    "        else:",
+    "            break_line = \"x = 5\""
+   ],
+   "is_test": true,
+   "new_count": 4,
+   "new_start": 795,
+   "old_count": 0,
+   "old_start": 791,
+   "patch": "--- a/testing/test_debugging.py\n+++ b/testing/test_debugging.py\n@@ -788,6 +788,10 @@\n                 pass\n         \"\"\"\n         )\n+        if sys.version_info[:2] >= (3, 13):\n+            break_line = \"pytest.set_trace()\"\n+        else:\n+            break_line = \"x = 5\"\n         child = pytester.spawn_pytest(str(p1))\n         child.expect(\"x = 5\")\n         child.expect(\"Pdb\")\n",
+   "path": "testing/test_debugging.py",
+   "removed": []
+  }
+ ],
+ "subject": "Fix pdb selftests on Python 3.13",
+ "textually_identical": true,
+ "url": "https://github.com/pytest-dev/pytest"
+}

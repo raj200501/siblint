@@ -1,0 +1,68 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "827528325db7606b23e4d8db36f8aebee6557e02",
+ "date": "2022-06-24T05:00:40-07:00",
+ "files": {
+  "networkx/generators/geometric.py": "a77dab195b103c254b0b305157888d56644803eb1b75d6cf5e0ca1710222f8cb",
+  "networkx/generators/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "networkx/generators/tests/test_cographs.py": "0e4890ccfebdb23c3742d8d6557d97574117a0eb84bd1e36762c4f5b0b9ac121",
+  "networkx/generators/tests/test_geometric.py": "d3f50a865a46d61133e0810a4b6c152e1450ae865258e9b5897e8ae1a1d09a26"
+ },
+ "id": "A-networkx-827528325d-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "d285c9de21ed0895614a1742ab382e3fed509c21",
+ "project": "networkx",
+ "signature": "geometric_edges  =>  _geometric_edges",
+ "sites": [
+  {
+   "added": [
+    "    G.add_edges_from(_geometric_edges(G, radius, p))"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 193,
+   "old_count": 1,
+   "old_start": 174,
+   "patch": "--- a/networkx/generators/geometric.py\n+++ b/networkx/generators/geometric.py\n@@ -171,7 +171,7 @@\n         pos = {v: [seed.random() for i in range(dim)] for v in G}\n     nx.set_node_attributes(G, pos, \"pos\")\n \n-    G.add_edges_from(geometric_edges(G, radius, p))\n+    G.add_edges_from(_geometric_edges(G, radius, p))\n     return G\n \n \n",
+   "path": "networkx/generators/geometric.py",
+   "removed": [
+    "    G.add_edges_from(geometric_edges(G, radius, p))"
+   ]
+  },
+  {
+   "added": [
+    "    G.add_edges_from(filter(should_join, _geometric_edges(G, radius, p)))"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 319,
+   "old_count": 1,
+   "old_start": 300,
+   "patch": "--- a/networkx/generators/geometric.py\n+++ b/networkx/generators/geometric.py\n@@ -297,7 +297,7 @@\n         dist = (sum(abs(a - b) ** p for a, b in zip(pos[u], pos[v]))) ** (1 / p)\n         return seed.random() < p_dist(dist)\n \n-    G.add_edges_from(filter(should_join, geometric_edges(G, radius, p)))\n+    G.add_edges_from(filter(should_join, _geometric_edges(G, radius, p)))\n     return G\n \n \n",
+   "path": "networkx/generators/geometric.py",
+   "removed": [
+    "    G.add_edges_from(filter(should_join, geometric_edges(G, radius, p)))"
+   ]
+  },
+  {
+   "added": [
+    "        for u, v in _geometric_edges(G, radius, p)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 782,
+   "old_count": 1,
+   "old_start": 763,
+   "patch": "--- a/networkx/generators/geometric.py\n+++ b/networkx/generators/geometric.py\n@@ -760,7 +760,7 @@\n \n     edges = (\n         (u, v)\n-        for u, v in geometric_edges(G, radius, p)\n+        for u, v in _geometric_edges(G, radius, p)\n         if weight[u] + weight[v] >= theta\n     )\n     G.add_edges_from(edges)\n",
+   "path": "networkx/generators/geometric.py",
+   "removed": [
+    "        for u, v in geometric_edges(G, radius, p)"
+   ]
+  }
+ ],
+ "subject": "Check that nodes have \"pos\" attribute in geometric_edges (#5707)",
+ "textually_identical": false,
+ "url": "https://github.com/networkx/networkx"
+}

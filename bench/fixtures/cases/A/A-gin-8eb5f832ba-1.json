@@ -1,0 +1,78 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "8eb5f832bac1853fc84c508a2b9406134d39492e",
+ "date": "2023-01-07T08:57:54+08:00",
+ "files": {
+  "routes_test.go": "6c79a4d23d86233b0cd4f08224a8e6bebfdf2061c11995b64001de84cc3fc8f5",
+  "tree.go": "67d205936a4cbaf264fc0a30e2aee58e1b28127dd661fa270f687f30d62a0c33"
+ },
+ "id": "A-gin-8eb5f832ba-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "c58e0d59ca6753da47daa0a64b844bc869030759",
+ "project": "gin",
+ "signature": "l l l l  =>  length length length -- length length",
+ "sites": [
+  {
+   "added": [
+    "\t\t\t\t\t\tfor length := len(*skippedNodes); length > 0; length-- {",
+    "\t\t\t\t\t\t\tskippedNode := (*skippedNodes)[length-1]",
+    "\t\t\t\t\t\t\t*skippedNodes = (*skippedNodes)[:length-1]"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 462,
+   "old_count": 3,
+   "old_start": 462,
+   "patch": "--- a/tree.go\n+++ b/tree.go\n@@ -459,9 +459,9 @@\n \t\t\t\t\t// If the path at the end of the loop is not equal to '/' and the current node has no child nodes\n \t\t\t\t\t// the current node needs to roll back to last valid skippedNode\n \t\t\t\t\tif path != \"/\" {\n-\t\t\t\t\t\tfor l := len(*skippedNodes); l > 0; {\n-\t\t\t\t\t\t\tskippedNode := (*skippedNodes)[l-1]\n-\t\t\t\t\t\t\t*skippedNodes = (*skippedNodes)[:l-1]\n+\t\t\t\t\t\tfor length := len(*skippedNodes); length > 0; length-- {\n+\t\t\t\t\t\t\tskippedNode := (*skippedNodes)[length-1]\n+\t\t\t\t\t\t\t*skippedNodes = (*skippedNodes)[:length-1]\n \t\t\t\t\t\t\tif strings.HasSuffix(skippedNode.path, path) {\n \t\t\t\t\t\t\t\tpath = skippedNode.path\n \t\t\t\t\t\t\t\tn = skippedNode.node\n",
+   "path": "tree.go",
+   "removed": [
+    "\t\t\t\t\t\tfor l := len(*skippedNodes); l > 0; {",
+    "\t\t\t\t\t\t\tskippedNode := (*skippedNodes)[l-1]",
+    "\t\t\t\t\t\t\t*skippedNodes = (*skippedNodes)[:l-1]"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\t\tfor length := len(*skippedNodes); length > 0; length-- {",
+    "\t\t\t\t\tskippedNode := (*skippedNodes)[length-1]",
+    "\t\t\t\t\t*skippedNodes = (*skippedNodes)[:length-1]"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 579,
+   "old_count": 3,
+   "old_start": 579,
+   "patch": "--- a/tree.go\n+++ b/tree.go\n@@ -576,9 +576,9 @@\n \t\t\t// If the current path does not equal '/' and the node does not have a registered handle and the most recently matched node has a child node\n \t\t\t// the current node needs to roll back to last valid skippedNode\n \t\t\tif n.handlers == nil && path != \"/\" {\n-\t\t\t\tfor l := len(*skippedNodes); l > 0; {\n-\t\t\t\t\tskippedNode := (*skippedNodes)[l-1]\n-\t\t\t\t\t*skippedNodes = (*skippedNodes)[:l-1]\n+\t\t\t\tfor length := len(*skippedNodes); length > 0; length-- {\n+\t\t\t\t\tskippedNode := (*skippedNodes)[length-1]\n+\t\t\t\t\t*skippedNodes = (*skippedNodes)[:length-1]\n \t\t\t\t\tif strings.HasSuffix(skippedNode.path, path) {\n \t\t\t\t\t\tpath = skippedNode.path\n \t\t\t\t\t\tn = skippedNode.node\n",
+   "path": "tree.go",
+   "removed": [
+    "\t\t\t\tfor l := len(*skippedNodes); l > 0; {",
+    "\t\t\t\t\tskippedNode := (*skippedNodes)[l-1]",
+    "\t\t\t\t\t*skippedNodes = (*skippedNodes)[:l-1]"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\tfor length := len(*skippedNodes); length > 0; length-- {",
+    "\t\t\t\tskippedNode := (*skippedNodes)[length-1]",
+    "\t\t\t\t*skippedNodes = (*skippedNodes)[:length-1]"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 636,
+   "old_count": 3,
+   "old_start": 636,
+   "patch": "--- a/tree.go\n+++ b/tree.go\n@@ -633,9 +633,9 @@\n \n \t\t// roll back to last valid skippedNode\n \t\tif !value.tsr && path != \"/\" {\n-\t\t\tfor l := len(*skippedNodes); l > 0; {\n-\t\t\t\tskippedNode := (*skippedNodes)[l-1]\n-\t\t\t\t*skippedNodes = (*skippedNodes)[:l-1]\n+\t\t\tfor length := len(*skippedNodes); length > 0; length-- {\n+\t\t\t\tskippedNode := (*skippedNodes)[length-1]\n+\t\t\t\t*skippedNodes = (*skippedNodes)[:length-1]\n \t\t\t\tif strings.HasSuffix(skippedNode.path, path) {\n \t\t\t\t\tpath = skippedNode.path\n \t\t\t\t\tn = skippedNode.node\n",
+   "path": "tree.go",
+   "removed": [
+    "\t\t\tfor l := len(*skippedNodes); l > 0; {",
+    "\t\t\t\tskippedNode := (*skippedNodes)[l-1]",
+    "\t\t\t\t*skippedNodes = (*skippedNodes)[:l-1]"
+   ]
+  }
+ ],
+ "subject": "fix(router): tree bug where loop index is not decremented. (#3460)",
+ "textually_identical": true,
+ "url": "https://github.com/gin-gonic/gin"
+}

@@ -1,0 +1,61 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2026-04-26T10:46:10+03:00",
+  "followup": "2026-06-16T14:45:27+03:00"
+ },
+ "days_between": 51,
+ "files": {
+  "src/_pytest/mark/__init__.py": "1a649c9ecb24f1e7092d62c86b6d5b38648dc4bf43dac992f061f6876acde051",
+  "src/_pytest/mark/structures.py": "54eaa1e8792af42beeebc5ceb4b301a5cf25841b9c8ac580e02d2ef8fa09b5ed",
+  "testing/deprecated_test.py": "cc7607505cfef6df6964fbc3f52f21a0e02cbc568bb80743d6bbeacb3e691415",
+  "testing/test_entry_points.py": "d50931163356a62963c0dc00989d88ca19707ea80511b7d962730780ea84a524",
+  "testing/test_meta.py": "535a0222446a13581f3abe07625ade8174031201b1a489cf08bf4a5fc193d24a",
+  "testing/typing_checks.py": "48f5bc1825b5786b29a849ff34b32a4c68a0e43000bc7ec2f053d60b7a9df037"
+ },
+ "first_commit": "560b67893a11f37502024c6741614652ab27b2db",
+ "first_parent": "5898e9c7a1b8aee15c4c834298ba7ed32ce92cb9",
+ "followup_commit": "03116d3bca115f02202b6837714d3cbab7273b11",
+ "followup_parent": "addf8838687c0a4caa20b1bd528a419eb99ddf56",
+ "id": "B-pytest-560b67893a-03116d3bca-1",
+ "language": "python",
+ "license": "MIT",
+ "project": "pytest",
+ "seed_patch": "diff --git a/src/_pytest/mark/structures.py b/src/_pytest/mark/structures.py\nindex 5c9e6601..21a5a34c 100644\n--- a/src/_pytest/mark/structures.py\n+++ b/src/_pytest/mark/structures.py\n@@ -532,7 +532,7 @@ if TYPE_CHECKING:\n             argvalues: Collection[ParameterSet | Sequence[object] | object],\n             *,\n             indirect: bool | Sequence[str] = ...,\n-            ids: Iterable[None | str | float | int | bool]\n+            ids: Iterable[None | str | float | int | bool | _HiddenParam]\n             | Callable[[Any], object | None]\n             | None = ...,\n             scope: ScopeName | None = ...,\n",
+ "seed_sites": [
+  {
+   "added": [
+    "            ids: Iterable[None | str | float | int | bool | _HiddenParam]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 535,
+   "old_count": 1,
+   "old_start": 535,
+   "path": "src/_pytest/mark/structures.py",
+   "removed": [
+    "            ids: Iterable[None | str | float | int | bool]"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  | _HiddenParam",
+ "subjects": {
+  "first": "Allow pytest.HIDDEN_PARAM in ids argument of pytest.mark.parametrize typing",
+  "followup": "mark/structures: undo non-collection-argvalues type-check time deprecation due to mypy bug"
+ },
+ "target": {
+  "added": [
+   "            ids: Iterable[None | str | float | int | bool | _HiddenParam]"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 552,
+  "path": "src/_pytest/mark/structures.py",
+  "removed": [
+   "            ids: Iterable[None | str | float | int | bool]"
+  ]
+ },
+ "textually_identical": true,
+ "url": "https://github.com/pytest-dev/pytest"
+}

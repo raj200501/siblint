@@ -230,6 +230,12 @@ ids; `siblint: ignore-file` in the first 2 KB skips a file. A baseline file
 * **Commit signing.** Commits in this repository are unsigned. The signing key
   available in the environment they were made in is not registered with the
   hosting account, and an unverifiable signature is worse than none.
+* **Two benchmark projects are skipped for licensing.** The miner verifies
+  the license file at the root of every project before it freezes anything.
+  Celery's license file also covers its documentation under CC BY-SA, and
+  date-fns no longer keeps a license file at the repository root; both are
+  skipped rather than argued about. The reasons are recorded in
+  `bench/manifest.json`.
 
 ## 12. Benchmark corpus exclusion
 
@@ -239,3 +245,42 @@ cryptography or malware are filtered out by the miner, and biology and
 chemistry projects are not mined. The corpus covers ordinary correctness and
 behaviour fixes only. Results therefore say nothing about how well siblint
 finds sibling sites of security fixes.
+
+## 13. Benchmark design
+
+`bench/mine.py` mines the cases and never imports siblint or tree-sitter: it
+works on `git` output and a regex lexer, so the benchmark cannot inherit the
+blind spots of the tool it measures. Two change blocks are "the same edit"
+when their token deltas are equal after every name and literal that also
+occurs in the surrounding kept code is replaced by a placeholder.
+
+* **Benchmark A, multi-site fixes.** One commit that makes the same edit at 2
+  to 12 sites. Every site is the seed once; the other sites are the gold set.
+* **Benchmark B, follow-up fixes.** A commit and a later commit (within 365
+  days) that makes the same edit to code that already existed, untouched, at
+  the time of the first. The first commit is the seed, the later site is gold.
+
+A frozen case holds the files the commit touched at the parent commit plus
+other files of the same directories up to a size cap, addressed by SHA-256
+under `bench/fixtures/blobs`. That keeps the benchmark offline and small, and
+has a cost that has to be stated: a system searches a few files, not the
+repository, so precision is measured against fewer distractors than a real
+run has.
+
+A prediction is a line range. It is a hit when it overlaps a gold site in the
+same file; an insertion is hit by pointing at either line next to the
+insertion point. Predictions that re-hit an already found site are removed
+before scoring. Recall and MRR are averaged per case and then over cases;
+precision is pooled over all predictions shown. Whatever is not gold counts
+against precision, including true siblings that the commit did not touch, so
+precision is a lower bound.
+
+The baselines get the same inputs. `grep` ranks lines by the summed inverse
+document frequency of the identifiers they share with the changed lines.
+`clone` abstracts identifiers and literals of the changed lines and ranks
+equally tall windows by the Dice similarity of token bigrams: token-clone
+search without anti-unification. The ablations switch off the context ring,
+consistent (non-linear) bindings, and the transplant filter.
+
+`bench/AUDIT.md` records a hand audit of a seeded sample of the frozen cases
+and the miner's own false-positive patterns.

@@ -1,0 +1,61 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "f653b2f0cf5aea2a3ad179e5858f248e975d68f9",
+ "date": "2023-11-10T15:07:05+00:00",
+ "files": {
+  "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/common.py": "c33f28f702c777bcf99ae7f139f00b6d847764bdf0c74339de89299a4c1f4763",
+  "tests/concurrency.py": "1bd859a9bfd3219b0e3bd95c870e32dadb882a14315c846b5bde86c0c365976a",
+  "tests/conftest.py": "c975354cb5ed5775a80d5c1cc2d160b7116761f519e617787688cc72ff901d44",
+  "tests/test_api.py": "25ca0bc1e95d701921db058dc465a914ca2d0c12cbcaa80f278013b16c24f440",
+  "tests/test_asgi.py": "c26669505e72842e813128594e19abcca84f444a0b752f87941ad15db103bfd8",
+  "tests/test_config.py": "42d7bbf8b2febfe7dff65180a9c6196b7a6350ee7bef49c7cd8008e8bb11836c",
+  "tests/test_decoders.py": "a70589637f3903401f575e7823ad5d6432d990e5eedd0a2f70dcbdeb06fea9cf",
+  "tests/test_exceptions.py": "ca1b079d2c8e0a1efce9df9f84ae68039deef55e75e19a4628c7dcc6880e4b9e",
+  "tests/test_exported_members.py": "7a26c6e71acc8e65422863f976143c24f303519b48cd3f7fbb2c18f08f6db17c",
+  "tests/test_status_codes.py": "da56401921f707cd2d73e1d62167fbd16e0b01ff418673b85fc199ee859b83fc",
+  "tests/test_timeouts.py": "3f8480cd3ff88506f7553ca12121e14160ab18ece1acbb5bf5b16060d005fb29"
+ },
+ "id": "A-httpx-f653b2f0cf-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "fbe35add82032d119d60c7f4de9bce2ccb12f6a1",
+ "project": "httpx",
+ "signature": "brotli . compress ( $1 )  =>  b\"\\x8b\\x03\\x80test 123\\x03\"",
+ "sites": [
+  {
+   "added": [
+    "    compressed_body = b\"\\x8b\\x03\\x80test 123\\x03\""
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 63,
+   "old_count": 1,
+   "old_start": 64,
+   "patch": "--- a/tests/test_decoders.py\n+++ b/tests/test_decoders.py\n@@ -61,7 +61,7 @@\n \n def test_brotli():\n     body = b\"test 123\"\n-    compressed_body = brotli.compress(body)\n+    compressed_body = b\"\\x8b\\x03\\x80test 123\\x03\"\n \n     headers = [(b\"Content-Encoding\", b\"br\")]\n     response = httpx.Response(\n",
+   "path": "tests/test_decoders.py",
+   "removed": [
+    "    compressed_body = brotli.compress(body)"
+   ]
+  },
+  {
+   "added": [
+    "    compressed_body = b\"\\x8b\\x03\\x80test 123\\x03\""
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 96,
+   "old_count": 1,
+   "old_start": 97,
+   "patch": "--- a/tests/test_decoders.py\n+++ b/tests/test_decoders.py\n@@ -94,7 +94,7 @@\n \n def test_multi_with_identity():\n     body = b\"test 123\"\n-    compressed_body = brotli.compress(body)\n+    compressed_body = b\"\\x8b\\x03\\x80test 123\\x03\"\n \n     headers = [(b\"Content-Encoding\", b\"br, identity\")]\n     response = httpx.Response(\n",
+   "path": "tests/test_decoders.py",
+   "removed": [
+    "    compressed_body = brotli.compress(body)"
+   ]
+  }
+ ],
+ "subject": "Inline Brotli samples in tests (#2935)",
+ "textually_identical": true,
+ "url": "https://github.com/encode/httpx"
+}

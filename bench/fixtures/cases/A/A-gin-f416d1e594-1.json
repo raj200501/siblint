@@ -1,0 +1,82 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "f416d1e594a027063e73f66ac873a82113036fd8",
+ "date": "2025-11-30T15:38:07+08:00",
+ "files": {
+  "gin_integration_test.go": "c8c36d96a26d3cc18e698c6fcc710bbf053ff693ad587a4d7255a91ea3c9d875",
+  "gin_test.go": "dba0b6bee0e743b797483dc4ad55e47c0f6d2c492f15d70180543249908c4721",
+  "test_helpers.go": "e9f6a91d35daaea1cb17c354466050747636a8a81830e894ca9383e4a4f13cde"
+ },
+ "id": "A-gin-f416d1e594-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "583db590ec2a488ebcf7f8dc6232d11c7db62eac",
+ "project": "gin",
+ "signature": "time Sleep 5 * time . Millisecond  =>  err := waitForServerReady ( $1 , 10 ) $2 $3 $4 , err , \"server should start successfully\"",
+ "sites": [
+  {
+   "added": [
+    "",
+    "\t// Wait for server to be ready with exponential backoff",
+    "\terr := waitForServerReady(\"http://localhost:8080/example\", 10)",
+    "\trequire.NoError(t, err, \"server should start successfully\")"
+   ],
+   "is_test": true,
+   "new_count": 4,
+   "new_start": 73,
+   "old_count": 3,
+   "old_start": 73,
+   "patch": "--- a/gin_integration_test.go\n+++ b/gin_integration_test.go\n@@ -70,9 +70,10 @@\n \t\trouter.GET(\"/example\", func(c *Context) { c.String(http.StatusOK, \"it worked\") })\n \t\tassert.NoError(t, router.Run())\n \t}()\n-\t// have to wait for the goroutine to start and run the server\n-\t// otherwise the main thread will complete\n-\ttime.Sleep(5 * time.Millisecond)\n+\n+\t// Wait for server to be ready with exponential backoff\n+\terr := waitForServerReady(\"http://localhost:8080/example\", 10)\n+\trequire.NoError(t, err, \"server should start successfully\")\n \n \trequire.Error(t, router.Run(\":8080\"))\n \ttestRequest(t, \"http://localhost:8080/example\")\n",
+   "path": "gin_integration_test.go",
+   "removed": [
+    "\t// have to wait for the goroutine to start and run the server",
+    "\t// otherwise the main thread will complete",
+    "\ttime.Sleep(5 * time.Millisecond)"
+   ]
+  },
+  {
+   "added": [
+    "",
+    "\t// Wait for server to be ready with exponential backoff",
+    "\terr := waitForServerReady(\"http://localhost:3123/example\", 10)",
+    "\trequire.NoError(t, err, \"server should start successfully\")"
+   ],
+   "is_test": true,
+   "new_count": 4,
+   "new_start": 217,
+   "old_count": 3,
+   "old_start": 216,
+   "patch": "--- a/gin_integration_test.go\n+++ b/gin_integration_test.go\n@@ -213,9 +213,10 @@\n \t\trouter.GET(\"/example\", func(c *Context) { c.String(http.StatusOK, \"it worked\") })\n \t\tassert.NoError(t, router.Run())\n \t}()\n-\t// have to wait for the goroutine to start and run the server\n-\t// otherwise the main thread will complete\n-\ttime.Sleep(5 * time.Millisecond)\n+\n+\t// Wait for server to be ready with exponential backoff\n+\terr := waitForServerReady(\"http://localhost:3123/example\", 10)\n+\trequire.NoError(t, err, \"server should start successfully\")\n \n \trequire.Error(t, router.Run(\":3123\"))\n \ttestRequest(t, \"http://localhost:3123/example\")\n",
+   "path": "gin_integration_test.go",
+   "removed": [
+    "\t// have to wait for the goroutine to start and run the server",
+    "\t// otherwise the main thread will complete",
+    "\ttime.Sleep(5 * time.Millisecond)"
+   ]
+  },
+  {
+   "added": [
+    "",
+    "\t// Wait for server to be ready with exponential backoff",
+    "\terr := waitForServerReady(\"http://localhost:5150/example\", 10)",
+    "\trequire.NoError(t, err, \"server should start successfully\")"
+   ],
+   "is_test": true,
+   "new_count": 4,
+   "new_start": 239,
+   "old_count": 3,
+   "old_start": 237,
+   "patch": "--- a/gin_integration_test.go\n+++ b/gin_integration_test.go\n@@ -234,9 +234,10 @@\n \t\trouter.GET(\"/example\", func(c *Context) { c.String(http.StatusOK, \"it worked\") })\n \t\tassert.NoError(t, router.Run(\":5150\"))\n \t}()\n-\t// have to wait for the goroutine to start and run the server\n-\t// otherwise the main thread will complete\n-\ttime.Sleep(5 * time.Millisecond)\n+\n+\t// Wait for server to be ready with exponential backoff\n+\terr := waitForServerReady(\"http://localhost:5150/example\", 10)\n+\trequire.NoError(t, err, \"server should start successfully\")\n \n \trequire.Error(t, router.Run(\":5150\"))\n \ttestRequest(t, \"http://localhost:5150/example\")\n",
+   "path": "gin_integration_test.go",
+   "removed": [
+    "\t// have to wait for the goroutine to start and run the server",
+    "\t// otherwise the main thread will complete",
+    "\ttime.Sleep(5 * time.Millisecond)"
+   ]
+  }
+ ],
+ "subject": "test(gin): resolve race conditions in integration tests (#4453)",
+ "textually_identical": false,
+ "url": "https://github.com/gin-gonic/gin"
+}

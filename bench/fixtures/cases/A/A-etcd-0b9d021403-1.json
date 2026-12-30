@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "0b9d021403ccf64fe3a61e9da8850a89579e8601",
+ "date": "2025-04-18T08:18:18+00:00",
+ "files": {
+  "server/etcdserver/api/v2store/doc.go": "8255e85494b2da7d427cfe273b90e6e9c13a3ccd92cd94bb2da6f3db4edd7e41",
+  "server/etcdserver/api/v2store/event.go": "1ba93321e73fe69badf009bf28e993c94ebb6913bfad925380a693ac8264f0ff",
+  "server/etcdserver/api/v2store/event_queue.go": "0d9764f598d6082f12e9cd45beb9a3ecd0e31d9c855939f8adaef8502608936c",
+  "server/etcdserver/api/v2store/heap_test.go": "d9562278b5ca1c19564c3a40e9a49adc53c0c23a504c3ded73f6ec4dbffc8f3d",
+  "server/etcdserver/api/v2store/store_ttl_test.go": "f9a44e6474a4293ec83ce5d8f05f62948c6251dc493aa0a4f738c6a1aa356bb2",
+  "tests/e2e/v2store_deprecation_test.go": "5329af17eda2f56b6285fc52f21c414c4e5859cfdca41c64579d6722306d6418",
+  "tools/etcd-dump-logs/etcd-dump-log_test.go": "9f3cd2326b4a521c081ef35c22273e41136afa372b24b3db02b2d33819458e45"
+ },
+ "id": "A-etcd-0b9d021403-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "b90c5bce98cbf10e46de2a1094bf533147108e60",
+ "project": "etcd",
+ "signature": "EqualValues  =>  Equal",
+ "sites": [
+  {
+   "added": [
+    "\t\t\tassert.Equal(t, string(expected), string(actual))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 85,
+   "old_count": 1,
+   "old_start": 85,
+   "patch": "--- a/tools/etcd-dump-logs/etcd-dump-log_test.go\n+++ b/tools/etcd-dump-logs/etcd-dump-log_test.go\n@@ -82,7 +82,7 @@\n \t\t\texpected, err := os.ReadFile(path.Join(binDir, argtest.fileExpected))\n \t\t\trequire.NoError(t, err)\n \n-\t\t\tassert.EqualValues(t, string(expected), string(actual))\n+\t\t\tassert.Equal(t, string(expected), string(actual))\n \t\t\t// The output files contains a lot of trailing whitespaces... difficult to diagnose without printing them explicitly.\n \t\t\t// TODO(ptabor): Get rid of the whitespaces both in code and the test-files.\n \t\t\tassert.EqualValues(t, strings.ReplaceAll(string(expected), \" \", \"_\"), strings.ReplaceAll(string(actual), \" \", \"_\"))\n",
+   "path": "tools/etcd-dump-logs/etcd-dump-log_test.go",
+   "removed": [
+    "\t\t\tassert.EqualValues(t, string(expected), string(actual))"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\tassert.Equal(t, strings.ReplaceAll(string(expected), \" \", \"_\"), strings.ReplaceAll(string(actual), \" \", \"_\"))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 88,
+   "old_count": 1,
+   "old_start": 88,
+   "patch": "--- a/tools/etcd-dump-logs/etcd-dump-log_test.go\n+++ b/tools/etcd-dump-logs/etcd-dump-log_test.go\n@@ -85,7 +85,7 @@\n \t\t\tassert.EqualValues(t, string(expected), string(actual))\n \t\t\t// The output files contains a lot of trailing whitespaces... difficult to diagnose without printing them explicitly.\n \t\t\t// TODO(ptabor): Get rid of the whitespaces both in code and the test-files.\n-\t\t\tassert.EqualValues(t, strings.ReplaceAll(string(expected), \" \", \"_\"), strings.ReplaceAll(string(actual), \" \", \"_\"))\n+\t\t\tassert.Equal(t, strings.ReplaceAll(string(expected), \" \", \"_\"), strings.ReplaceAll(string(actual), \" \", \"_\"))\n \t\t})\n \t}\n }\n",
+   "path": "tools/etcd-dump-logs/etcd-dump-log_test.go",
+   "removed": [
+    "\t\t\tassert.EqualValues(t, strings.ReplaceAll(string(expected), \" \", \"_\"), strings.ReplaceAll(string(actual), \" \", \"_\"))"
+   ]
+  }
+ ],
+ "subject": "chore: fix testifylint new issues",
+ "textually_identical": false,
+ "url": "https://github.com/etcd-io/etcd"
+}

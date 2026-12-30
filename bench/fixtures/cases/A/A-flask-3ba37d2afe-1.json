@@ -1,0 +1,62 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "3ba37d2afe6511c3f3153248f7342174bea5b131",
+ "date": "2022-06-06T08:24:05-07:00",
+ "files": {
+  "src/flask/__init__.py": "aed59abf3d02b67d1e87092d134c5efcc68922a85724e7795e35314c5bcc5551",
+  "src/flask/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+  "src/flask/scaffold.py": "279a08e567e0b2419c5328dfd4ceefb2a5474c7feabb496c5a94f869bc26d33b",
+  "tests/test_instance_config.py": "9c64058434f68637c497b944050aba87c0eb9e8eba09f5df420a8793d3eae784"
+ },
+ "id": "A-flask-3ba37d2afe-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "88bcf78439b66b5fcba9f4d3a1c56307f98dbf1d",
+ "project": "flask",
+ "signature": "@ pytest . mark . xfail ( reason = \"weird interaction with tox\" )  =>  <nothing>",
+ "sites": [
+  {
+   "added": [],
+   "is_test": true,
+   "new_count": 0,
+   "new_start": 18,
+   "old_count": 1,
+   "old_start": 18,
+   "patch": "--- a/tests/test_instance_config.py\n+++ b/tests/test_instance_config.py\n@@ -15,7 +15,6 @@\n     assert app.instance_path == str(modules_tmpdir)\n \n \n-@pytest.mark.xfail(reason=\"weird interaction with tox\")\n def test_main_module_paths(modules_tmpdir, purge_module):\n     app = modules_tmpdir.join(\"main_app.py\")\n     app.write('import flask\\n\\napp = flask.Flask(\"__main__\")')\n",
+   "path": "tests/test_instance_config.py",
+   "removed": [
+    "@pytest.mark.xfail(reason=\"weird interaction with tox\")"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": true,
+   "new_count": 0,
+   "new_start": 29,
+   "old_count": 1,
+   "old_start": 30,
+   "patch": "--- a/tests/test_instance_config.py\n+++ b/tests/test_instance_config.py\n@@ -27,7 +27,6 @@\n     assert app.instance_path == os.path.join(here, \"instance\")\n \n \n-@pytest.mark.xfail(reason=\"weird interaction with tox\")\n def test_uninstalled_module_paths(modules_tmpdir, purge_module):\n     app = modules_tmpdir.join(\"config_module_app.py\").write(\n         \"import os\\n\"\n",
+   "path": "tests/test_instance_config.py",
+   "removed": [
+    "@pytest.mark.xfail(reason=\"weird interaction with tox\")"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": true,
+   "new_count": 0,
+   "new_start": 43,
+   "old_count": 1,
+   "old_start": 45,
+   "patch": "--- a/tests/test_instance_config.py\n+++ b/tests/test_instance_config.py\n@@ -42,7 +42,6 @@\n     assert app.instance_path == str(modules_tmpdir.join(\"instance\"))\n \n \n-@pytest.mark.xfail(reason=\"weird interaction with tox\")\n def test_uninstalled_package_paths(modules_tmpdir, purge_module):\n     app = modules_tmpdir.mkdir(\"config_package_app\")\n     init = app.join(\"__init__.py\")\n",
+   "path": "tests/test_instance_config.py",
+   "removed": [
+    "@pytest.mark.xfail(reason=\"weird interaction with tox\")"
+   ]
+  }
+ ],
+ "subject": "fix uninstalled package tests under tox",
+ "textually_identical": true,
+ "url": "https://github.com/pallets/flask"
+}

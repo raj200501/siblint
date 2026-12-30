@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "538a34d7a9fcc6f1b22598536ce70b4b5386bd88",
+ "date": "2026-11-22T16:24:44-05:00",
+ "files": {
+  "src/core/core.scale.js": "dcb551902bd5065bc245816fe6f75576081a95723cbf2b2f5226f084760970ae",
+  "test/specs/core.scale.tests.js": "f835a220e8932bd25e6b237dbd23583e82626b93c205746cda7632bb213ad04d"
+ },
+ "id": "A-chartjs-538a34d7a9-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "0f9e8fa5c7b7b65ad4bc6a1cab7ad5aea96ed3f7",
+ "project": "chartjs",
+ "signature": "this . options . reverse  =>  firstTickOnRight",
+ "sites": [
+  {
+   "added": [
+    "            tickTextAlign = !firstTickOnRight ? 'right' : 'left';"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1229,
+   "old_count": 1,
+   "old_start": 1225,
+   "patch": "--- a/src/core/core.scale.js\n+++ b/src/core/core.scale.js\n@@ -1222,7 +1222,7 @@\n \n         if (textAlign === 'inner') {\n           if (i === ilen - 1) {\n-            tickTextAlign = !this.options.reverse ? 'right' : 'left';\n+            tickTextAlign = !firstTickOnRight ? 'right' : 'left';\n           } else if (i === 0) {\n             tickTextAlign = !this.options.reverse ? 'left' : 'right';\n           } else {\n",
+   "path": "src/core/core.scale.js",
+   "removed": [
+    "            tickTextAlign = !this.options.reverse ? 'right' : 'left';"
+   ]
+  },
+  {
+   "added": [
+    "            tickTextAlign = !firstTickOnRight ? 'left' : 'right';"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1231,
+   "old_count": 1,
+   "old_start": 1227,
+   "patch": "--- a/src/core/core.scale.js\n+++ b/src/core/core.scale.js\n@@ -1224,7 +1224,7 @@\n           if (i === ilen - 1) {\n             tickTextAlign = !this.options.reverse ? 'right' : 'left';\n           } else if (i === 0) {\n-            tickTextAlign = !this.options.reverse ? 'left' : 'right';\n+            tickTextAlign = !firstTickOnRight ? 'left' : 'right';\n           } else {\n             tickTextAlign = 'center';\n           }\n",
+   "path": "src/core/core.scale.js",
+   "removed": [
+    "            tickTextAlign = !this.options.reverse ? 'left' : 'right';"
+   ]
+  }
+ ],
+ "subject": "fix: align inner tick labels inwards on reversed linear axes (#12379)",
+ "textually_identical": false,
+ "url": "https://github.com/chartjs/Chart.js"
+}

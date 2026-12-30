@@ -1,0 +1,58 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "c861b31b72b6716d166b74b2701a22a528342c2a",
+ "date": "2024-10-29T20:22:52+01:00",
+ "files": {
+  "web/ui/mantine-ui/src/components/LabelBadges.tsx": "6260aa0eff4ef625aa45c0061407f126f49978ff47fa02afffa1ff33ef98e795",
+  "web/ui/mantine-ui/src/lib/formatSeries.ts": "47f66d887ae2fe9c2eaa83e611301bb1bb89e1c8649e90b6d4286108b3cf4be2",
+  "web/ui/mantine-ui/src/pages/query/SeriesName.tsx": "cfb19de56adb97d074d05d23dc2b670e76c4ba90cbd2bfdc16f38f064671d450",
+  "web/ui/mantine-ui/src/promql/format.tsx": "82e7338df6212074433a4d56cb6c1867055114a0c754e7d666c2b6aa6e2634b2",
+  "web/ui/mantine-ui/src/promql/serialize.ts": "daeae470aa282290e0f84c02051b223189c6e7a2a446faaac64788306fd2a77a",
+  "web/ui/mantine-ui/src/promql/serializeAndFormat.test.ts": "fe3122cc266195c296a1bfbdfcdf938aa4bf79c80d45f46712b15601a5da8065",
+  "web/ui/mantine-ui/src/promql/utils.ts": "78ad1a23357b5ecbf96a533f20e33c4e3ac66e795f69e7dfc3b2632605c90fbb"
+ },
+ "id": "A-prometheus-c861b31b72-1",
+ "language": "typescript",
+ "license": "Apache-2.0",
+ "parent": "b6c538972c4d738896c0ee34fd7d8efcc6e2c2f8",
+ "project": "prometheus",
+ "signature": "<nothing>  =>  maybeQuoteLabelName ( )",
+ "sites": [
+  {
+   "added": [
+    "          {maybeQuoteLabelName(k)}=\"{escapeString(v)}\""
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 34,
+   "old_count": 1,
+   "old_start": 33,
+   "patch": "--- a/web/ui/mantine-ui/src/components/LabelBadges.tsx\n+++ b/web/ui/mantine-ui/src/components/LabelBadges.tsx\n@@ -30,7 +30,7 @@\n           }}\n           key={k}\n         >\n-          {k}=\"{escapeString(v)}\"\n+          {maybeQuoteLabelName(k)}=\"{escapeString(v)}\"\n         </Badge>\n       );\n     })}\n",
+   "path": "web/ui/mantine-ui/src/components/LabelBadges.tsx",
+   "removed": [
+    "          {k}=\"{escapeString(v)}\""
+   ]
+  },
+  {
+   "added": [
+    "        <span className=\"promql-code promql-label-name\">",
+    "          {maybeQuoteLabelName(l)}",
+    "        </span>"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 23,
+   "old_count": 1,
+   "old_start": 18,
+   "patch": "--- a/web/ui/mantine-ui/src/promql/format.tsx\n+++ b/web/ui/mantine-ui/src/promql/format.tsx\n@@ -15,7 +15,9 @@\n     return (\n       <span key={i}>\n         {i !== 0 && \", \"}\n-        <span className=\"promql-code promql-label-name\">{l}</span>\n+        <span className=\"promql-code promql-label-name\">\n+          {maybeQuoteLabelName(l)}\n+        </span>\n       </span>\n     );\n   });\n",
+   "path": "web/ui/mantine-ui/src/promql/format.tsx",
+   "removed": [
+    "        <span className=\"promql-code promql-label-name\">{l}</span>"
+   ]
+  }
+ ],
+ "subject": "Support UTF-8 metric names and labels in web UI",
+ "textually_identical": false,
+ "url": "https://github.com/prometheus/prometheus"
+}

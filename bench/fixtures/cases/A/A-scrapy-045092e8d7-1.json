@@ -1,0 +1,93 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "045092e8d753b9689b24db7d30bcbd7f976fb517",
+ "date": "2023-02-16T17:55:59+02:00",
+ "files": {
+  "scrapy/core/downloader/__init__.py": "47b46b3bf7ff12585342abe840e677288d05662c29a89110b03daddcc28b27a6",
+  "scrapy/core/downloader/contextfactory.py": "504588ace68cab340a508b1e1596b9c6d46b4668bffa3cf61d5831d5cd2f9a7e",
+  "scrapy/core/downloader/middleware.py": "dee0e67874b000977ce9860136defeb5bac83d60291f751c303e10e2465fa2b3",
+  "scrapy/core/downloader/webclient.py": "5ac2a1af3ac30f6296e93293becf9b03e419ebdbf7cc3d590d60f8aa9da1c35f",
+  "tests/__init__.py": "b954c74b0625ee6241541a2a6229add95ae476b548f1a7ddf64b026d791c118d",
+  "tests/ftpserver.py": "cdbdd3a613895a58126d470386105dd79f8436afb4d14e91b3af2c4b3c5bd884",
+  "tests/pipelines.py": "b74d5d8bcfd636017ae9c615761b600c404605f92c45e07cd06fc052d5818e4a",
+  "tests/test_closespider.py": "c054afc0647b6b51942be26dc66120346de652dbf3dc822efc35481fc5388ceb",
+  "tests/test_command_check.py": "7987c2aa9ea351e5d780e18682c22ddb7b5c7ec98bf413f6a4bcc705dc243e1f",
+  "tests/test_command_fetch.py": "cf59bb05b49a43143585bb84069bc91aaa97fb398f330eed10e0165314ec1817",
+  "tests/test_command_version.py": "053c11bb7b5d85fe311ca4bb290507d336786ccc334f8c69dc9c5bf4635a47d0",
+  "tests/test_core_downloader.py": "c6b6f4641fc4a167f9d3aa342bf5370c3769468ad5ee676d4d48bfeb9fba3631",
+  "tests/test_dependencies.py": "2f94a948f2b5f7959346e9014da1499cc5d20f6958a7c64e7558936a38520b7d",
+  "tests/test_downloaderslotssettings.py": "fdbfb4b777a9137beafca61ff73c36537dba1c2c8d5d7fc645fa91de1152bb86"
+ },
+ "id": "A-scrapy-045092e8d7-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "07e1429877e5128786b24ad146dabcad4784ffc2",
+ "project": "scrapy",
+ "signature": "'download_slot'  =>  \"download_slot\"",
+ "sites": [
+  {
+   "added": [
+    "            yield Request(url, callback=self.parse, meta={\"download_slot\": slot})"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 41,
+   "old_count": 1,
+   "old_start": 41,
+   "patch": "--- a/tests/test_downloaderslotssettings.py\n+++ b/tests/test_downloaderslotssettings.py\n@@ -38,7 +38,7 @@\n         for slot in slots:\n             url = self.mockserver.url(f\"/?downloader_slot={slot}\")\n             self.times[slot] = []\n-            yield Request(url, callback=self.parse, meta={'download_slot': slot})\n+            yield Request(url, callback=self.parse, meta={\"download_slot\": slot})\n \n     def parse(self, response):\n         slot = response.meta.get('download_slot', None)\n",
+   "path": "tests/test_downloaderslotssettings.py",
+   "removed": [
+    "            yield Request(url, callback=self.parse, meta={'download_slot': slot})"
+   ]
+  },
+  {
+   "added": [
+    "        slot = response.meta.get(\"download_slot\", None)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 44,
+   "old_count": 1,
+   "old_start": 44,
+   "patch": "--- a/tests/test_downloaderslotssettings.py\n+++ b/tests/test_downloaderslotssettings.py\n@@ -41,7 +41,7 @@\n             yield Request(url, callback=self.parse, meta={'download_slot': slot})\n \n     def parse(self, response):\n-        slot = response.meta.get('download_slot', None)\n+        slot = response.meta.get(\"download_slot\", None)\n         self.times[slot].append(time.time())\n         url = self.mockserver.url(f\"/?downloader_slot={slot}&req=2\")\n         yield Request(url, callback=self.not_parse, meta={'download_slot': slot})\n",
+   "path": "tests/test_downloaderslotssettings.py",
+   "removed": [
+    "        slot = response.meta.get('download_slot', None)"
+   ]
+  },
+  {
+   "added": [
+    "        yield Request(url, callback=self.not_parse, meta={\"download_slot\": slot})"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 47,
+   "old_count": 1,
+   "old_start": 47,
+   "patch": "--- a/tests/test_downloaderslotssettings.py\n+++ b/tests/test_downloaderslotssettings.py\n@@ -44,7 +44,7 @@\n         slot = response.meta.get('download_slot', None)\n         self.times[slot].append(time.time())\n         url = self.mockserver.url(f\"/?downloader_slot={slot}&req=2\")\n-        yield Request(url, callback=self.not_parse, meta={'download_slot': slot})\n+        yield Request(url, callback=self.not_parse, meta={\"download_slot\": slot})\n \n     def not_parse(self, response):\n         slot = response.meta.get('download_slot', None)\n",
+   "path": "tests/test_downloaderslotssettings.py",
+   "removed": [
+    "        yield Request(url, callback=self.not_parse, meta={'download_slot': slot})"
+   ]
+  },
+  {
+   "added": [
+    "        slot = response.meta.get(\"download_slot\", None)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 50,
+   "old_count": 1,
+   "old_start": 50,
+   "patch": "--- a/tests/test_downloaderslotssettings.py\n+++ b/tests/test_downloaderslotssettings.py\n@@ -47,7 +47,7 @@\n         yield Request(url, callback=self.not_parse, meta={'download_slot': slot})\n \n     def not_parse(self, response):\n-        slot = response.meta.get('download_slot', None)\n+        slot = response.meta.get(\"download_slot\", None)\n         self.times[slot].append(time.time())\n \n \n",
+   "path": "tests/test_downloaderslotssettings.py",
+   "removed": [
+    "        slot = response.meta.get('download_slot', None)"
+   ]
+  }
+ ],
+ "subject": "per_slot_settings(docs): code style fix (from previous pre-commit check)",
+ "textually_identical": false,
+ "url": "https://github.com/scrapy/scrapy"
+}

@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "a77a63b16bc99fb588ca5252bfa62a09f32db2a6",
+ "date": "2025-01-03T10:50:56-05:00",
+ "files": {
+  "src/core/core.interaction.js": "7788fc8a90af7e700cdf40038c02bedb6bcad0f6acd012ac9d722e2d9f85fb97",
+  "src/helpers/helpers.extras.ts": "0533e1e54c0e408a1cd0ed31b6370bcc6f5882d749535d7f5f0e11d7f8995006",
+  "test/specs/core.interaction.tests.js": "eb265a392ebe19f0623f7e77a626cf85df34c6ee975e2d18bda8e41ef55eb345"
+ },
+ "id": "A-chartjs-a77a63b16b-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "1e3d6e5711d60ed7f5212b62cfd3a6ce6ff4b503",
+ "project": "chartjs",
+ "signature": "|| $1 [ $2 . $3 ] === $4  =>  ! isNullOrUndef ( )",
+ "sites": [
+  {
+   "added": [
+    "            point => !isNullOrUndef(point[vScale.axis])));"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 111,
+   "old_count": 1,
+   "old_start": 110,
+   "patch": "--- a/src/helpers/helpers.extras.ts\n+++ b/src/helpers/helpers.extras.ts\n@@ -107,7 +107,7 @@\n           .slice(0, start + 1)\n           .reverse()\n           .findIndex(\n-            point => point[vScale.axis] || point[vScale.axis] === 0));\n+            point => !isNullOrUndef(point[vScale.axis])));\n         start -= Math.max(0, distanceToDefinedLo);\n       }\n       start = _limitValue(start, 0, pointCount - 1);\n",
+   "path": "src/helpers/helpers.extras.ts",
+   "removed": [
+    "            point => point[vScale.axis] || point[vScale.axis] === 0));"
+   ]
+  },
+  {
+   "added": [
+    "            point => !isNullOrUndef(point[vScale.axis])));"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 126,
+   "old_count": 1,
+   "old_start": 125,
+   "patch": "--- a/src/helpers/helpers.extras.ts\n+++ b/src/helpers/helpers.extras.ts\n@@ -122,7 +122,7 @@\n         const distanceToDefinedHi = (_parsed\n           .slice(end - 1)\n           .findIndex(\n-            point => point[vScale.axis] || point[vScale.axis] === 0));\n+            point => !isNullOrUndef(point[vScale.axis])));\n         end += Math.max(0, distanceToDefinedHi);\n       }\n       count = _limitValue(end, start, pointCount) - start;\n",
+   "path": "src/helpers/helpers.extras.ts",
+   "removed": [
+    "            point => point[vScale.axis] || point[vScale.axis] === 0));"
+   ]
+  }
+ ],
+ "subject": "Bugfix: return nearest non-null point on interaction when spanGaps=true (#11986)",
+ "textually_identical": true,
+ "url": "https://github.com/chartjs/Chart.js"
+}

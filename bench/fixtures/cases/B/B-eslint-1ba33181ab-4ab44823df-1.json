@@ -1,0 +1,58 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2025-06-02T23:17:03+02:00",
+  "followup": "2025-06-20T17:29:08+02:00"
+ },
+ "days_between": 17,
+ "files": {
+  "lib/rules/accessor-pairs.js": "3d3a26a20c3134a0ee00336458fb3cf9a09a174c00955ae876c5a618b13d5bc0",
+  "lib/rules/array-bracket-newline.js": "e67f8596db531a7421b2770f0a7f0c93277a522174c8d1f2bdb3a0890130fa97",
+  "lib/rules/default-case-last.js": "f72bd7f92215f1d38f32a322bbae0dcbdb66a3922c3ae3e0b4cf98769e7084e4",
+  "lib/rules/no-duplicate-imports.js": "a75bb666d3c0152c33f5df08651397388956f7d1d0f3a578fb66f0d41594ff0c",
+  "lib/rules/no-use-before-define.js": "c327a78cb9ba0ace78f8e6de1f35137981a660f72ba833a553ba077a036e231d"
+ },
+ "first_commit": "1ba33181ab300588a803434884c054ed003f0bbd",
+ "first_parent": "786bcd13652b90c5bd0c7201610b856ad1b87542",
+ "followup_commit": "4ab44823df4d4b47d3650da949077a0551e7579e",
+ "followup_parent": "3fbcd704a0b2aef2a6c1fc34d2bc4b35f6425067",
+ "id": "B-eslint-1ba33181ab-4ab44823df-1",
+ "language": "javascript",
+ "license": "MIT",
+ "project": "eslint",
+ "seed_patch": "diff --git a/lib/rules/no-use-before-define.js b/lib/rules/no-use-before-define.js\nindex c65d1f44..870a3679 100644\n--- a/lib/rules/no-use-before-define.js\n+++ b/lib/rules/no-use-before-define.js\n@@ -269,6 +269,8 @@ function isClassRefInClassDecorator(variable, reference) {\n /** @type {import('../types').Rule.RuleModule} */\n module.exports = {\n \tmeta: {\n+\t\tdialects: [\"javascript\", \"typescript\"],\n+\t\tlanguage: \"javascript\",\n \t\ttype: \"problem\",\n \n \t\tdocs: {\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\t\tdialects: [\"javascript\", \"typescript\"],",
+    "\t\tlanguage: \"javascript\","
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 272,
+   "old_count": 0,
+   "old_start": 272,
+   "path": "lib/rules/no-use-before-define.js",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  dialects : [ \"javascript\" , \"typescript\" ] , language : \"javascript\" ,",
+ "subjects": {
+  "first": "fix: add `language` and `dialects` to `no-use-before-define` (#19808)",
+  "followup": "feat: add `allowSeparateTypeImports` option to `no-duplicate-imports` (#19872)"
+ },
+ "target": {
+  "added": [
+   "\t\tdialects: [\"javascript\", \"typescript\"],",
+   "\t\tlanguage: \"javascript\","
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 234,
+  "path": "lib/rules/no-duplicate-imports.js",
+  "removed": []
+ },
+ "textually_identical": true,
+ "url": "https://github.com/eslint/eslint"
+}

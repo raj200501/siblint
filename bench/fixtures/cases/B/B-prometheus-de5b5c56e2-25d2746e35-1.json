@@ -1,0 +1,62 @@
+{
+ "benchmark": "B",
+ "category": "delete",
+ "dates": {
+  "first": "2025-04-24T20:08:16+05:30",
+  "followup": "2025-04-24T20:09:03+05:30"
+ },
+ "days_between": 0,
+ "files": {
+  "web/ui/mantine-ui/src/pages/AgentPage.tsx": "cdbe28c35e643833b747a08c7af365fcdbb907983f8e023c1e272fa4bfe3728e",
+  "web/ui/mantine-ui/src/pages/AlertmanagerDiscoveryPage.tsx": "011bc1005d67698d9617f78e95370c822171c3d2e6dd793ccf2fae4a1239d244",
+  "web/ui/mantine-ui/src/pages/AlertsPage.tsx": "82b3acf546e3d74335a7f4aad62674017b23a97e23711d6de71388638523a973",
+  "web/ui/mantine-ui/src/pages/ConfigPage.tsx": "91f2aee46c289e9a408f7209d21820a7ef6bede8b89ef80041b8f7d4bc2559ac",
+  "web/ui/mantine-ui/src/pages/FlagsPage.tsx": "831fcd8bef62217f9014296be71b64b6c460b80d4c9d4021b54492fac5671f4b",
+  "web/ui/mantine-ui/src/pages/RulesPage.tsx": "da9575bec36c7e6b65f97a5971698f2cdfa9b8fd364a5a8ab6b150a7c348bd1d",
+  "web/ui/mantine-ui/src/pages/StatusPage.tsx": "7d57fda1026a420a603ebf07126b5e110cadac6152daf07d08d463a81639aa0c"
+ },
+ "first_commit": "de5b5c56e2705a0d810ace8c4283f0df25af0b3e",
+ "first_parent": "3dc9cbc8c092890d88b226e25e412b9152c023e3",
+ "followup_commit": "25d2746e3561f869e48022c968e7d78266ffa7e4",
+ "followup_parent": "de5b5c56e2705a0d810ace8c4283f0df25af0b3e",
+ "id": "B-prometheus-de5b5c56e2-25d2746e35-1",
+ "language": "typescript",
+ "license": "Apache-2.0",
+ "project": "prometheus",
+ "seed_patch": "diff --git a/web/ui/mantine-ui/src/pages/AlertsPage.tsx b/web/ui/mantine-ui/src/pages/AlertsPage.tsx\nindex 575207c74..4b73fbfb5 100644\n--- a/web/ui/mantine-ui/src/pages/AlertsPage.tsx\n+++ b/web/ui/mantine-ui/src/pages/AlertsPage.tsx\n@@ -216,7 +216,7 @@ export default function AlertsPage() {\n   // convenient to have in the same file IMO).\n   const renderedPageItems = useMemo(\n     () =>\n-      currentPageGroups.map((g, i) => (\n+      currentPageGroups.map((g) => (\n         <Card\n           shadow=\"xs\"\n           withBorder\n",
+ "seed_sites": [
+  {
+   "added": [
+    "      currentPageGroups.map((g) => ("
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 219,
+   "old_count": 1,
+   "old_start": 219,
+   "path": "web/ui/mantine-ui/src/pages/AlertsPage.tsx",
+   "removed": [
+    "      currentPageGroups.map((g, i) => ("
+   ]
+  }
+ ],
+ "signature": ", i  =>  <nothing>",
+ "subjects": {
+  "first": "fix-ci-errors",
+  "followup": "stable and unique key for /rules page and key fixes"
+ },
+ "target": {
+  "added": [
+   "        .map((g) => ("
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 89,
+  "path": "web/ui/mantine-ui/src/pages/RulesPage.tsx",
+  "removed": [
+   "        .map((g, i) => ("
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/prometheus/prometheus"
+}

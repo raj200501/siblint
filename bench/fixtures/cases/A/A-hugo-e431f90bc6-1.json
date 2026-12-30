@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "e431f90bc6fff33742c468f25b77689852930284",
+ "date": "2026-03-14T12:08:18+01:00",
+ "files": {
+  "internal/js/esbuild/build.go": "9b176ac22c0120a97fca95c44ae9d42948036b75e4cebdcbc1a1e5a3677300a4",
+  "internal/js/esbuild/helpers.go": "b2f07fb41a1fce0b20f9f958c3f89e2307482236aa50d4c3a3716164698d98b7",
+  "internal/js/esbuild/options_test.go": "ffad255617d2ff1e423edfa404a3d7413e09f7b1b35903f20a8377bc4eb6ca87",
+  "internal/js/esbuild/sourcemap.go": "c65f51fa243190e910e6a648995dd0c61b4f182b6486d6377342856b952a42f2",
+  "resources/resource_transformers/js/js_integration_test.go": "f5502a9c6459c02562b7892d3eb9f1091505c9e6376c6ab45b5511ebf983130f",
+  "resources/resource_transformers/js/transform.go": "d828ee8018ad165c326a1e119677b1516417a6449fb5f0d6c189d998eccad821",
+  "tpl/css/build_integration_test.go": "903a8eceb54f4d50f2fa4d8a98e3232fea31522e7f703a432a3ea30da7f7040a"
+ },
+ "id": "A-hugo-e431f90bc6-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "a7cbcf15f0c5ef04b45350390e00e584e4d635b9",
+ "project": "hugo",
+ "signature": "<nothing>  =>  \"MINIFY\" , $1 ,",
+ "sites": [
+  {
+   "added": [
+    "\t\t\"MINIFY\", \"false\","
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 223,
+   "old_count": 0,
+   "old_start": 206,
+   "patch": "--- a/tpl/css/build_integration_test.go\n+++ b/tpl/css/build_integration_test.go\n@@ -203,6 +203,7 @@\n \tr = strings.NewReplacer(\n \t\t\"SOURCE_MAP\", \"external\",\n \t\t\"SOURCES_CONTENT\", \"false\",\n+\t\t\"MINIFY\", \"false\",\n \t)\n \n \tfiles = r.Replace(filesTemplate)\n",
+   "path": "tpl/css/build_integration_test.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\t\"MINIFY\", \"false\","
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 237,
+   "old_count": 0,
+   "old_start": 219,
+   "patch": "--- a/tpl/css/build_integration_test.go\n+++ b/tpl/css/build_integration_test.go\n@@ -216,6 +216,7 @@\n \tr = strings.NewReplacer(\n \t\t\"SOURCE_MAP\", \"inline\",\n \t\t\"SOURCES_CONTENT\", \"false\",\n+\t\t\"MINIFY\", \"false\",\n \t)\n \n \tfiles = r.Replace(filesTemplate)\n",
+   "path": "tpl/css/build_integration_test.go",
+   "removed": []
+  }
+ ],
+ "subject": "tpl/css: Fix external source maps",
+ "textually_identical": true,
+ "url": "https://github.com/gohugoio/hugo"
+}

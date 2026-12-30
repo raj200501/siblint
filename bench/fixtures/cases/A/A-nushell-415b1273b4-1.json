@@ -1,0 +1,117 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "415b1273b401fd14742d28db2a91d4a8766316eb",
+ "date": "2023-11-11T10:16:17-06:00",
+ "files": {
+  "crates/nu-command/src/network/http/client.rs": "7f0cc9a7538ee8c3d94825e6ddf8e6fe1238ed5943456d12d978fdce5def1a8f",
+  "crates/nu-command/src/network/http/delete.rs": "ac9f9fc7478292f56630b57c0ecb69095de6d6d8207b2c96299bfe71ca213ee4",
+  "crates/nu-command/src/network/http/get.rs": "606b7d890c62f864aec8d05f1bea86306a74068aac4d61216a221ae0a1e5ec59",
+  "crates/nu-command/src/network/http/head.rs": "77cb8bbb6b6ac81d61765317d673ca03fc1b46a2c87197f0dc88f52a6da67fbf",
+  "crates/nu-command/src/network/http/options.rs": "a25e13a7736d8bdb69d81d950fc926c56e76749599da2c2a12f927e7444ba797",
+  "crates/nu-command/src/network/http/patch.rs": "eab434ecaa16738ebc1433c281571a1f7565a62e5cda2ac3bcd84ac5007143ec",
+  "crates/nu-command/src/network/http/post.rs": "9624efb2694fe59b2e7e1325875206c306823b4383a91a68afb25b0693e00747",
+  "crates/nu-command/src/network/http/put.rs": "6e3bee5fac3d4201c372f44c1594ff6456e792105b42bd8e35892c782d57f786"
+ },
+ "id": "A-nushell-415b1273b4-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "6bee80dcd784820c349408bdf1eee3b378b40f79",
+ "project": "nushell",
+ "signature": "<nothing>  =>  , $1 , stack",
+ "sites": [
+  {
+   "added": [
+    "    let client = http_client(args.insecure, engine_state, stack);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 190,
+   "old_count": 1,
+   "old_start": 190,
+   "patch": "--- a/crates/nu-command/src/network/http/delete.rs\n+++ b/crates/nu-command/src/network/http/delete.rs\n@@ -187,7 +187,7 @@\n     let ctrl_c = engine_state.ctrlc.clone();\n     let (requested_url, _) = http_parse_url(call, span, args.url)?;\n \n-    let client = http_client(args.insecure);\n+    let client = http_client(args.insecure, engine_state, stack);\n     let mut request = client.delete(&requested_url);\n \n     request = request_set_timeout(args.timeout, request)?;\n",
+   "path": "crates/nu-command/src/network/http/delete.rs",
+   "removed": [
+    "    let client = http_client(args.insecure);"
+   ]
+  },
+  {
+   "added": [
+    "    let client = http_client(args.insecure, engine_state, stack);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 174,
+   "old_count": 1,
+   "old_start": 174,
+   "patch": "--- a/crates/nu-command/src/network/http/get.rs\n+++ b/crates/nu-command/src/network/http/get.rs\n@@ -171,7 +171,7 @@\n     let ctrl_c = engine_state.ctrlc.clone();\n     let (requested_url, _) = http_parse_url(call, span, args.url)?;\n \n-    let client = http_client(args.insecure);\n+    let client = http_client(args.insecure, engine_state, stack);\n     let mut request = client.get(&requested_url);\n \n     request = request_set_timeout(args.timeout, request)?;\n",
+   "path": "crates/nu-command/src/network/http/get.rs",
+   "removed": [
+    "    let client = http_client(args.insecure);"
+   ]
+  },
+  {
+   "added": [
+    "    let client = http_client(args.insecure, engine_state, stack);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 163,
+   "old_count": 1,
+   "old_start": 163,
+   "patch": "--- a/crates/nu-command/src/network/http/options.rs\n+++ b/crates/nu-command/src/network/http/options.rs\n@@ -160,7 +160,7 @@\n     let ctrl_c = engine_state.ctrlc.clone();\n     let (requested_url, _) = http_parse_url(call, span, args.url)?;\n \n-    let client = http_client(args.insecure);\n+    let client = http_client(args.insecure, engine_state, stack);\n     let mut request = client.request(\"OPTIONS\", &requested_url);\n \n     request = request_set_timeout(args.timeout, request)?;\n",
+   "path": "crates/nu-command/src/network/http/options.rs",
+   "removed": [
+    "    let client = http_client(args.insecure);"
+   ]
+  },
+  {
+   "added": [
+    "    let client = http_client(args.insecure, engine_state, stack);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 182,
+   "old_count": 1,
+   "old_start": 182,
+   "patch": "--- a/crates/nu-command/src/network/http/patch.rs\n+++ b/crates/nu-command/src/network/http/patch.rs\n@@ -179,7 +179,7 @@\n     let ctrl_c = engine_state.ctrlc.clone();\n     let (requested_url, _) = http_parse_url(call, span, args.url)?;\n \n-    let client = http_client(args.insecure);\n+    let client = http_client(args.insecure, engine_state, stack);\n     let mut request = client.patch(&requested_url);\n \n     request = request_set_timeout(args.timeout, request)?;\n",
+   "path": "crates/nu-command/src/network/http/patch.rs",
+   "removed": [
+    "    let client = http_client(args.insecure);"
+   ]
+  },
+  {
+   "added": [
+    "    let client = http_client(args.insecure, engine_state, stack);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 180,
+   "old_count": 1,
+   "old_start": 180,
+   "patch": "--- a/crates/nu-command/src/network/http/post.rs\n+++ b/crates/nu-command/src/network/http/post.rs\n@@ -177,7 +177,7 @@\n     let ctrl_c = engine_state.ctrlc.clone();\n     let (requested_url, _) = http_parse_url(call, span, args.url)?;\n \n-    let client = http_client(args.insecure);\n+    let client = http_client(args.insecure, engine_state, stack);\n     let mut request = client.post(&requested_url);\n \n     request = request_set_timeout(args.timeout, request)?;\n",
+   "path": "crates/nu-command/src/network/http/post.rs",
+   "removed": [
+    "    let client = http_client(args.insecure);"
+   ]
+  },
+  {
+   "added": [
+    "    let client = http_client(args.insecure, engine_state, stack);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 180,
+   "old_count": 1,
+   "old_start": 180,
+   "patch": "--- a/crates/nu-command/src/network/http/put.rs\n+++ b/crates/nu-command/src/network/http/put.rs\n@@ -177,7 +177,7 @@\n     let ctrl_c = engine_state.ctrlc.clone();\n     let (requested_url, _) = http_parse_url(call, span, args.url)?;\n \n-    let client = http_client(args.insecure);\n+    let client = http_client(args.insecure, engine_state, stack);\n     let mut request = client.put(&requested_url);\n \n     request = request_set_timeout(args.timeout, request)?;\n",
+   "path": "crates/nu-command/src/network/http/put.rs",
+   "removed": [
+    "    let client = http_client(args.insecure);"
+   ]
+  }
+ ],
+ "subject": "Fix (http) get `HTTP_PROXY` from `$env` (#11026)",
+ "textually_identical": true,
+ "url": "https://github.com/nushell/nushell"
+}

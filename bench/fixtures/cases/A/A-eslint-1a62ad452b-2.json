@@ -1,0 +1,69 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "1a62ad452b1d7e5aa7bd523ea5c8f438d8a3f3e0",
+ "date": "2026-12-08T09:26:59+05:30",
+ "files": {
+  "lib/linter/esquery.js": "00f8f7e3915b6f8bcb4fa49578858ff0078fcc34fa901dfd75ea120b6df6b0f0",
+  "lib/linter/source-code-traverser.js": "1cba4a29da807e83905b8667d81c6d3e40eeff229618115e7391c4a5935e9d66",
+  "tests/lib/linter/esquery.js": "d8001bb3d3276fed4335754c35513bccdff09370580967c71800dcf1d83fb82c",
+  "tests/lib/linter/source-code-traverser.js": "d891cb2137aec1af6d91795547aef59573cc1800ffab72491b4aed05f945925e",
+  "tests/lib/rules/no-restricted-syntax.js": "d93876e039946dd30c7df4bd7bf1f32c870a6cebd33d442f1fdd0f8012b02082"
+ },
+ "id": "A-eslint-1a62ad452b-2",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "305477f809ca9818d9d2b2c8647a6359b5d2b337",
+ "project": "eslint",
+ "signature": "\"Identifier\"  =>  \"identifier\"",
+ "sites": [
+  {
+   "added": [
+    "\t\t\tassert.deepStrictEqual(result.nodeTypes, [\"identifier\"]);"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 167,
+   "old_count": 1,
+   "old_start": 167,
+   "patch": "--- a/tests/lib/linter/esquery.js\n+++ b/tests/lib/linter/esquery.js\n@@ -164,7 +164,7 @@\n \t\t\tconst result = parse(\"Identifier:exit\");\n \n \t\t\tassert.strictEqual(result.isExit, true);\n-\t\t\tassert.deepStrictEqual(result.nodeTypes, [\"Identifier\"]);\n+\t\t\tassert.deepStrictEqual(result.nodeTypes, [\"identifier\"]);\n \t\t\tassert.strictEqual(result.attributeCount, 0);\n \t\t\tassert.strictEqual(result.identifierCount, 1);\n \t\t});\n",
+   "path": "tests/lib/linter/esquery.js",
+   "removed": [
+    "\t\t\tassert.deepStrictEqual(result.nodeTypes, [\"Identifier\"]);"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\tassert.deepStrictEqual(result.nodeTypes, [\"identifier\"]);"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 246,
+   "old_count": 1,
+   "old_start": 246,
+   "patch": "--- a/tests/lib/linter/esquery.js\n+++ b/tests/lib/linter/esquery.js\n@@ -243,7 +243,7 @@\n \t\t\t);\n \n \t\t\tassert.strictEqual(result.isExit, false);\n-\t\t\tassert.deepStrictEqual(result.nodeTypes, [\"Identifier\"]);\n+\t\t\tassert.deepStrictEqual(result.nodeTypes, [\"identifier\"]);\n \t\t\tassert.strictEqual(result.attributeCount, 3);\n \t\t\tassert.strictEqual(result.identifierCount, 3);\n \t\t});\n",
+   "path": "tests/lib/linter/esquery.js",
+   "removed": [
+    "\t\t\tassert.deepStrictEqual(result.nodeTypes, [\"Identifier\"]);"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\tassert.deepStrictEqual(result.nodeTypes, [\"identifier\"]);"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 257,
+   "old_count": 1,
+   "old_start": 257,
+   "patch": "--- a/tests/lib/linter/esquery.js\n+++ b/tests/lib/linter/esquery.js\n@@ -254,7 +254,7 @@\n \t\t\t);\n \n \t\t\tassert.strictEqual(result.isExit, false);\n-\t\t\tassert.deepStrictEqual(result.nodeTypes, [\"Identifier\"]);\n+\t\t\tassert.deepStrictEqual(result.nodeTypes, [\"identifier\"]);\n \t\t\tassert.strictEqual(result.attributeCount, 3);\n \t\t\tassert.strictEqual(result.identifierCount, 3);\n \t\t});\n",
+   "path": "tests/lib/linter/esquery.js",
+   "removed": [
+    "\t\t\tassert.deepStrictEqual(result.nodeTypes, [\"Identifier\"]);"
+   ]
+  }
+ ],
+ "subject": "fix: match AST node type selectors case-insensitively (#21603)",
+ "textually_identical": true,
+ "url": "https://github.com/eslint/eslint"
+}

@@ -1,0 +1,80 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "667803c741fe1b22e58b23fa2eb749ff3eb21bf7",
+ "date": "2024-03-25T23:28:10-04:00",
+ "files": {
+  "src/cargo/ops/cargo_config.rs": "08bdf464dda5fdd226935dc039b1c8aefb450a6ea7cc64349fd65d88c98f95bd",
+  "src/cargo/ops/cargo_doc.rs": "1628539f223425c8532946974f38963541e05924e3f030ad6cf9493c39dbfea2",
+  "src/cargo/ops/cargo_fetch.rs": "d779e7705a0d601d4e852d3530ce29d7ae1553564aa202e5110e7e3f6e7a59ff",
+  "src/cargo/ops/cargo_generate_lockfile.rs": "97467ff6cc05a750c028a0da2c93f9e81ed9d5ea862c54fe8b1a0d024c4d4985"
+ },
+ "id": "A-cargo-667803c741-3",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "fa619a9d16ca0d4dc58431808c08b7c1fee72bfa",
+ "project": "cargo",
+ "signature": "<nothing>  =>  gctx . ( ) ,",
+ "sites": [
+  {
+   "added": [
+    "                gctx.shell().status_with_color(",
+    "                    \"Adding\",",
+    "                    format!(\"{package}{latest}\"),",
+    "                    &style::NOTE,",
+    "                )?;"
+   ],
+   "is_test": false,
+   "new_count": 5,
+   "new_start": 228,
+   "old_count": 1,
+   "old_start": 229,
+   "patch": "--- a/src/cargo/ops/cargo_generate_lockfile.rs\n+++ b/src/cargo/ops/cargo_generate_lockfile.rs\n@@ -226,7 +226,11 @@\n             };\n \n             if let Some(latest) = latest {\n-                shell.status_with_color(\"Adding\", format!(\"{package}{latest}\"), &style::NOTE)?;\n+                gctx.shell().status_with_color(\n+                    \"Adding\",\n+                    format!(\"{package}{latest}\"),\n+                    &style::NOTE,\n+                )?;\n             }\n         }\n     }\n",
+   "path": "src/cargo/ops/cargo_generate_lockfile.rs",
+   "removed": [
+    "                shell.status_with_color(\"Adding\", format!(\"{package}{latest}\"), &style::NOTE)?;"
+   ]
+  },
+  {
+   "added": [
+    "                gctx.shell().status_with_color(",
+    "                    \"Adding\",",
+    "                    format!(\"{package}{latest}\"),",
+    "                    &style::NOTE,",
+    "                )?;"
+   ],
+   "is_test": false,
+   "new_count": 5,
+   "new_start": 322,
+   "old_count": 1,
+   "old_start": 318,
+   "patch": "--- a/src/cargo/ops/cargo_generate_lockfile.rs\n+++ b/src/cargo/ops/cargo_generate_lockfile.rs\n@@ -315,7 +315,11 @@\n                 }\n                 .unwrap_or_default();\n \n-                shell.status_with_color(\"Adding\", format!(\"{package}{latest}\"), &style::NOTE)?;\n+                gctx.shell().status_with_color(\n+                    \"Adding\",\n+                    format!(\"{package}{latest}\"),\n+                    &style::NOTE,\n+                )?;\n             }\n         }\n     }\n",
+   "path": "src/cargo/ops/cargo_generate_lockfile.rs",
+   "removed": [
+    "                shell.status_with_color(\"Adding\", format!(\"{package}{latest}\"), &style::NOTE)?;"
+   ]
+  },
+  {
+   "added": [
+    "                gctx.shell().status_with_color(",
+    "                    \"Adding\",",
+    "                    format!(\"{package}{latest}\"),",
+    "                    &style::NOTE,",
+    "                )?;"
+   ],
+   "is_test": false,
+   "new_count": 5,
+   "new_start": 412,
+   "old_count": 1,
+   "old_start": 403,
+   "patch": "--- a/src/cargo/ops/cargo_generate_lockfile.rs\n+++ b/src/cargo/ops/cargo_generate_lockfile.rs\n@@ -400,7 +400,11 @@\n                 }\n                 .unwrap_or_default();\n \n-                shell.status_with_color(\"Adding\", format!(\"{package}{latest}\"), &style::NOTE)?;\n+                gctx.shell().status_with_color(\n+                    \"Adding\",\n+                    format!(\"{package}{latest}\"),\n+                    &style::NOTE,\n+                )?;\n             }\n         }\n         for package in &diff.unchanged {\n",
+   "path": "src/cargo/ops/cargo_generate_lockfile.rs",
+   "removed": [
+    "                shell.status_with_color(\"Adding\", format!(\"{package}{latest}\"), &style::NOTE)?;"
+   ]
+  }
+ ],
+ "subject": "fix: do not borrow shell across registry query",
+ "textually_identical": true,
+ "url": "https://github.com/rust-lang/cargo"
+}

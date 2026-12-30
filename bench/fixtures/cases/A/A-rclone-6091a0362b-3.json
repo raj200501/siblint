@@ -1,0 +1,47 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "6091a0362be3bdb1d0aa7504c25d5818fa25240b",
+ "date": "2025-01-11T18:39:15+00:00",
+ "files": {
+  "vfs/dir.go": "ecee94d4bf63f7edfc811647afe983f438388bc510a7c3917851e64616b83e0c",
+  "vfs/dir_test.go": "252df494a576f398ea3aa6aed666d99c6a4556877ffc1ff4303b99394ea211ee"
+ },
+ "id": "A-rclone-6091a0362b-3",
+ "language": "go",
+ "license": "MIT",
+ "parent": "33d2747829e1f0e2aa0cb17da30d3f8500c811ad",
+ "project": "rclone",
+ "signature": "$1 . setHasVirtual ( true )  =>  <nothing>",
+ "sites": [
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 456,
+   "old_count": 1,
+   "old_start": 452,
+   "patch": "--- a/vfs/dir.go\n+++ b/vfs/dir.go\n@@ -449,7 +449,6 @@\n \t\tvAdd = vAddDir\n \t}\n \td.virtual[leaf] = vAdd\n-\td.setHasVirtual(true)\n \tfs.Debugf(d.path, \"Added virtual directory entry %v: %q\", vAdd, leaf)\n \td.mu.Unlock()\n }\n",
+   "path": "vfs/dir.go",
+   "removed": [
+    "\td.setHasVirtual(true)"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 512,
+   "old_count": 1,
+   "old_start": 506,
+   "patch": "--- a/vfs/dir.go\n+++ b/vfs/dir.go\n@@ -503,7 +503,6 @@\n \t\td.virtual = make(map[string]vState)\n \t}\n \td.virtual[leaf] = vDel\n-\td.setHasVirtual(true)\n \tfs.Debugf(d.path, \"Added virtual directory entry %v: %q\", vDel, leaf)\n \td.mu.Unlock()\n }\n",
+   "path": "vfs/dir.go",
+   "removed": [
+    "\td.setHasVirtual(true)"
+   ]
+  }
+ ],
+ "subject": "vfs: fix open files disappearing from directory listings",
+ "textually_identical": true,
+ "url": "https://github.com/rclone/rclone"
+}

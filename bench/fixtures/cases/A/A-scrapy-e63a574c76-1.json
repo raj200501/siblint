@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "e63a574c767d7a9438c21db158f605f1c44c6e6a",
+ "date": "2026-11-13T19:45:54+05:00",
+ "files": {
+  "scrapy/downloadermiddlewares/robotstxt.py": "9f6743073376b4bf862bf5be660c92321f22ffdcbaff4a256008d4dc67752f04",
+  "scrapy/spiders/sitemap.py": "f3d544b625082c191ced4a3086183783def001e5afd50fac6a775f90a6a5e451",
+  "scrapy/utils/url.py": "983045513428ffb03b927692e5df2d3e18a1c8cbb3c4c2251a44e91315463c7f",
+  "tests/test_downloadermiddleware_robotstxt.py": "9f484a9a4d4d1c75d3e382325b444f6a13ff11181ac2aaa2e3e3c3f5814cdeb1",
+  "tests/test_spider_sitemap.py": "669f46d8544a363f42f0e815cdb838a84b64f83497d8fe2b996edeef39177dc6"
+ },
+ "id": "A-scrapy-e63a574c76-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "0dceca59e134d0cc0fccf313b23d0f5207175414",
+ "project": "scrapy",
+ "signature": "netloc  =>  origin tuple [ , $1 ]",
+ "sites": [
+  {
+   "added": [
+    "        self, response: Response, origin: tuple[str, str], request: Request"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 218,
+   "old_count": 1,
+   "old_start": 221,
+   "patch": "--- a/scrapy/downloadermiddlewares/robotstxt.py\n+++ b/scrapy/downloadermiddlewares/robotstxt.py\n@@ -218,7 +218,7 @@\n         return parser\n \n     async def _parse_robots(\n-        self, response: Response, netloc: str, request: Request\n+        self, response: Response, origin: tuple[str, str], request: Request\n     ) -> None:\n         self._stats.inc_value(\"robotstxt/response_count\")\n         self._stats.inc_value(f\"robotstxt/response_status_count/{response.status}\")\n",
+   "path": "scrapy/downloadermiddlewares/robotstxt.py",
+   "removed": [
+    "        self, response: Response, netloc: str, request: Request"
+   ]
+  },
+  {
+   "added": [
+    "    def _robots_error(",
+    "        self, exc: Exception, origin: tuple[str, str], request: Request",
+    "    ) -> None:"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 234,
+   "old_count": 1,
+   "old_start": 237,
+   "patch": "--- a/scrapy/downloadermiddlewares/robotstxt.py\n+++ b/scrapy/downloadermiddlewares/robotstxt.py\n@@ -234,7 +234,9 @@\n         self._parsers[netloc] = rp\n         rp_dfd.callback(rp)\n \n-    def _robots_error(self, exc: Exception, netloc: str, request: Request) -> None:\n+    def _robots_error(\n+        self, exc: Exception, origin: tuple[str, str], request: Request\n+    ) -> None:\n         if not isinstance(exc, IgnoreRequest):\n             logger.error(\n                 f\"Error downloading {request}\",\n",
+   "path": "scrapy/downloadermiddlewares/robotstxt.py",
+   "removed": [
+    "    def _robots_error(self, exc: Exception, netloc: str, request: Request) -> None:"
+   ]
+  }
+ ],
+ "subject": "Keep robots.txt rules of HTTP and HTTPS URLs apart (#8435)",
+ "textually_identical": false,
+ "url": "https://github.com/scrapy/scrapy"
+}

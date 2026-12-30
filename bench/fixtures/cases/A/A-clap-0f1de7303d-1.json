@@ -1,0 +1,60 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "0f1de7303d82e80499f6293b99157a49719fc4df",
+ "date": "2022-06-06T11:07:04-05:00",
+ "files": {
+  "src/output/usage.rs": "5618855e8ad824636e866eedcce9b2d997c015152b1a190c89e597cc5168f6c6",
+  "src/parser/validator.rs": "814d10930e5bd35c39fe67f21d50b1235dc352e801f90b63da67c2433939e4a5",
+  "tests/builder/action.rs": "2c9164c6acaaf79f7d1fbd576dfafe840cc7c29c7efc5201c31644a0c79290ba"
+ },
+ "id": "A-clap-0f1de7303d-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "ac6439191011a72eb2fab26cf22e2165ac212e0b",
+ "project": "clap",
+ "signature": "$1  =>  { check_explicit , ArgPredicate :: IsPresent }",
+ "sites": [
+  {
+   "added": [
+    "            .filter(|name| {",
+    "                !(matcher.is_some()",
+    "                    && matcher",
+    "                        .as_ref()",
+    "                        .unwrap()",
+    "                        .check_explicit(name, ArgPredicate::IsPresent))",
+    "            })"
+   ],
+   "is_test": false,
+   "new_count": 7,
+   "new_start": 398,
+   "old_count": 1,
+   "old_start": 398,
+   "patch": "--- a/src/output/usage.rs\n+++ b/src/output/usage.rs\n@@ -395,7 +395,13 @@\n             .filter(|name| !self.cmd.get_positionals().any(|p| &&p.id == name))\n             .filter(|name| !self.cmd.get_groups().any(|g| &&g.id == name))\n             .filter(|name| !args_in_groups.contains(name))\n-            .filter(|name| !(matcher.is_some() && matcher.as_ref().unwrap().contains(name)))\n+            .filter(|name| {\n+                !(matcher.is_some()\n+                    && matcher\n+                        .as_ref()\n+                        .unwrap()\n+                        .check_explicit(name, ArgPredicate::IsPresent))\n+            })\n         {\n             debug!(\"Usage::get_required_usage_from:iter:{:?}\", a);\n             let arg = self.cmd.find(a).expect(INTERNAL_ERROR_MSG).to_string();\n",
+   "path": "src/output/usage.rs",
+   "removed": [
+    "            .filter(|name| !(matcher.is_some() && matcher.as_ref().unwrap().contains(name)))"
+   ]
+  },
+  {
+   "added": [
+    "            .filter(|&pos| {",
+    "                matcher.map_or(true, |m| !m.check_explicit(pos, ArgPredicate::IsPresent))",
+    "            })"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 438,
+   "old_count": 1,
+   "old_start": 432,
+   "patch": "--- a/src/output/usage.rs\n+++ b/src/output/usage.rs\n@@ -429,7 +429,9 @@\n             .iter()\n             .chain(incls.iter())\n             .filter(|a| self.cmd.get_positionals().any(|p| &&p.id == a))\n-            .filter(|&pos| matcher.map_or(true, |m| !m.contains(pos)))\n+            .filter(|&pos| {\n+                matcher.map_or(true, |m| !m.check_explicit(pos, ArgPredicate::IsPresent))\n+            })\n             .filter_map(|pos| self.cmd.find(pos))\n             .filter(|&pos| incl_last || !pos.is_last_set())\n             .filter(|pos| !args_in_groups.contains(&pos.id))\n",
+   "path": "src/output/usage.rs",
+   "removed": [
+    "            .filter(|&pos| matcher.map_or(true, |m| !m.contains(pos)))"
+   ]
+  }
+ ],
+ "subject": "fix(validator): Ignore defaults for requireds",
+ "textually_identical": false,
+ "url": "https://github.com/clap-rs/clap"
+}

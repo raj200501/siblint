@@ -1,0 +1,67 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "d34d36d29df83cf21713de3cef8b94a90dbb04e5",
+ "date": "2023-11-08T19:21:48+01:00",
+ "files": {
+  "src/diagnostics.rs": "de3ec2eea7e01724dd859e76e3a7876f752bd581cd07dc54170543dacf01101a",
+  "src/lib.rs": "ab977e131a2ac0b8935f97152947019e01f0b5a76e2bb18d6bb5a2c07e71a306",
+  "src/replace.rs": "0be71a8ef286398fdc956dab1f98af0d61a2ef95303caa284c3f9e9bbfa07c33"
+ },
+ "id": "A-cargo-d34d36d29d-2",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "f01a5bac27a514804c9d33d0c46cdbd0e0be7463",
+ "project": "cargo",
+ "signature": ", 6  =>  .. 7",
+ "sites": [
+  {
+   "added": [
+    "        d.replace_range(4..7, b\"lol\").unwrap();"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 238,
+   "old_count": 1,
+   "old_start": 225,
+   "patch": "--- a/src/replace.rs\n+++ b/src/replace.rs\n@@ -222,7 +222,7 @@\n     #[test]\n     fn replace_some_stuff() {\n         let mut d = Data::new(b\"foo bar baz\");\n-        d.replace_range(4, 6, b\"lol\").unwrap();\n+        d.replace_range(4..7, b\"lol\").unwrap();\n         assert_eq!(\"foo lol baz\", str(&d.to_vec()));\n     }\n \n",
+   "path": "src/replace.rs",
+   "removed": [
+    "        d.replace_range(4, 6, b\"lol\").unwrap();"
+   ]
+  },
+  {
+   "added": [
+    "        d.replace_range(4..7, b\"lol\").unwrap();"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 293,
+   "old_count": 1,
+   "old_start": 280,
+   "patch": "--- a/src/replace.rs\n+++ b/src/replace.rs\n@@ -277,7 +277,7 @@\n     fn replace_overlapping_stuff_errs() {\n         let mut d = Data::new(b\"foo bar baz\");\n \n-        d.replace_range(4, 6, b\"lol\").unwrap();\n+        d.replace_range(4..7, b\"lol\").unwrap();\n         assert_eq!(\"foo lol baz\", str(&d.to_vec()));\n \n         d.replace_range(4, 6, b\"lol2\").unwrap();\n",
+   "path": "src/replace.rs",
+   "removed": [
+    "        d.replace_range(4, 6, b\"lol\").unwrap();"
+   ]
+  },
+  {
+   "added": [
+    "        d.replace_range(4..7, b\"lol2\").unwrap();"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 296,
+   "old_count": 1,
+   "old_start": 283,
+   "patch": "--- a/src/replace.rs\n+++ b/src/replace.rs\n@@ -280,7 +280,7 @@\n         d.replace_range(4, 6, b\"lol\").unwrap();\n         assert_eq!(\"foo lol baz\", str(&d.to_vec()));\n \n-        d.replace_range(4, 6, b\"lol2\").unwrap();\n+        d.replace_range(4..7, b\"lol2\").unwrap();\n     }\n \n     #[test]\n",
+   "path": "src/replace.rs",
+   "removed": [
+    "        d.replace_range(4, 6, b\"lol2\").unwrap();"
+   ]
+  }
+ ],
+ "subject": "fix insert at beginning",
+ "textually_identical": false,
+ "url": "https://github.com/rust-lang/cargo"
+}

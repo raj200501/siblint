@@ -1,0 +1,59 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "ca32ccad2580e7f97b8bceaf4fe2d284923b5628",
+ "date": "2023-11-16T23:26:40-05:00",
+ "files": {
+  "networkx/algorithms/__init__.py": "473fc012107abb49da1b1ede8f36ef5eb3178b158ce3bc9d9a39c63aea1fceaa",
+  "networkx/algorithms/asteroidal.py": "011161b77a10be7f79c4269a044872e36763308c7806eaac35ff15565c010842",
+  "networkx/algorithms/communicability_alg.py": "f289909a28354727d561f07f6df5f8d005f7560e0f0f80fe7268de950cf32857",
+  "networkx/algorithms/core.py": "98d287f1fc0281b09b69001c21d66af03c7da7f6ec1e2c909f87c05ce751e4ae",
+  "networkx/algorithms/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "networkx/algorithms/tests/test_core.py": "6662de3efb8af93bfc690ead18225df7deb9047294be234d555ee8dcfcf07c41"
+ },
+ "id": "A-networkx-ca32ccad25-2",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "88e95744c5facb9a5c32014115facc2d72619a17",
+ "project": "networkx",
+ "signature": "<nothing>  =>  $1 . utils . $1 . utils .",
+ "sites": [
+  {
+   "added": [
+    "@nx.utils.not_implemented_for(\"directed\")",
+    "@nx.utils.not_implemented_for(\"multigraph\")"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 404,
+   "old_count": 2,
+   "old_start": 373,
+   "patch": "--- a/networkx/algorithms/core.py\n+++ b/networkx/algorithms/core.py\n@@ -370,8 +370,8 @@\n     return _core_subgraph(G, func, k, core_number)\n \n \n-@not_implemented_for(\"directed\")\n-@not_implemented_for(\"multigraph\")\n+@nx.utils.not_implemented_for(\"directed\")\n+@nx.utils.not_implemented_for(\"multigraph\")\n @nx._dispatch(preserve_all_attrs=True)\n def k_truss(G, k):\n     \"\"\"Returns the k-truss of `G`.\n",
+   "path": "networkx/algorithms/core.py",
+   "removed": [
+    "@not_implemented_for(\"directed\")",
+    "@not_implemented_for(\"multigraph\")"
+   ]
+  },
+  {
+   "added": [
+    "@nx.utils.not_implemented_for(\"multigraph\")",
+    "@nx.utils.not_implemented_for(\"directed\")"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 486,
+   "old_count": 2,
+   "old_start": 450,
+   "patch": "--- a/networkx/algorithms/core.py\n+++ b/networkx/algorithms/core.py\n@@ -447,8 +447,8 @@\n     return H\n \n \n-@not_implemented_for(\"multigraph\")\n-@not_implemented_for(\"directed\")\n+@nx.utils.not_implemented_for(\"multigraph\")\n+@nx.utils.not_implemented_for(\"directed\")\n @nx._dispatch\n def onion_layers(G):\n     \"\"\"Returns the layer of each vertex in an onion decomposition of the graph.\n",
+   "path": "networkx/algorithms/core.py",
+   "removed": [
+    "@not_implemented_for(\"multigraph\")",
+    "@not_implemented_for(\"directed\")"
+   ]
+  }
+ ],
+ "subject": "updated functions in `core.py` (#7027)",
+ "textually_identical": false,
+ "url": "https://github.com/networkx/networkx"
+}

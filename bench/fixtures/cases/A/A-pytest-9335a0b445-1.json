@@ -1,0 +1,186 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "9335a0b4453dbb08a07b6ac1b33d1ed3d17c45a5",
+ "date": "2023-06-07T17:05:52+03:00",
+ "files": {
+  "src/_pytest/assertion/rewrite.py": "dfaafb11d185c7c1641686dbe18be38209e017c24f7deb7e964e74fc171bb53a",
+  "src/_pytest/mark/expression.py": "b1b413ba96a286402867c690c33b6619ae61c5bfd1520af87204897def401fda"
+ },
+ "id": "A-pytest-9335a0b445-1",
+ "language": "python",
+ "license": "MIT",
+ "parent": "0ded3297a9749aabad7d3c2447dce98321741dda",
+ "project": "pytest",
+ "signature": "$1 . Str  =>  astStr",
+ "sites": [
+  {
+   "added": [
+    "                and isinstance(item.value, astStr)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 689,
+   "old_count": 1,
+   "old_start": 683,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -680,7 +680,7 @@\n             if (\n                 expect_docstring\n                 and isinstance(item, ast.Expr)\n-                and isinstance(item.value, ast.Str)\n+                and isinstance(item.value, astStr)\n             ):\n                 doc = item.value.s\n                 if self.is_rewrite_disabled(doc):\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "                and isinstance(item.value, ast.Str)"
+   ]
+  },
+  {
+   "added": [
+    "        keys = [astStr(key) for key in current.keys()]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 826,
+   "old_count": 1,
+   "old_start": 817,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -814,7 +814,7 @@\n         current = self.stack.pop()\n         if self.stack:\n             self.explanation_specifiers = self.stack[-1]\n-        keys = [ast.Str(key) for key in current.keys()]\n+        keys = [astStr(key) for key in current.keys()]\n         format_dict = ast.Dict(keys, list(current.values()))\n         form = ast.BinOp(expl_expr, ast.Mod(), format_dict)\n         name = \"@py_format\" + str(next(self.variable_counter))\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "        keys = [ast.Str(key) for key in current.keys()]"
+   ]
+  },
+  {
+   "added": [
+    "            msg = self.pop_format_context(astStr(explanation))"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 880,
+   "old_count": 1,
+   "old_start": 871,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -868,7 +868,7 @@\n         negation = ast.UnaryOp(ast.Not(), top_condition)\n \n         if self.enable_assertion_pass_hook:  # Experimental pytest_assertion_pass hook\n-            msg = self.pop_format_context(ast.Str(explanation))\n+            msg = self.pop_format_context(astStr(explanation))\n \n             # Failed\n             if assert_.msg:\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "            msg = self.pop_format_context(ast.Str(explanation))"
+   ]
+  },
+  {
+   "added": [
+    "            err_explanation = ast.BinOp(astStr(gluestr), ast.Add(), msg)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 889,
+   "old_count": 1,
+   "old_start": 880,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -877,7 +877,7 @@\n             else:\n                 assertmsg = ast.Str(\"\")\n                 gluestr = \"assert \"\n-            err_explanation = ast.BinOp(ast.Str(gluestr), ast.Add(), msg)\n+            err_explanation = ast.BinOp(astStr(gluestr), ast.Add(), msg)\n             err_msg = ast.BinOp(assertmsg, ast.Add(), err_explanation)\n             err_name = ast.Name(\"AssertionError\", ast.Load())\n             fmt = self.helper(\"_format_explanation\", err_msg)\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "            err_explanation = ast.BinOp(ast.Str(gluestr), ast.Add(), msg)"
+   ]
+  },
+  {
+   "added": [
+    "            template = ast.BinOp(assertmsg, ast.Add(), astStr(explanation))"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 938,
+   "old_count": 1,
+   "old_start": 929,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -926,7 +926,7 @@\n             else:\n                 assertmsg = ast.Str(\"\")\n                 explanation = \"assert \" + explanation\n-            template = ast.BinOp(assertmsg, ast.Add(), ast.Str(explanation))\n+            template = ast.BinOp(assertmsg, ast.Add(), astStr(explanation))\n             msg = self.pop_format_context(template)\n             fmt = self.helper(\"_format_explanation\", msg)\n             err_name = ast.Name(\"AssertionError\", ast.Load())\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "            template = ast.BinOp(assertmsg, ast.Add(), ast.Str(explanation))"
+   ]
+  },
+  {
+   "added": [
+    "        inlocs = ast.Compare(astStr(target_id), [ast.In()], [locs])"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 964,
+   "old_count": 1,
+   "old_start": 955,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -952,7 +952,7 @@\n         # thinks it's acceptable.\n         locs = ast.Call(self.builtin(\"locals\"), [], [])\n         target_id = name.target.id  # type: ignore[attr-defined]\n-        inlocs = ast.Compare(ast.Str(target_id), [ast.In()], [locs])\n+        inlocs = ast.Compare(astStr(target_id), [ast.In()], [locs])\n         dorepr = self.helper(\"_should_repr_global_name\", name)\n         test = ast.BoolOp(ast.Or(), [inlocs, dorepr])\n         expr = ast.IfExp(test, self.display(name), ast.Str(target_id))\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "        inlocs = ast.Compare(ast.Str(target_id), [ast.In()], [locs])"
+   ]
+  },
+  {
+   "added": [
+    "        expr = ast.IfExp(test, self.display(name), astStr(target_id))"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 967,
+   "old_count": 1,
+   "old_start": 958,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -955,7 +955,7 @@\n         inlocs = ast.Compare(ast.Str(target_id), [ast.In()], [locs])\n         dorepr = self.helper(\"_should_repr_global_name\", name)\n         test = ast.BoolOp(ast.Or(), [inlocs, dorepr])\n-        expr = ast.IfExp(test, self.display(name), ast.Str(target_id))\n+        expr = ast.IfExp(test, self.display(name), astStr(target_id))\n         return name, self.explanation_param(expr)\n \n     def visit_Name(self, name: ast.Name) -> Tuple[ast.Name, str]:\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "        expr = ast.IfExp(test, self.display(name), ast.Str(target_id))"
+   ]
+  },
+  {
+   "added": [
+    "        inlocs = ast.Compare(astStr(name.id), [ast.In()], [locs])"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 974,
+   "old_count": 1,
+   "old_start": 965,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -962,7 +962,7 @@\n         # Display the repr of the name if it's a local variable or\n         # _should_repr_global_name() thinks it's acceptable.\n         locs = ast.Call(self.builtin(\"locals\"), [], [])\n-        inlocs = ast.Compare(ast.Str(name.id), [ast.In()], [locs])\n+        inlocs = ast.Compare(astStr(name.id), [ast.In()], [locs])\n         dorepr = self.helper(\"_should_repr_global_name\", name)\n         test = ast.BoolOp(ast.Or(), [inlocs, dorepr])\n         expr = ast.IfExp(test, self.display(name), ast.Str(name.id))\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "        inlocs = ast.Compare(ast.Str(name.id), [ast.In()], [locs])"
+   ]
+  },
+  {
+   "added": [
+    "        expr = ast.IfExp(test, self.display(name), astStr(name.id))"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 977,
+   "old_count": 1,
+   "old_start": 968,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -965,7 +965,7 @@\n         inlocs = ast.Compare(ast.Str(name.id), [ast.In()], [locs])\n         dorepr = self.helper(\"_should_repr_global_name\", name)\n         test = ast.BoolOp(ast.Or(), [inlocs, dorepr])\n-        expr = ast.IfExp(test, self.display(name), ast.Str(name.id))\n+        expr = ast.IfExp(test, self.display(name), astStr(name.id))\n         return name, self.explanation_param(expr)\n \n     def visit_BoolOp(self, boolop: ast.BoolOp) -> Tuple[ast.Name, str]:\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "        expr = ast.IfExp(test, self.display(name), ast.Str(name.id))"
+   ]
+  },
+  {
+   "added": [
+    "            expl_format = self.pop_format_context(astStr(expl))"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1015,
+   "old_count": 1,
+   "old_start": 1006,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -1003,7 +1003,7 @@\n             self.push_format_context()\n             res, expl = self.visit(v)\n             body.append(ast.Assign([ast.Name(res_var, ast.Store())], res))\n-            expl_format = self.pop_format_context(ast.Str(expl))\n+            expl_format = self.pop_format_context(astStr(expl))\n             call = ast.Call(app, [expl_format], [])\n             self.expl_stmts.append(ast.Expr(call))\n             if i < levels:\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "            expl_format = self.pop_format_context(ast.Str(expl))"
+   ]
+  },
+  {
+   "added": [
+    "            expls.append(astStr(expl))"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 1132,
+   "old_count": 1,
+   "old_start": 1123,
+   "patch": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -1120,7 +1120,7 @@\n             sym = BINOP_MAP[op.__class__]\n             syms.append(ast.Str(sym))\n             expl = f\"{left_expl} {sym} {next_expl}\"\n-            expls.append(ast.Str(expl))\n+            expls.append(astStr(expl))\n             res_expr = ast.Compare(left_res, [op], [next_res])\n             self.statements.append(ast.Assign([store_names[i]], res_expr))\n             left_res, left_expl = next_res, next_expl\n",
+   "path": "src/_pytest/assertion/rewrite.py",
+   "removed": [
+    "            expls.append(ast.Str(expl))"
+   ]
+  }
+ ],
+ "subject": "Avoid ast deprecation warnings on Python 3.12",
+ "textually_identical": false,
+ "url": "https://github.com/pytest-dev/pytest"
+}

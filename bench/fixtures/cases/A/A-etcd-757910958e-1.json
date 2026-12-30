@@ -1,0 +1,73 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "757910958e689cf155724557c08486e452656662",
+ "date": "2023-04-03T21:49:36-07:00",
+ "files": {
+  "tests/e2e/cluster_downgrade_test.go": "2b8b2d6f062d25333b62f9f730f79c53d14ad9f2c0d17a68ced0a622eeaeb3ff",
+  "tests/e2e/cmux_test.go": "fee453f05b93cb2b4285075379a1f466fcf70b1690d4c7a9ec9b7321b0e418c9",
+  "tests/e2e/corrupt_test.go": "f368f2aab6ba7a29cbc16cb91a9015abfbd7849c8425eb52726face12e4b85d3",
+  "tests/e2e/ctl_v3_completion_test.go": "e9cef08d6f8c57faefd50448f3d2edec147941cb5463ffba6cb843f5934ff241",
+  "tests/e2e/ctl_v3_defrag_test.go": "ce6fa8c8f8fcc1aa9324e32c227dd078a3a26336e33b60171a0a5ab0f070113b",
+  "tests/e2e/ctl_v3_elect_test.go": "61bcc9a233ba608fbbc7182c5ca6822c4b92b5d4e5c9c28fab274defabf6bbd2",
+  "tests/e2e/ctl_v3_grpc_test.go": "97281e2e59d64e9e46d560a17cb03206e6bebd86fee32b908170b91b53011908",
+  "tests/e2e/main_test.go": "80d85572b27ad4414344138b43ffd94857435034e8d6ad28b0a35f40820e451f",
+  "tests/e2e/watch_delay_test.go": "fed7d753cb86eec5835cf2b8e2d11acc4c96fe5174b2282f265369259bbf0950"
+ },
+ "id": "A-etcd-757910958e-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "6f4e5f316e35196120ae0169958c305652537de9",
+ "project": "etcd",
+ "signature": "100  =>  150",
+ "sites": [
+  {
+   "added": [
+    "\t\tmaxWatchDelay: 150 * time.Millisecond,"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 60,
+   "old_count": 1,
+   "old_start": 60,
+   "patch": "--- a/tests/e2e/watch_delay_test.go\n+++ b/tests/e2e/watch_delay_test.go\n@@ -57,7 +57,7 @@\n \t{\n \t\tname:          \"NoTLS\",\n \t\tconfig:        e2e.EtcdProcessClusterConfig{ClusterSize: 1},\n-\t\tmaxWatchDelay: 100 * time.Millisecond,\n+\t\tmaxWatchDelay: 150 * time.Millisecond,\n \t\tdbSizeBytes:   5 * Mega,\n \t},\n \t{\n",
+   "path": "tests/e2e/watch_delay_test.go",
+   "removed": [
+    "\t\tmaxWatchDelay: 100 * time.Millisecond,"
+   ]
+  },
+  {
+   "added": [
+    "\t\tmaxWatchDelay: 150 * time.Millisecond,"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 72,
+   "old_count": 1,
+   "old_start": 72,
+   "patch": "--- a/tests/e2e/watch_delay_test.go\n+++ b/tests/e2e/watch_delay_test.go\n@@ -69,7 +69,7 @@\n \t{\n \t\tname:          \"SeparateHttpNoTLS\",\n \t\tconfig:        e2e.EtcdProcessClusterConfig{ClusterSize: 1, ClientHttpSeparate: true},\n-\t\tmaxWatchDelay: 100 * time.Millisecond,\n+\t\tmaxWatchDelay: 150 * time.Millisecond,\n \t\tdbSizeBytes:   5 * Mega,\n \t},\n \t{\n",
+   "path": "tests/e2e/watch_delay_test.go",
+   "removed": [
+    "\t\tmaxWatchDelay: 100 * time.Millisecond,"
+   ]
+  },
+  {
+   "added": [
+    "\t\tmaxWatchDelay: 150 * time.Millisecond,"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 78,
+   "old_count": 1,
+   "old_start": 78,
+   "patch": "--- a/tests/e2e/watch_delay_test.go\n+++ b/tests/e2e/watch_delay_test.go\n@@ -75,7 +75,7 @@\n \t{\n \t\tname:          \"SeparateHttpTLS\",\n \t\tconfig:        e2e.EtcdProcessClusterConfig{ClusterSize: 1, Client: e2e.ClientConfig{ConnectionType: e2e.ClientTLS}, ClientHttpSeparate: true},\n-\t\tmaxWatchDelay: 100 * time.Millisecond,\n+\t\tmaxWatchDelay: 150 * time.Millisecond,\n \t\tdbSizeBytes:   5 * Mega,\n \t},\n }\n",
+   "path": "tests/e2e/watch_delay_test.go",
+   "removed": [
+    "\t\tmaxWatchDelay: 100 * time.Millisecond,"
+   ]
+  }
+ ],
+ "subject": "tests: increase maxWatchDelay to prevent flaky TestWatchDelay*",
+ "textually_identical": true,
+ "url": "https://github.com/etcd-io/etcd"
+}

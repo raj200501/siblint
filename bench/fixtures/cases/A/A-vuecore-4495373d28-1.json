@@ -1,0 +1,55 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "4495373d28d9fa4479eedd224adb16248ae0b9f4",
+ "date": "2023-05-08T15:26:14+08:00",
+ "files": {
+  "packages/runtime-dom/__tests__/createApp.spec.ts": "058a11df63260cd338fb05461939ef3a9153bae054b934d1a35222d71fa753dd",
+  "packages/runtime-dom/__tests__/customElement.spec.ts": "caa5fd0377ea752725a5f9a776c4325beef6c38d3b7b688f52d80b99daf4aece",
+  "packages/runtime-dom/__tests__/customizedBuiltIn.spec.ts": "8abb2f5f78f3b5f1606e7029509862d52941114ad41b4e55b40b7fec68b27bd2",
+  "packages/runtime-dom/__tests__/nodeOps.spec.ts": "7a8a1eb6efc26bb2871fa812ac8a7ef950fbcb3c35f4137baacf91596ddbfb7f",
+  "packages/runtime-dom/__tests__/patchProps.spec.ts": "d4168ae1421c1aecfc4b3cc10c9a6784b3fcb8e7d2e8dcf4434d66607612912f",
+  "packages/runtime-dom/src/modules/props.ts": "193b4c1bf86aff9d1cf67d699712be6d1c48032ed455fdf811c3d2406179e41b"
+ },
+ "id": "A-vuecore-4495373d28-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "bf16697e25ccc904181f65f50389f9570c1f3386",
+ "project": "vuecore",
+ "signature": "el . tagName  =>  tag",
+ "sites": [
+  {
+   "added": [
+    "    tag !== 'PROGRESS' &&"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 33,
+   "old_count": 1,
+   "old_start": 31,
+   "patch": "--- a/packages/runtime-dom/src/modules/props.ts\n+++ b/packages/runtime-dom/src/modules/props.ts\n@@ -28,7 +28,7 @@\n \n   if (\n     key === 'value' &&\n-    el.tagName !== 'PROGRESS' &&\n+    tag !== 'PROGRESS' &&\n     // custom elements may use _value internally\n     !el.tagName.includes('-')\n   ) {\n",
+   "path": "packages/runtime-dom/src/modules/props.ts",
+   "removed": [
+    "    el.tagName !== 'PROGRESS' &&"
+   ]
+  },
+  {
+   "added": [
+    "    !tag.includes('-')"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 35,
+   "old_count": 1,
+   "old_start": 33,
+   "patch": "--- a/packages/runtime-dom/src/modules/props.ts\n+++ b/packages/runtime-dom/src/modules/props.ts\n@@ -30,7 +30,7 @@\n     key === 'value' &&\n     el.tagName !== 'PROGRESS' &&\n     // custom elements may use _value internally\n-    !el.tagName.includes('-')\n+    !tag.includes('-')\n   ) {\n     // store value as _value as well since\n     // non-string values will be stringified.\n",
+   "path": "packages/runtime-dom/src/modules/props.ts",
+   "removed": [
+    "    !el.tagName.includes('-')"
+   ]
+  }
+ ],
+ "subject": "fix(runtime-dom): check attribute value when setting option value (#8246)",
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "d1181ad692861c140e687372efbc67a1d65d642a",
+ "date": "2023-02-06T09:44:12+08:00",
+ "files": {
+  "packages/runtime-core/__tests__/rendererChildren.spec.ts": "f64a62c9409986ca75a6943bcb1785a1bd8b4dbc513be7b804299fefb64646b1",
+  "packages/runtime-core/__tests__/rendererFragment.spec.ts": "65c8ed6f0e2f0263111cd7a1dfff15910d4869ec0c5a31f4a824c272c00abb2e",
+  "packages/runtime-core/__tests__/vnodeHooks.spec.ts": "64a721b0a48ea18ad3e32d0119135ac1b0534624c4787380370c98a71dfa9d3d",
+  "packages/runtime-test/__tests__/testRuntime.spec.ts": "2ea5424fe46597f9e431ea6dc17fe2350be4bb399d8c56e25f6e8994d9e5f4ff",
+  "packages/runtime-test/src/nodeOps.ts": "546b184b4ade31d490b0209d3685f731f00aa5e7b6e8b528a86606363b939f47",
+  "packages/runtime-test/src/serialize.ts": "86a7fe5b8db18d4caa4f3ce5e2dc618bb16acad1537ce1a42567ca27a6323899",
+  "scripts/const-enum.js": "2b2b6e164af4330b458776242093aa4bcab868ecdc18f0817da7f5d6310bc650"
+ },
+ "id": "A-vuecore-d1181ad692-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "39cf4cd30bc47dd7afc8ccb559f1f361f45bfe5f",
+ "project": "vuecore",
+ "signature": "enumData . defines [ fullKey ] =  =>  saveValue ( )",
+ "sites": [
+  {
+   "added": [
+    "              saveValue(`0`)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 152,
+   "old_count": 1,
+   "old_start": 146,
+   "patch": "--- a/scripts/const-enum.js\n+++ b/scripts/const-enum.js\n@@ -143,7 +143,7 @@\n           } else {\n             if (lastInitialized === undefined) {\n               // first initialized\n-              enumData.defines[fullKey] = `0`\n+              saveValue(`0`)\n               lastInitialized = 0\n             } else if (typeof lastInitialized === 'number') {\n               enumData.defines[fullKey] = String(++lastInitialized)\n",
+   "path": "scripts/const-enum.js",
+   "removed": [
+    "              enumData.defines[fullKey] = `0`"
+   ]
+  },
+  {
+   "added": [
+    "              saveValue(String(++lastInitialized))"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 155,
+   "old_count": 1,
+   "old_start": 149,
+   "patch": "--- a/scripts/const-enum.js\n+++ b/scripts/const-enum.js\n@@ -146,7 +146,7 @@\n               enumData.defines[fullKey] = `0`\n               lastInitialized = 0\n             } else if (typeof lastInitialized === 'number') {\n-              enumData.defines[fullKey] = String(++lastInitialized)\n+              saveValue(String(++lastInitialized))\n             } else {\n               // should not happen\n               throw new Error(`wrong enum initialization sequence in ${file}`)\n",
+   "path": "scripts/const-enum.js",
+   "removed": [
+    "              enumData.defines[fullKey] = String(++lastInitialized)"
+   ]
+  }
+ ],
+ "subject": "fix(build): avoid const enum conflicts",
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

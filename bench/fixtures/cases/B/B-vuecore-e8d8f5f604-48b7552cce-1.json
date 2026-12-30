@@ -1,0 +1,63 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2025-06-05T10:19:16+08:00",
+  "followup": "2026-02-09T15:56:09+08:00"
+ },
+ "days_between": 249,
+ "files": {
+  "packages/reactivity/__tests__/effectScope.spec.ts": "c22b12a3d69e6317f2d13c7a8019bb884227b8c1cb2d95f30c46474e14cbe1e7",
+  "packages/reactivity/__tests__/readonly.spec.ts": "5e31d56eb521efdfde5ef1e82f5f9b1a8bda7516be6f0dc12c44b7517510779a",
+  "packages/reactivity/src/constants.ts": "07fe5b83223ef3525bfb2806b186f9b6f4f59cc58af08d4749caf93c49ef527f",
+  "packages/reactivity/src/dep.ts": "0cbe532c661ac799a67a3db21ba23aa1d0aefe785f5c781819e88be1160806b0",
+  "packages/reactivity/src/effectScope.ts": "7b51e7b42fe9eda3abaa4544fa7e15e400649bdcb0c811dce8c1d72b8ee4e39c"
+ },
+ "first_commit": "e8d8f5f604e821acc46b4200d5b06979c05af1c2",
+ "first_parent": "5ba1afba09c3ea56c1c17484f5d8aeae210ce52a",
+ "followup_commit": "48b7552cce784725376a4fab078272676ce02d69",
+ "followup_parent": "0243a792ac1cf8b0308f552927ed2ecd8627b839",
+ "id": "B-vuecore-e8d8f5f604-48b7552cce-1",
+ "language": "typescript",
+ "license": "MIT",
+ "project": "vuecore",
+ "seed_patch": "diff --git a/packages/reactivity/src/dep.ts b/packages/reactivity/src/dep.ts\nindex 196c2aaf..8ad8a389 100644\n--- a/packages/reactivity/src/dep.ts\n+++ b/packages/reactivity/src/dep.ts\n@@ -93,6 +93,12 @@ export class Dep {\n    */\n   sc: number = 0\n \n+  /**\n+   * @internal\n+   */\n+  readonly __v_skip = true\n+  // TODO isolatedDeclarations ReactiveFlags.SKIP\n+\n   constructor(public computed?: ComputedRefImpl | undefined) {\n     if (__DEV__) {\n       this.subsHead = undefined\n",
+ "seed_sites": [
+  {
+   "added": [
+    "  /**",
+    "   * @internal",
+    "   */",
+    "  readonly __v_skip = true",
+    "  // TODO isolatedDeclarations ReactiveFlags.SKIP",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 6,
+   "new_start": 96,
+   "old_count": 0,
+   "old_start": 96,
+   "path": "packages/reactivity/src/dep.ts",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  readonly __v_skip = true",
+ "subjects": {
+  "first": "fix(reactivity): add `__v_skip` flag to `Dep` to prevent reactive conversion (#12804)",
+  "followup": "fix(reactivity): add __v_skip flag to EffectScope to prevent reactive conversion (#14359)"
+ },
+ "target": {
+  "added": [
+   "  readonly __v_skip = true",
+   "  // TODO isolatedDeclarations ReactiveFlags.SKIP",
+   ""
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 43,
+  "path": "packages/reactivity/src/effectScope.ts",
+  "removed": []
+ },
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "377d0be5cf85a50240e160beaaafda77b7199452",
+ "date": "2021-11-09T20:38:47+01:00",
+ "files": {
+  "packages/plugin-react/src/babel.d.ts": "26fbc2062cc064bd759d73ea32e1343077a94512b11e280e7599967f260b211d",
+  "packages/plugin-react/src/fast-refresh.ts": "13ebf855354839aba9b118b798e6a3eb8f2c59285fdc4f1c382b2ffa671237db",
+  "packages/plugin-react/src/index.ts": "dfdf49bcec2ec50b4af36103c19ed1f59b74ead6ef0088bd268031166b881151",
+  "packages/plugin-react/src/jsx-runtime/babel-import-to-require.ts": "236c65648389a9feecca9206edb277372f7ed9aa7dec846c314203aa8b351f3f",
+  "packages/plugin-react/src/jsx-runtime/babel-restore-jsx.spec.ts": "b716ca79d90eef18ad43fc77fba933e62e6e9d1ff0d0af76727c45fa1583d1ab",
+  "packages/plugin-react/src/jsx-runtime/babel-restore-jsx.ts": "80265d18db170bc3d8325a621c8bbb4c07be0b421752d14abea6254fc2384fc2",
+  "packages/plugin-react/src/jsx-runtime/restore-jsx.ts": "af1e8d4ee57a629046c1be676b30dc4e69c251bb10050e94a6eec932a3cce635"
+ },
+ "id": "A-vite-377d0be5cf-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "c4f9db2cb375729b06f438298560045d4c488c14",
+ "project": "vite",
+ "signature": "! isNodeModules  =>  isProjectFile",
+ "sites": [
+  {
+   "added": [
+    "            if (isProjectFile || (ast = restoredAst)) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 141,
+   "old_count": 1,
+   "old_start": 160,
+   "patch": "--- a/packages/plugin-react/src/index.ts\n+++ b/packages/plugin-react/src/index.ts\n@@ -157,7 +157,7 @@\n               ? await restoreJSX(babel, code, id)\n               : [null, false]\n \n-            if (!isNodeModules || (ast = restoredAst)) {\n+            if (isProjectFile || (ast = restoredAst)) {\n               plugins.push([\n                 await loadPlugin(\n                   '@babel/plugin-transform-react-jsx' +\n",
+   "path": "packages/plugin-react/src/index.ts",
+   "removed": [
+    "            if (!isNodeModules || (ast = restoredAst)) {"
+   ]
+  },
+  {
+   "added": [
+    "          } else if (isProjectFile) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 158,
+   "old_count": 1,
+   "old_start": 177,
+   "patch": "--- a/packages/plugin-react/src/index.ts\n+++ b/packages/plugin-react/src/index.ts\n@@ -174,7 +174,7 @@\n                 plugins.push(babelImportToRequire)\n               }\n             }\n-          } else if (!isNodeModules) {\n+          } else if (isProjectFile) {\n             // These plugins are only needed for the classic runtime.\n             if (!isProduction) {\n               plugins.push(\n",
+   "path": "packages/plugin-react/src/index.ts",
+   "removed": [
+    "          } else if (!isNodeModules) {"
+   ]
+  }
+ ],
+ "subject": "fix(plugin-react): apply `babel.plugins` to project files only (#5255)",
+ "textually_identical": false,
+ "url": "https://github.com/vitejs/vite"
+}

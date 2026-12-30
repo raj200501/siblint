@@ -1,0 +1,60 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "814b295eddcad7374d494fa5f5b7fe08ee765ad7",
+ "date": "2023-01-04T09:28:32-05:00",
+ "files": {
+  "networkx/generators/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "networkx/generators/tests/test_atlas.py": "9f05c92f83b98d4aa14f0aa190fc4763cb372971d04c311db1f6e0e0cb12cd54",
+  "networkx/generators/tests/test_classic.py": "e620572a7f4364abf19ada6a5b017b2c4a55e1345c48af6245a78119a8238d4c",
+  "networkx/generators/tests/test_cographs.py": "0e4890ccfebdb23c3742d8d6557d97574117a0eb84bd1e36762c4f5b0b9ac121",
+  "networkx/generators/tests/test_degree_seq.py": "c4271f1441de7ba03355d44a1d93990441dbbf4dd40bc3c360058cf4138ddec7",
+  "networkx/generators/tests/test_duplication.py": "208cdc1c47c7a74347b07ec64d749be04e24817025b7cdeae083226dfc76141c",
+  "networkx/generators/tests/test_internet_as_graphs.py": "951dff2aec844c25713e745a35e92cd2c11c3658c79a2da884e624c5aa658263",
+  "networkx/generators/tests/test_intersection.py": "85c222b797ca7ce9f7563321cfd2aaa2f64af6dcf165f982e9ecef03b81902f3",
+  "networkx/generators/tests/test_triads.py": "9a0a4715fd19df80aab675e091d7fb80ad5d0bbee9a5802ac2f897b1a5351d5b"
+ },
+ "id": "A-networkx-814b295edd-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "35cba956bd13d68e12df2ad84c8ceba3e5b39ec1",
+ "project": "networkx",
+ "signature": "\"Inconsistent data in the graph\\\\n                                edge attributes\"  =>  \"Inconsistent data in the graph edge attributes\"",
+ "sites": [
+  {
+   "added": [
+    "                            \"Inconsistent data in the graph edge attributes\""
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 48,
+   "old_count": 2,
+   "old_start": 51,
+   "patch": "--- a/networkx/generators/tests/test_internet_as_graphs.py\n+++ b/networkx/generators/tests/test_internet_as_graphs.py\n@@ -48,8 +48,7 @@\n                         cls.customers[i].add(j)\n                     elif i != customer:\n                         raise ValueError(\n-                            \"Inconsistent data in the graph\\\n-                                edge attributes\"\n+                            \"Inconsistent data in the graph edge attributes\"\n                         )\n \n     @classmethod\n",
+   "path": "networkx/generators/tests/test_internet_as_graphs.py",
+   "removed": [
+    "                            \"Inconsistent data in the graph\\",
+    "                                edge attributes\""
+   ]
+  },
+  {
+   "added": [
+    "                            \"Inconsistent data in the graph edge attributes\""
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 65,
+   "old_count": 2,
+   "old_start": 69,
+   "patch": "--- a/networkx/generators/tests/test_internet_as_graphs.py\n+++ b/networkx/generators/tests/test_internet_as_graphs.py\n@@ -66,8 +66,7 @@\n                         cls.providers[i].add(j)\n                     elif j != customer:\n                         raise ValueError(\n-                            \"Inconsistent data in the graph\\\n-                                edge attributes\"\n+                            \"Inconsistent data in the graph edge attributes\"\n                         )\n \n     def test_wrong_input(self):\n",
+   "path": "networkx/generators/tests/test_internet_as_graphs.py",
+   "removed": [
+    "                            \"Inconsistent data in the graph\\",
+    "                                edge attributes\""
+   ]
+  }
+ ],
+ "subject": "fix whitespace issue in 'networkx.generators.tests.test_internet_as_g\u2026 (#6324)",
+ "textually_identical": true,
+ "url": "https://github.com/networkx/networkx"
+}

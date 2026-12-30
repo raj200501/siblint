@@ -1,0 +1,66 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2023-08-14T15:41:25+02:00",
+  "followup": "2024-01-17T06:39:50-06:00"
+ },
+ "days_between": 155,
+ "files": {
+  "crates/nu-cmd-lang/src/core_commands/alias.rs": "00bcfb73699df5023ac77022bfc9507b3f2a89c32e3292695202bd0511acdfe5",
+  "crates/nu-cmd-lang/src/core_commands/break_.rs": "26f270719bf19a3d51b681e940d54527b7f5215ef2ce1a00b41ff6771ff153b2",
+  "crates/nu-cmd-lang/src/core_commands/collect.rs": "b90d34fc26ab943e2c9f795081eb096bca036465d10afdafaa9b6903122831ce",
+  "crates/nu-cmd-lang/src/core_commands/const_.rs": "33d2666a4735cfcf493373a4df891cd31463fbab502dc995697b61065bfb944a",
+  "crates/nu-cmd-lang/src/core_commands/continue_.rs": "f837e8c701d8f71867dc1d0fbc240d66f702b567ddc1e83e8f3a96b28ebd0b8c",
+  "crates/nu-cmd-lang/src/core_commands/def.rs": "d8e52bf161a6b1f5f87da5b6c7dda9ae31457c9d5cfaa4112d98219e787742a3",
+  "crates/nu-cmd-lang/src/core_commands/def_env.rs": "a5201d1a6b4bfd72ef77f179cd78aad50e3abf9a979bde058e67b44209e5f8cc",
+  "crates/nu-cmd-lang/src/core_commands/describe.rs": "690163b7c460cd1cda32ecd42b995cbccbb69eaa639e732cb69fe6d787eff948",
+  "crates/nu-cmd-lang/src/core_commands/do_.rs": "2c7738da3df51527aab185698b46a171d322cb6b00d7605c734fa372b56cd80e",
+  "crates/nu-cmd-lang/src/core_commands/echo.rs": "98afbeb06284f4402275df4d1703572b38f832061fcad09858e823b0b413c064",
+  "crates/nu-cmd-lang/src/core_commands/export.rs": "afcda023196040d69394e16db91bb90cee2db07afbabf80252dd8fd176b2d385",
+  "crates/nu-cmd-lang/src/core_commands/export_alias.rs": "46585ce7bc8c79416652e403e08d967c30728c2ef663dcb25a84b3b63f49268b",
+  "crates/nu-cmd-lang/src/core_commands/extern_.rs": "469ae941523121a0c6477b069728ce5d09437958ddd33c5e4c6b0c5c830cd6c9",
+  "crates/nu-cmd-lang/src/core_commands/extern_wrapped.rs": "536e08f2a7cbd98733945c0fec7f50c703c456d565f44647f030ab6c8fef6a29",
+  "crates/nu-command/src/math/stddev.rs": "1893ce84f37a4bc9a555063bc45f3d4d81d5384eed59f085d8ea2ed02c09ba41"
+ },
+ "first_commit": "2b97bc54c52bd9599b9545e6e834fd7c84d91e43",
+ "first_parent": "ad49c17ebacd04585fb4355e079ec87d7fc63d8d",
+ "followup_commit": "afb7e1cf663b98ade5d4f145b1ff2165e3c14b8d",
+ "followup_parent": "61d5aed0a2fd1b383d5216e9152b306a540625b0",
+ "id": "B-nushell-2b97bc54c5-afb7e1cf66-1",
+ "language": "rust",
+ "license": "MIT",
+ "project": "nushell",
+ "seed_patch": "diff --git a/crates/nu-cmd-lang/src/core_commands/extern_wrapped.rs b/crates/nu-cmd-lang/src/core_commands/extern_wrapped.rs\nindex aeac5fb1a..d54ea1e49 100644\n--- a/crates/nu-cmd-lang/src/core_commands/extern_wrapped.rs\n+++ b/crates/nu-cmd-lang/src/core_commands/extern_wrapped.rs\n@@ -1,6 +1,8 @@\n use nu_protocol::ast::Call;\n use nu_protocol::engine::{Command, EngineState, Stack};\n-use nu_protocol::{Category, Example, PipelineData, ShellError, Signature, SyntaxShape, Type};\n+use nu_protocol::{\n+    Category, Example, PipelineData, ShellError, Signature, SyntaxShape, Type, Value,\n+};\n \n #[derive(Clone)]\n pub struct ExternWrapped;\n@@ -11,15 +13,16 @@ impl Command for ExternWrapped {\n     }\n \n     fn usage(&self) -> &str {\n-        \"Define a signature for an external command.\"\n+        \"Define a signature for an external command with a custom code block.\"\n     }\n \n     fn signature(&self) -> nu_protocol::Signature {\n         Signature::build(\"extern-wrapped\")\n             .input_output_types(vec![(Type::Nothing, Type::Nothing)])\n+            .allow_variants_without_examples(true)\n             .required(\"def_name\", SyntaxShape::String, \"definition name\")\n             .required(\"params\", SyntaxShape::Signature, \"parameters\")\n-            .required(\"body\", SyntaxShape::Block, \"wrapper function block\")\n+            .required(\"body\", SyntaxShape::Block, \"wrapper code block\")\n             .category(Category::Core)\n     }\n \n@@ -44,9 +47,19 @@ impl Command for ExternWrapped {\n \n     fn examples(&self) -> Vec<Example> {\n         vec![Example {\n-            description: \"Write a signature for an external command\",\n-            example: r#\"extern-wrapped echo [text: string] { print $text }\"#,\n-            result: None,\n+            description: \"Define a custom wrapper for an external command\",\n+            example: r#\"extern-wrapped my-echo [...rest] { echo $rest }; my-echo spam\"#,\n+            result: Some(Value::test_list(vec![Value::test_string(\"spam\")])),\n         }]\n     }\n }\n+\n+#[cfg(test)]\n+mod test {\n+    #[test]\n+    fn test_examples() {\n+        use super::ExternWrapped;\n+        use crate::test_examples;\n+        test_examples(ExternWrapped {})\n+    }\n+}\n",
+ "seed_sites": [
+  {
+   "added": [
+    "            .allow_variants_without_examples(true)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 22,
+   "old_count": 0,
+   "old_start": 20,
+   "path": "crates/nu-cmd-lang/src/core_commands/extern_wrapped.rs",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  . allow_variants_without_examples ( true )",
+ "subjects": {
+  "first": "Fix example for `extern-wrapped` (#10004)",
+  "followup": "Allow tables and records as input to math commands (#11496)"
+ },
+ "target": {
+  "added": [
+   "            .allow_variants_without_examples(true)"
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 23,
+  "path": "crates/nu-command/src/math/stddev.rs",
+  "removed": []
+ },
+ "textually_identical": true,
+ "url": "https://github.com/nushell/nushell"
+}

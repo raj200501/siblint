@@ -1,0 +1,56 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "b6205871ac680b82bc6fb1399e091dd46ef2b6aa",
+ "date": "2022-04-04T06:39:46+02:00",
+ "files": {
+  "packages/vite/src/node/server/hmr.ts": "4424bab5b1610502b74794b8f24a3a2608e448747386717a972b129a6744b57b",
+  "packages/vite/src/node/server/moduleGraph.ts": "8b9906d26bbcdbd7cba0b45612ba18df7f22939eadee9a283a9bc52db2839472",
+  "packages/vite/src/node/server/openBrowser.ts": "c09b4dd3e40fa4de7f9a5a500540350967935cc804b1a4a9825077f6f13dc0f8",
+  "packages/vite/src/node/server/searchRoot.ts": "5a6aa3c0dc2ee88d463b9fa028428877d451e5b67197a7059e9c8c30ca8f6a21",
+  "packages/vite/src/node/server/send.ts": "1d62bd7c3d75c8aae42e8110689c0f12efb54236f3870ac50aa05572eb8ff653",
+  "packages/vite/src/node/server/sourcemap.ts": "32f2cdba8269fb9d49cd6359fec835f4f8eb8f12f02d86df944936380be7d68b",
+  "packages/vite/src/node/server/ws.ts": "8b8bf454baa36aa2aa3c0ba1bb501db589833ff34740d8c969cd7c11583ae397"
+ },
+ "id": "A-vite-b6205871ac-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "212d4548eeb366289c6c6fa6f86f94b261ed81f4",
+ "project": "vite",
+ "signature": "WebSocketServerRaw  =>  WebSocketTypes . Server",
+ "sites": [
+  {
+   "added": [
+    "  on: WebSocketTypes.Server['on'] & {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 42,
+   "old_count": 1,
+   "old_start": 41,
+   "patch": "--- a/packages/vite/src/node/server/ws.ts\n+++ b/packages/vite/src/node/server/ws.ts\n@@ -38,7 +38,7 @@\n   /**\n    * Handle custom event emitted by `import.meta.hot.send`\n    */\n-  on: WebSocketServerRaw['on'] & {\n+  on: WebSocketTypes.Server['on'] & {\n     <T extends string>(\n       event: T,\n       listener: WebSocketCustomListener<InferCustomEventPayload<T>>\n",
+   "path": "packages/vite/src/node/server/ws.ts",
+   "removed": [
+    "  on: WebSocketServerRaw['on'] & {"
+   ]
+  },
+  {
+   "added": [
+    "  off: WebSocketTypes.Server['off'] & {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 51,
+   "old_count": 1,
+   "old_start": 50,
+   "patch": "--- a/packages/vite/src/node/server/ws.ts\n+++ b/packages/vite/src/node/server/ws.ts\n@@ -47,7 +47,7 @@\n   /**\n    * Unregister event listener.\n    */\n-  off: WebSocketServerRaw['off'] & {\n+  off: WebSocketTypes.Server['off'] & {\n     (event: string, listener: Function): void\n   }\n }\n",
+   "path": "packages/vite/src/node/server/ws.ts",
+   "removed": [
+    "  off: WebSocketServerRaw['off'] & {"
+   ]
+  }
+ ],
+ "subject": "fix: update ws types (#7605)",
+ "textually_identical": false,
+ "url": "https://github.com/vitejs/vite"
+}

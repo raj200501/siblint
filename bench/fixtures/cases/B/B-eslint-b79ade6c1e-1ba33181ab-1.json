@@ -1,0 +1,58 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2025-03-24T21:47:00+01:00",
+  "followup": "2025-06-02T23:17:03+02:00"
+ },
+ "days_between": 70,
+ "files": {
+  "lib/rules/accessor-pairs.js": "cfd5d1a742d31a454004f04a0b2229aababffcc4358a2a3eb628e214fc506913",
+  "lib/rules/arrow-parens.js": "f8e6744a056ec5028ab84663eef184091bc85e06dc99a833d06d06055b0f7d6b",
+  "lib/rules/no-array-constructor.js": "0a1c82b4ded6ee14dc85f73675386a6a029036084a17d2a7ab490b48572859fb",
+  "lib/rules/no-use-before-define.js": "76a2c079e1baaadc206d7f1825a64786e0814cc802b063bd74d7ed4315b648f2",
+  "tests/lib/rules/no-array-constructor.js": "56e74a9946b25a0b1b1d7bd7fb4c3d993d0f708ccc91caf4106274c3231504f5"
+ },
+ "first_commit": "b79ade6c1e0765457637f7ddaa52a39eed3aad38",
+ "first_parent": "0c65c628022ff3ce40598c1a6ce95728e7eda317",
+ "followup_commit": "1ba33181ab300588a803434884c054ed003f0bbd",
+ "followup_parent": "786bcd13652b90c5bd0c7201610b856ad1b87542",
+ "id": "B-eslint-b79ade6c1e-1ba33181ab-1",
+ "language": "javascript",
+ "license": "MIT",
+ "project": "eslint",
+ "seed_patch": "diff --git a/lib/rules/no-array-constructor.js b/lib/rules/no-array-constructor.js\nindex c3a8963b..7b529622 100644\n--- a/lib/rules/no-array-constructor.js\n+++ b/lib/rules/no-array-constructor.js\n@@ -24,6 +24,8 @@ const {\n /** @type {import('../shared/types').Rule} */\n module.exports = {\n \tmeta: {\n+\t\tdialects: [\"javascript\", \"typescript\"],\n+\t\tlanguage: \"javascript\",\n \t\ttype: \"suggestion\",\n \n \t\tdocs: {\n@@ -84,6 +86,7 @@ module.exports = {\n \t\t\tif (\n \t\t\t\tnode.callee.type !== \"Identifier\" ||\n \t\t\t\tnode.callee.name !== \"Array\" ||\n+\t\t\t\tnode.typeArguments ||\n \t\t\t\t(node.arguments.length === 1 &&\n \t\t\t\t\tnode.arguments[0].type !== \"SpreadElement\")\n \t\t\t) {\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\t\tdialects: [\"javascript\", \"typescript\"],",
+    "\t\tlanguage: \"javascript\","
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 27,
+   "old_count": 0,
+   "old_start": 27,
+   "path": "lib/rules/no-array-constructor.js",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  dialects : [ \"javascript\" , \"typescript\" ] , language : \"javascript\" ,",
+ "subjects": {
+  "first": "feat: support TypeScript syntax in `no-array-constructor` (#19493)",
+  "followup": "fix: add `language` and `dialects` to `no-use-before-define` (#19808)"
+ },
+ "target": {
+  "added": [
+   "\t\tdialects: [\"javascript\", \"typescript\"],",
+   "\t\tlanguage: \"javascript\","
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 218,
+  "path": "lib/rules/no-use-before-define.js",
+  "removed": []
+ },
+ "textually_identical": true,
+ "url": "https://github.com/eslint/eslint"
+}

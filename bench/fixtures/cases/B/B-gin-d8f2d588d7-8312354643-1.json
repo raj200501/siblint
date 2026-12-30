@@ -1,0 +1,93 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2026-09-19T14:41:53+08:00",
+  "followup": "2026-12-26T11:16:35+08:00"
+ },
+ "days_between": 97,
+ "files": {
+  "gin.go": "7489e54df8c18c20bb60c30ff82c0aed2f72332ba7c124be000502645fc12be8",
+  "gin_test.go": "fc19c5e4126582516b298d002ad3c30406c9719e58fca0dd4ffb162ef710b9c7"
+ },
+ "first_commit": "d8f2d588d7573b3438cfc95b7a47f9ec8966273c",
+ "first_parent": "8ad9f9cbeab45887327608f393bb614187e06099",
+ "followup_commit": "83123546436eb4e08aec32b80c1bc876cb5b4ff7",
+ "followup_parent": "e27261eb9b64a18ecdda209d1a356193f3b40334",
+ "id": "B-gin-d8f2d588d7-8312354643-1",
+ "language": "go",
+ "license": "MIT",
+ "project": "gin",
+ "seed_patch": "diff --git a/gin.go b/gin.go\nindex 2e033bf..a160727 100644\n--- a/gin.go\n+++ b/gin.go\n@@ -13,6 +13,7 @@ import (\n \t\"path\"\n \t\"strings\"\n \t\"sync\"\n+\t\"time\"\n \n \t\"github.com/gin-gonic/gin/internal/bytesconv\"\n \tfilesystem \"github.com/gin-gonic/gin/internal/fs\"\n@@ -29,6 +30,12 @@ const (\n \tbackslash              = \"\\\\\"\n )\n \n+// defaultReadHeaderTimeout is the default ReadHeaderTimeout applied to the\n+// http.Server created by Run, RunTLS and RunListener. It protects against\n+// slowloris-style resource exhaustion when the caller does not configure a\n+// custom http.Server.\n+const defaultReadHeaderTimeout = 10 * time.Second\n+\n var (\n \tdefault404Body = []byte(\"404 page not found\")\n \tdefault405Body = []byte(\"405 method not allowed\")\n@@ -166,6 +173,12 @@ type Engine struct {\n \t// method call.\n \tMaxMultipartMemory int64\n \n+\t// ReadHeaderTimeout is the maximum duration allowed for reading the request\n+\t// headers by the http.Server created through Run, RunTLS and RunListener.\n+\t// If zero or negative, a default of 10 seconds is used. Set to a positive\n+\t// value to customize, or use a custom http.Server directly to disable it.\n+\tReadHeaderTimeout time.Duration\n+\n \t// UseH2C enable h2c support.\n \tUseH2C bool\n \n@@ -219,6 +232,7 @@ func New(opts ...OptionFunc) *Engine {\n \t\tRemoveExtraSlash:       false,\n \t\tUnescapePathValues:     true,\n \t\tMaxMultipartMemory:     defaultMultipartMemory,\n+\t\tReadHeaderTimeout:      defaultReadHeaderTimeout,\n \t\ttrees:                  make(methodTrees, 0, 9),\n \t\tdelims:                 render.Delims{Left: \"{{\", Right: \"}}\"},\n \t\tsecureJSONPrefix:       \"while(1);\",\n@@ -255,6 +269,15 @@ func (engine *Engine) allocateContext(maxParams uint16) *Context {\n \treturn &Context{engine: engine, params: &v, skippedNodes: &skippedNodes}\n }\n \n+// getReadHeaderTimeout returns the configured ReadHeaderTimeout, or the\n+// default if it is zero or negative.\n+func (engine *Engine) getReadHeaderTimeout() time.Duration {\n+\tif engine.ReadHeaderTimeout <= 0 {\n+\t\treturn defaultReadHeaderTimeout\n+\t}\n+\treturn engine.ReadHeaderTimeout\n+}\n+\n // Delims sets template left and right delims and returns an Engine instance.\n func (engine *Engine) Delims(left, right string) *Engine {\n \tengine.delims = render.Delims{Left: left, Right: right}\n@@ -537,6 +560,9 @@ func parseIP(ip string) net.IP {\n // Run attaches the router to a http.Server and starts listening and serving HTTP requests.\n // It is a shortcut for http.ListenAndServe(addr, router)\n // Note: this method will block the calling goroutine indefinitely unless an error happens.\n+// The created http.Server is configured with a default ReadHeaderTimeout of 10 seconds\n+// (configurable via Engine.ReadHeaderTimeout) to mitigate slowloris attacks.\n+// For full control over timeouts, create a custom http.Server and use ServeHTTP.\n func (engine *Engine) Run(addr ...string) (err error) {\n \tdefer func() { debugPrintError(err) }()\n \n@@ -548,8 +574,9 @@ func (engine *Engine) Run(addr ...string) (err error) {\n \taddress := resolveAddress(addr)\n \tdebugPrint(\"Listening and serving HTTP on %s\\n\", address)\n \tserver := &http.Server{ // #nosec G112\n-\t\tAddr:    address,\n-\t\tHandler: engine.Handler(),\n+\t\tAddr:              address,\n+\t\tHandler:           engine.Handler(),\n+\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),\n \t}\n \terr = server.ListenAndServe()\n \treturn\n@@ -568,8 +595,9 @@ func (engine *Engine) RunTLS(addr, certFile, keyFile string) (err error) {\n \t}\n \n \tserver := &http.Server{ // #nosec G112\n-\t\tAddr:    addr,\n-\t\tHandler: engine.Handler(),\n+\t\tAddr:              addr,\n+\t\tHandler:           engine.Handler(),\n+\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),\n \t}\n \terr = server.ListenAndServeTLS(certFile, keyFile)\n \treturn\n@@ -652,7 +680,8 @@ func (engine *Engine) RunListener(listener net.Listener) (err error) {\n \t}\n \n \tserver := &http.Server{ // #nosec G112\n-\t\tHandler: engine.Handler(),\n+\t\tHandler:           engine.Handler(),\n+\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),\n \t}\n \terr = server.Serve(listener)\n \treturn\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\t\tAddr:              address,",
+    "\t\tHandler:           engine.Handler(),",
+    "\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 577,
+   "old_count": 2,
+   "old_start": 551,
+   "path": "gin.go",
+   "removed": [
+    "\t\tAddr:    address,",
+    "\t\tHandler: engine.Handler(),"
+   ]
+  },
+  {
+   "added": [
+    "\t\tAddr:              addr,",
+    "\t\tHandler:           engine.Handler(),",
+    "\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 598,
+   "old_count": 2,
+   "old_start": 571,
+   "path": "gin.go",
+   "removed": [
+    "\t\tAddr:    addr,",
+    "\t\tHandler: engine.Handler(),"
+   ]
+  },
+  {
+   "added": [
+    "\t\tHandler:           engine.Handler(),",
+    "\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 683,
+   "old_count": 1,
+   "old_start": 655,
+   "path": "gin.go",
+   "removed": [
+    "\t\tHandler: engine.Handler(),"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  ReadHeaderTimeout : $1 . getReadHeaderTimeout ( ) ,",
+ "subjects": {
+  "first": "fix(engine): add default ReadHeaderTimeout to http.Server in Run methods (#4800)",
+  "followup": "fix(engine): apply ReadHeaderTimeout in RunUnix (#4950)"
+ },
+ "target": {
+  "added": [
+   "\t\tHandler:           engine.Handler(),",
+   "\t\tReadHeaderTimeout: engine.getReadHeaderTimeout(),"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 598,
+  "path": "gin.go",
+  "removed": [
+   "\t\tHandler: engine.Handler(),"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/gin-gonic/gin"
+}

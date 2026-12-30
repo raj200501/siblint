@@ -1,0 +1,93 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "7b95e37bbebdf0b52795ca9f2d4cff446d6f0b6a",
+ "date": "2024-02-28T06:27:10-06:00",
+ "files": {
+  "crates/nu-command/src/default_context.rs": "d33d53928b86ac183e96a7b28804bf2fb1232672e2a8430c6a1d743015b8fbe8",
+  "crates/nu-command/src/example_test.rs": "3284075cdd665186e799b585ccb426efd0f541a4586d1b42761eecc109a9ef05",
+  "crates/nu-command/src/filesystem/cd.rs": "2b94a41d34872f858d5f470cd2000efac275cd3ad7a0be421bbe9eb1f3b1d472",
+  "crates/nu-command/src/filesystem/mkdir.rs": "a64359eb08435b3facc0f79be429dc18fef7e1977228e27779979d509ebe4953",
+  "crates/nu-command/src/filesystem/mod.rs": "aea0579461a0d0c184e712e25b862ec0bdafd638d9ddd688a16ec2930e5e8d7e",
+  "crates/nu-command/src/filesystem/umkdir.rs": "17c6347634cde054ab85a3ffa23044201b1830b56979cded34d20ae035c1466d",
+  "crates/nu-command/src/lib.rs": "a808cf8c33e61ae41e890b2a32edc3ebf1ad34de2c07e843c6823b58e6ca53fc",
+  "crates/nu-command/tests/commands/append.rs": "0987cf007a86e9faf38c3c5f38cc49973ff8e3abaf32dc90e3bfc25df1751f56",
+  "crates/nu-command/tests/commands/break_.rs": "61bfda2f2f18765b167b7ec28cc717f5ae360944dfccc7a1cbb3fadf81f7c36c",
+  "crates/nu-command/tests/commands/complete.rs": "d3302da179beb92309658e9051ec97d536e4c6cca3d9798d1455cb0ec407b609",
+  "crates/nu-command/tests/commands/debug_info.rs": "8e5f589962675f44e1f867eab79ec2083fbaf585866b1643aefaa2c2b4e32a9f",
+  "crates/nu-command/tests/commands/mkdir.rs": "b034d23621626be4c90831d53f69d3ebd1b18530d2a8402814dbd795705057c5",
+  "crates/nu-command/tests/commands/mod.rs": "e7bd5ef7e06aa906ef11a38ac7a0843bf94178a586241c8566a5bd6f57ea4a77",
+  "crates/nu-command/tests/commands/umkdir.rs": "ba303b0b179558b751ba912a321f49d93ce777e177d90f82f99c17d458c9ecb8"
+ },
+ "id": "A-nushell-7b95e37bbe-2",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "bf425874b81f5ce8442493e5f6b63b94db7c82d2",
+ "project": "nushell",
+ "signature": "\"umkdir_test_1\"  =>  \"mkdir_test_1\"",
+ "sites": [
+  {
+   "added": [
+    "    Playground::setup(\"mkdir_test_1\", |dirs, _| {"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 8,
+   "old_count": 1,
+   "old_start": 8,
+   "patch": "--- a/crates/nu-command/tests/commands/umkdir.rs\n+++ b/crates/nu-command/tests/commands/umkdir.rs\n@@ -5,7 +5,7 @@\n \n #[test]\n fn creates_directory() {\n-    Playground::setup(\"umkdir_test_1\", |dirs, _| {\n+    Playground::setup(\"mkdir_test_1\", |dirs, _| {\n         nu!(\n             cwd: dirs.test(),\n             \"umkdir my_new_directory\"\n",
+   "path": "crates/nu-command/tests/commands/umkdir.rs",
+   "removed": [
+    "    Playground::setup(\"umkdir_test_1\", |dirs, _| {"
+   ]
+  },
+  {
+   "added": [
+    "    Playground::setup(\"mkdir_test_1\", |dirs, _| {"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 86,
+   "old_count": 1,
+   "old_start": 86,
+   "patch": "--- a/crates/nu-command/tests/commands/umkdir.rs\n+++ b/crates/nu-command/tests/commands/umkdir.rs\n@@ -83,7 +83,7 @@\n \n #[test]\n fn creates_directory_three_dots() {\n-    Playground::setup(\"umkdir_test_1\", |dirs, _| {\n+    Playground::setup(\"mkdir_test_1\", |dirs, _| {\n         nu!(\n             cwd: dirs.test(),\n             \"umkdir test...\"\n",
+   "path": "crates/nu-command/tests/commands/umkdir.rs",
+   "removed": [
+    "    Playground::setup(\"umkdir_test_1\", |dirs, _| {"
+   ]
+  },
+  {
+   "added": [
+    "    Playground::setup(\"mkdir_test_1\", |dirs, _| {"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 100,
+   "old_count": 1,
+   "old_start": 100,
+   "patch": "--- a/crates/nu-command/tests/commands/umkdir.rs\n+++ b/crates/nu-command/tests/commands/umkdir.rs\n@@ -97,7 +97,7 @@\n \n #[test]\n fn creates_directory_four_dots() {\n-    Playground::setup(\"umkdir_test_1\", |dirs, _| {\n+    Playground::setup(\"mkdir_test_1\", |dirs, _| {\n         nu!(\n             cwd: dirs.test(),\n             \"umkdir test....\"\n",
+   "path": "crates/nu-command/tests/commands/umkdir.rs",
+   "removed": [
+    "    Playground::setup(\"umkdir_test_1\", |dirs, _| {"
+   ]
+  },
+  {
+   "added": [
+    "    Playground::setup(\"mkdir_test_1\", |dirs, _| {"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 114,
+   "old_count": 1,
+   "old_start": 114,
+   "patch": "--- a/crates/nu-command/tests/commands/umkdir.rs\n+++ b/crates/nu-command/tests/commands/umkdir.rs\n@@ -111,7 +111,7 @@\n \n #[test]\n fn creates_directory_three_dots_quotation_marks() {\n-    Playground::setup(\"umkdir_test_1\", |dirs, _| {\n+    Playground::setup(\"mkdir_test_1\", |dirs, _| {\n         nu!(\n             cwd: dirs.test(),\n             \"umkdir 'test...'\"\n",
+   "path": "crates/nu-command/tests/commands/umkdir.rs",
+   "removed": [
+    "    Playground::setup(\"umkdir_test_1\", |dirs, _| {"
+   ]
+  }
+ ],
+ "subject": "Making coreutils umkdir as the default mkdir (#12007)",
+ "textually_identical": true,
+ "url": "https://github.com/nushell/nushell"
+}

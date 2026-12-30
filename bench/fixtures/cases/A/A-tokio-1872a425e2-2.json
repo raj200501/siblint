@@ -1,0 +1,81 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "1872a425e2b56530b46d44baf7bb45c1ee503807",
+ "date": "2022-05-07T12:42:44+02:00",
+ "files": {
+  "tokio/src/macros/cfg.rs": "af7aedd7add781a3ad317b3451701b88c90e228a2f2c940139a849c7fbf17e12",
+  "tokio/src/macros/join.rs": "54fb8935246c4524e958a5bd80b9286f3c523c3a613adecfe204bfd4504f925a",
+  "tokio/src/macros/loom.rs": "80d2e4af9fc50d0bda1b20b95f8873b2f59c3c0e70f2e812a6207855df76204e",
+  "tokio/src/macros/mod.rs": "913c824be0242590352d952a2ec445ef1d3d77e1512cdea4e2be7f4956cb9bf5",
+  "tokio/src/macros/pin.rs": "294e5644061e41801dcee5494b7334439e09af0b6219ce164090feb624864631",
+  "tokio/src/macros/ready.rs": "6efd4c866c4718c3a9a7b5564b435e2d13e9c1ae91fd98b1313d5e7c182942d6",
+  "tokio/src/macros/support.rs": "0cf0789ba2dc5a196ccbabba9ca9f1861a71284032b98dc7c372078c12c5d5ce",
+  "tokio/src/macros/thread_local.rs": "8602495ed102b63e3048a261eda7483dc9a24b15a74d7059c31635e8f45de19a",
+  "tokio/src/macros/trace.rs": "33befd4533a3b2b4b22e246033f2bea8930174a7da58adaa57dbf20931275bcd",
+  "tokio/src/macros/try_join.rs": "fdeb6c3d4b56b81cd62f2532bf2373494fecd301e3c3a4afc66e4f1651bd7a9e",
+  "tokio/tests/_require_full.rs": "d99eb68c2efd1e77f66689f805d89bb25f74e7aa589444ef7da71ba87dd1595a",
+  "tokio/tests/buffered.rs": "3ca857823d8073fecd4175dcb886558a3c6f3aec81803a90c5f786fc3edb4a96",
+  "tokio/tests/fs.rs": "b4902aaff2c28ef4d2676462381b04559fb4f7cdc0ecf46c46bccbb6276feb5d",
+  "tokio/tests/fs_copy.rs": "83448b19bdc332ec315024d4903b0a2ae81221895725a8b750025b47a43b0e79",
+  "tokio/tests/fs_dir.rs": "d9a837aacc072620c621e7e9799261b44873feea51cc6d25770bd3ff93abac00",
+  "tokio/tests/fs_file.rs": "d5ce8931976a6909eb656f90a3f9721a9788fa1e4965d7400bf196372925d1cc",
+  "tokio/tests/fs_link.rs": "01689c5c69aaa33543399164e2036ed96ae6e09b006c8dbe8af59df8c63df47e",
+  "tokio/tests/io_async_read.rs": "a590efe9bb01986f067118640a3b55f6760186e554f8e8f2404231d4e96f61b9",
+  "tokio/tests/io_chain.rs": "f5d3ddc9f6e8152ceb08b5dda2ca3168b174f1f67ff28a4c5983bcbad69d8af6",
+  "tokio/tests/io_driver_drop.rs": "31e7002a20ab65b6a91904b4784047bdf17b8cfa134edef04b394430a43573eb",
+  "tokio/tests/macros_join.rs": "a963ce60e82f247bf034e275db5bf25a406b28872df52243eed8763671edafd3",
+  "tokio/tests/macros_try_join.rs": "faec183aded3ad042abdc23a08d7147461c9ec47c08269c6742bb1d094ea2e04"
+ },
+ "id": "A-tokio-1872a425e2-2",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "c5ff797dcfb44f003cc9cb2080a5f2544c3cca7f",
+ "project": "tokio",
+ "signature": "<nothing>  =>  let mut skip_next_time : u32 = 0 ;",
+ "sites": [
+  {
+   "added": [
+    "        // Each time the future created by poll_fn is polled, a different future will be polled first",
+    "        // to ensure every future passed to join! gets a chance to make progress even if",
+    "        // one of the futures consumes the whole budget.",
+    "        //",
+    "        // This is number of futures that will be skipped in the first loop",
+    "        // iteration the next time.",
+    "        let mut skip_next_time: u32 = 0;",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 8,
+   "new_start": 77,
+   "old_count": 0,
+   "old_start": 74,
+   "patch": "--- a/tokio/src/macros/join.rs\n+++ b/tokio/src/macros/join.rs\n@@ -71,6 +71,14 @@\n         // the requirement of `Pin::new_unchecked` called below.\n         let mut futures = ( $( maybe_done($e), )* );\n \n+        // Each time the future created by poll_fn is polled, a different future will be polled first\n+        // to ensure every future passed to join! gets a chance to make progress even if\n+        // one of the futures consumes the whole budget.\n+        //\n+        // This is number of futures that will be skipped in the first loop\n+        // iteration the next time.\n+        let mut skip_next_time: u32 = 0;\n+\n         poll_fn(move |cx| {\n             let mut is_pending = false;\n \n",
+   "path": "tokio/src/macros/join.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "        // Each time the future created by poll_fn is polled, a different future will be polled first",
+    "        // to ensure every future passed to join! gets a chance to make progress even if",
+    "        // one of the futures consumes the whole budget.",
+    "        //",
+    "        // This is number of futures that will be skipped in the first loop",
+    "        // iteration the next time.",
+    "        let mut skip_next_time: u32 = 0;",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 8,
+   "new_start": 123,
+   "old_count": 0,
+   "old_start": 120,
+   "patch": "--- a/tokio/src/macros/try_join.rs\n+++ b/tokio/src/macros/try_join.rs\n@@ -117,6 +117,14 @@\n         // the requirement of `Pin::new_unchecked` called below.\n         let mut futures = ( $( maybe_done($e), )* );\n \n+        // Each time the future created by poll_fn is polled, a different future will be polled first\n+        // to ensure every future passed to join! gets a chance to make progress even if\n+        // one of the futures consumes the whole budget.\n+        //\n+        // This is number of futures that will be skipped in the first loop\n+        // iteration the next time.\n+        let mut skip_next_time: u32 = 0;\n+\n         poll_fn(move |cx| {\n             let mut is_pending = false;\n \n",
+   "path": "tokio/src/macros/try_join.rs",
+   "removed": []
+  }
+ ],
+ "subject": "macros: avoid starvation in `join!` and `try_join!` (#4624)",
+ "textually_identical": true,
+ "url": "https://github.com/tokio-rs/tokio"
+}

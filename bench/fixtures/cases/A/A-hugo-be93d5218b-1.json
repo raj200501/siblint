@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "be93d5218bee67c3b94be884fef5a9080d4c4080",
+ "date": "2025-04-30T21:04:03+02:00",
+ "files": {
+  "tpl/tplimpl/templatestore.go": "801e656f69144cb1612f301512c733c5cf25196ae3c74a952e26600c1ccfa7c9",
+  "tpl/tplimpl/templatestore_integration_test.go": "11d857ef76939dcec185fdcc70caab26b0e2ef85d9adfafa8e132ae05010f7b1"
+ },
+ "id": "A-hugo-be93d5218b-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "a1cb15e1cf9b7606d36552dc31d2ade613318c55",
+ "project": "hugo",
+ "signature": "<nothing>  =>  if ! $1 . inPath ( $2 , $3 ) { return false , nil }",
+ "sites": [
+  {
+   "added": [
+    "\t\tif !s.inPath(k1, k2) {",
+    "\t\t\treturn false, nil",
+    "\t\t}"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 621,
+   "old_count": 0,
+   "old_start": 618,
+   "patch": "--- a/tpl/tplimpl/templatestore.go\n+++ b/tpl/tplimpl/templatestore.go\n@@ -615,6 +615,9 @@\n \tdefer s.putBest(best)\n \n \ts.treeShortcodes.WalkPath(k1, func(k2 string, m map[string]map[TemplateDescriptor]*TemplInfo) (bool, error) {\n+\t\tif !s.inPath(k1, k2) {\n+\t\t\treturn false, nil\n+\t\t}\n \t\tslashCountK2 := strings.Count(k2, \"/\")\n \t\tdistance := slashCountK1 - slashCountK2\n \n",
+   "path": "tpl/tplimpl/templatestore.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\tif !s.inPath(k1, k2) {",
+    "\t\t\treturn false, nil",
+    "\t\t}"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 798,
+   "old_count": 0,
+   "old_start": 785,
+   "patch": "--- a/tpl/tplimpl/templatestore.go\n+++ b/tpl/tplimpl/templatestore.go\n@@ -782,6 +782,9 @@\n \n func (s *TemplateStore) findBestMatchWalkPath(q TemplateQuery, k1 string, slashCountK1 int, best *bestMatch) {\n \ts.treeMain.WalkPath(k1, func(k2 string, v map[nodeKey]*TemplInfo) (bool, error) {\n+\t\tif !s.inPath(k1, k2) {\n+\t\t\treturn false, nil\n+\t\t}\n \t\tslashCountK2 := strings.Count(k2, \"/\")\n \t\tdistance := slashCountK1 - slashCountK2\n \n",
+   "path": "tpl/tplimpl/templatestore.go",
+   "removed": []
+  }
+ ],
+ "subject": "tpl: Fix overlapping layout sections",
+ "textually_identical": true,
+ "url": "https://github.com/gohugoio/hugo"
+}

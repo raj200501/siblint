@@ -1,0 +1,55 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "94954a715448d5794f2892bf212fe986b43228ed",
+ "date": "2023-07-25T10:11:47+02:00",
+ "files": {
+  "lib/rules/accessor-pairs.js": "058781baf4c0bb424155389b11d571e7edee08339d1224a27c0e819c81708c38",
+  "lib/rules/array-bracket-newline.js": "2e54cd644d8689ef909b233bc1d096196802c9ccaaa7e29c094397b86e069050",
+  "lib/rules/default-case-last.js": "62e29eef458cfaa312de1e69d4e23281fe126f54ed58d5c4d299b798f24205bd",
+  "lib/rules/default-param-last.js": "1664ba7f574d1d005bf4dd6841c70ff4f8f0cb259bb09c5ca01f42503570d64b",
+  "lib/rules/no-invalid-regexp.js": "33bcfa0c12be19a3c98cbea22587031b357cde6885fb2732aa3c6020e220a2c8",
+  "tests/lib/rules/no-invalid-regexp.js": "a1232834d81473e05a619021a737638332e9b24db126ffa2556e5b0f90acf6ae"
+ },
+ "id": "A-eslint-94954a7154-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "7fc3a2ce68979a2c2a6fc779e647b3004ab6f4ac",
+ "project": "eslint",
+ "signature": "uFlag  =>  flags",
+ "sites": [
+  {
+   "added": [
+    "        function validateRegExpPattern(pattern, flags) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 116,
+   "old_count": 1,
+   "old_start": 114,
+   "patch": "--- a/lib/rules/no-invalid-regexp.js\n+++ b/lib/rules/no-invalid-regexp.js\n@@ -111,7 +111,7 @@\n          * @param {boolean} uFlag The Unicode flag.\n          * @returns {string|null} The syntax error.\n          */\n-        function validateRegExpPattern(pattern, uFlag) {\n+        function validateRegExpPattern(pattern, flags) {\n             try {\n                 validator.validatePattern(pattern, undefined1, undefined1, uFlag);\n                 return null;\n",
+   "path": "lib/rules/no-invalid-regexp.js",
+   "removed": [
+    "        function validateRegExpPattern(pattern, uFlag) {"
+   ]
+  },
+  {
+   "added": [
+    "                validator.validatePattern(pattern, undefined1, undefined1, flags);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 118,
+   "old_count": 1,
+   "old_start": 116,
+   "patch": "--- a/lib/rules/no-invalid-regexp.js\n+++ b/lib/rules/no-invalid-regexp.js\n@@ -113,7 +113,7 @@\n          */\n         function validateRegExpPattern(pattern, uFlag) {\n             try {\n-                validator.validatePattern(pattern, undefined1, undefined1, uFlag);\n+                validator.validatePattern(pattern, undefined1, undefined1, flags);\n                 return null;\n             } catch (err) {\n                 return err.message;\n",
+   "path": "lib/rules/no-invalid-regexp.js",
+   "removed": [
+    "                validator.validatePattern(pattern, undefined1, undefined1, uFlag);"
+   ]
+  }
+ ],
+ "subject": "feat: `no-invalid-regexp` support `v` flag (#17404)",
+ "textually_identical": false,
+ "url": "https://github.com/eslint/eslint"
+}

@@ -1,0 +1,61 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "df39b5b60a28976bb4c0fa9244c570e15065cd7c",
+ "date": "2026-10-22T09:49:27+08:00",
+ "files": {
+  "src/language-js/parentheses/chain-expression.js": "f455685b628ef28f1c0529afc9a0374ab6cb08f58a86bbb64daf87a8807cc98d",
+  "src/language-js/parentheses/identifier.js": "fb8693bd1752f08379470b1d96d67ea770ebf94bfd82cb176a623e3f6787c466",
+  "src/language-js/parentheses/needs-parentheses.js": "38807e79ee542fe54b9693aaafdb4006ae0de3ee3c05054bbd6acb9d3b984b97"
+ },
+ "id": "A-prettier-df39b5b60a-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "c3fdb1da066df14ce80be80c3d7c8df420c85761",
+ "project": "prettier",
+ "signature": "<nothing>  =>  case \"TSInstantiationExpression\" :",
+ "sites": [
+  {
+   "added": [
+    "        case \"TSInstantiationExpression\":"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 157,
+   "old_count": 0,
+   "old_start": 157,
+   "patch": "--- a/src/language-js/parentheses/needs-parentheses.js\n+++ b/src/language-js/parentheses/needs-parentheses.js\n@@ -154,6 +154,7 @@\n           return key === \"left\" && parent.operator === \"**\";\n \n         case \"TSNonNullExpression\":\n+        case \"TSInstantiationExpression\":\n           return true;\n \n         default:\n",
+   "path": "src/language-js/parentheses/needs-parentheses.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "        case \"TSInstantiationExpression\":"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 224,
+   "old_count": 0,
+   "old_start": 223,
+   "patch": "--- a/src/language-js/parentheses/needs-parentheses.js\n+++ b/src/language-js/parentheses/needs-parentheses.js\n@@ -220,6 +220,7 @@\n         case \"BindExpression\":\n         case \"AwaitExpression\":\n         case \"TSNonNullExpression\":\n+        case \"TSInstantiationExpression\":\n         case \"UpdateExpression\":\n           return true;\n         case \"UnaryExpression\":\n",
+   "path": "src/language-js/parentheses/needs-parentheses.js",
+   "removed": []
+  },
+  {
+   "added": [
+    "        case \"TSInstantiationExpression\":"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 698,
+   "old_count": 0,
+   "old_start": 696,
+   "patch": "--- a/src/language-js/parentheses/needs-parentheses.js\n+++ b/src/language-js/parentheses/needs-parentheses.js\n@@ -693,6 +693,7 @@\n         case \"AsConstExpression\":\n         case \"SatisfiesExpression\":\n         case \"TSNonNullExpression\":\n+        case \"TSInstantiationExpression\":\n           return true;\n \n         case \"NewExpression\":\n",
+   "path": "src/language-js/parentheses/needs-parentheses.js",
+   "removed": []
+  }
+ ],
+ "subject": "Fix missing parentheses around looser operands of `TSInstantiationExpression` (#20345)",
+ "textually_identical": true,
+ "url": "https://github.com/prettier/prettier"
+}

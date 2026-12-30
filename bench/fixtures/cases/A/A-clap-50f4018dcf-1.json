@@ -1,0 +1,60 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "50f4018dcfb1f33cb092780e27f14bfed5b0ed2c",
+ "date": "2022-06-02T13:45:18-05:00",
+ "files": {
+  "src/parser/error.rs": "4568fb6b8bb05b43e81c5df4fba5f4cb8b19bfa06e6b8fc6b5af6ca4074766cf",
+  "src/parser/matches/arg_matches.rs": "a014c5b28aab39b26c1384d7c202540f433e827b29adeb57cf0bdb32a37a96c5",
+  "tests/builder/env.rs": "8c4f2bfaffb0aa5daf7b2f3666b7fbada6f6c501c54c1344a17adcf162621d10",
+  "tests/builder/groups.rs": "6f10f30228e3694bdcab8985894135318323a7121dc3de651f92088f1f53b54c",
+  "tests/builder/ignore_errors.rs": "db59fc2cb792169c126f6f21c205a3c41ff8cdd506597f28c1b5db33827b0504"
+ },
+ "id": "A-clap-50f4018dcf-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "cc2714beab1a117787f5a907659dce6d8ae7b363",
+ "project": "clap",
+ "signature": "assert_eq get_one map ( | v | v . as_str , None  =>  $1 ! ( matches try_get_one unwrap_err , clap :: parser :: MatchesError :: ExpectedOne { .. }",
+ "sites": [
+  {
+   "added": [
+    "    assert!(matches!(",
+    "        m.try_get_one::<String>(\"stuff\").unwrap_err(),",
+    "        clap::parser::MatchesError::ExpectedOne { .. }",
+    "    ));"
+   ],
+   "is_test": true,
+   "new_count": 4,
+   "new_start": 52,
+   "old_count": 1,
+   "old_start": 52,
+   "patch": "--- a/tests/builder/ignore_errors.rs\n+++ b/tests/builder/ignore_errors.rs\n@@ -49,7 +49,10 @@\n         Some(\"file\")\n     );\n     assert!(m.is_present(\"f\"));\n-    assert_eq!(m.get_one::<String>(\"stuff\").map(|v| v.as_str()), None);\n+    assert!(matches!(\n+        m.try_get_one::<String>(\"stuff\").unwrap_err(),\n+        clap::parser::MatchesError::ExpectedOne { .. }\n+    ));\n }\n \n #[test]\n",
+   "path": "tests/builder/ignore_errors.rs",
+   "removed": [
+    "    assert_eq!(m.get_one::<String>(\"stuff\").map(|v| v.as_str()), None);"
+   ]
+  },
+  {
+   "added": [
+    "    assert!(matches!(",
+    "        m.try_get_one::<String>(\"stuff\").unwrap_err(),",
+    "        clap::parser::MatchesError::ExpectedOne { .. }",
+    "    ));"
+   ],
+   "is_test": true,
+   "new_count": 4,
+   "new_start": 82,
+   "old_count": 1,
+   "old_start": 79,
+   "patch": "--- a/tests/builder/ignore_errors.rs\n+++ b/tests/builder/ignore_errors.rs\n@@ -76,7 +76,10 @@\n         Some(\"file\")\n     );\n     assert!(m.is_present(\"f\"));\n-    assert_eq!(m.get_one::<String>(\"stuff\").map(|v| v.as_str()), None);\n+    assert!(matches!(\n+        m.try_get_one::<String>(\"stuff\").unwrap_err(),\n+        clap::parser::MatchesError::ExpectedOne { .. }\n+    ));\n }\n \n #[test]\n",
+   "path": "tests/builder/ignore_errors.rs",
+   "removed": [
+    "    assert_eq!(m.get_one::<String>(\"stuff\").map(|v| v.as_str()), None);"
+   ]
+  }
+ ],
+ "subject": "fix(parser): Don't treat missing values as missing args",
+ "textually_identical": true,
+ "url": "https://github.com/clap-rs/clap"
+}

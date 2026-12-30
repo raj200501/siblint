@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "c2655b4112638600f481914edd326d280d880e32",
+ "date": "2023-10-05T14:09:43+02:00",
+ "files": {
+  "tests/robustness/validate/operations.go": "29f0cf5a90a672972cc70ed52c6f98e73f037c79bb46a237386b8015e3e8615d",
+  "tests/robustness/validate/patch_history.go": "cd0192d7e42f0712b33a570530114ba04a5afb219a0352fdd00d248de43762eb",
+  "tests/robustness/validate/patch_history_test.go": "04c8ac2f626673e87d13723b4d7452178d0510ce60de2e08b9b166a3372740fc",
+  "tests/robustness/validate/validate.go": "8f44a1f7dfc12160da59e446cb4de78cafc0848864406367d2ceb858d0e08fee",
+  "tests/robustness/validate/validate_test.go": "5a091ffb992d2c2fe0ce1410a15c763b56c330ccf7e7f90316359cc4fc0f875a",
+  "tests/robustness/validate/watch.go": "32d0dc7260ef2586efe97bd1ef72cf357a1e7b77defa5d5c554dadd88d358f7c"
+ },
+ "id": "A-etcd-c2655b4112-2",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "0f14106fb7a7a3c083d04e4ea17c2d4781c94f9a",
+ "project": "etcd",
+ "signature": "<nothing>  =>  var $1 int64 = 1",
+ "sites": [
+  {
+   "added": [
+    "\t\tvar lastEventRevision int64 = 1"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 63,
+   "old_count": 0,
+   "old_start": 64,
+   "patch": "--- a/tests/robustness/validate/watch.go\n+++ b/tests/robustness/validate/watch.go\n@@ -61,6 +61,7 @@\n func validateOrdered(t *testing.T, report report.ClientReport) {\n \tvar lastEventRevision int64 = 1\n \tfor _, op := range report.Watch {\n+\t\tvar lastEventRevision int64 = 1\n \t\tfor _, resp := range op.Responses {\n \t\t\tfor _, event := range resp.Events {\n \t\t\t\tif event.Revision < lastEventRevision {\n",
+   "path": "tests/robustness/validate/watch.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\tvar lastEventRevision int64 = 1"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 100,
+   "old_count": 0,
+   "old_start": 102,
+   "patch": "--- a/tests/robustness/validate/watch.go\n+++ b/tests/robustness/validate/watch.go\n@@ -99,6 +99,7 @@\n func validateAtomic(t *testing.T, report report.ClientReport) {\n \tvar lastEventRevision int64 = 1\n \tfor _, op := range report.Watch {\n+\t\tvar lastEventRevision int64 = 1\n \t\tfor _, resp := range op.Responses {\n \t\t\tif len(resp.Events) > 0 {\n \t\t\t\tif resp.Events[0].Revision == lastEventRevision {\n",
+   "path": "tests/robustness/validate/watch.go",
+   "removed": []
+  }
+ ],
+ "subject": "Fix watch validation assuming that client requesting older watch revision",
+ "textually_identical": true,
+ "url": "https://github.com/etcd-io/etcd"
+}

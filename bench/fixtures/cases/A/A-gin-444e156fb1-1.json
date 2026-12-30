@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "444e156fb1ec2943af5308a790315833c74fdc5a",
+ "date": "2022-04-21T18:21:46+08:00",
+ "files": {
+  "gin_integration_test.go": "9b8673590c6eb7bb784632299d44f816e681ff1ed9a89157afb4e8d500378511",
+  "gin_test.go": "5f936b1672899a5429a446940e2fdeb55146402d03a93cbe03149b1092939779",
+  "logger_test.go": "ad3c8439e795f71bc8b5e50c523b1cd37befba9148c0191d9d5ee882aff4ca54"
+ },
+ "id": "A-gin-444e156fb1-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "696d37e0306fcb5e7399b61f6971024a431d0a90",
+ "project": "gin",
+ "signature": "\"Date: 2017/07/01\\n\"  =>  \"Date: 2017/07/01\"",
+ "sites": [
+  {
+   "added": [
+    "\tassert.Equal(t, \"Date: 2017/07/01\", string(resp))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 205,
+   "old_count": 1,
+   "old_start": 205,
+   "patch": "--- a/gin_test.go\n+++ b/gin_test.go\n@@ -202,7 +202,7 @@\n \t}\n \n \tresp, _ := ioutil.ReadAll(res.Body)\n-\tassert.Equal(t, \"Date: 2017/07/01\\n\", string(resp))\n+\tassert.Equal(t, \"Date: 2017/07/01\", string(resp))\n }\n \n func init() {\n",
+   "path": "gin_test.go",
+   "removed": [
+    "\tassert.Equal(t, \"Date: 2017/07/01\\n\", string(resp))"
+   ]
+  },
+  {
+   "added": [
+    "\tassert.Equal(t, \"Date: 2017/07/01\", string(resp))"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 323,
+   "old_count": 1,
+   "old_start": 323,
+   "patch": "--- a/gin_test.go\n+++ b/gin_test.go\n@@ -320,7 +320,7 @@\n \t}\n \n \tresp, _ := ioutil.ReadAll(res.Body)\n-\tassert.Equal(t, \"Date: 2017/07/01\\n\", string(resp))\n+\tassert.Equal(t, \"Date: 2017/07/01\", string(resp))\n }\n \n func TestAddRoute(t *testing.T) {\n",
+   "path": "gin_test.go",
+   "removed": [
+    "\tassert.Equal(t, \"Date: 2017/07/01\\n\", string(resp))"
+   ]
+  }
+ ],
+ "subject": "Fix some tests (#3100)",
+ "textually_identical": true,
+ "url": "https://github.com/gin-gonic/gin"
+}

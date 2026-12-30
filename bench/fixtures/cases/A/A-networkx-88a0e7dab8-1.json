@@ -1,0 +1,101 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "88a0e7dab8427acbd92b0b20dc455ae0f1d163da",
+ "date": "2024-07-08T09:22:52-04:00",
+ "files": {
+  "networkx/algorithms/bipartite/edgelist.py": "fa18b291701672f726bbc899203f5a0357f5a4c213617955a14132a165bc75e6",
+  "networkx/algorithms/bipartite/tests/test_edgelist.py": "f73f83905db89671f2f12ec81da3ce69cca7f04a551c596a4b369c889226c455",
+  "networkx/readwrite/adjlist.py": "522c1c8f0552acdd57e415162a6c47b7868d26961b1b32cdb662c0a4744ff3d8",
+  "networkx/readwrite/edgelist.py": "de9d70e9357671692bb95ba216a66fef211b7ae312f9daab68149bb6537c22ff",
+  "networkx/readwrite/multiline_adjlist.py": "9fa78b906929feb7e2553c4b2733d21e6e5cb6205cdb34ec84d0ec6caa6bbdc0",
+  "networkx/readwrite/tests/test_adjlist.py": "7bf0bab0371fd29f3ecf73370762c7380001ff1c1b035312a47d028661971d91",
+  "networkx/readwrite/tests/test_edgelist.py": "d06be839d8e9465c06665d503fdd4a49366063f8bff86be0e0f2bbdaaa6f7d33"
+ },
+ "id": "A-networkx-88a0e7dab8-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "1d719c69f7fe035a10f09321efb21d1025faa52b",
+ "project": "networkx",
+ "signature": "strip  =>  rstrip \"\\n\"",
+ "sites": [
+  {
+   "added": [
+    "        s = line.rstrip(\"\\n\").split(delimiter)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 223,
+   "old_count": 1,
+   "old_start": 223,
+   "patch": "--- a/networkx/algorithms/bipartite/edgelist.py\n+++ b/networkx/algorithms/bipartite/edgelist.py\n@@ -220,7 +220,7 @@\n         if not len(line):\n             continue\n         # split line, should have 2 or more\n-        s = line.strip().split(delimiter)\n+        s = line.rstrip(\"\\n\").split(delimiter)\n         if len(s) < 2:\n             continue\n         u = s.pop(0)\n",
+   "path": "networkx/algorithms/bipartite/edgelist.py",
+   "removed": [
+    "        s = line.strip().split(delimiter)"
+   ]
+  },
+  {
+   "added": [
+    "        vlist = line.rstrip(\"\\n\").split(delimiter)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 204,
+   "old_count": 1,
+   "old_start": 204,
+   "patch": "--- a/networkx/readwrite/adjlist.py\n+++ b/networkx/readwrite/adjlist.py\n@@ -201,7 +201,7 @@\n             line = line[:p]\n         if not len(line):\n             continue\n-        vlist = line.strip().split(delimiter)\n+        vlist = line.rstrip(\"\\n\").split(delimiter)\n         u = vlist.pop(0)\n         # convert types\n         if nodetype is not None:\n",
+   "path": "networkx/readwrite/adjlist.py",
+   "removed": [
+    "        vlist = line.strip().split(delimiter)"
+   ]
+  },
+  {
+   "added": [
+    "        s = line.rstrip(\"\\n\").split(delimiter)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 250,
+   "old_count": 1,
+   "old_start": 250,
+   "patch": "--- a/networkx/readwrite/edgelist.py\n+++ b/networkx/readwrite/edgelist.py\n@@ -247,7 +247,7 @@\n             if not line:\n                 continue\n         # split line, should have 2 or more\n-        s = line.strip().split(delimiter)\n+        s = line.rstrip(\"\\n\").split(delimiter)\n         if len(s) < 2:\n             continue\n         u = s.pop(0)\n",
+   "path": "networkx/readwrite/edgelist.py",
+   "removed": [
+    "        s = line.strip().split(delimiter)"
+   ]
+  },
+  {
+   "added": [
+    "            (u, deg) = line.rstrip(\"\\n\").split(delimiter)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 249,
+   "old_count": 1,
+   "old_start": 249,
+   "patch": "--- a/networkx/readwrite/multiline_adjlist.py\n+++ b/networkx/readwrite/multiline_adjlist.py\n@@ -246,7 +246,7 @@\n         if not line:\n             continue\n         try:\n-            (u, deg) = line.strip().split(delimiter)\n+            (u, deg) = line.rstrip(\"\\n\").split(delimiter)\n             deg = int(deg)\n         except BaseException as err:\n             raise TypeError(f\"Failed to read node and degree on line ({line})\") from err\n",
+   "path": "networkx/readwrite/multiline_adjlist.py",
+   "removed": [
+    "            (u, deg) = line.strip().split(delimiter)"
+   ]
+  },
+  {
+   "added": [
+    "            vlist = line.rstrip(\"\\n\").split(delimiter)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 273,
+   "old_count": 1,
+   "old_start": 273,
+   "patch": "--- a/networkx/readwrite/multiline_adjlist.py\n+++ b/networkx/readwrite/multiline_adjlist.py\n@@ -270,7 +270,7 @@\n                     line = line[:p]\n                 if line:\n                     break\n-            vlist = line.strip().split(delimiter)\n+            vlist = line.rstrip(\"\\n\").split(delimiter)\n             numb = len(vlist)\n             if numb < 1:\n                 continue  # isolated node\n",
+   "path": "networkx/readwrite/multiline_adjlist.py",
+   "removed": [
+    "            vlist = line.strip().split(delimiter)"
+   ]
+  }
+ ],
+ "subject": "Fix reading edgelist when delimiter is whitespace, e.g. tab  (#7465)",
+ "textually_identical": false,
+ "url": "https://github.com/networkx/networkx"
+}

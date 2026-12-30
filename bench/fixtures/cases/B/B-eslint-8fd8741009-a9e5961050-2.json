@@ -1,0 +1,75 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2026-06-22T17:21:50+02:00",
+  "followup": "2026-07-02T23:53:40+02:00"
+ },
+ "days_between": 10,
+ "files": {
+  "lib/rules/accessor-pairs.js": "439750646e07ee9c79639515fbb58d9c5bc81cf7bc2a0e494b028189c376ccfa",
+  "lib/rules/array-bracket-newline.js": "06242f151bba2e6518f5d8afbc952fcd30f0904a2eea532f4de203712b67cd9e",
+  "lib/rules/no-continue.js": "64697fae8b4185a7ae38f3a99b80b1374cf2062f52de0754c9457de919123a02",
+  "lib/rules/radix.js": "19950cc35cfbab606b31597bfbb366b0844aef21f470dfceb5353f9f4c72d82e",
+  "lib/rules/use-isnan.js": "61bac1b5e47774a805fb8988c164a9db8239449e7df0a1094aeb20f535b772a3",
+  "tests/lib/rules/radix.js": "27ae7414e942f628baf791bf4752e7cc620793563ebf4a49c2ea824c0675e58e"
+ },
+ "first_commit": "8fd8741009a3ed7845c89bfe2fb3eaa2119b2d15",
+ "first_parent": "5784980ce8ba99556db98907895d82ef49cd0a27",
+ "followup_commit": "a9e5961050676ef29dba9649dfcd7233d21760c7",
+ "followup_parent": "557fde8bc633d26ea4fe287d4483f287e8e6080f",
+ "id": "B-eslint-8fd8741009-a9e5961050-2",
+ "language": "javascript",
+ "license": "MIT",
+ "project": "eslint",
+ "seed_patch": "diff --git a/lib/rules/radix.js b/lib/rules/radix.js\nindex 48d8bab5..f35ccff0 100644\n--- a/lib/rules/radix.js\n+++ b/lib/rules/radix.js\n@@ -57,12 +57,15 @@ function isParseIntMethod(node) {\n  * - A literal except integers between 2 and 36.\n  * - undefined.\n  * @param {ASTNode} radix A node of radix to check.\n+ * @param {SourceCode} sourceCode The source code object.\n  * @returns {boolean} `true` if the node is valid.\n  */\n-function isValidRadix(radix) {\n+function isValidRadix(radix, sourceCode) {\n \treturn !(\n \t\t(radix.type === \"Literal\" && !validRadixValues.has(radix.value)) ||\n-\t\t(radix.type === \"Identifier\" && radix.name === \"undefined\")\n+\t\t(radix.type === \"Identifier\" &&\n+\t\t\tradix.name === \"undefined\" &&\n+\t\t\tsourceCode.isGlobalReference(radix))\n \t);\n }\n \n@@ -148,7 +151,7 @@ module.exports = {\n \t\t\t\t\tbreak;\n \n \t\t\t\tdefault:\n-\t\t\t\t\tif (!isValidRadix(args[1])) {\n+\t\t\t\t\tif (!isValidRadix(args[1], sourceCode)) {\n \t\t\t\t\t\tcontext.report({\n \t\t\t\t\t\t\tnode,\n \t\t\t\t\t\t\tmessageId: \"invalidRadix\",\n",
+ "seed_sites": [
+  {
+   "added": [
+    "function isValidRadix(radix, sourceCode) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 63,
+   "old_count": 1,
+   "old_start": 62,
+   "path": "lib/rules/radix.js",
+   "removed": [
+    "function isValidRadix(radix) {"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\t\t\tif (!isValidRadix(args[1], sourceCode)) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 154,
+   "old_count": 1,
+   "old_start": 151,
+   "path": "lib/rules/radix.js",
+   "removed": [
+    "\t\t\t\t\tif (!isValidRadix(args[1])) {"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  , sourceCode",
+ "subjects": {
+  "first": "fix: don't report shadowed undefined in `radix` rule (#21011)",
+  "followup": "fix: use-isnan false positive on shadowed NaN/Number (#20958)"
+ },
+ "target": {
+  "added": [
+   "\t\t\t\tconst comparedValue = isNaNIdentifier(node.left, sourceCode)"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 106,
+  "path": "lib/rules/use-isnan.js",
+  "removed": [
+   "\t\t\t\tconst comparedValue = isNaNIdentifier(node.left)"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/eslint/eslint"
+}

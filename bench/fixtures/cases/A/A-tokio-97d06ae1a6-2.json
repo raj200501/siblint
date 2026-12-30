@@ -1,0 +1,103 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "97d06ae1a69a38dfe20e65b5972f456781f2e0c1",
+ "date": "2025-12-08T18:39:29+08:00",
+ "files": {
+  "tests-build/tests/macros.rs": "930567968c2a4357cb25046e6e0fda947af46e23256a6379e4705c6aec898530",
+  "tests-build/tests/macros_clippy.rs": "d915b0df7aec7050bd3f4cc605c39207b648b4e77b25890837b6200b373c3ee9",
+  "tokio/src/macros/addr_of.rs": "fa404c3eb369a63a8ed531b1477e34010c6b1572b36f92fe99f01b89cf41ac06",
+  "tokio/src/macros/cfg.rs": "20c39ae4441ce378f53fc982c889ce81afb54fdb38406cf71ddd91649f2cc5d6",
+  "tokio/src/macros/join.rs": "117f448e7210b502ce202af2cd3549c46b072aaad0e7243c27ce38830fb5211f",
+  "tokio/src/macros/loom.rs": "bee8a86b0b96697cc21e4b5e9f1a3403c1f9dbc8c4e591a2ea91f51c2469d3d0",
+  "tokio/src/macros/mod.rs": "b223651ad1aa5e4fa41db463fabae4c8c6f7e1bfb43d6be2100db247fc6ef2b7",
+  "tokio/src/macros/support.rs": "f2b4593b96532e819093913019bf701581492e051e15cef8f5ea17a62670d88e",
+  "tokio/src/macros/try_join.rs": "b1c7e416685bc19c881385c72e2e824154169d82ffe6b8657e7b8d044e182be6"
+ },
+ "id": "A-tokio-97d06ae1a6-2",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "b5054e1dfff24c6166ed61100cfbfd329b16b8f8",
+ "project": "tokio",
+ "signature": "<nothing>  =>  $ crate :: macros :: support :: Poll ::",
+ "sites": [
+  {
+   "added": [
+    "                $crate::macros::support::Poll::Pending"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 190,
+   "old_count": 1,
+   "old_start": 193,
+   "patch": "--- a/tokio/src/macros/join.rs\n+++ b/tokio/src/macros/join.rs\n@@ -190,7 +190,7 @@\n             }\n \n             if is_pending {\n-                Pending\n+                $crate::macros::support::Poll::Pending\n             } else {\n                 Ready(($({\n                     // Extract the future for this branch from the tuple.\n",
+   "path": "tokio/src/macros/join.rs",
+   "removed": [
+    "                Pending"
+   ]
+  },
+  {
+   "added": [
+    "                $crate::macros::support::Poll::Ready(($({"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 192,
+   "old_count": 1,
+   "old_start": 195,
+   "patch": "--- a/tokio/src/macros/join.rs\n+++ b/tokio/src/macros/join.rs\n@@ -192,7 +192,7 @@\n             if is_pending {\n                 Pending\n             } else {\n-                Ready(($({\n+                $crate::macros::support::Poll::Ready(($({\n                     // Extract the future for this branch from the tuple.\n                     let ( $($skip,)* fut, .. ) = &mut futures;\n \n",
+   "path": "tokio/src/macros/join.rs",
+   "removed": [
+    "                Ready(($({"
+   ]
+  },
+  {
+   "added": [
+    "                        return $crate::macros::support::Poll::Ready(Err(fut.take_output().expect(\"expected completed future\").err().unwrap()))"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 232,
+   "old_count": 1,
+   "old_start": 235,
+   "patch": "--- a/tokio/src/macros/try_join.rs\n+++ b/tokio/src/macros/try_join.rs\n@@ -232,7 +232,7 @@\n                     if fut.as_mut().poll(cx).is_pending() {\n                         is_pending = true;\n                     } else if fut.as_mut().output_mut().expect(\"expected completed future\").is_err() {\n-                        return Ready(Err(fut.take_output().expect(\"expected completed future\").err().unwrap()))\n+                        return $crate::macros::support::Poll::Ready(Err(fut.take_output().expect(\"expected completed future\").err().unwrap()))\n                     }\n                 } else {\n                     // Future skipped, one less future to skip in the next iteration\n",
+   "path": "tokio/src/macros/try_join.rs",
+   "removed": [
+    "                        return Ready(Err(fut.take_output().expect(\"expected completed future\").err().unwrap()))"
+   ]
+  },
+  {
+   "added": [
+    "                $crate::macros::support::Poll::Pending"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 242,
+   "old_count": 1,
+   "old_start": 245,
+   "patch": "--- a/tokio/src/macros/try_join.rs\n+++ b/tokio/src/macros/try_join.rs\n@@ -242,7 +242,7 @@\n             }\n \n             if is_pending {\n-                Pending\n+                $crate::macros::support::Poll::Pending\n             } else {\n                 Ready(Ok(($({\n                     // Extract the future for this branch from the tuple.\n",
+   "path": "tokio/src/macros/try_join.rs",
+   "removed": [
+    "                Pending"
+   ]
+  },
+  {
+   "added": [
+    "                $crate::macros::support::Poll::Ready(Ok(($({"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 244,
+   "old_count": 1,
+   "old_start": 247,
+   "patch": "--- a/tokio/src/macros/try_join.rs\n+++ b/tokio/src/macros/try_join.rs\n@@ -244,7 +244,7 @@\n             if is_pending {\n                 Pending\n             } else {\n-                Ready(Ok(($({\n+                $crate::macros::support::Poll::Ready(Ok(($({\n                     // Extract the future for this branch from the tuple.\n                     let ( $($skip,)* fut, .. ) = &mut futures;\n \n",
+   "path": "tokio/src/macros/try_join.rs",
+   "removed": [
+    "                Ready(Ok(($({"
+   ]
+  }
+ ],
+ "subject": "macros: fix the hygiene issue of `join!` and `try_join!` (#7766)",
+ "textually_identical": false,
+ "url": "https://github.com/tokio-rs/tokio"
+}

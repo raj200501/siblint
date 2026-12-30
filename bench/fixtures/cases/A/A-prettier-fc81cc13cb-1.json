@@ -1,0 +1,73 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "fc81cc13cb4028b0a5226914d29559a9e4baa17b",
+ "date": "2023-03-24T13:19:18+08:00",
+ "files": {
+  "src/common/ast-path.js": "2f3a443095c3f7428c0fe2d1d50e1a6a2cc2ba4d7ccbe34901b3a06314bdd67c",
+  "src/common/common-options.js": "a211dc2f2b88442e611c28288a3b2095a92a33bb5ed1d0b8d3d617c758498ea5",
+  "src/common/end-of-line.js": "5b76ee8e0b8282acc1b7911d2f0c672c5d9704207a345bdc9b12600d3a15a240",
+  "src/common/errors.js": "656be0f5bf97fa968321d0e03040fc10b4439630602a0175650653dc3b159dab",
+  "src/common/get-file-info.js": "701fc1e4450966999afc566e4da6dbbb56bce56dd9de4e4b14802d38edab0327",
+  "src/common/load-builtin-plugins.js": "397a58e21d9f8bc904fcc1d48ca77cd41c7dcdb8ed490bc533edef2255ae538a",
+  "src/common/load-plugins.js": "81ac4c4365c494da7adefc6d19dfd7d3ff03dc4c6b7e6dfcd6f226e42cfb6265",
+  "src/common/parser-create-error.js": "8ea6637b6a035d4b70547c2121eaaafa31c87b522682a07a7c4bd75aab3019b3",
+  "src/common/third-party.js": "4b2b9ab1ca3c309a5ecf26b8089f509ad1b433f9b6689af8ca66ce97b06feaf0",
+  "src/index.cjs": "9f66cea58563d85c581b6fd6926020e46202b73abcd6f4410b2a0f7ba4d434ad",
+  "src/index.js": "55363d3e2c75365d7afd59b8b91c20ed6ffd98243cb39b05c26fee218183f0be",
+  "src/standalone.d.ts": "82fd02519d882cb7b58fc16f96e1188ee57d4a38c9008e726b66acf085ffe603",
+  "src/standalone.js": "8bbf0f11bbd97cf7e5ddaea4a06efa4ce7e5e3f3c19501870b4d6f084f6307d8",
+  "tests/unit/ast-path.js": "465951f7035498eec6c29ffe80c577710107ea6a7bc2e33de3dcacc701f08e59",
+  "tests/unit/builtin-plugins.js": "9c765848884632945cc47199a6ab6f58c04bb0c657e74e5b215b53ab1b0a98f4",
+  "tests/unit/doc-builders.js": "1db92b9680022f9f2b4591033e3b4b5fa7db2d4b4766e03c12f63e84c21fe1c9",
+  "tests/unit/get-descendants.js": "77ae8419c055951c49205f240bbc675552de4991d23f3a5b3e1e3e73df0d1079",
+  "tests/unit/massage-ast.js": "73b2783e855382d85340b56ec9866055031c6afa5433caaf4beecd4b0c89482a",
+  "tests/unit/print-doc-to-string.js": "26c563a1b3b9f11a80089871aa494b005c3349a79da1a4a22ff4a0ef73a10f8a",
+  "tests/unit/resolve-parser.js": "0e7467334013c7d226858a646208100cc7f588b999753e0305a3748a14785ab0",
+  "tests/unit/strip-trailing-hardline.js": "07b94e3d25c5210c9144ba51f8617394c743e7e2473fd241b3947e49d8feaeb5",
+  "tests/unit/syntax-transform.js": "ff31e5298809d1318d7bebab2277286bd93adf29f71906586e00c75d4d6cc841",
+  "tests/unit/traverse-doc.js": "27ab55b3cab887f6d42cb2d465ee614b046253b65855293d1ca744c856cac8d1",
+  "tests/unit/visitor-keys.js": "f8520b201c786df219d8c10690e99442c7803ec05e72b9d999db2d31166dd5c0"
+ },
+ "id": "A-prettier-fc81cc13cb-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "e154250e19caa6d1b23bb1e7803ee5f8d0f95445",
+ "project": "prettier",
+ "signature": "optsArgIdx  =>  optionsArgumentIndex",
+ "sites": [
+  {
+   "added": [
+    "  optionsArgumentIndex = 1 // Usually `options` is the 2nd argument"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 33,
+   "old_count": 1,
+   "old_start": 32,
+   "patch": "--- a/src/index.js\n+++ b/src/index.js\n@@ -29,7 +29,7 @@\n  */\n function withPlugins(\n   fn,\n-  optsArgIdx = 1 // Usually `opts` is the 2nd argument\n+  optionsArgumentIndex = 1 // Usually `options` is the 2nd argument\n ) {\n   return async (...args) => {\n     const opts = args[optsArgIdx] || {};\n",
+   "path": "src/index.js",
+   "removed": [
+    "  optsArgIdx = 1 // Usually `opts` is the 2nd argument"
+   ]
+  },
+  {
+   "added": [
+    "  optionsArgumentIndex = 1 // Usually `options` is the 2nd argument"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 6,
+   "old_count": 1,
+   "old_start": 6,
+   "patch": "--- a/src/standalone.js\n+++ b/src/standalone.js\n@@ -3,7 +3,7 @@\n \n function withPlugins(\n   fn,\n-  optsArgIdx = 1 // Usually `opts` is the 2nd argument\n+  optionsArgumentIndex = 1 // Usually `options` is the 2nd argument\n ) {\n   // Returns Promises to consistent with functions in `index.js`\n   // eslint-disable-next-line require-await\n",
+   "path": "src/standalone.js",
+   "removed": [
+    "  optsArgIdx = 1 // Usually `opts` is the 2nd argument"
+   ]
+  }
+ ],
+ "subject": "Fix plugin loading cache (#14576)",
+ "textually_identical": true,
+ "url": "https://github.com/prettier/prettier"
+}

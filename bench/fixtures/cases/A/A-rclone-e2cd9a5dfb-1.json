@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "e2cd9a5dfb3f28978adc58dc7f732a28a47c1f44",
+ "date": "2026-09-22T11:03:16+01:00",
+ "files": {
+  "backend/imagekit/imagekit.go": "abe61359b4ec59702a798bdaa82b434fa69feadb6bfdde6600847f633f5c20ed",
+  "backend/imagekit/imagekit_test.go": "e2772c736986633a7e54fc5e125c000bc2eeabe6daf7642888e225fda600b96c",
+  "backend/imagekit/util.go": "3d2cf4c3761a2141665069ec90033309529e09345c97506218a3b06b32763283"
+ },
+ "id": "A-rclone-e2cd9a5dfb-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "f21bb9738358d29352cfeab4ba9948e940b2baa4",
+ "project": "rclone",
+ "signature": "<nothing>  =>  $1 != nil &&",
+ "sites": [
+  {
+   "added": [
+    "\t\tif res != nil && res.StatusCode == http.StatusNotFound {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 480,
+   "old_count": 1,
+   "old_start": 480,
+   "patch": "--- a/backend/imagekit/imagekit.go\n+++ b/backend/imagekit/imagekit.go\n@@ -477,7 +477,7 @@\n \t\t\tFolderPath: f.EncodePath(path.Join(f.root, dir)),\n \t\t})\n \n-\t\tif res.StatusCode == http.StatusNotFound {\n+\t\tif res != nil && res.StatusCode == http.StatusNotFound {\n \t\t\treturn false, fs.ErrorDirNotFound\n \t\t}\n \n",
+   "path": "backend/imagekit/imagekit.go",
+   "removed": [
+    "\t\tif res.StatusCode == http.StatusNotFound {"
+   ]
+  },
+  {
+   "added": [
+    "\t\tif res != nil && res.StatusCode == http.StatusNotFound {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 505,
+   "old_count": 1,
+   "old_start": 505,
+   "patch": "--- a/backend/imagekit/imagekit.go\n+++ b/backend/imagekit/imagekit.go\n@@ -502,7 +502,7 @@\n \t\t\tFolderPath: f.EncodePath(remote),\n \t\t})\n \n-\t\tif res.StatusCode == http.StatusNotFound {\n+\t\tif res != nil && res.StatusCode == http.StatusNotFound {\n \t\t\treturn false, fs.ErrorDirNotFound\n \t\t}\n \n",
+   "path": "backend/imagekit/imagekit.go",
+   "removed": [
+    "\t\tif res.StatusCode == http.StatusNotFound {"
+   ]
+  }
+ ],
+ "subject": "imagekit: fix potential crash in rmdir and purge",
+ "textually_identical": true,
+ "url": "https://github.com/rclone/rclone"
+}

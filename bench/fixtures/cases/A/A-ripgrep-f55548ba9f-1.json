@@ -1,0 +1,70 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "f55548ba9f24dda192880d4a3da2b52e90f6e194",
+ "date": "2026-07-09T13:49:32-04:00",
+ "files": {
+  "crates/globset/src/fnv.rs": "bf67b20b542db2a159f91da8b980fca27d93253a8fafaee7173d6493de985bd8",
+  "crates/globset/src/lib.rs": "625f0b22e5c195805932e100036b1d67afd39e843650abef150aec1a14b91754",
+  "crates/globset/src/serde_impl.rs": "4fdc2b4a456fd9ffbe4555d27c760861adaec2ed2524a5f4149ebe827d4779f1"
+ },
+ "id": "A-ripgrep-f55548ba9f-1",
+ "language": "rust",
+ "license": "MIT OR Unlicense",
+ "parent": "2c23e39e0215397884834c0d3cd5a1620f468d30",
+ "project": "ripgrep",
+ "signature": "<nothing>  =>  fn matches_all ( & self , $1 : & Candidate < '_ > ) -> bool { self . $2 . len ( ) == 1 && self . is_match ( $1 ) }",
+ "sites": [
+  {
+   "added": [
+    "    fn matches_all(&self, candidate: &Candidate<'_>) -> bool {",
+    "        self.0.len() == 1 && self.is_match(candidate)",
+    "    }",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 725,
+   "old_count": 0,
+   "old_start": 712,
+   "patch": "--- a/crates/globset/src/lib.rs\n+++ b/crates/globset/src/lib.rs\n@@ -709,6 +709,10 @@\n         self.0.contains_key(candidate.path.as_bytes())\n     }\n \n+    fn matches_all(&self, candidate: &Candidate<'_>) -> bool {\n+        self.0.len() == 1 && self.is_match(candidate)\n+    }\n+\n     #[inline(never)]\n     fn matches_into(\n         &self,\n",
+   "path": "crates/globset/src/lib.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "    fn matches_all(&self, candidate: &Candidate<'_>) -> bool {",
+    "        self.0.len() == 1 && self.is_match(candidate)",
+    "    }",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 760,
+   "old_count": 0,
+   "old_start": 743,
+   "patch": "--- a/crates/globset/src/lib.rs\n+++ b/crates/globset/src/lib.rs\n@@ -740,6 +740,10 @@\n         self.0.contains_key(candidate.basename.as_bytes())\n     }\n \n+    fn matches_all(&self, candidate: &Candidate<'_>) -> bool {\n+        self.0.len() == 1 && self.is_match(candidate)\n+    }\n+\n     #[inline(never)]\n     fn matches_into(\n         &self,\n",
+   "path": "crates/globset/src/lib.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "    fn matches_all(&self, candidate: &Candidate<'_>) -> bool {",
+    "        self.0.len() == 1 && self.is_match(candidate)",
+    "    }",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 4,
+   "new_start": 798,
+   "old_count": 0,
+   "old_start": 777,
+   "patch": "--- a/crates/globset/src/lib.rs\n+++ b/crates/globset/src/lib.rs\n@@ -774,6 +774,10 @@\n         self.0.contains_key(candidate.ext.as_bytes())\n     }\n \n+    fn matches_all(&self, candidate: &Candidate<'_>) -> bool {\n+        self.0.len() == 1 && self.is_match(candidate)\n+    }\n+\n     #[inline(never)]\n     fn matches_into(\n         &self,\n",
+   "path": "crates/globset/src/lib.rs",
+   "removed": []
+  }
+ ],
+ "subject": "globset: fix `matches_all` false positives",
+ "textually_identical": true,
+ "url": "https://github.com/BurntSushi/ripgrep"
+}

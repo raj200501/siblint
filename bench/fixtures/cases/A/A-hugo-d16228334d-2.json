@@ -1,0 +1,55 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "d16228334deeb80dac7827b90c16f2d39fcc0ac4",
+ "date": "2022-02-16T10:05:17+01:00",
+ "files": {
+  "metrics/metrics.go": "c34aa5a011938719baa924eff3ff135bd04179fbdc0686e6bb4f53c6503a9008",
+  "metrics/metrics_test.go": "17e73aad41df01f5df61a1bf153c57762f10929bc6b284b9a4b34ca3d0ed8512",
+  "tpl/partials/init.go": "25574cd0f2f901d8e13a7308491e10d1eff76ef0b2bb611b72947fc9c5d011e5",
+  "tpl/partials/init_test.go": "df6bbcdd3305172551b09e73c44e05fc0c0a0d5d91c2135ef1d5436bd3c76cd7",
+  "tpl/partials/partials.go": "043d5a38a096d79514f009641042988a17c828bcc875480aa5fe561c5ee4cd1a",
+  "tpl/partials/partials_test.go": "4d105cfd02d1326985a31aa83cc2eda1f65e5587f665a8686738341c51400bf5"
+ },
+ "id": "A-hugo-d16228334d-2",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "ea6bcd694487ce3dc2ef9c92fb1ba06cb42410a6",
+ "project": "hugo",
+ "signature": "<nothing>  =>  $1 ,",
+ "sites": [
+  {
+   "added": [
+    "\t\treturn \"\", \"\", fmt.Errorf(\"partial %q not found\", name)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 130,
+   "old_count": 1,
+   "old_start": 112,
+   "patch": "--- a/tpl/partials/partials.go\n+++ b/tpl/partials/partials.go\n@@ -109,7 +109,7 @@\n \t}\n \n \tif !found {\n-\t\treturn \"\", fmt.Errorf(\"partial %q not found\", name)\n+\t\treturn \"\", \"\", fmt.Errorf(\"partial %q not found\", name)\n \t}\n \n \tvar info tpl.ParseInfo\n",
+   "path": "tpl/partials/partials.go",
+   "removed": [
+    "\t\treturn \"\", fmt.Errorf(\"partial %q not found\", name)"
+   ]
+  },
+  {
+   "added": [
+    "\t\treturn \"\", \"\", err"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 157,
+   "old_count": 1,
+   "old_start": 139,
+   "patch": "--- a/tpl/partials/partials.go\n+++ b/tpl/partials/partials.go\n@@ -136,7 +136,7 @@\n \t}\n \n \tif err := ns.deps.Tmpl().Execute(templ, w, context); err != nil {\n-\t\treturn \"\", err\n+\t\treturn \"\", \"\", err\n \t}\n \n \tvar result interface{}\n",
+   "path": "tpl/partials/partials.go",
+   "removed": [
+    "\t\treturn \"\", err"
+   ]
+  }
+ ],
+ "subject": "metrics: Add cached count tracking",
+ "textually_identical": false,
+ "url": "https://github.com/gohugoio/hugo"
+}

@@ -1,0 +1,50 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "bd914e58d69d65e494b45bdb40e90ca816b92fcc",
+ "date": "2024-03-12T06:42:46-04:00",
+ "files": {
+  "command_test.go": "1027b26faed76242db14190e9178265231ffc9fc9644264379665b96c7008b94"
+ },
+ "id": "A-cobra-bd914e58d6-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "1f80fa2e23cc550c131e8a54dc72d11b265c6fcf",
+ "project": "cobra",
+ "signature": "ioutil  =>  io",
+ "sites": [
+  {
+   "added": [
+    "\tgotErrBytes, err := io.ReadAll(errBuff)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 2095,
+   "old_count": 1,
+   "old_start": 2095,
+   "patch": "--- a/command_test.go\n+++ b/command_test.go\n@@ -2092,7 +2092,7 @@\n \t\tt.Error(err)\n \t}\n \n-\tgotErrBytes, err := ioutil.ReadAll(errBuff)\n+\tgotErrBytes, err := io.ReadAll(errBuff)\n \tif err != nil {\n \t\tt.Error(err)\n \t}\n",
+   "path": "command_test.go",
+   "removed": [
+    "\tgotErrBytes, err := ioutil.ReadAll(errBuff)"
+   ]
+  },
+  {
+   "added": [
+    "\tgotOutBytes, err := io.ReadAll(outBuff)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 2100,
+   "old_count": 1,
+   "old_start": 2100,
+   "patch": "--- a/command_test.go\n+++ b/command_test.go\n@@ -2097,7 +2097,7 @@\n \t\tt.Error(err)\n \t}\n \n-\tgotOutBytes, err := ioutil.ReadAll(outBuff)\n+\tgotOutBytes, err := io.ReadAll(outBuff)\n \tif err != nil {\n \t\tt.Error(err)\n \t}\n",
+   "path": "command_test.go",
+   "removed": [
+    "\tgotOutBytes, err := ioutil.ReadAll(outBuff)"
+   ]
+  }
+ ],
+ "subject": "fix: remove deprecated io/ioutils package (#2120)",
+ "textually_identical": false,
+ "url": "https://github.com/spf13/cobra"
+}

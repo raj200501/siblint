@@ -1,0 +1,53 @@
+{
+ "benchmark": "A",
+ "category": "update-operator",
+ "commit": "5f782c350f84f3f0e1386cb2d539a509a41336f7",
+ "date": "2024-07-27T21:41:40+00:00",
+ "files": {
+  "pkg/wait/wait.go": "93124fec939c6484a54971a063bacbf9a7b9a715296ddd747acaac44d40d4af0",
+  "pkg/wait/wait_test.go": "3cc45d621fc7c5b324489ad493c7d4471dc247ee7f0af17b64405533977c0cbc",
+  "pkg/wait/wait_time.go": "6ad3a7a9aef180ab564f9080fa7b4f7e99ba394e87ca61cd7142ea95ca2af75f",
+  "pkg/wait/wait_time_test.go": "fd211dc43bedf6593ed7a1a0dbcebe7c3e659a7392a1be7bdc4c7ed02dd17c36"
+ },
+ "id": "A-etcd-5f782c350f-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "9f59ef8ead097f836271f125d0e3774ddae4e71d",
+ "project": "etcd",
+ "signature": "+  =>  -",
+ "sites": [
+  {
+   "added": [
+    "\twt.Trigger(10000 - 1)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 60,
+   "old_count": 1,
+   "old_start": 60,
+   "patch": "--- a/pkg/wait/wait_time_test.go\n+++ b/pkg/wait/wait_time_test.go\n@@ -57,7 +57,7 @@\n \tfor i := 0; i < 10000; i++ {\n \t\tchs = append(chs, wt.Wait(uint64(i)))\n \t}\n-\twt.Trigger(10000 + 1)\n+\twt.Trigger(10000 - 1)\n \n \tfor _, ch := range chs {\n \t\tselect {\n",
+   "path": "pkg/wait/wait_time_test.go",
+   "removed": [
+    "\twt.Trigger(10000 + 1)"
+   ]
+  },
+  {
+   "added": [
+    "\t\twt.Trigger(10000 - 1)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 84,
+   "old_count": 1,
+   "old_start": 84,
+   "patch": "--- a/pkg/wait/wait_time_test.go\n+++ b/pkg/wait/wait_time_test.go\n@@ -81,6 +81,6 @@\n \t\tfor j := 0; j < 10000; j++ {\n \t\t\twt.Wait(uint64(j))\n \t\t}\n-\t\twt.Trigger(10000 + 1)\n+\t\twt.Trigger(10000 - 1)\n \t}\n }\n",
+   "path": "pkg/wait/wait_time_test.go",
+   "removed": [
+    "\t\twt.Trigger(10000 + 1)"
+   ]
+  }
+ ],
+ "subject": "fix wait_time docs, tests for trigger deadline greater than or equal to wait deadline",
+ "textually_identical": true,
+ "url": "https://github.com/etcd-io/etcd"
+}

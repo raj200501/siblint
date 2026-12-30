@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "43e2f08edef8c00e5d7719212c3e6a869bca1151",
+ "date": "2026-06-05T07:02:48-04:00",
+ "files": {
+  "crates/ignore/src/dir.rs": "072f05acdab09da836d34607454aca4e53b1d2bce31c1a56bbb099cfc107f900"
+ },
+ "id": "A-ripgrep-43e2f08ede-1",
+ "language": "rust",
+ "license": "MIT OR Unlicense",
+ "parent": "79a23e0841ae84ef9b99c446052c8e6063a198bd",
+ "project": "ripgrep",
+ "signature": "& Ignore >  =>  IgnoreRef < >>",
+ "sites": [
+  {
+   "added": [
+    "pub(crate) struct Parents<'a>(Option<IgnoreRef<'a>>);"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 616,
+   "old_count": 3,
+   "old_start": 589,
+   "patch": "--- a/crates/ignore/src/dir.rs\n+++ b/crates/ignore/src/dir.rs\n@@ -586,9 +586,7 @@\n }\n \n /// An iterator over all parents of an ignore matcher, including itself.\n-///\n-/// The lifetime `'a` refers to the lifetime of the initial `Ignore` matcher.\n-pub(crate) struct Parents<'a>(Option<&'a Ignore>);\n+pub(crate) struct Parents<'a>(Option<IgnoreRef<'a>>);\n \n impl<'a> Iterator for Parents<'a> {\n     type Item = &'a Ignore;\n",
+   "path": "crates/ignore/src/dir.rs",
+   "removed": [
+    "///",
+    "/// The lifetime `'a` refers to the lifetime of the initial `Ignore` matcher.",
+    "pub(crate) struct Parents<'a>(Option<&'a Ignore>);"
+   ]
+  },
+  {
+   "added": [
+    "    fn next(&mut self) -> Option<IgnoreRef<'a>> {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 621,
+   "old_count": 1,
+   "old_start": 596,
+   "patch": "--- a/crates/ignore/src/dir.rs\n+++ b/crates/ignore/src/dir.rs\n@@ -593,7 +593,7 @@\n impl<'a> Iterator for Parents<'a> {\n     type Item = &'a Ignore;\n \n-    fn next(&mut self) -> Option<&'a Ignore> {\n+    fn next(&mut self) -> Option<IgnoreRef<'a>> {\n         match self.0.take() {\n             None => None,\n             Some(ig) => {\n",
+   "path": "crates/ignore/src/dir.rs",
+   "removed": [
+    "    fn next(&mut self) -> Option<&'a Ignore> {"
+   ]
+  }
+ ],
+ "subject": "ignore: fix parent gitignore matching across multiple roots",
+ "textually_identical": false,
+ "url": "https://github.com/BurntSushi/ripgrep"
+}

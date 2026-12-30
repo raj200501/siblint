@@ -1,0 +1,71 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "387c5f60f97141d638327f84ee426fb44f6c554e",
+ "date": "2023-07-17T20:42:32+02:00",
+ "files": {
+  "common/herrors/errors.go": "e9dc7d57ea781e7c9d314e46af0d00cb4c79028347d241f5af59895835412ba4",
+  "common/herrors/errors_test.go": "11439f3ffd277482c16a744bb2a89dcb2d93b727485a0bd26d3e2c3dcb9bef82",
+  "config/commonConfig.go": "8d80dabefecad702ed6a2cfa31acccc5488c2f8db52ba84882e726db11f86a26",
+  "resources/resource_transformers/babel/babel.go": "d4d9f95cc4c1ebd11651da6409047cf9d3b602698017426a124a1d6caa495ce8",
+  "resources/resource_transformers/postcss/integration_test.go": "c290cf4521e7cc7d674e4290cfe9a8beafb35c5e8f677268fe64fc2935ba2a94",
+  "resources/resource_transformers/postcss/postcss.go": "c50511fb8792e7050656656c1d5defd37341034a4ea6fe29b2c839a994a00b11",
+  "resources/transform.go": "8a692dbf52f6ed8b43836be98f93653f5acea57887d2a0c6e57f807614dabd81"
+ },
+ "id": "A-hugo-387c5f60f9-2",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "c406fd3a0e0efa17f69095ca6317ba1036fc8964",
+ "project": "hugo",
+ "signature": "ErrFeatureNotAvailable  =>  & FeatureNotAvailableError { Cause : $1 }",
+ "sites": [
+  {
+   "added": [
+    "\t\t\treturn &herrors.FeatureNotAvailableError{Cause: err}"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 184,
+   "old_count": 1,
+   "old_start": 184,
+   "patch": "--- a/resources/resource_transformers/babel/babel.go\n+++ b/resources/resource_transformers/babel/babel.go\n@@ -181,7 +181,7 @@\n \tif err != nil {\n \t\tif hexec.IsNotFound(err) {\n \t\t\t// This may be on a CI server etc. Will fall back to pre-built assets.\n-\t\t\treturn herrors.ErrFeatureNotAvailable\n+\t\t\treturn &herrors.FeatureNotAvailableError{Cause: err}\n \t\t}\n \t\treturn err\n \t}\n",
+   "path": "resources/resource_transformers/babel/babel.go",
+   "removed": [
+    "\t\t\treturn herrors.ErrFeatureNotAvailable"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\treturn &herrors.FeatureNotAvailableError{Cause: err}"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 203,
+   "old_count": 1,
+   "old_start": 203,
+   "patch": "--- a/resources/resource_transformers/babel/babel.go\n+++ b/resources/resource_transformers/babel/babel.go\n@@ -200,7 +200,7 @@\n \terr = cmd.Run()\n \tif err != nil {\n \t\tif hexec.IsNotFound(err) {\n-\t\t\treturn herrors.ErrFeatureNotAvailable\n+\t\t\treturn &herrors.FeatureNotAvailableError{Cause: err}\n \t\t}\n \t\treturn fmt.Errorf(errBuf.String()+\": %w\", err)\n \t}\n",
+   "path": "resources/resource_transformers/babel/babel.go",
+   "removed": [
+    "\t\t\treturn herrors.ErrFeatureNotAvailable"
+   ]
+  },
+  {
+   "added": [
+    "\t\t\treturn &herrors.FeatureNotAvailableError{Cause: err}"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 208,
+   "old_count": 1,
+   "old_start": 208,
+   "patch": "--- a/resources/resource_transformers/postcss/postcss.go\n+++ b/resources/resource_transformers/postcss/postcss.go\n@@ -205,7 +205,7 @@\n \tif err != nil {\n \t\tif hexec.IsNotFound(err) {\n \t\t\t// This may be on a CI server etc. Will fall back to pre-built assets.\n-\t\t\treturn herrors.ErrFeatureNotAvailable\n+\t\t\treturn &herrors.FeatureNotAvailableError{Cause: err}\n \t\t}\n \t\treturn err\n \t}\n",
+   "path": "resources/resource_transformers/postcss/postcss.go",
+   "removed": [
+    "\t\t\treturn herrors.ErrFeatureNotAvailable"
+   ]
+  }
+ ],
+ "subject": "Improve error messages for PostCSS etc.",
+ "textually_identical": true,
+ "url": "https://github.com/gohugoio/hugo"
+}

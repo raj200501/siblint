@@ -1,0 +1,140 @@
+{
+ "benchmark": "B",
+ "category": "delete",
+ "dates": {
+  "first": "2023-04-05T22:30:50+08:00",
+  "followup": "2023-04-06T11:12:49+08:00"
+ },
+ "days_between": 0,
+ "files": {
+  "packages/dts-test/defineComponent.test-d.tsx": "74929c0cbde2920cb12c636058f2306cbea949580e80a9272f327ab3d5f5c9cb",
+  "packages/runtime-core/src/apiDefineComponent.ts": "6f999a1d3b70b33060e8c62806f5c46f2cf7486fb25a5752a9973c8d64e0d2c5",
+  "packages/runtime-core/src/componentOptions.ts": "12525ec9ca660e92924bfc0592dfcc6a53c51a6a3e6c80e86387c0d43c86d85b",
+  "packages/runtime-core/src/componentPublicInstance.ts": "6317176feeee001ca28159e6783bf6d42b11626b1c6c081ab4426f7ae070a530",
+  "packages/runtime-dom/src/apiCustomElement.ts": "59a00db7e6e9feaa2fbc1cac98e45b433b14958d1ae0250c501413b9ef95bcad"
+ },
+ "first_commit": "bdf557f6f233c039fff8007b1b16aec00c4e68aa",
+ "first_parent": "b117b8844881a732a021432066230ff2215049ea",
+ "followup_commit": "af563bf428200367b6f5bb7944f690c85d810202",
+ "followup_parent": "bdf557f6f233c039fff8007b1b16aec00c4e68aa",
+ "id": "B-vuecore-bdf557f6f2-af563bf428-1",
+ "language": "typescript",
+ "license": "MIT",
+ "project": "vuecore",
+ "seed_patch": "diff --git a/packages/dts-test/defineComponent.test-d.tsx b/packages/dts-test/defineComponent.test-d.tsx\nindex 32912dd9..edd8d17e 100644\n--- a/packages/dts-test/defineComponent.test-d.tsx\n+++ b/packages/dts-test/defineComponent.test-d.tsx\n@@ -1494,9 +1494,9 @@ declare const MyButton: DefineComponent<\n   ComponentOptionsMixin,\n   EmitsOptions,\n   string,\n-  {},\n   VNodeProps & AllowedComponentProps & ComponentCustomProps,\n   Readonly<ExtractPropTypes<{}>>,\n+  {},\n   {}\n >\n ;<MyButton class=\"x\" />\ndiff --git a/packages/runtime-core/src/apiDefineComponent.ts b/packages/runtime-core/src/apiDefineComponent.ts\nindex 0adc9d29..5e8e7a85 100644\n--- a/packages/runtime-core/src/apiDefineComponent.ts\n+++ b/packages/runtime-core/src/apiDefineComponent.ts\n@@ -34,6 +34,13 @@ export type PublicProps = VNodeProps &\n   AllowedComponentProps &\n   ComponentCustomProps\n \n+type ResolveProps<PropsOrPropOptions, E extends EmitsOptions> = Readonly<\n+  PropsOrPropOptions extends ComponentPropsOptions\n+    ? ExtractPropTypes<PropsOrPropOptions>\n+    : PropsOrPropOptions\n+> &\n+  ({} extends E ? {} : EmitsToProps<E>)\n+\n export type DefineComponent<\n   PropsOrPropOptions = {},\n   RawBindings = {},\n@@ -44,15 +51,10 @@ export type DefineComponent<\n   Extends extends ComponentOptionsMixin = ComponentOptionsMixin,\n   E extends EmitsOptions = {},\n   EE extends string = string,\n-  S extends SlotsType = {},\n   PP = PublicProps,\n-  Props = Readonly<\n-    PropsOrPropOptions extends ComponentPropsOptions\n-      ? ExtractPropTypes<PropsOrPropOptions>\n-      : PropsOrPropOptions\n-  > &\n-    ({} extends E ? {} : EmitsToProps<E>),\n-  Defaults = ExtractDefaultPropTypes<PropsOrPropOptions>\n+  Props = ResolveProps<PropsOrPropOptions, E>,\n+  Defaults = ExtractDefaultPropTypes<PropsOrPropOptions>,\n+  S extends SlotsType = {}\n > = ComponentPublicInstanceConstructor<\n   CreateComponentPublicInstance<\n     Props,\n@@ -152,11 +154,25 @@ export function defineComponent<\n     Extends,\n     E,\n     EE,\n-    S,\n     I,\n-    II\n+    II,\n+    S\n   >\n-): DefineComponent<Props, RawBindings, D, C, M, Mixin, Extends, E, EE, S>\n+): DefineComponent<\n+  Props,\n+  RawBindings,\n+  D,\n+  C,\n+  M,\n+  Mixin,\n+  Extends,\n+  E,\n+  EE,\n+  PublicProps,\n+  ResolveProps<Props, E>,\n+  ExtractDefaultPropTypes<Props>,\n+  S\n+>\n \n // overload 3: object format with array props declaration\n // props inferred as { [key in PropNames]?: any }\n@@ -173,7 +189,8 @@ export function defineComponent<\n   EE extends string = string,\n   S extends SlotsType = {},\n   I extends ComponentInjectOptions = {},\n-  II extends string = string\n+  II extends string = string,\n+  Props = Readonly<{ [key in PropNames]?: any }>\n >(\n   options: ComponentOptionsWithArrayProps<\n     PropNames,\n@@ -185,12 +202,12 @@ export function defineComponent<\n     Extends,\n     E,\n     EE,\n-    S,\n     I,\n-    II\n+    II,\n+    S\n   >\n ): DefineComponent<\n-  Readonly<{ [key in PropNames]?: any }>,\n+  Props,\n   RawBindings,\n   D,\n   C,\n@@ -199,6 +216,9 @@ export function defineComponent<\n   Extends,\n   E,\n   EE,\n+  PublicProps,\n+  ResolveProps<Props, E>,\n+  ExtractDefaultPropTypes<Props>,\n   S\n >\n \n@@ -230,11 +250,25 @@ export function defineComponent<\n     Extends,\n     E,\n     EE,\n-    S,\n     I,\n-    II\n+    II,\n+    S\n   >\n-): DefineComponent<PropsOptions, RawBindings, D, C, M, Mixin, Extends, E, EE, S>\n+): DefineComponent<\n+  PropsOptions,\n+  RawBindings,\n+  D,\n+  C,\n+  M,\n+  Mixin,\n+  Extends,\n+  E,\n+  EE,\n+  PublicProps,\n+  ResolveProps<PropsOptions, E>,\n+  ExtractDefaultPropTypes<PropsOptions>,\n+  S\n+>\n \n // implementation, close to no-op\n export function defineComponent(\ndiff --git a/packages/runtime-core/src/componentOptions.ts b/packages/runtime-core/src/componentOptions.ts\nindex 04c3839d..cf459962 100644\n--- a/packages/runtime-core/src/componentOptions.ts\n+++ b/packages/runtime-core/src/componentOptions.ts\n@@ -219,9 +219,9 @@ export type ComponentOptionsWithoutProps<\n   Extends extends ComponentOptionsMixin = ComponentOptionsMixin,\n   E extends EmitsOptions = EmitsOptions,\n   EE extends string = string,\n-  S extends SlotsType = {},\n   I extends ComponentInjectOptions = {},\n   II extends string = string,\n+  S extends SlotsType = {},\n   PE = Props & EmitsToProps<E>\n > = ComponentOptionsBase<\n   PE,\n@@ -267,9 +267,9 @@ export type ComponentOptionsWithArrayProps<\n   Extends extends ComponentOptionsMixin = ComponentOptionsMixin,\n   E extends EmitsOptions = EmitsOptions,\n   EE extends string = string,\n-  S extends SlotsType = {},\n   I extends ComponentInjectOptions = {},\n   II extends string = string,\n+  S extends SlotsType = {},\n   Props = Prettify<Readonly<{ [key in PropNames]?: any } & EmitsToProps<E>>>\n > = ComponentOptionsBase<\n   Props,\n@@ -315,9 +315,9 @@ export type ComponentOptionsWithObjectProps<\n   Extends extends ComponentOptionsMixin = ComponentOptionsMixin,\n   E extends EmitsOptions = EmitsOptions,\n   EE extends string = string,\n-  S extends SlotsType = {},\n   I extends ComponentInjectOptions = {},\n   II extends string = string,\n+  S extends SlotsType = {},\n   Props = Prettify<Readonly<ExtractPropTypes<PropsOptions> & EmitsToProps<E>>>,\n   Defaults = ExtractDefaultPropTypes<PropsOptions>\n > = ComponentOptionsBase<\ndiff --git a/packages/runtime-core/src/componentPublicInstance.ts b/packages/runtime-core/src/componentPublicInstance.ts\nindex 9997296b..7ffa3ab2 100644\n--- a/packages/runtime-core/src/componentPublicInstance.ts\n+++ b/packages/runtime-core/src/componentPublicInstance.ts\n@@ -164,12 +164,12 @@ export type CreateComponentPublicInstance<\n   PublicC,\n   PublicM,\n   E,\n-  S,\n   PublicProps,\n   PublicDefaults,\n   MakeDefaultsOptional,\n   ComponentOptionsBase<P, B, D, C, M, Mixin, Extends, E, string, S, Defaults>,\n-  I\n+  I,\n+  S\n >\n \n // public properties exposed on the proxy, which is used as the render context\n@@ -181,12 +181,12 @@ export type ComponentPublicInstance<\n   C extends ComputedOptions = {},\n   M extends MethodOptions = {},\n   E extends EmitsOptions = {},\n-  S extends SlotsType = {},\n   PublicProps = P,\n   Defaults = {},\n   MakeDefaultsOptional extends boolean = false,\n   Options = ComponentOptionsBase<any, any, any, any, any, any, any, any, any>,\n-  I extends ComponentInjectOptions = {}\n+  I extends ComponentInjectOptions = {},\n+  S extends SlotsType = {}\n > = {\n   $: ComponentInternalInstance\n   $data: D\ndiff --git a/packages/runtime-dom/src/apiCustomElement.ts b/packages/runtime-dom/src/apiCustomElement.ts\nindex 58bc48f6..1e551cc0 100644\n--- a/packages/runtime-dom/src/apiCustomElement.ts\n+++ b/packages/runtime-dom/src/apiCustomElement.ts\n@@ -52,9 +52,9 @@ export function defineCustomElement<\n   Extends extends ComponentOptionsMixin = ComponentOptionsMixin,\n   E extends EmitsOptions = EmitsOptions,\n   EE extends string = string,\n-  S extends SlotsType = {},\n   I extends ComponentInjectOptions = {},\n-  II extends string = string\n+  II extends string = string,\n+  S extends SlotsType = {}\n >(\n   options: ComponentOptionsWithoutProps<\n     Props,\n@@ -66,9 +66,9 @@ export function defineCustomElement<\n     Extends,\n     E,\n     EE,\n-    S,\n     I,\n-    II\n+    II,\n+    S\n   > & { styles?: string[] }\n ): VueElementConstructor<Props>\n \n@@ -83,9 +83,9 @@ export function defineCustomElement<\n   Extends extends ComponentOptionsMixin = ComponentOptionsMixin,\n   E extends EmitsOptions = Record<string, any>,\n   EE extends string = string,\n-  S extends SlotsType = {},\n   I extends ComponentInjectOptions = {},\n-  II extends string = string\n+  II extends string = string,\n+  S extends SlotsType = {}\n >(\n   options: ComponentOptionsWithArrayProps<\n     PropNames,\n@@ -97,9 +97,9 @@ export function defineCustomElement<\n     Extends,\n     E,\n     EE,\n-    S,\n     I,\n-    II\n+    II,\n+    S\n   > & { styles?: string[] }\n ): VueElementConstructor<{ [K in PropNames]: any }>\n \n@@ -114,9 +114,9 @@ export function defineCustomElement<\n   Extends extends ComponentOptionsMixin = ComponentOptionsMixin,\n   E extends EmitsOptions = Record<string, any>,\n   EE extends string = string,\n-  S extends SlotsType = {},\n   I extends ComponentInjectOptions = {},\n-  II extends string = string\n+  II extends string = string,\n+  S extends SlotsType = {}\n >(\n   options: ComponentOptionsWithObjectProps<\n     PropsOptions,\n@@ -128,9 +128,9 @@ export function defineCustomElement<\n     Extends,\n     E,\n     EE,\n-    S,\n     I,\n-    II\n+    II,\n+    S\n   > & { styles?: string[] }\n ): VueElementConstructor<ExtractPropTypes<PropsOptions>>\n \n",
+ "seed_sites": [
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 54,
+   "old_count": 1,
+   "old_start": 47,
+   "path": "packages/runtime-core/src/apiDefineComponent.ts",
+   "removed": [
+    "  S extends SlotsType = {},"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 222,
+   "old_count": 1,
+   "old_start": 222,
+   "path": "packages/runtime-core/src/componentOptions.ts",
+   "removed": [
+    "  S extends SlotsType = {},"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 270,
+   "old_count": 1,
+   "old_start": 270,
+   "path": "packages/runtime-core/src/componentOptions.ts",
+   "removed": [
+    "  S extends SlotsType = {},"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 318,
+   "old_count": 1,
+   "old_start": 318,
+   "path": "packages/runtime-core/src/componentOptions.ts",
+   "removed": [
+    "  S extends SlotsType = {},"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 184,
+   "old_count": 1,
+   "old_start": 184,
+   "path": "packages/runtime-core/src/componentPublicInstance.ts",
+   "removed": [
+    "  S extends SlotsType = {},"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 55,
+   "old_count": 1,
+   "old_start": 55,
+   "path": "packages/runtime-dom/src/apiCustomElement.ts",
+   "removed": [
+    "  S extends SlotsType = {},"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 86,
+   "old_count": 1,
+   "old_start": 86,
+   "path": "packages/runtime-dom/src/apiCustomElement.ts",
+   "removed": [
+    "  S extends SlotsType = {},"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": false,
+   "new_count": 0,
+   "new_start": 117,
+   "old_count": 1,
+   "old_start": 117,
+   "path": "packages/runtime-dom/src/apiCustomElement.ts",
+   "removed": [
+    "  S extends SlotsType = {},"
+   ]
+  }
+ ],
+ "signature": "S extends SlotsType = { } ,  =>  <nothing>",
+ "subjects": {
+  "first": "fix(types): retain type parameters order for public types",
+  "followup": "fix(types): more public type argument order fix"
+ },
+ "target": {
+  "added": [],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 109,
+  "path": "packages/runtime-core/src/componentOptions.ts",
+  "removed": [
+   "  S extends SlotsType = {},"
+  ]
+ },
+ "textually_identical": true,
+ "url": "https://github.com/vuejs/core"
+}

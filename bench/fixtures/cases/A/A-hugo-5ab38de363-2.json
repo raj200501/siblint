@@ -1,0 +1,50 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "5ab38de36387062a8ca6c1d18c6a773fa248519c",
+ "date": "2024-12-10T13:33:27+01:00",
+ "files": {
+  "resources/resource_transformers/tocss/dartsass/dartsass_integration_test.go": "09fa028b081048f51b9bbb595bb4535397286efcab10be96bbbd3ab5635691c8",
+  "resources/resource_transformers/tocss/dartsass/transform.go": "d3bdcf5148616df411543b5b02ba4063e8e61a3fc11bc2c4e18ae563e77a7f38",
+  "resources/resource_transformers/tocss/scss/client_notavailable.go": "3e580121fa194a2362bffaa8cf22d45f9c3f4b234507ccc06d804080ce55be38",
+  "resources/resource_transformers/tocss/scss/scss_integration_test.go": "07d5c645bab23b18e9c28fa5fe974c9a39ef3d4738e886437364a310705b8486",
+  "resources/resource_transformers/tocss/scss/tocss.go": "fd74bc422e49df9d988e0601ec55dbb2012f5660a73675439d6575dc81caf28a"
+ },
+ "id": "A-hugo-5ab38de363-2",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "7b69218489afe77ac15faa773ec968ad599a0214",
+ "project": "hugo",
+ "signature": "<nothing>  =>  \"%s/index.scss\" , \"%s/index.sass\" ,",
+ "sites": [
+  {
+   "added": [
+    "\t\t\t\"%s/index.scss\", \"%s/index.sass\","
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 173,
+   "old_count": 0,
+   "old_start": 173,
+   "patch": "--- a/resources/resource_transformers/tocss/dartsass/transform.go\n+++ b/resources/resource_transformers/tocss/dartsass/transform.go\n@@ -170,6 +170,7 @@\n \t\t\t\"_%s.sass\", \"%s.sass\",\n \t\t\t\"_%s.css\", \"%s.css\",\n \t\t\t\"%s/_index.scss\", \"%s/_index.sass\",\n+\t\t\t\"%s/index.scss\", \"%s/index.sass\",\n \t\t}\n \t}\n \n",
+   "path": "resources/resource_transformers/tocss/dartsass/transform.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\t\t\t\"%s/index.scss\", \"%s/index.sass\","
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 112,
+   "old_count": 0,
+   "old_start": 112,
+   "patch": "--- a/resources/resource_transformers/tocss/scss/tocss.go\n+++ b/resources/resource_transformers/tocss/scss/tocss.go\n@@ -109,6 +109,7 @@\n \t\t\t\t\"_%s.scss\", \"%s.scss\",\n \t\t\t\t\"_%s.sass\", \"%s.sass\",\n \t\t\t\t\"%s/_index.scss\", \"%s/_index.sass\",\n+\t\t\t\t\"%s/index.scss\", \"%s/index.sass\",\n \t\t\t}\n \t\t}\n \n",
+   "path": "resources/resource_transformers/tocss/scss/tocss.go",
+   "removed": []
+  }
+ ],
+ "subject": "Fix Sass imports on the form index.{scss,sass}",
+ "textually_identical": true,
+ "url": "https://github.com/gohugoio/hugo"
+}

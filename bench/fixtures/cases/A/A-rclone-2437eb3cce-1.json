@@ -1,0 +1,54 @@
+{
+ "benchmark": "A",
+ "category": "update-identifier",
+ "commit": "2437eb3ccefb64340d191e0fe5a4bdd5b67b3479",
+ "date": "2022-05-16T12:43:43+02:00",
+ "files": {
+  "vfs/vfscache/cache.go": "6630bfc4295626bb6af51bfabcb6b5989c42cc534a110e0d2ec8296423f9ebd5",
+  "vfs/vfscommon/cachemode.go": "b61bb36fdf2d02812b5c09bc13ed3914e4a548385abd33888db81217986d013b",
+  "vfs/vfscommon/cachemode_test.go": "23de95ebeac63de29881b9f9fd935efe57a97c82f79b444eb181e7fd29587c17",
+  "vfs/vfscommon/options.go": "82b7c4987a97dbf3085d9795320f6fe2126b07c2d20caf0d1ccd494c43d4328e",
+  "vfs/vfscommon/path.go": "11b8f22b4e49b7922c525c90a4e11c77752ebbded8ed92ac23ba7ea0de1c7e70"
+ },
+ "id": "A-rclone-2437eb3cce-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "a12c94caff0594d579b4132654d684e4161c09e6",
+ "project": "rclone",
+ "signature": "OsFindParent  =>  OSFindParent",
+ "sites": [
+  {
+   "added": [
+    "\t\tparent := vfscommon.OSFindParent(osNewPath)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 379,
+   "old_count": 1,
+   "old_start": 379,
+   "patch": "--- a/vfs/vfscache/cache.go\n+++ b/vfs/vfscache/cache.go\n@@ -376,7 +376,7 @@\n \t\tif !os.IsNotExist(err) {\n \t\t\treturn fmt.Errorf(\"Failed to stat destination: %s: %w\", osNewPath, err)\n \t\t}\n-\t\tparent := vfscommon.OsFindParent(osNewPath)\n+\t\tparent := vfscommon.OSFindParent(osNewPath)\n \t\terr = createDir(parent)\n \t\tif err != nil {\n \t\t\treturn fmt.Errorf(\"Failed to create parent dir: %s: %w\", parent, err)\n",
+   "path": "vfs/vfscache/cache.go",
+   "removed": [
+    "\t\tparent := vfscommon.OsFindParent(osNewPath)"
+   ]
+  },
+  {
+   "added": [
+    "func OSFindParent(name string) string {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 10,
+   "old_count": 1,
+   "old_start": 10,
+   "patch": "--- a/vfs/vfscommon/path.go\n+++ b/vfs/vfscommon/path.go\n@@ -7,7 +7,7 @@\n \n // OsFindParent returns the parent directory of name, or \"\" for the\n // root for OS native paths.\n-func OsFindParent(name string) string {\n+func OSFindParent(name string) string {\n \tparent := filepath.Dir(name)\n \tif parent == \".\" || parent == \"/\" {\n \t\tparent = \"\"\n",
+   "path": "vfs/vfscommon/path.go",
+   "removed": [
+    "func OsFindParent(name string) string {"
+   ]
+  }
+ ],
+ "subject": "vfs: fix incorrect detection of root in parent directory utility function",
+ "textually_identical": false,
+ "url": "https://github.com/rclone/rclone"
+}

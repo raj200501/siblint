@@ -1,0 +1,65 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2023-05-06T16:55:38+08:00",
+  "followup": "2023-05-08T15:27:28+08:00"
+ },
+ "days_between": 1,
+ "files": {
+  "packages/compiler-sfc/src/script/analyzeScriptBindings.ts": "de85a40742a26ce996656d8485bb8b68e0c55269cd9f0ca9d8d49b36f2688f05",
+  "packages/compiler-sfc/src/script/context.ts": "414337f5c7d817ba065b067153d002b5b056547657827b659dbebca42f27cef9",
+  "packages/compiler-sfc/src/script/defineEmits.ts": "51e5a2cc02123017b97ecbac372a95ab52ab42fefe991bbed3c68b36c0ac89b0",
+  "packages/compiler-sfc/src/script/defineExpose.ts": "f2fb1eb6ab5f799cd6deddc30d68d08a2b73d6ac9563205296bdbb8db9fb7a5a",
+  "packages/compiler-sfc/src/script/defineModel.ts": "36a7dc0280a1943e3cada38f3f418fa1b88c9bf989f5032658c08ba3c3d571d8",
+  "packages/compiler-sfc/src/script/defineOptions.ts": "2ca5c9929abac457b8ad72670ae73649871d9238d498915442aea67848fe4f45",
+  "packages/compiler-sfc/src/script/defineProps.ts": "8c17c3b5f5718c69ad3568a5c4e240dedd639677dad696f6d978a7213f2c65b7",
+  "packages/compiler-sfc/src/script/definePropsDestructure.ts": "be3ef99717ff6a121ce3f86880cdb001537190f2caa434ab9a39eb5ff6d66cec",
+  "packages/compiler-sfc/src/script/defineSlots.ts": "120b491841f88f980453e59279b7ab66abaefffc83eebc75e0e0136f49cc5b0c",
+  "packages/compiler-sfc/src/script/topLevelAwait.ts": "c6507d537c65a22740bce536c2ef2a8ed7477bd844cec95ce36559d557679b2f"
+ },
+ "first_commit": "862edfd91a2c2f6b75f943cb1a9682c4be5d7fa8",
+ "first_parent": "cc09cc7e2889c8e7b6d298e070ede02235c82225",
+ "followup_commit": "287bd999942e58925377f50540c7134cff2a9279",
+ "followup_parent": "4495373d28d9fa4479eedd224adb16248ae0b9f4",
+ "id": "B-vuecore-862edfd91a-287bd99994-1",
+ "language": "typescript",
+ "license": "MIT",
+ "project": "vuecore",
+ "seed_patch": "diff --git a/packages/compiler-sfc/src/script/definePropsDestructure.ts b/packages/compiler-sfc/src/script/definePropsDestructure.ts\nindex f735b324..3d2c3d38 100644\n--- a/packages/compiler-sfc/src/script/definePropsDestructure.ts\n+++ b/packages/compiler-sfc/src/script/definePropsDestructure.ts\n@@ -27,7 +27,7 @@ export function processPropsDestructure(\n   ctx: ScriptCompileContext,\n   declId: ObjectPattern\n ) {\n-  if (!ctx.options.propsDestructure) {\n+  if (!ctx.options.propsDestructure && !ctx.options.reactivityTransform) {\n     return\n   }\n \n",
+ "seed_sites": [
+  {
+   "added": [
+    "  if (!ctx.options.propsDestructure && !ctx.options.reactivityTransform) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 30,
+   "old_count": 1,
+   "old_start": 30,
+   "path": "packages/compiler-sfc/src/script/definePropsDestructure.ts",
+   "removed": [
+    "  if (!ctx.options.propsDestructure) {"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  && ! $1 . $2 . reactivityTransform",
+ "subjects": {
+  "first": "fix(compiler-sfc): enable props destructure when reactivity transform option is enabled",
+  "followup": "fix(compiler-sfc): transform destructured props when reactivity transform option is enabled (#8252)"
+ },
+ "target": {
+  "added": [
+   "  if (!ctx.options.propsDestructure && !ctx.options.reactivityTransform) {"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 106,
+  "path": "packages/compiler-sfc/src/script/definePropsDestructure.ts",
+  "removed": [
+   "  if (!ctx.options.propsDestructure) {"
+  ]
+ },
+ "textually_identical": true,
+ "url": "https://github.com/vuejs/core"
+}

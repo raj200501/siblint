@@ -1,0 +1,67 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2023-07-28T23:32:26+02:00",
+  "followup": "2023-07-28T23:34:47+02:00"
+ },
+ "days_between": 0,
+ "files": {
+  "crates/nu-command/src/math/abs.rs": "38476992349a0b05026fe1b212ec44c81b013d7aff543f66154b27429064b46b",
+  "crates/nu-command/src/math/avg.rs": "62310a795b458d31ef8dc58c729aa1d80f332b46f0c3122b46ac6e6743d736df",
+  "crates/nu-command/src/math/ceil.rs": "fbb0fa968bb1ffcd4be012708a6844f694846170c11e66f3e3783b00a877a06b",
+  "crates/nu-command/src/math/floor.rs": "edba73cef6def222151f67a7b869ae783b6a379d05b9b178b04ce1f260a7c390",
+  "crates/nu-command/src/math/log.rs": "ae442bf687033443b24de70971f7707127754e0591840531c0feaa2c663b7256",
+  "crates/nu-command/src/math/math_.rs": "25ae1d09fa955783ebc1a17d522ca02f4ba8c2af9b898620fafafea0e3eaa2ff",
+  "crates/nu-command/src/math/max.rs": "8df90371ab17017bc09d82c2b89301ea16ae038611cb92367cd3f8452349647f",
+  "crates/nu-command/src/math/median.rs": "e6522ec4ab9b8ca9a07a0ab2a71569f97ab6b12e6eec74f833176f2521e35075",
+  "crates/nu-command/src/math/min.rs": "336ed431a25cd73c3c08fad5e2ae7905c879280a0fbf0ead36be74a19a672bf0",
+  "crates/nu-command/src/math/mod.rs": "6d50de14bbfc6504726b84d7e98631364a49429c080a6a42eaa3265693f7183c",
+  "crates/nu-command/src/math/mode.rs": "c044beb80204eee78dd5183e81c6efdfc43a110dd6c6e20927a6f25183932b42",
+  "crates/nu-command/src/math/product.rs": "9cc7f959b0ca9eed408480339ef3f6ef4efb01fedea7ef4016c00d5ccb424b63",
+  "crates/nu-command/src/math/sqrt.rs": "b3a857722e14bd978d31196ed99d917446d87e10a66d34e6f22e9ef19d7cb19b",
+  "crates/nu-command/src/math/sum.rs": "f8cbd1beb8a4979eed01be6b9658d957b2180fe193417aa54a9e1ab21ac9ee9b"
+ },
+ "first_commit": "99ed8e42a309470f07ebb9e15050266b458dee47",
+ "first_parent": "6a7a23e3fafcee6bd291496647350605867ab28d",
+ "followup_commit": "152a54169682eac03ba57ee0a51f145d12c8f007",
+ "followup_parent": "ff8c3aa3569888e7c8ff54c8044a8655a477296d",
+ "id": "B-nushell-99ed8e42a3-152a541696-1",
+ "language": "rust",
+ "license": "MIT",
+ "project": "nushell",
+ "seed_patch": "diff --git a/crates/nu-command/src/math/median.rs b/crates/nu-command/src/math/median.rs\nindex 02c5eb0d1..432451817 100644\n--- a/crates/nu-command/src/math/median.rs\n+++ b/crates/nu-command/src/math/median.rs\n@@ -18,6 +18,8 @@ impl Command for SubCommand {\n         Signature::build(\"math median\")\n             .input_output_types(vec![\n                 (Type::List(Box::new(Type::Number)), Type::Number),\n+                (Type::List(Box::new(Type::Duration)), Type::Duration),\n+                (Type::List(Box::new(Type::Filesize)), Type::Filesize),\n                 (Type::Table(vec![]), Type::Record(vec![])),\n             ])\n             .allow_variants_without_examples(true)\n",
+ "seed_sites": [
+  {
+   "added": [
+    "                (Type::List(Box::new(Type::Duration)), Type::Duration),",
+    "                (Type::List(Box::new(Type::Filesize)), Type::Filesize),"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 21,
+   "old_count": 0,
+   "old_start": 21,
+   "path": "crates/nu-command/src/math/median.rs",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  ( $1 :: $2 ( $3 :: $4 ( $1 :: Duration ) ) , $1 :: Duration ) , ( $1 :: $2 ( $3 :: $4 ( $1 :: Filesize ) ) , $1 :: Filesize ) ,",
+ "subjects": {
+  "first": "Fix type signature of median (#9843)",
+  "followup": "Fix signature for `math sum` (#9847)"
+ },
+ "target": {
+  "added": [
+   "                (Type::List(Box::new(Type::Duration)), Type::Duration),",
+   "                (Type::List(Box::new(Type::Filesize)), Type::Filesize),"
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 19,
+  "path": "crates/nu-command/src/math/sum.rs",
+  "removed": []
+ },
+ "textually_identical": true,
+ "url": "https://github.com/nushell/nushell"
+}

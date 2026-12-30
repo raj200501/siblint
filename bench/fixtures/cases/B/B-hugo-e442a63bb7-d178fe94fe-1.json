@@ -1,0 +1,64 @@
+{
+ "benchmark": "B",
+ "category": "update-identifier",
+ "dates": {
+  "first": "2023-02-23T17:06:22+01:00",
+  "followup": "2023-06-14T20:18:54+02:00"
+ },
+ "days_between": 111,
+ "files": {
+  "common/collections/append.go": "8410ed0e76096b88dca3ebe208c8831f80375d4eeca16d8e100ca363f28ca03b",
+  "common/collections/append_test.go": "78e633b2b7d35420c0f9d3fc3f9222257b395e03334319917fa9bbb9c1b3fc33",
+  "common/collections/collections.go": "382c2f4bd28a2b470687c8fc77ab59ce9635373c7f7380606c65ef4d7965757e",
+  "common/collections/order.go": "276040cbeee5165d4196c37c23a339e5857c9c8c59b73ae781037106311e9138",
+  "common/collections/slice.go": "3ed764a60fb69d976f956c82ce7ac7fa4b58622382616f16e8107a28d5cbc2d6",
+  "related/inverted_index.go": "31f4a70683a722c5681db4e5d88e6d15e4b04d913618cf918f9c91e383b3fc49",
+  "related/inverted_index_test.go": "8699dac65eba043435d5d0804f0fe5e9e8ef48bafdba8f8041ba90cf1708b758",
+  "resources/page/page_data.go": "7aba2d56a527eaa1aec3a90ed8f0022daa2945ea8d6d7dcd0f8b5f1199c728a4",
+  "resources/page/pages_related.go": "d018c5e42800b1bab2460f6c5520ef41e2dce588f5270f95bdfc32a22e520968"
+ },
+ "first_commit": "e442a63bb7659d95aec2d48bf954cd9d61163559",
+ "first_parent": "d5601e8391470be952ba48948c5a976884fea871",
+ "followup_commit": "d178fe94fe26ce2cf8096f330f3d160af3ec818d",
+ "followup_parent": "732dcb848f6455ad8f1d5ec2351257015c87eec7",
+ "id": "B-hugo-e442a63bb7-d178fe94fe-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "project": "hugo",
+ "seed_patch": "diff --git a/related/inverted_index.go b/related/inverted_index.go\nindex eab97098..96785513 100644\n--- a/related/inverted_index.go\n+++ b/related/inverted_index.go\n@@ -135,9 +135,21 @@ type IndexConfig struct {\n \t// This field's weight when doing multi-index searches. Higher is \"better\".\n \tWeight int\n \n+\t// A percentage (0-100) used to remove common keywords from the index.\n+\t// As an example, setting this to 50 will remove all keywords that are\n+\t// used in more than 50% of the documents in the index.\n+\tCardinalityThreshold int\n+\n \t// Will lower case all string values in and queries tothis index.\n \t// May get better accurate results, but at a slight performance cost.\n \tToLower bool\n+\n+\t// Counts the number of documents in the index.\n+\tnumDocs int\n+}\n+\n+func (cfg *IndexConfig) incrNumDocs() {\n+\tcfg.numDocs++\n }\n \n // Document is the interface an indexable document in Hugo must fulfill.\n@@ -169,6 +181,9 @@ type InvertedIndex struct {\n \n \tminWeight int\n \tmaxWeight int\n+\n+\t// No modifications after this is set.\n+\tfinalized bool\n }\n \n func (idx *InvertedIndex) getIndexCfg(name string) (IndexConfig, bool) {\n@@ -202,8 +217,11 @@ func NewInvertedIndex(cfg Config) *InvertedIndex {\n // Add documents to the inverted index.\n // The value must support == and !=.\n func (idx *InvertedIndex) Add(ctx context.Context, docs ...Document) error {\n+\tif idx.finalized {\n+\t\tpanic(\"index is finalized\")\n+\t}\n \tvar err error\n-\tfor _, config := range idx.cfg.Indices {\n+\tfor i, config := range idx.cfg.Indices {\n \t\tif config.Weight == 0 {\n \t\t\t// Disabled\n \t\t\tcontinue\n@@ -211,6 +229,7 @@ func (idx *InvertedIndex) Add(ctx context.Context, docs ...Document) error {\n \t\tsetm := idx.index[config.Name]\n \n \t\tfor _, doc := range docs {\n+\t\t\tvar added bool\n \t\t\tvar words []Keyword\n \t\t\twords, err = doc.RelatedKeywords(config)\n \t\t\tif err != nil {\n@@ -218,22 +237,60 @@ func (idx *InvertedIndex) Add(ctx context.Context, docs ...Document) error {\n \t\t\t}\n \n \t\t\tfor _, keyword := range words {\n+\t\t\t\tadded = true\n \t\t\t\tsetm[keyword] = append(setm[keyword], doc)\n \t\t\t}\n \n \t\t\tif config.Type == TypeFragments {\n \t\t\t\tif fp, ok := doc.(FragmentProvider); ok {\n \t\t\t\t\tfor _, fragment := range fp.Fragments(ctx).Identifiers {\n+\t\t\t\t\t\tadded = true\n \t\t\t\t\t\tsetm[FragmentKeyword(fragment)] = append(setm[FragmentKeyword(fragment)], doc)\n \t\t\t\t\t}\n \t\t\t\t}\n \t\t\t}\n+\n+\t\t\tif added {\n+\t\t\t\tc := &idx.cfg.Indices[i]\n+\t\t\t\t(*c).incrNumDocs()\n+\t\t\t}\n \t\t}\n \t}\n \n \treturn err\n }\n \n+func (idx *InvertedIndex) Finalize(ctx context.Context) error {\n+\tif idx.finalized {\n+\t\treturn nil\n+\t}\n+\n+\tfor _, config := range idx.cfg.Indices {\n+\t\tif config.CardinalityThreshold == 0 {\n+\t\t\tcontinue\n+\t\t}\n+\t\tsetm := idx.index[config.Name]\n+\t\tnumDocs := config.numDocs\n+\t\tif numDocs == 0 {\n+\t\t\tcontinue\n+\t\t}\n+\n+\t\t// Remove high cardinality terms.\n+\t\tfor k, v := range setm {\n+\t\t\tpercentageWithKeyword := int(math.Ceil(float64(len(v)) / float64(numDocs) * 100))\n+\t\t\tif percentageWithKeyword > config.CardinalityThreshold {\n+\t\t\t\tdelete(setm, k)\n+\t\t\t}\n+\t\t}\n+\n+\t}\n+\n+\tidx.finalized = true\n+\n+\treturn nil\n+\n+}\n+\n // queryElement holds the index name and keywords that can be used to compose a\n // search for related content.\n type queryElement struct {\n@@ -548,12 +605,16 @@ func DecodeConfig(m maps.Params) (Config, error) {\n \t\t}\n \t}\n \tfor i := range c.Indices {\n-\t\tif c.Indices[i].Type == \"\" {\n+\t\ticfg := c.Indices[i]\n+\t\tif icfg.Type == \"\" {\n \t\t\tc.Indices[i].Type = TypeBasic\n \t\t}\n \t\tif !validTypes[c.Indices[i].Type] {\n \t\t\treturn c, fmt.Errorf(\"invalid index type %q. Must be one of %v\", c.Indices[i].Type, xmaps.Keys(validTypes))\n \t\t}\n+\t\tif icfg.CardinalityThreshold < 0 || icfg.CardinalityThreshold > 100 {\n+\t\t\treturn Config{}, errors.New(\"cardinalityThreshold threshold must be between 0 and 100\")\n+\t\t}\n \t}\n \n \treturn c, nil\ndiff --git a/resources/page/pages_related.go b/resources/page/pages_related.go\nindex 32736960..217aced4 100644\n--- a/resources/page/pages_related.go\n+++ b/resources/page/pages_related.go\n@@ -236,5 +236,9 @@ func (s *RelatedDocsHandler) getOrCreateIndex(ctx context.Context, p Pages) (*re\n \n \ts.postingLists = append(s.postingLists, &cachedPostingList{p: p, postingList: searchIndex})\n \n+\tif err := searchIndex.Finalize(ctx); err != nil {\n+\t\treturn nil, err\n+\t}\n+\n \treturn searchIndex, nil\n }\n",
+ "seed_sites": [
+  {
+   "added": [
+    "\tfor i, config := range idx.cfg.Indices {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 224,
+   "old_count": 1,
+   "old_start": 206,
+   "path": "related/inverted_index.go",
+   "removed": [
+    "\tfor _, config := range idx.cfg.Indices {"
+   ]
+  }
+ ],
+ "signature": "_  =>  i",
+ "subjects": {
+  "first": "related: Add config option cardinalityThreshold",
+  "followup": "tpl/collections: Fix append when appending a slice to a slice of slices"
+ },
+ "target": {
+  "added": [
+   "\tfor i, test := range []struct {"
+  ],
+  "is_test": true,
+  "old_count": 1,
+  "old_start": 27,
+  "path": "common/collections/append_test.go",
+  "removed": [
+   "\tfor _, test := range []struct {"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/gohugoio/hugo"
+}

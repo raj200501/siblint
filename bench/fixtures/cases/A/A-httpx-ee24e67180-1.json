@@ -1,0 +1,53 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "ee24e6718035e048ec86f3490a964b08fd49031c",
+ "date": "2021-08-05T17:05:38+01:00",
+ "files": {
+  "tests/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/models/test_headers.py": "617718e986eef495434cefe7bf38e8196be6907620991e5a20966883734a40e7",
+  "tests/models/test_queryparams.py": "5348015a199427593dcc5c6136530c941295fa9b49591e815a6bc0f320038bb5",
+  "tests/models/test_responses.py": "774bbb7cac6b9db73c763a2a3be8e3c7ab26bf27fd69621f16bee583c5e60261"
+ },
+ "id": "A-httpx-ee24e67180-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "8c64e0c65fa6a657ee5d5055ca89c43d8afdf99a",
+ "project": "httpx",
+ "signature": "\"utf-32\"  =>  \"utf-32-le\"",
+ "sites": [
+  {
+   "added": [
+    "    with mock.patch(\"httpx._models.guess_json_utf\", return_value=\"utf-32-le\"):"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 738,
+   "old_count": 1,
+   "old_start": 738,
+   "patch": "--- a/tests/models/test_responses.py\n+++ b/tests/models/test_responses.py\n@@ -735,7 +735,7 @@\n     content = json.dumps(data).encode(\"utf-32-be\")\n     headers = {\"Content-Type\": \"application/json\"}\n     # force incorrect guess from `guess_json_utf` to trigger error\n-    with mock.patch(\"httpx._models.guess_json_utf\", return_value=\"utf-32\"):\n+    with mock.patch(\"httpx._models.guess_json_utf\", return_value=\"utf-32-le\"):\n         response = httpx.Response(\n             200,\n             content=content,\n",
+   "path": "tests/models/test_responses.py",
+   "removed": [
+    "    with mock.patch(\"httpx._models.guess_json_utf\", return_value=\"utf-32\"):"
+   ]
+  },
+  {
+   "added": [
+    "    with mock.patch(\"httpx._models.guess_json_utf\", return_value=\"utf-32-le\"):"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 753,
+   "old_count": 1,
+   "old_start": 753,
+   "patch": "--- a/tests/models/test_responses.py\n+++ b/tests/models/test_responses.py\n@@ -750,7 +750,7 @@\n     content = json.dumps(data).encode(\"utf-32-be\")\n     headers = {\"Content-Type\": \"application/json\"}\n     # force incorrect guess from `guess_json_utf` to trigger error\n-    with mock.patch(\"httpx._models.guess_json_utf\", return_value=\"utf-32\"):\n+    with mock.patch(\"httpx._models.guess_json_utf\", return_value=\"utf-32-le\"):\n         response = httpx.Response(200, content=content, headers=headers)\n         with pytest.raises(json.decoder.JSONDecodeError):\n             response.json()\n",
+   "path": "tests/models/test_responses.py",
+   "removed": [
+    "    with mock.patch(\"httpx._models.guess_json_utf\", return_value=\"utf-32\"):"
+   ]
+  }
+ ],
+ "subject": "Fix JSON wrong encoding tests on big endian platforms (#1781)",
+ "textually_identical": true,
+ "url": "https://github.com/encode/httpx"
+}

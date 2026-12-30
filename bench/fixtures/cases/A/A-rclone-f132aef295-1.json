@@ -1,0 +1,61 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "f132aef2958f21d127d614db8ea150d33eef4412",
+ "date": "2026-08-01T12:44:42+01:00",
+ "files": {
+  "vfs/rc.go": "478be8294b768c334cc15dddfa61a4739749ef495901b86730d9b545633a6535",
+  "vfs/rc_test.go": "6e4d20ab592987a7db4739251189edee1e262d0a54ac32d32584bac6f509606e",
+  "vfs/vfs.go": "661ba6903f8fca31388d3f23c2e29f5a8e7ffc2231cfd92d4e1924b13e55aab7"
+ },
+ "id": "A-rclone-f132aef295-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "f4e231b094f9bb26b2d8cc3c081c8601ab4fa8fd",
+ "project": "rclone",
+ "signature": "<nothing>  =>  $1 . pollMu . Unlock ( )",
+ "sites": [
+  {
+   "added": [
+    "\t\tvfs.pollMu.Unlock()"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 339,
+   "old_count": 0,
+   "old_start": 336,
+   "patch": "--- a/vfs/rc.go\n+++ b/vfs/rc.go\n@@ -333,6 +333,7 @@\n \t\treturn nil, fmt.Errorf(\"invalid parameter: %s=%s\", k, v)\n \t}\n \tif vfs.pollChan == nil {\n+\t\tvfs.pollMu.Unlock()\n \t\treturn nil, errors.New(\"poll-interval is not supported by this remote\")\n \t}\n \n",
+   "path": "vfs/rc.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\tvfs.pollMu.Unlock()"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 344,
+   "old_count": 0,
+   "old_start": 340,
+   "patch": "--- a/vfs/rc.go\n+++ b/vfs/rc.go\n@@ -337,6 +337,7 @@\n \t}\n \n \tif !intervalPresent {\n+\t\tvfs.pollMu.Unlock()\n \t\treturn getStatus(vfs, in)\n \t}\n \tvar timeoutHit bool\n",
+   "path": "vfs/rc.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\tvfs.pollMu.Unlock()"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 363,
+   "old_count": 0,
+   "old_start": 355,
+   "patch": "--- a/vfs/rc.go\n+++ b/vfs/rc.go\n@@ -352,6 +352,7 @@\n \tcase <-timeoutChan:\n \t\ttimeoutHit = true\n \t}\n+\tvfs.pollMu.Unlock()\n \tout, err = getStatus(vfs, in)\n \tif out != nil {\n \t\tout[\"timeout\"] = timeoutHit\n",
+   "path": "vfs/rc.go",
+   "removed": []
+  }
+ ],
+ "subject": "vfs: synchronize poll updates with shutdown - fixes #9689",
+ "textually_identical": true,
+ "url": "https://github.com/rclone/rclone"
+}

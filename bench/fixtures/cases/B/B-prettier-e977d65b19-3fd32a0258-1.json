@@ -1,0 +1,63 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2024-08-10T00:27:47+01:00",
+  "followup": "2024-09-08T18:03:46+08:00"
+ },
+ "days_between": 29,
+ "files": {
+  "src/language-css/print/comma-separated-value-group.js": "99b7cf0ec7c1b7e868cee1245d7c9352c3ac5d01e6f50849378806e7261ac077",
+  "src/language-css/print/css-units.evaluate.js": "8bd8a305c34d755ff0b9c2450a89dcdcc017a61fa7987d194068add07feac9dc",
+  "src/language-css/print/misc.js": "8ced64d49cbc73a607b4a407346f60d1ec81ce606932c8dc4ba2fbeaf303c92e",
+  "src/language-css/print/sequence.js": "a77498c55a4313fe74316ff6223fa611467b630e57764bc2e8cca275fff04651",
+  "src/language-markdown/constants.evaluate.js": "19a21deb15f0a45b5f6b2daf4d73ccbd335d8d5f517eae7f4249c8964ae28d93",
+  "src/language-markdown/loc.js": "0149379c24264275f7a690493c43568be0ac677a115dadecd12561973f455064",
+  "src/language-markdown/printer-markdown.js": "f7e30fbd04c0aa3739750f6b2be234bddbe00d21761c610154b52b0898df580a"
+ },
+ "first_commit": "e977d65b1922496559327be24cfd253456f9ba7a",
+ "first_parent": "139e8de3c4d145ce8aeab59b36441b7deb2d98cb",
+ "followup_commit": "3fd32a0258e0a93b7fb41dd1c6baee03ebc8f23b",
+ "followup_parent": "08b698f92477e28179bcfd0218770468538e89cb",
+ "id": "B-prettier-e977d65b19-3fd32a0258-1",
+ "language": "javascript",
+ "license": "MIT",
+ "project": "prettier",
+ "seed_patch": "diff --git a/src/language-markdown/printer-markdown.js b/src/language-markdown/printer-markdown.js\nindex cf72ce53e..79b5b37fd 100644\n--- a/src/language-markdown/printer-markdown.js\n+++ b/src/language-markdown/printer-markdown.js\n@@ -48,7 +48,12 @@ function genericPrint(path, options, print) {\n   const { node } = path;\n \n   if (shouldRemainTheSameContent(path)) {\n-    /** @type {Doc} */\n+    /*\n+     * We assume parts always meet following conditions:\n+     * - parts.length is odd\n+     * - odd (0-indexed) elements are line-like doc\n+     */\n+    /** @type {Doc[]} */\n     const parts = [\"\"];\n     const textsNodes = splitText(\n       options.originalText.slice(\n@@ -66,7 +71,8 @@ function genericPrint(path, options, print) {\n         parts.push([parts.pop(), doc]);\n         continue;\n       }\n-      parts.push(doc);\n+      // In this path, doc is line. To meet the condition, we need additional element \"\".\n+      parts.push(doc, \"\");\n     }\n     return fill(parts);\n   }\n",
+ "seed_sites": [
+  {
+   "added": [
+    "      // In this path, doc is line. To meet the condition, we need additional element \"\".",
+    "      parts.push(doc, \"\");"
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 74,
+   "old_count": 1,
+   "old_start": 69,
+   "path": "src/language-markdown/printer-markdown.js",
+   "removed": [
+    "      parts.push(doc);"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  , \"\"",
+ "subjects": {
+  "first": "Fix incorrect wrap in sentence with linkReference (#16546)",
+  "followup": "Fix rule of fill violations in CSS (#16570)"
+ },
+ "target": {
+  "added": [
+   "        parts.push(dedent(hardline), \"\");"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 312,
+  "path": "src/language-css/print/comma-separated-value-group.js",
+  "removed": [
+   "        parts.push(dedent(hardline));"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/prettier/prettier"
+}

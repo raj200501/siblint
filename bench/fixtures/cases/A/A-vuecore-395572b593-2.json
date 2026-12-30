@@ -1,0 +1,54 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "395572b593c300be4db698777503bebe2bba2950",
+ "date": "2021-07-15T13:26:09-04:00",
+ "files": {
+  "packages/compiler-core/__tests__/codegen.spec.ts": "752dc7b0921998a07d5a0313ff60d94e0fad5eccf19f6f07bd33b1800c084fdd",
+  "packages/compiler-core/__tests__/scopeId.spec.ts": "6cc1c457eeda622025b1ad72568f5b2a52952d832f8c5e8850668371348360c3",
+  "packages/compiler-core/__tests__/testUtils.ts": "0195404c57e18a78b1a3e9522c9a8989dac92a9154e0a3277af9818b75fee4fc",
+  "packages/compiler-core/__tests__/utils.spec.ts": "b6cbc72baa6076d06fac223a55350395e5e497375154ca9a2ba511db89b5aec0",
+  "packages/compiler-core/src/utils.ts": "ccdd995cf2b4b537a6343c9d37e858fb540e48e2fbfedc6e5a6499bcf585d305"
+ },
+ "id": "A-vuecore-395572b593-2",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "c0db807844194a227f6d0dad6cc3e1e8f148770f",
+ "project": "vuecore",
+ "signature": "prevState  =>  stateStack . pop ( ) !",
+ "sites": [
+  {
+   "added": [
+    "            state = stateStack.pop()!"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 107,
+   "old_count": 1,
+   "old_start": 107,
+   "patch": "--- a/packages/compiler-core/src/utils.ts\n+++ b/packages/compiler-core/src/utils.ts\n@@ -104,7 +104,7 @@\n           currentOpenBracketCount++\n         } else if (char === `]`) {\n           if (!--currentOpenBracketCount) {\n-            state = prevState\n+            state = stateStack.pop()!\n           }\n         }\n         break\n",
+   "path": "packages/compiler-core/src/utils.ts",
+   "removed": [
+    "            state = prevState"
+   ]
+  },
+  {
+   "added": [
+    "          state = stateStack.pop()!"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 113,
+   "old_count": 1,
+   "old_start": 113,
+   "patch": "--- a/packages/compiler-core/src/utils.ts\n+++ b/packages/compiler-core/src/utils.ts\n@@ -110,7 +110,7 @@\n         break\n       case MemberExpLexState.inString:\n         if (char === currentStringType) {\n-          state = prevState\n+          state = stateStack.pop()!\n           currentStringType = null\n         }\n         break\n",
+   "path": "packages/compiler-core/src/utils.ts",
+   "removed": [
+    "          state = prevState"
+   ]
+  }
+ ],
+ "subject": "fix(v-on): proper member exp detection for bracket assignment",
+ "textually_identical": true,
+ "url": "https://github.com/vuejs/core"
+}

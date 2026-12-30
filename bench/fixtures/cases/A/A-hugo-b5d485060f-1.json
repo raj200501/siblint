@@ -1,0 +1,50 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "b5d485060fc5f6222e730e5f59f7946b4602c7c6",
+ "date": "2023-01-16T14:44:15+01:00",
+ "files": {
+  "resources/resource_factories/create/create.go": "66dfea4be5f8e07a17d372da72ddab3ec48c18138fc03fe9c8922d904dcf479a",
+  "resources/resource_factories/create/remote.go": "33c436278b281fccc582d8f73037332affdf861c2b51f649343a48ed7de6de29",
+  "resources/resource_factories/create/remote_test.go": "7150e2afeb4a922775a495b32e3fbdc6bcd37d21f923ee2eed95a51f088a9553"
+ },
+ "id": "A-hugo-b5d485060f-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "6e9fa9e0fd15f2e373873e9ddfc888879c15e28b",
+ "project": "hugo",
+ "signature": "<nothing>  =>  $1 . Parallel ( )",
+ "sites": [
+  {
+   "added": [
+    "\tt.Parallel()",
+    ""
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 23,
+   "old_count": 0,
+   "old_start": 23,
+   "patch": "--- a/resources/resource_factories/create/remote_test.go\n+++ b/resources/resource_factories/create/remote_test.go\n@@ -20,6 +20,8 @@\n )\n \n func TestDecodeRemoteOptions(t *testing.T) {\n+\tt.Parallel()\n+\n \tc := qt.New(t)\n \n \tfor _, test := range []struct {\n",
+   "path": "resources/resource_factories/create/remote_test.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\tt.Parallel()",
+    ""
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 121,
+   "old_count": 0,
+   "old_start": 88,
+   "patch": "--- a/resources/resource_factories/create/remote_test.go\n+++ b/resources/resource_factories/create/remote_test.go\n@@ -85,6 +85,8 @@\n }\n \n func TestCalculateResourceID(t *testing.T) {\n+\tt.Parallel()\n+\n \tc := qt.New(t)\n \n \tc.Assert(calculateResourceID(\"foo\", nil), qt.Equals, \"5917621528921068675\")\n",
+   "path": "resources/resource_factories/create/remote_test.go",
+   "removed": []
+  }
+ ],
+ "subject": "Fix order when reading custom headers in resources.GetRemote",
+ "textually_identical": true,
+ "url": "https://github.com/gohugoio/hugo"
+}

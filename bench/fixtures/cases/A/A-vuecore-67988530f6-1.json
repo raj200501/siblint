@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "67988530f6a3cfdd0d80bf967033cb9abf377174",
+ "date": "2026-02-09T15:54:11+08:00",
+ "files": {
+  "packages/runtime-core/src/components/BaseTransition.ts": "dff5e664e41f3b91ba2bc098233b2bb53352caca3d045793eba575e0048a858b",
+  "packages/runtime-core/src/components/KeepAlive.ts": "5d93d76bdfd8a3f03bb7c94114a4c50d5bdd0959ddfff78e3fbfe334f59fedf3"
+ },
+ "id": "A-vuecore-67988530f6-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "4ace79ac4c66a4f96cd330b47474ce117bc851ab",
+ "project": "vuecore",
+ "signature": "const done = (  =>  <nothing>",
+ "sites": [
+  {
+   "added": [
+    "      el[enterCbKey] = (cancelled?) => {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 416,
+   "old_count": 1,
+   "old_start": 416,
+   "patch": "--- a/packages/runtime-core/src/components/BaseTransition.ts\n+++ b/packages/runtime-core/src/components/BaseTransition.ts\n@@ -413,7 +413,7 @@\n         }\n       }\n       let called = false\n-      const done = (el[enterCbKey] = (cancelled?) => {\n+      el[enterCbKey] = (cancelled?) => {\n         if (called) return\n         called = true\n         if (cancelled) {\n",
+   "path": "packages/runtime-core/src/components/BaseTransition.ts",
+   "removed": [
+    "      const done = (el[enterCbKey] = (cancelled?) => {"
+   ]
+  },
+  {
+   "added": [
+    "      el[leaveCbKey] = (cancelled?) => {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 447,
+   "old_count": 1,
+   "old_start": 446,
+   "patch": "--- a/packages/runtime-core/src/components/BaseTransition.ts\n+++ b/packages/runtime-core/src/components/BaseTransition.ts\n@@ -443,7 +443,7 @@\n       }\n       callHook(onBeforeLeave, [el])\n       let called = false\n-      const done = (el[leaveCbKey] = (cancelled?) => {\n+      el[leaveCbKey] = (cancelled?) => {\n         if (called) return\n         called = true\n         remove()\n",
+   "path": "packages/runtime-core/src/components/BaseTransition.ts",
+   "removed": [
+    "      const done = (el[leaveCbKey] = (cancelled?) => {"
+   ]
+  }
+ ],
+ "subject": "fix: avoid unexpected `cancelled` parameter in transition `done` callback (#14391)",
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

@@ -1,0 +1,60 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2024-09-20T23:39:59+08:00",
+  "followup": "2024-09-22T11:49:35+08:00"
+ },
+ "days_between": 1,
+ "files": {
+  "packages/reactivity/__tests__/computed.spec.ts": "50e832d3ee48de781e1f3eb4e5a828abb2eff6831b3b1511201fbbc206ca6dff",
+  "packages/reactivity/__tests__/gc.spec.ts": "3705b4203abcf38b1fc34dfe6857ca08243331ea287d7857cddf8a5331edf948",
+  "packages/reactivity/src/constants.ts": "07fe5b83223ef3525bfb2806b186f9b6f4f59cc58af08d4749caf93c49ef527f",
+  "packages/reactivity/src/effect.ts": "31824a5443d801786bbaa53ee8db2b9f537d5ad4f96018c41fe97d45d88e292c",
+  "packages/reactivity/src/warning.ts": "cbde58f39e9fced570ec0ad1dc7853f43c8a2a16db0ffb05e936478428f3f122"
+ },
+ "first_commit": "960706eebf73f08ebc9d5dd853a05def05e2c153",
+ "first_parent": "b030c8bc7327877efb98aa3d9a58eb287a6ff07a",
+ "followup_commit": "0267a588017eee4951ac2a877fe1ccae84cad905",
+ "followup_parent": "d1764a142abada80283ec1134bad193c5622557a",
+ "id": "B-vuecore-960706eebf-0267a58801-1",
+ "language": "typescript",
+ "license": "MIT",
+ "project": "vuecore",
+ "seed_patch": "diff --git a/packages/reactivity/src/effect.ts b/packages/reactivity/src/effect.ts\nindex 4428b8df..d0b7c7bd 100644\n--- a/packages/reactivity/src/effect.ts\n+++ b/packages/reactivity/src/effect.ts\n@@ -399,7 +399,7 @@ export function refreshComputed(computed: ComputedRefImpl): undefined {\n   }\n }\n \n-function removeSub(link: Link) {\n+function removeSub(link: Link, fromComputed = false) {\n   const { dep, prevSub, nextSub } = link\n   if (prevSub) {\n     prevSub.nextSub = nextSub\n@@ -425,9 +425,9 @@ function removeSub(link: Link) {\n       // value can be GCed\n       dep.computed.flags &= ~EffectFlags.TRACKING\n       for (let l = dep.computed.deps; l; l = l.nextDep) {\n-        removeSub(l)\n+        removeSub(l, true)\n       }\n-    } else if (dep.map) {\n+    } else if (dep.map && !fromComputed) {\n       // property dep, remove it from the owner depsMap\n       dep.map.delete(dep.key)\n       if (!dep.map.size) targetMap.delete(dep.target!)\n",
+ "seed_sites": [
+  {
+   "added": [
+    "function removeSub(link: Link, fromComputed = false) {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 402,
+   "old_count": 1,
+   "old_start": 402,
+   "path": "packages/reactivity/src/effect.ts",
+   "removed": [
+    "function removeSub(link: Link) {"
+   ]
+  }
+ ],
+ "signature": "<nothing>  =>  , fromComputed = false",
+ "subjects": {
+  "first": "fix(reactivity): do not remove dep from depsMap when unsubbed by computed",
+  "followup": "fix(reactivity): do not remove dep from depsMap when cleaning up deps of computed (#11995)"
+ },
+ "target": {
+  "added": [
+   "function cleanupDeps(sub: Subscriber, fromComputed = false) {"
+  ],
+  "is_test": false,
+  "old_count": 1,
+  "old_start": 295,
+  "path": "packages/reactivity/src/effect.ts",
+  "removed": [
+   "function cleanupDeps(sub: Subscriber) {"
+  ]
+ },
+ "textually_identical": false,
+ "url": "https://github.com/vuejs/core"
+}

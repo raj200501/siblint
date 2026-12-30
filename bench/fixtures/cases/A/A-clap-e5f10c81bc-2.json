@@ -1,0 +1,75 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "e5f10c81bcc8b126fb9c15756ce7b9b9cf012d39",
+ "date": "2021-10-23T16:05:08-05:00",
+ "files": {
+  "clap_derive/src/attrs.rs": "bbe0d52d124278c466a770d98f950671dec5131020604518778a45b0aec3f2cb",
+  "clap_derive/src/derives/args.rs": "a42255c50e70143294927daf17a25d7a7217edf6d3f9fdb8e95a0619472b100b",
+  "clap_derive/src/derives/subcommand.rs": "35e45afa027d0d105977e14594de65cf08cea262b29f53dfdacf761313fbed62",
+  "clap_derive/tests/help.rs": "75afdf2c53ef469ec8d857d3e88c06ad29d9f5ead638af6ee9fe5c21d90e8744"
+ },
+ "id": "A-clap-e5f10c81bc-2",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "3f933e17433cea57382b71af2f7c2a57c00ec72a",
+ "project": "clap",
+ "signature": "<nothing>  =>  let # $1 = # $1 # $2 ;",
+ "sites": [
+  {
+   "added": [
+    "                        let #app_var = #app_var #help_heading;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 206,
+   "old_count": 0,
+   "old_start": 205,
+   "patch": "--- a/clap_derive/src/derives/args.rs\n+++ b/clap_derive/src/derives/args.rs\n@@ -202,6 +202,7 @@\n                 if override_required {\n                     Some(quote_spanned! { kind.span()=>\n                         let #old_heading_var = #app_var.get_help_heading();\n+                        let #app_var = #app_var #help_heading;\n                         let #app_var = <#ty as clap::Args>::augment_args_for_update(#app_var);\n                         let #app_var = #app_var.help_heading(#old_heading_var);\n                     })\n",
+   "path": "clap_derive/src/derives/args.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "                        let #app_var = #app_var #help_heading;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 213,
+   "old_count": 0,
+   "old_start": 211,
+   "patch": "--- a/clap_derive/src/derives/args.rs\n+++ b/clap_derive/src/derives/args.rs\n@@ -208,6 +208,7 @@\n                 } else {\n                     Some(quote_spanned! { kind.span()=>\n                         let #old_heading_var = #app_var.get_help_heading();\n+                        let #app_var = #app_var #help_heading;\n                         let #app_var = <#ty as clap::Args>::augment_args(#app_var);\n                         let #app_var = #app_var.help_heading(#old_heading_var);\n                     })\n",
+   "path": "clap_derive/src/derives/args.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "                                let #app_var = #app_var #help_heading;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 178,
+   "old_count": 0,
+   "old_start": 177,
+   "patch": "--- a/clap_derive/src/derives/subcommand.rs\n+++ b/clap_derive/src/derives/subcommand.rs\n@@ -174,6 +174,7 @@\n                         let subcommand = if override_required {\n                             quote! {\n                                 let #old_heading_var = #app_var.get_help_heading();\n+                                let #app_var = #app_var #help_heading;\n                                 let #app_var = <#ty as clap::Subcommand>::augment_subcommands_for_update(#app_var);\n                                 let #app_var = #app_var.help_heading(#old_heading_var);\n                             }\n",
+   "path": "clap_derive/src/derives/subcommand.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "                                let #app_var = #app_var #help_heading;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 185,
+   "old_count": 0,
+   "old_start": 183,
+   "patch": "--- a/clap_derive/src/derives/subcommand.rs\n+++ b/clap_derive/src/derives/subcommand.rs\n@@ -180,6 +180,7 @@\n                         } else {\n                             quote! {\n                                 let #old_heading_var = #app_var.get_help_heading();\n+                                let #app_var = #app_var #help_heading;\n                                 let #app_var = <#ty as clap::Subcommand>::augment_subcommands(#app_var);\n                                 let #app_var = #app_var.help_heading(#old_heading_var);\n                             }\n",
+   "path": "clap_derive/src/derives/subcommand.rs",
+   "removed": []
+  }
+ ],
+ "subject": "feat(derive): Allow `help_heading` on flattening fields",
+ "textually_identical": true,
+ "url": "https://github.com/clap-rs/clap"
+}

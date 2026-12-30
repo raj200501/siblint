@@ -1,0 +1,52 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "dd23f08c3a35495b4b53defa81ec0ca2c75a5f7d",
+ "date": "2023-08-10T09:18:10-07:00",
+ "files": {
+  "tokio/src/runtime/scheduler/multi_thread_alt/handle.rs": "b6fb13609ef3626c8fa045bffde8a77595b2b9dad8a8f0591c35fc7f3b7ab74c",
+  "tokio/src/runtime/scheduler/multi_thread_alt/idle.rs": "0de4ccdd9a23b5226e1eb6ba7c0e89a073cbc78c3ca2a65e59a3e02e4e62a46d",
+  "tokio/src/runtime/scheduler/multi_thread_alt/worker.rs": "adb0a9cedad90cffd15be0fb800ccac88c6a2712c01d626ec5c464be2fa2fc8b"
+ },
+ "id": "A-tokio-dd23f08c3a-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "5d29bdfb0cb9e2562c662c76a362bb823f88ffd5",
+ "project": "tokio",
+ "signature": "self & mut $1  =>  $1",
+ "sites": [
+  {
+   "added": [
+    "        if let Some(task) = core.next_local_task() {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 746,
+   "old_count": 1,
+   "old_start": 749,
+   "patch": "--- a/tokio/src/runtime/scheduler/multi_thread_alt/worker.rs\n+++ b/tokio/src/runtime/scheduler/multi_thread_alt/worker.rs\n@@ -746,7 +746,7 @@\n             }\n         }\n \n-        if let Some(task) = self.next_local_task(&mut core) {\n+        if let Some(task) = core.next_local_task() {\n             return Ok((Some(task), core));\n         }\n \n",
+   "path": "tokio/src/runtime/scheduler/multi_thread_alt/worker.rs",
+   "removed": [
+    "        if let Some(task) = self.next_local_task(&mut core) {"
+   ]
+  },
+  {
+   "added": [
+    "                let task = match core.next_lifo_task() {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 935,
+   "old_count": 1,
+   "old_start": 951,
+   "patch": "--- a/tokio/src/runtime/scheduler/multi_thread_alt/worker.rs\n+++ b/tokio/src/runtime/scheduler/multi_thread_alt/worker.rs\n@@ -948,7 +948,7 @@\n                 };\n \n                 // Check for a task in the LIFO slot\n-                let task = match self.next_lifo_task(&mut core) {\n+                let task = match core.next_lifo_task() {\n                     Some(task) => task,\n                     None => {\n                         self.reset_lifo_enabled(cx);\n",
+   "path": "tokio/src/runtime/scheduler/multi_thread_alt/worker.rs",
+   "removed": [
+    "                let task = match self.next_lifo_task(&mut core) {"
+   ]
+  }
+ ],
+ "subject": "rt(alt): fix memory leak and increase max preemption when running Loom CI tests (#5911)",
+ "textually_identical": false,
+ "url": "https://github.com/tokio-rs/tokio"
+}

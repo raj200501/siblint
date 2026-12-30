@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "329c32b916938d33fec41f40eb7ed854bf0b3e2b",
+ "date": "2026-10-07T07:01:40-07:00",
+ "files": {
+  "src/flask/app.py": "975de70f74626460f7afd2f16e3a513cbc2fe65cbd961f95c2f92eec4f7ecff8",
+  "tests/test_testing.py": "f243647da60a4526a47bd0a69a33d84bdda8d0c5b7b9e5dcd8fd9e6ebe759dc7"
+ },
+ "id": "A-flask-329c32b916-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "41cb747cd5a9b43da43bf809ad974722542603db",
+ "project": "flask",
+ "signature": ". string  =>  str ( )",
+ "sites": [
+  {
+   "added": [
+    "        flask.g.user_agent = str(flask.request.user_agent)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 46,
+   "old_count": 1,
+   "old_start": 46,
+   "patch": "--- a/tests/test_testing.py\n+++ b/tests/test_testing.py\n@@ -43,7 +43,7 @@\n     @app.route(\"/\")\n     def index():\n         flask.g.remote_addr = flask.request.remote_addr\n-        flask.g.user_agent = flask.request.user_agent.string\n+        flask.g.user_agent = str(flask.request.user_agent)\n         return \"\"\n \n     with client:\n",
+   "path": "tests/test_testing.py",
+   "removed": [
+    "        flask.g.user_agent = flask.request.user_agent.string"
+   ]
+  },
+  {
+   "added": [
+    "        flask.g.user_agent = str(flask.request.user_agent)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 61,
+   "old_count": 1,
+   "old_start": 61,
+   "patch": "--- a/tests/test_testing.py\n+++ b/tests/test_testing.py\n@@ -58,7 +58,7 @@\n     @app.route(\"/\")\n     def index():\n         flask.g.remote_addr = flask.request.remote_addr\n-        flask.g.user_agent = flask.request.user_agent.string\n+        flask.g.user_agent = str(flask.request.user_agent)\n         return \"\"\n \n     client.environ_base[\"REMOTE_ADDR\"] = \"192.168.0.22\"\n",
+   "path": "tests/test_testing.py",
+   "removed": [
+    "        flask.g.user_agent = flask.request.user_agent.string"
+   ]
+  }
+ ],
+ "subject": "fix dev",
+ "textually_identical": true,
+ "url": "https://github.com/pallets/flask"
+}

@@ -1,0 +1,138 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "bb6335830a92ac95ff825e96872e880c9f138aaa",
+ "date": "2023-08-07T16:03:23+12:00",
+ "files": {
+  "crates/nu-command/src/path/basename.rs": "3a62703b8a682ab2225d13ab6eebf6aa48082b4f6a4a1aa428a1121791bbb5a2",
+  "crates/nu-command/src/path/dirname.rs": "8a6d3f58bf87c0cc81c8ae5326163f95712e95f3d8cb4b588b5ba5012faff459",
+  "crates/nu-command/src/path/exists.rs": "c2ed0555b03e9ac7833a2812ad0cfac972c896caf509a99c3540a0cf68cdea71",
+  "crates/nu-command/src/path/expand.rs": "dfe88f54ce1a067b8e1c029d816d3c7563ffcda7469f5da621a4424c1349cb0e",
+  "crates/nu-command/src/path/join.rs": "b30c5754491eb2106703f60a765bb76c86ca5ee302e93e14a14fa7d24aaff145",
+  "crates/nu-command/src/path/parse.rs": "7feafb3bad1058d61c8e908d193f114c713b03337b602c333aea4df93363c790",
+  "crates/nu-command/src/path/path_.rs": "00c4a407b1f8162c5dbc57ee69a551ead47d64fe53b71fbc92d6747713e9c667",
+  "crates/nu-command/src/path/relative_to.rs": "ba96f84067412418857cf29b4f81f733eb3029ca6dffcf0a0d30872ed1d74544",
+  "crates/nu-command/src/path/split.rs": "481629f164dd89c30d59dae5d6702c34bbadbea9858feaf95abe8e347923682d",
+  "crates/nu-command/src/path/type.rs": "51e8561a09d72eb4ee81fbbdabbed38f3e1381b1e7e9a0a4b8a7e99781c9e930",
+  "crates/nu-protocol/src/signature.rs": "75031045cbc0a5a6524a748b28acc051a4eb2d07bf3e74063bfe2303c0b4d40f"
+ },
+ "id": "A-nushell-bb6335830a-1",
+ "language": "rust",
+ "license": "MIT",
+ "parent": "c8f3799c20b5c30c3e798e71b81943acaf17246a",
+ "project": "nushell",
+ "signature": "<nothing>  =>  . category ( Category :: Path )",
+ "sites": [
+  {
+   "added": [
+    "            .category(Category::Path)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 41,
+   "old_count": 0,
+   "old_start": 42,
+   "patch": "--- a/crates/nu-command/src/path/basename.rs\n+++ b/crates/nu-command/src/path/basename.rs\n@@ -39,6 +39,7 @@\n                 \"Return original path with basename replaced by this string\",\n                 Some('r'),\n             )\n+            .category(Category::Path)\n     }\n \n     fn usage(&self) -> &str {\n",
+   "path": "crates/nu-command/src/path/basename.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "            .category(Category::Path)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 49,
+   "old_count": 0,
+   "old_start": 49,
+   "patch": "--- a/crates/nu-command/src/path/dirname.rs\n+++ b/crates/nu-command/src/path/dirname.rs\n@@ -46,6 +46,7 @@\n                 \"Number of directories to walk up\",\n                 Some('n'),\n             )\n+            .category(Category::Path)\n     }\n \n     fn usage(&self) -> &str {\n",
+   "path": "crates/nu-command/src/path/dirname.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "            .category(Category::Path)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 44,
+   "old_count": 0,
+   "old_start": 44,
+   "patch": "--- a/crates/nu-command/src/path/expand.rs\n+++ b/crates/nu-command/src/path/expand.rs\n@@ -41,6 +41,7 @@\n                 Some('s'),\n             )\n             .switch(\"no-symlink\", \"Do not resolve symbolic links\", Some('n'))\n+            .category(Category::Path)\n     }\n \n     fn usage(&self) -> &str {\n",
+   "path": "crates/nu-command/src/path/expand.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "            .category(Category::Path)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 37,
+   "old_count": 0,
+   "old_start": 37,
+   "patch": "--- a/crates/nu-command/src/path/join.rs\n+++ b/crates/nu-command/src/path/join.rs\n@@ -34,6 +34,7 @@\n                 (Type::Table(vec![]), Type::List(Box::new(Type::String))),\n             ])\n             .rest(\"append\", SyntaxShape::String, \"Path to append to the input\")\n+            .category(Category::Path)\n     }\n \n     fn usage(&self) -> &str {\n",
+   "path": "crates/nu-command/src/path/join.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "            .category(Category::Path)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 40,
+   "old_count": 0,
+   "old_start": 40,
+   "patch": "--- a/crates/nu-command/src/path/parse.rs\n+++ b/crates/nu-command/src/path/parse.rs\n@@ -37,6 +37,7 @@\n                 \"Manually supply the extension (without the dot)\",\n                 Some('e'),\n             )\n+            .category(Category::Path)\n     }\n \n     fn usage(&self) -> &str {\n",
+   "path": "crates/nu-command/src/path/parse.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "        Signature::build(\"path\")",
+    "            .input_output_types(vec![(Type::Nothing, Type::String)])",
+    "            .category(Category::Path)"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 17,
+   "old_count": 1,
+   "old_start": 17,
+   "patch": "--- a/crates/nu-command/src/path/path_.rs\n+++ b/crates/nu-command/src/path/path_.rs\n@@ -14,7 +14,9 @@\n     }\n \n     fn signature(&self) -> Signature {\n-        Signature::build(\"path\").input_output_types(vec![(Type::Nothing, Type::String)])\n+        Signature::build(\"path\")\n+            .input_output_types(vec![(Type::Nothing, Type::String)])\n+            .category(Category::Path)\n     }\n \n     fn usage(&self) -> &str {\n",
+   "path": "crates/nu-command/src/path/path_.rs",
+   "removed": [
+    "        Signature::build(\"path\").input_output_types(vec![(Type::Nothing, Type::String)])"
+   ]
+  },
+  {
+   "added": [
+    "            .category(Category::Path)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 42,
+   "old_count": 0,
+   "old_start": 42,
+   "patch": "--- a/crates/nu-command/src/path/relative_to.rs\n+++ b/crates/nu-command/src/path/relative_to.rs\n@@ -39,6 +39,7 @@\n                 SyntaxShape::String,\n                 \"Parent shared with the input path\",\n             )\n+            .category(Category::Path)\n     }\n \n     fn usage(&self) -> &str {\n",
+   "path": "crates/nu-command/src/path/relative_to.rs",
+   "removed": []
+  },
+  {
+   "added": [
+    "            .category(Category::Path)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 34,
+   "old_count": 0,
+   "old_start": 34,
+   "patch": "--- a/crates/nu-command/src/path/type.rs\n+++ b/crates/nu-command/src/path/type.rs\n@@ -31,6 +31,7 @@\n                 ),\n             ])\n             .allow_variants_without_examples(true)\n+            .category(Category::Path)\n     }\n \n     fn usage(&self) -> &str {\n",
+   "path": "crates/nu-command/src/path/type.rs",
+   "removed": []
+  }
+ ],
+ "subject": "Categorification: move Path commands out of the default category (#9937)",
+ "textually_identical": false,
+ "url": "https://github.com/nushell/nushell"
+}

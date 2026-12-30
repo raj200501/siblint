@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "update-literal",
+ "commit": "31c2a8d02be183fe017ceeba0a14b1e46f829e01",
+ "date": "2026-02-10T16:11:56-06:00",
+ "files": {
+  "src/cargo/util/command_prelude.rs": "3782762debf2eec47670f2e39d42af2bf371815fdbfb184aec00fe8170327ed8",
+  "tests/testsuite/future_incompat_report.rs": "9a4b6205217994a4d6e80289507f0297c748e1dd2d97576f884ef00965e9bff5"
+ },
+ "id": "A-cargo-31c2a8d02b-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "083750254c15c8fc636a42b90fdead1f7d5f7c75",
+ "project": "cargo",
+ "signature": "\"Invalid value: could not parse `{}` as a number\"  =>  \"invalid value: could not parse `{}` as a number\"",
+ "sites": [
+  {
+   "added": [
+    "                    format!(\"invalid value: could not parse `{}` as a number\", arg),"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 619,
+   "old_count": 1,
+   "old_start": 619,
+   "patch": "--- a/src/cargo/util/command_prelude.rs\n+++ b/src/cargo/util/command_prelude.rs\n@@ -616,7 +616,7 @@\n             Some(arg) => Some(arg.parse::<u32>().map_err(|_| {\n                 clap::Error::raw(\n                     clap::error::ErrorKind::ValueValidation,\n-                    format!(\"Invalid value: could not parse `{}` as a number\", arg),\n+                    format!(\"invalid value: could not parse `{}` as a number\", arg),\n                 )\n             })?),\n         };\n",
+   "path": "src/cargo/util/command_prelude.rs",
+   "removed": [
+    "                    format!(\"Invalid value: could not parse `{}` as a number\", arg),"
+   ]
+  },
+  {
+   "added": [
+    "                    format!(\"invalid value: could not parse `{}` as a number\", arg),"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 632,
+   "old_count": 1,
+   "old_start": 632,
+   "patch": "--- a/src/cargo/util/command_prelude.rs\n+++ b/src/cargo/util/command_prelude.rs\n@@ -629,7 +629,7 @@\n             Some(arg) => Some(arg.parse::<i32>().map_err(|_| {\n                 clap::Error::raw(\n                     clap::error::ErrorKind::ValueValidation,\n-                    format!(\"Invalid value: could not parse `{}` as a number\", arg),\n+                    format!(\"invalid value: could not parse `{}` as a number\", arg),\n                 )\n             })?),\n         };\n",
+   "path": "src/cargo/util/command_prelude.rs",
+   "removed": [
+    "                    format!(\"Invalid value: could not parse `{}` as a number\", arg),"
+   ]
+  }
+ ],
+ "subject": "fix(cli): Adjust casing of error message",
+ "textually_identical": true,
+ "url": "https://github.com/rust-lang/cargo"
+}

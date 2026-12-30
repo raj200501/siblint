@@ -1,0 +1,201 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "3326a11be00d72b094d203db728165a17ec03c35",
+ "date": "2022-01-10T15:41:58-06:00",
+ "files": {
+  "clap_derive/src/attrs.rs": "8bd29c6717403b42e8b98996e119f50c97f408b3a7d4d2f1a25695df886c655a",
+  "tests/derive/arg_enum.rs": "026eac1f7d1051fcbedd1acabfa799f462208f5a8eee30f81e0de630ebf37227"
+ },
+ "id": "A-clap-3326a11be0-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "c5ace9aaa6a8c3738951a5de5f318111241cdd58",
+ "project": "clap",
+ "signature": "<nothing>  =>  clap ::",
+ "sites": [
+  {
+   "added": [
+    "    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 14,
+   "old_count": 1,
+   "old_start": 14,
+   "patch": "--- a/tests/derive/arg_enum.rs\n+++ b/tests/derive/arg_enum.rs\n@@ -11,7 +11,7 @@\n \n #[test]\n fn basic() {\n-    #[derive(ArgEnum, PartialEq, Debug, Clone)]\n+    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]\n     enum ArgChoice {\n         Foo,\n         Bar,\n",
+   "path": "tests/derive/arg_enum.rs",
+   "removed": [
+    "    #[derive(ArgEnum, PartialEq, Debug, Clone)]"
+   ]
+  },
+  {
+   "added": [
+    "    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 43,
+   "old_count": 1,
+   "old_start": 43,
+   "patch": "--- a/tests/derive/arg_enum.rs\n+++ b/tests/derive/arg_enum.rs\n@@ -40,7 +40,7 @@\n \n #[test]\n fn default_value() {\n-    #[derive(ArgEnum, PartialEq, Debug, Clone)]\n+    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]\n     enum ArgChoice {\n         Foo,\n         Bar,\n",
+   "path": "tests/derive/arg_enum.rs",
+   "removed": [
+    "    #[derive(ArgEnum, PartialEq, Debug, Clone)]"
+   ]
+  },
+  {
+   "added": [
+    "    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 83,
+   "old_count": 1,
+   "old_start": 83,
+   "patch": "--- a/tests/derive/arg_enum.rs\n+++ b/tests/derive/arg_enum.rs\n@@ -80,7 +80,7 @@\n \n #[test]\n fn multi_word_is_renamed_kebab() {\n-    #[derive(ArgEnum, PartialEq, Debug, Clone)]\n+    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]\n     #[allow(non_camel_case_types)]\n     enum ArgChoice {\n         FooBar,\n",
+   "path": "tests/derive/arg_enum.rs",
+   "removed": [
+    "    #[derive(ArgEnum, PartialEq, Debug, Clone)]"
+   ]
+  },
+  {
+   "added": [
+    "    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 184,
+   "old_count": 1,
+   "old_start": 184,
+   "patch": "--- a/tests/derive/arg_enum.rs\n+++ b/tests/derive/arg_enum.rs\n@@ -181,7 +181,7 @@\n \n #[test]\n fn ignore_case() {\n-    #[derive(ArgEnum, PartialEq, Debug, Clone)]\n+    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]\n     enum ArgChoice {\n         Foo,\n     }\n",
+   "path": "tests/derive/arg_enum.rs",
+   "removed": [
+    "    #[derive(ArgEnum, PartialEq, Debug, Clone)]"
+   ]
+  },
+  {
+   "added": [
+    "    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 211,
+   "old_count": 1,
+   "old_start": 211,
+   "patch": "--- a/tests/derive/arg_enum.rs\n+++ b/tests/derive/arg_enum.rs\n@@ -208,7 +208,7 @@\n \n #[test]\n fn ignore_case_set_to_false() {\n-    #[derive(ArgEnum, PartialEq, Debug, Clone)]\n+    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]\n     enum ArgChoice {\n         Foo,\n     }\n",
+   "path": "tests/derive/arg_enum.rs",
+   "removed": [
+    "    #[derive(ArgEnum, PartialEq, Debug, Clone)]"
+   ]
+  },
+  {
+   "added": [
+    "    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 295,
+   "old_count": 1,
+   "old_start": 295,
+   "patch": "--- a/tests/derive/arg_enum.rs\n+++ b/tests/derive/arg_enum.rs\n@@ -292,7 +292,7 @@\n \n #[test]\n fn skip_variant() {\n-    #[derive(ArgEnum, PartialEq, Debug, Clone)]\n+    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]\n     #[allow(dead_code)] // silence warning about `Baz` being unused\n     enum ArgChoice {\n         Foo,\n",
+   "path": "tests/derive/arg_enum.rs",
+   "removed": [
+    "    #[derive(ArgEnum, PartialEq, Debug, Clone)]"
+   ]
+  },
+  {
+   "added": [
+    "            .map(clap::ArgEnum::to_possible_value)"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 307,
+   "old_count": 1,
+   "old_start": 307,
+   "patch": "--- a/tests/derive/arg_enum.rs\n+++ b/tests/derive/arg_enum.rs\n@@ -304,7 +304,7 @@\n     assert_eq!(\n         ArgChoice::value_variants()\n             .iter()\n-            .map(ArgEnum::to_possible_value)\n+            .map(clap::ArgEnum::to_possible_value)\n             .map(Option::unwrap)\n             .collect::<Vec<_>>(),\n         vec![PossibleValue::new(\"foo\"), PossibleValue::new(\"bar\")]\n",
+   "path": "tests/derive/arg_enum.rs",
+   "removed": [
+    "            .map(ArgEnum::to_possible_value)"
+   ]
+  },
+  {
+   "added": [
+    "    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 326,
+   "old_count": 1,
+   "old_start": 319,
+   "patch": "--- a/tests/derive/arg_enum.rs\n+++ b/tests/derive/arg_enum.rs\n@@ -316,7 +316,7 @@\n \n #[test]\n fn from_str_invalid() {\n-    #[derive(ArgEnum, PartialEq, Debug, Clone)]\n+    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]\n     enum ArgChoice {\n         Foo,\n     }\n",
+   "path": "tests/derive/arg_enum.rs",
+   "removed": [
+    "    #[derive(ArgEnum, PartialEq, Debug, Clone)]"
+   ]
+  },
+  {
+   "added": [
+    "    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 339,
+   "old_count": 1,
+   "old_start": 329,
+   "patch": "--- a/tests/derive/arg_enum.rs\n+++ b/tests/derive/arg_enum.rs\n@@ -326,7 +326,7 @@\n \n #[test]\n fn option_type() {\n-    #[derive(ArgEnum, PartialEq, Debug, Clone)]\n+    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]\n     enum ArgChoice {\n         Foo,\n         Bar,\n",
+   "path": "tests/derive/arg_enum.rs",
+   "removed": [
+    "    #[derive(ArgEnum, PartialEq, Debug, Clone)]"
+   ]
+  },
+  {
+   "added": [
+    "    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 369,
+   "old_count": 1,
+   "old_start": 359,
+   "patch": "--- a/tests/derive/arg_enum.rs\n+++ b/tests/derive/arg_enum.rs\n@@ -356,7 +356,7 @@\n \n #[test]\n fn option_option_type() {\n-    #[derive(ArgEnum, PartialEq, Debug, Clone)]\n+    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]\n     enum ArgChoice {\n         Foo,\n         Bar,\n",
+   "path": "tests/derive/arg_enum.rs",
+   "removed": [
+    "    #[derive(ArgEnum, PartialEq, Debug, Clone)]"
+   ]
+  },
+  {
+   "added": [
+    "    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 403,
+   "old_count": 1,
+   "old_start": 393,
+   "patch": "--- a/tests/derive/arg_enum.rs\n+++ b/tests/derive/arg_enum.rs\n@@ -390,7 +390,7 @@\n \n #[test]\n fn vec_type() {\n-    #[derive(ArgEnum, PartialEq, Debug, Clone)]\n+    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]\n     enum ArgChoice {\n         Foo,\n         Bar,\n",
+   "path": "tests/derive/arg_enum.rs",
+   "removed": [
+    "    #[derive(ArgEnum, PartialEq, Debug, Clone)]"
+   ]
+  },
+  {
+   "added": [
+    "    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 433,
+   "old_count": 1,
+   "old_start": 423,
+   "patch": "--- a/tests/derive/arg_enum.rs\n+++ b/tests/derive/arg_enum.rs\n@@ -420,7 +420,7 @@\n \n #[test]\n fn option_vec_type() {\n-    #[derive(ArgEnum, PartialEq, Debug, Clone)]\n+    #[derive(clap::ArgEnum, PartialEq, Debug, Clone)]\n     enum ArgChoice {\n         Foo,\n         Bar,\n",
+   "path": "tests/derive/arg_enum.rs",
+   "removed": [
+    "    #[derive(ArgEnum, PartialEq, Debug, Clone)]"
+   ]
+  }
+ ],
+ "subject": "fix(derive): Don't assume `use clap::ArgEnum`",
+ "textually_identical": false,
+ "url": "https://github.com/clap-rs/clap"
+}

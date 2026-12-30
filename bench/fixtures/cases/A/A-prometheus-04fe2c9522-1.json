@@ -1,0 +1,46 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "04fe2c95224467da6324b29f3e6446f1f0730aa1",
+ "date": "2022-06-22T14:03:12+05:30",
+ "files": {
+  "tsdb/head.go": "a1231c165fe0652d540f645c9f47e0c94c3fafbffbf3ded63a4634a93aaf617b"
+ },
+ "id": "A-prometheus-04fe2c9522-1",
+ "language": "go",
+ "license": "Apache-2.0",
+ "parent": "c511d26dd013d28ab3ff3a403744e51b81247414",
+ "project": "prometheus",
+ "signature": "<nothing>  =>  h . metrics . mmapChunkCorruptionTotal . Inc ( )",
+ "sites": [
+  {
+   "added": [
+    "\t\t\t\th.metrics.mmapChunkCorruptionTotal.Inc()"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 639,
+   "old_count": 0,
+   "old_start": 639,
+   "patch": "--- a/tsdb/head.go\n+++ b/tsdb/head.go\n@@ -636,6 +636,7 @@\n \t\tif !ok {\n \t\t\tslice := mmappedChunks[seriesRef]\n \t\t\tif len(slice) > 0 && slice[len(slice)-1].maxTime >= mint {\n+\t\t\t\th.metrics.mmapChunkCorruptionTotal.Inc()\n \t\t\t\treturn errors.Errorf(\"out of sequence m-mapped chunk for series ref %d, last chunk: [%d, %d], new: [%d, %d]\",\n \t\t\t\t\tseriesRef, slice[len(slice)-1].minTime, slice[len(slice)-1].maxTime, mint, maxt)\n \t\t\t}\n",
+   "path": "tsdb/head.go",
+   "removed": []
+  },
+  {
+   "added": [
+    "\t\t\th.metrics.mmapChunkCorruptionTotal.Inc()"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 654,
+   "old_count": 0,
+   "old_start": 653,
+   "patch": "--- a/tsdb/head.go\n+++ b/tsdb/head.go\n@@ -650,6 +650,7 @@\n \t\t}\n \n \t\tif len(ms.mmappedChunks) > 0 && ms.mmappedChunks[len(ms.mmappedChunks)-1].maxTime >= mint {\n+\t\t\th.metrics.mmapChunkCorruptionTotal.Inc()\n \t\t\treturn errors.Errorf(\"out of sequence m-mapped chunk for series ref %d, last chunk: [%d, %d], new: [%d, %d]\",\n \t\t\t\tseriesRef, ms.mmappedChunks[len(ms.mmappedChunks)-1].minTime, ms.mmappedChunks[len(ms.mmappedChunks)-1].maxTime,\n \t\t\t\tmint, maxt)\n",
+   "path": "tsdb/head.go",
+   "removed": []
+  }
+ ],
+ "subject": "fix(tsdb): inc mmap corruption counter on mmap out of sequence error (#10406)",
+ "textually_identical": true,
+ "url": "https://github.com/prometheus/prometheus"
+}

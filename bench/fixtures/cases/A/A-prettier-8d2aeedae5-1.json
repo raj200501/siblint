@@ -1,0 +1,75 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "8d2aeedae5fea162097eec28b2551e360dd897a2",
+ "date": "2026-08-22T06:09:47+08:00",
+ "files": {
+  "src/language-js/parse/acorn.js": "38b5570f16aa9f440a76a666230ff0d4d58abf0a13080dfd7b1285677740e60e",
+  "src/language-js/parse/angular.js": "b2b3e41855666de4c82c2e96230f0ba89ffffeff8c745b39ec54c240603bea37",
+  "src/language-js/parse/babel.js": "3d0d20c27e0d0197c633150224272164ee21483732c980a3d5d49a15fd0b19f3",
+  "src/language-js/parse/espree.js": "75d8512875afc02f47f1268a0dbaa6a9c78c586f18158f96df7ae8d57805e88f",
+  "src/language-js/parse/flow.js": "31862e3f71d8a882048d5f5074469d8f4a758e87463ba8234dbe891213d64ced",
+  "src/language-js/parse/hermes.js": "4ebcb86af1b34f9a614f58da7376e57c840274b6349820d719892b922e7e6f69",
+  "src/language-js/parse/index.js": "5b3b114d2c65060c1b44c11a798b7af11b4a4847ec54098d77a1e14e5f3762da",
+  "src/language-js/parse/meriyah.js": "76e9a64bb50fe87588ad9a4f7c8ee858ae3f30bd171c595675272f2b41c39771",
+  "src/language-js/parse/oxc.js": "34459a3d5cc1b0e477324413d21796d2e1c26333538e714ab2c86f2bd708373f",
+  "src/language-js/parse/typescript.js": "59304fac361dbda609ed821f1a58b99708273cdd6a6aec8af31cefffe3241402",
+  "src/language-js/parse/yuku.js": "b50b37049eea7dba423be86fb0b987b76e812a8f262bb3d41b50a10cd1c62d11",
+  "tests/format/typescript/module/empty.ts": "628904f9c350b04391b7a1e20a1376c6a6f68eb8e5d934b84ffa20d322e969c1",
+  "tests/format/typescript/module/format.test.js": "07744cd1ef954821635b540ba1cb332f8a7f8a2ff599c349fdb569e009b4d611",
+  "tests/format/typescript/module/global.ts": "35a9b0bccca27319d0af2d5953fb1d5f7d5507fa8cfa4e4d27fe8f55e5bb8cae",
+  "tests/format/typescript/module/keyword.ts": "18a8c304fe8f63782025417c47d917a04814d6c2278e831c0357adc98676de85",
+  "tests/format/typescript/module/module-nested.ts": "32c751851ce15c126677dff358f501a11dac76efca0bbe5b5a09d27f719ce99b",
+  "tests/format/typescript/module/namespace-function.ts": "10068ca8613dde9b5a0e7888364f153eed447c50a41cfd6e5a4e08158ad1a98b",
+  "tests/format/typescript/module/namespace-nested.ts": "ef408b1d3016bcf90a2d7e041a0f2f8f602f3de06e1ad5800dfd7aa690f3420e",
+  "tests/format/typescript/trailing-comma/arrow-functions.tsx": "322df66138dae5863927f95d5f30bf85160c6caed280d957adc3dd17a30dcefe",
+  "tests/format/typescript/trailing-comma/format.test.js": "f5b2e8c468f75ea34389b673ed80af8a1385deed9f71e814dd2e54289dbcbb20",
+  "tests/format/typescript/trailing-comma/invalid.ts": "1b7ecc337c3e590f1b29449a1781d5790add9b23f495982575204cbe9e3f3827",
+  "tests/format/typescript/trailing-comma/trailing.ts": "356f3527461c942fd46ee7ca5b8ac36da56b3240898118a59d8f05e7a6042ae9",
+  "tests/format/typescript/trailing-comma/type-arguments.ts": "3803512bd8b8e1f97ab1b0d2700a66066cd564c343a54c1482b1c7892eba60cb",
+  "tests/format/typescript/trailing-comma/type-parameters-vs-arguments.ts": "aafeb8a84198b74026464825471dc5a86aa9b8543cfe92e4ebdf68f247f66a9c"
+ },
+ "id": "A-prettier-8d2aeedae5-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "9c7728d3b495e4c40a75d0c1e0d8df2ee68bc6ab",
+ "project": "prettier",
+ "signature": "const shouldEnableJsx = ; return shouldEnableJsx  =>  return",
+ "sites": [
+  {
+   "added": [
+    "  return jsxRegexp.test(text) ? [\"tsx\", \"ts\", \"dts\"] : [\"ts\", \"tsx\", \"dts\"];"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 123,
+   "old_count": 2,
+   "old_start": 115,
+   "patch": "--- a/src/language-js/parse/oxc.js\n+++ b/src/language-js/parse/oxc.js\n@@ -112,8 +112,7 @@\n     }\n   }\n \n-  const shouldEnableJsx = jsxRegexp.test(text);\n-  return shouldEnableJsx ? [\"tsx\", \"ts\", \"dts\"] : [\"ts\", \"tsx\", \"dts\"];\n+  return jsxRegexp.test(text) ? [\"tsx\", \"ts\", \"dts\"] : [\"ts\", \"tsx\", \"dts\"];\n }\n \n function parseTs(text, options) {\n",
+   "path": "src/language-js/parse/oxc.js",
+   "removed": [
+    "  const shouldEnableJsx = jsxRegexp.test(text);",
+    "  return shouldEnableJsx ? [\"tsx\", \"ts\", \"dts\"] : [\"ts\", \"tsx\", \"dts\"];"
+   ]
+  },
+  {
+   "added": [
+    "  return jsxRegexp.test(text) ? [\"tsx\", \"ts\", \"dts\"] : [\"ts\", \"tsx\", \"dts\"];"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 107,
+   "old_count": 2,
+   "old_start": 99,
+   "patch": "--- a/src/language-js/parse/yuku.js\n+++ b/src/language-js/parse/yuku.js\n@@ -96,8 +96,7 @@\n     }\n   }\n \n-  const shouldEnableJsx = jsxRegexp.test(text);\n-  return shouldEnableJsx ? [\"tsx\", \"ts\", \"dts\"] : [\"ts\", \"tsx\", \"dts\"];\n+  return jsxRegexp.test(text) ? [\"tsx\", \"ts\", \"dts\"] : [\"ts\", \"tsx\", \"dts\"];\n }\n \n function parseTs(text, options) {\n",
+   "path": "src/language-js/parse/yuku.js",
+   "removed": [
+    "  const shouldEnableJsx = jsxRegexp.test(text);",
+    "  return shouldEnableJsx ? [\"tsx\", \"ts\", \"dts\"] : [\"ts\", \"tsx\", \"dts\"];"
+   ]
+  }
+ ],
+ "subject": "Fix TSX support for `oxc-ts` and `yuku-ts` parser (#19909)",
+ "textually_identical": true,
+ "url": "https://github.com/prettier/prettier"
+}

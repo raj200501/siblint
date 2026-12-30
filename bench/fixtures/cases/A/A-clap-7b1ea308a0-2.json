@@ -1,0 +1,97 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "7b1ea308a094f1a2fbb3deafe447b48609a3fd97",
+ "date": "2021-12-08T21:07:49+00:00",
+ "files": {
+  "clap_derive/src/derives/args.rs": "2d9a52f78a26982efa14ca2de48644561f0280ccc3873297f48f9c3422ed0a58",
+  "clap_derive/src/derives/subcommand.rs": "7fa513d039a16eb672e5341314d9dbea1f919cffe3c8f7b040561da59da05d26",
+  "clap_derive/src/dummies.rs": "bf8341962c5497f2368f8d5804da1dbd5dc13976f1faa6791aa2a017fc05d1f6"
+ },
+ "id": "A-clap-7b1ea308a0-2",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "02ed10b0f1dda5d10e41ee5dd3f9e88db09b2c99",
+ "project": "clap",
+ "signature": "<nothing>  =>  :: std :: result ::",
+ "sites": [
+  {
+   "added": [
+    "        fn from_arg_matches(__clap_arg_matches: &clap::ArgMatches) -> ::std::result::Result<Self, clap::Error> {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 527,
+   "old_count": 1,
+   "old_start": 527,
+   "patch": "--- a/clap_derive/src/derives/subcommand.rs\n+++ b/clap_derive/src/derives/subcommand.rs\n@@ -524,7 +524,7 @@\n     };\n \n     quote! {\n-        fn from_arg_matches(__clap_arg_matches: &clap::ArgMatches) -> Result<Self, clap::Error> {\n+        fn from_arg_matches(__clap_arg_matches: &clap::ArgMatches) -> ::std::result::Result<Self, clap::Error> {\n             if let Some((#subcommand_name_var, #sub_arg_matches_var)) = __clap_arg_matches.subcommand() {\n                 {\n                     let __clap_arg_matches = #sub_arg_matches_var;\n",
+   "path": "clap_derive/src/derives/subcommand.rs",
+   "removed": [
+    "        fn from_arg_matches(__clap_arg_matches: &clap::ArgMatches) -> Result<Self, clap::Error> {"
+   ]
+  },
+  {
+   "added": [
+    "        ) -> ::std::result::Result<(), clap::Error> {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 643,
+   "old_count": 1,
+   "old_start": 643,
+   "patch": "--- a/clap_derive/src/derives/subcommand.rs\n+++ b/clap_derive/src/derives/subcommand.rs\n@@ -640,7 +640,7 @@\n         fn update_from_arg_matches<'b>(\n             &mut self,\n             __clap_arg_matches: &clap::ArgMatches,\n-        ) -> Result<(), clap::Error> {\n+        ) -> ::std::result::Result<(), clap::Error> {\n             if let Some((__clap_name, __clap_sub_arg_matches)) = __clap_arg_matches.subcommand() {\n                 match self {\n                     #( #subcommands ),*\n",
+   "path": "clap_derive/src/derives/subcommand.rs",
+   "removed": [
+    "        ) -> Result<(), clap::Error> {"
+   ]
+  },
+  {
+   "added": [
+    "            fn from_arg_matches(_m: &clap::ArgMatches) -> ::std::result::Result<Self, clap::Error> {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 35,
+   "old_count": 1,
+   "old_start": 35,
+   "patch": "--- a/clap_derive/src/dummies.rs\n+++ b/clap_derive/src/dummies.rs\n@@ -32,7 +32,7 @@\n pub fn from_arg_matches(name: &Ident) {\n     append_dummy(quote! {\n         impl clap::FromArgMatches for #name {\n-            fn from_arg_matches(_m: &clap::ArgMatches) -> Result<Self, clap::Error> {\n+            fn from_arg_matches(_m: &clap::ArgMatches) -> ::std::result::Result<Self, clap::Error> {\n                 unimplemented!()\n             }\n             fn update_from_arg_matches(&mut self, matches: &clap::ArgMatches) -> Result<(), clap::Error>{\n",
+   "path": "clap_derive/src/dummies.rs",
+   "removed": [
+    "            fn from_arg_matches(_m: &clap::ArgMatches) -> Result<Self, clap::Error> {"
+   ]
+  },
+  {
+   "added": [
+    "            fn update_from_arg_matches(&mut self, matches: &clap::ArgMatches) -> ::std::result::Result<(), clap::Error>{"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 38,
+   "old_count": 1,
+   "old_start": 38,
+   "patch": "--- a/clap_derive/src/dummies.rs\n+++ b/clap_derive/src/dummies.rs\n@@ -35,7 +35,7 @@\n             fn from_arg_matches(_m: &clap::ArgMatches) -> Result<Self, clap::Error> {\n                 unimplemented!()\n             }\n-            fn update_from_arg_matches(&mut self, matches: &clap::ArgMatches) -> Result<(), clap::Error>{\n+            fn update_from_arg_matches(&mut self, matches: &clap::ArgMatches) -> ::std::result::Result<(), clap::Error>{\n                 unimplemented!()\n             }\n         }\n",
+   "path": "clap_derive/src/dummies.rs",
+   "removed": [
+    "            fn update_from_arg_matches(&mut self, matches: &clap::ArgMatches) -> Result<(), clap::Error>{"
+   ]
+  },
+  {
+   "added": [
+    "            fn from_str(_input: &str, _ignore_case: bool) -> ::std::result::Result<Self, String> {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 82,
+   "old_count": 1,
+   "old_start": 82,
+   "patch": "--- a/clap_derive/src/dummies.rs\n+++ b/clap_derive/src/dummies.rs\n@@ -79,7 +79,7 @@\n             fn value_variants<'a>() -> &'a [Self]{\n                 unimplemented!()\n             }\n-            fn from_str(_input: &str, _ignore_case: bool) -> Result<Self, String> {\n+            fn from_str(_input: &str, _ignore_case: bool) -> ::std::result::Result<Self, String> {\n                 unimplemented!()\n             }\n             fn to_possible_value<'a>(&self) -> Option<clap::PossibleValue<'a>>{\n",
+   "path": "clap_derive/src/dummies.rs",
+   "removed": [
+    "            fn from_str(_input: &str, _ignore_case: bool) -> Result<Self, String> {"
+   ]
+  }
+ ],
+ "subject": "fix(derive): Use fully qualified types",
+ "textually_identical": false,
+ "url": "https://github.com/clap-rs/clap"
+}

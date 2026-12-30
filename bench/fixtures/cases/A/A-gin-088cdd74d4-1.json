@@ -1,0 +1,65 @@
+{
+ "benchmark": "A",
+ "category": "update-operator",
+ "commit": "088cdd74d42df20d4e58aa17d3f4403a22e8a545",
+ "date": "2022-07-01T10:31:31+08:00",
+ "files": {
+  "any.go": "2668d6523b4c3ece932beb52c474e8f0f8538dec4e603e52e52f5efc68e8d0d7",
+  "benchmarks_test.go": "cdb0c506e1c4877f54d18827c0bd866f91abf4103fded1ec10ad5f02f3928007",
+  "context_1.16_test.go": "59eeece69b0effd51c9c354117b9d53650153a9a7d4349a0baa1c172610163c7",
+  "context_1.17_test.go": "ba9a082ed58db8dd693e120edab1fd6ce3133029ae4d886321175b3dcab8cff8",
+  "context_appengine.go": "74309dd59e61b5f5e8bc974f1a8e8d978da35d95da76dba889f0376e9fdb590e",
+  "debug.go": "3259d777e1c6f59237a861fabb93765d09941eb58dc12b5e13727febfb14e237",
+  "debug_test.go": "075bae00eaa536104720fc73fa6fa19e7b8258163352ccb40cb1818726847144",
+  "deprecated.go": "07959cc48d67627607503557945b39415ab279887c2ff20d5aa586a86521af0b",
+  "deprecated_test.go": "d4fe9dfa09135f0bea4819b7e63b19ffd7182ccf0d4501f1ed47e2f926c1e425",
+  "doc.go": "6b3d94797d0b6c29b3c35d731e0986d39825c99201fa950366a6f2e27717c890",
+  "errors.go": "973714223c45c133fbcbaec25f365848d2d41454a9075c9208efde9d3203d9d4",
+  "errors_test.go": "2e2cf36c354482c56db43edddf5c2fa75efba4ab32a5992d12797293a122efa4",
+  "fs.go": "1bd480c2b52c40d5a5ef8aed692e22178c8169eca8e8c1678b875e55f2b10ad4",
+  "logger.go": "69af50be164f788105604f6014d99df4cb09d7b36ac35751f5120556a74c4d51",
+  "middleware_test.go": "a8746d0fde4ee6cdf9d660ac6e94c583b9176f96724108d3c8b456c68e103670",
+  "mode.go": "99f59df1c600c1fe105540563715f877e1d5e7cb369e52ffe3fe53a58ea1661b"
+ },
+ "id": "A-gin-088cdd74d4-1",
+ "language": "go",
+ "license": "MIT",
+ "parent": "92dd245c9bef184fcfb5289f31f4247f9fced87b",
+ "project": "gin",
+ "signature": "<=  =>  <",
+ "sites": [
+  {
+   "added": [
+    "\tif v, e := getMinVer(runtime.Version()); e == nil && v < ginSupportMinGoVer {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 69,
+   "old_count": 1,
+   "old_start": 69,
+   "patch": "--- a/debug.go\n+++ b/debug.go\n@@ -66,7 +66,7 @@\n }\n \n func debugPrintWARNINGDefault() {\n-\tif v, e := getMinVer(runtime.Version()); e == nil && v <= ginSupportMinGoVer {\n+\tif v, e := getMinVer(runtime.Version()); e == nil && v < ginSupportMinGoVer {\n \t\tdebugPrint(`[WARNING] Now Gin requires Go 1.15+.\n \n `)\n",
+   "path": "debug.go",
+   "removed": [
+    "\tif v, e := getMinVer(runtime.Version()); e == nil && v <= ginSupportMinGoVer {"
+   ]
+  },
+  {
+   "added": [
+    "\tif e == nil && m < ginSupportMinGoVer {"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 106,
+   "old_count": 1,
+   "old_start": 106,
+   "patch": "--- a/debug_test.go\n+++ b/debug_test.go\n@@ -103,7 +103,7 @@\n \t\tSetMode(TestMode)\n \t})\n \tm, e := getMinVer(runtime.Version())\n-\tif e == nil && m <= ginSupportMinGoVer {\n+\tif e == nil && m < ginSupportMinGoVer {\n \t\tassert.Equal(t, \"[GIN-debug] [WARNING] Now Gin requires Go 1.15+.\\n\\n[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.\\n\\n\", re)\n \t} else {\n \t\tassert.Equal(t, \"[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.\\n\\n\", re)\n",
+   "path": "debug_test.go",
+   "removed": [
+    "\tif e == nil && m <= ginSupportMinGoVer {"
+   ]
+  }
+ ],
+ "subject": "Fix the value of ginSupportMinGoVer constant by semantic (#3221)",
+ "textually_identical": false,
+ "url": "https://github.com/gin-gonic/gin"
+}

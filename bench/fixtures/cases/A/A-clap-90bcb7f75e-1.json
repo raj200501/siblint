@@ -1,0 +1,100 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "90bcb7f75ea1bb52a7c5fab13e36fa365ef8fb6d",
+ "date": "2022-09-20T13:37:02-05:00",
+ "files": {
+  "src/_faq.rs": "52f274439b3608a6fea5b2d0096ee36869603afc505767fb44e7f7823162f5e0",
+  "src/_features.rs": "baddf41ccdc55530096bddb3e8270fc459b6d885a299a3ede9471a1e3e044ef4",
+  "src/error/context.rs": "7434f00f7cc9e706917c125e37d1f5c9e2cf377b8c7f9bcbdc4a7bb51e9ebf9a",
+  "src/error/format.rs": "a5d4a9c5dff66c6dfd9f22267823db2a89c218cf5d4e227e145560d1827595df",
+  "src/lib.rs": "e41b431dbf67672b57c246a617e79bfead790ea03735e232e516e483b6992bd5",
+  "tests/builder/error.rs": "28b19c92a4b3ddbee70b563f58c428537a4fa5ed2a290ae9a37222f8f5b96fc8"
+ },
+ "id": "A-clap-90bcb7f75e-1",
+ "language": "rust",
+ "license": "MIT OR Apache-2.0",
+ "parent": "c26e7fd617cd3c532e464e23ffa9bc1138c1fd49",
+ "project": "clap",
+ "signature": "<nothing>  =>  :: $1",
+ "sites": [
+  {
+   "added": [
+    "    fn format_error(error: &crate::error::Error<Self>) -> StyledStr;"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 18,
+   "old_count": 1,
+   "old_start": 18,
+   "patch": "--- a/src/error/format.rs\n+++ b/src/error/format.rs\n@@ -15,7 +15,7 @@\n /// Defines how to format an error for displaying to the user\n pub trait ErrorFormatter: Sized {\n     /// Stylize the error for the terminal\n-    fn format_error(error: &crate::Error<Self>) -> StyledStr;\n+    fn format_error(error: &crate::error::Error<Self>) -> StyledStr;\n }\n \n /// Report [`ErrorKind`]\n",
+   "path": "src/error/format.rs",
+   "removed": [
+    "    fn format_error(error: &crate::Error<Self>) -> StyledStr;"
+   ]
+  },
+  {
+   "added": [
+    "    fn format_error(error: &crate::error::Error<Self>) -> StyledStr {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 31,
+   "old_count": 1,
+   "old_start": 31,
+   "patch": "--- a/src/error/format.rs\n+++ b/src/error/format.rs\n@@ -28,7 +28,7 @@\n pub struct KindFormatter;\n \n impl ErrorFormatter for KindFormatter {\n-    fn format_error(error: &crate::Error<Self>) -> StyledStr {\n+    fn format_error(error: &crate::error::Error<Self>) -> StyledStr {\n         let mut styled = StyledStr::new();\n         start_error(&mut styled);\n         if let Some(msg) = error.kind().as_str() {\n",
+   "path": "src/error/format.rs",
+   "removed": [
+    "    fn format_error(error: &crate::Error<Self>) -> StyledStr {"
+   ]
+  },
+  {
+   "added": [
+    "    fn format_error(error: &crate::error::Error<Self>) -> StyledStr {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 53,
+   "old_count": 1,
+   "old_start": 53,
+   "patch": "--- a/src/error/format.rs\n+++ b/src/error/format.rs\n@@ -50,7 +50,7 @@\n \n #[cfg(feature = \"error-context\")]\n impl ErrorFormatter for RawFormatter {\n-    fn format_error(error: &crate::Error<Self>) -> StyledStr {\n+    fn format_error(error: &crate::error::Error<Self>) -> StyledStr {\n         let mut styled = StyledStr::new();\n         start_error(&mut styled);\n         if let Some(msg) = error.kind().as_str() {\n",
+   "path": "src/error/format.rs",
+   "removed": [
+    "    fn format_error(error: &crate::Error<Self>) -> StyledStr {"
+   ]
+  },
+  {
+   "added": [
+    "    fn format_error(error: &crate::error::Error<Self>) -> StyledStr {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 90,
+   "old_count": 1,
+   "old_start": 90,
+   "patch": "--- a/src/error/format.rs\n+++ b/src/error/format.rs\n@@ -87,7 +87,7 @@\n \n #[cfg(feature = \"error-context\")]\n impl ErrorFormatter for RichFormatter {\n-    fn format_error(error: &crate::Error<Self>) -> StyledStr {\n+    fn format_error(error: &crate::error::Error<Self>) -> StyledStr {\n         let mut styled = StyledStr::new();\n         start_error(&mut styled);\n \n",
+   "path": "src/error/format.rs",
+   "removed": [
+    "    fn format_error(error: &crate::Error<Self>) -> StyledStr {"
+   ]
+  },
+  {
+   "added": [
+    "fn write_dynamic_context(error: &crate::error::Error, styled: &mut StyledStr) -> bool {"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 122,
+   "old_count": 1,
+   "old_start": 122,
+   "patch": "--- a/src/error/format.rs\n+++ b/src/error/format.rs\n@@ -119,7 +119,7 @@\n \n #[must_use]\n #[cfg(feature = \"error-context\")]\n-fn write_dynamic_context(error: &crate::Error, styled: &mut StyledStr) -> bool {\n+fn write_dynamic_context(error: &crate::error::Error, styled: &mut StyledStr) -> bool {\n     match error.kind() {\n         ErrorKind::ArgumentConflict => {\n             let invalid_arg = error.get(ContextKind::InvalidArg);\n",
+   "path": "src/error/format.rs",
+   "removed": [
+    "fn write_dynamic_context(error: &crate::Error, styled: &mut StyledStr) -> bool {"
+   ]
+  }
+ ],
+ "subject": "fix(error): Use a non-generic Error alias",
+ "textually_identical": false,
+ "url": "https://github.com/clap-rs/clap"
+}

@@ -1,0 +1,63 @@
+{
+ "benchmark": "A",
+ "category": "delete",
+ "commit": "0a88cccd5188074de96f54a4b6b44a63971ac157",
+ "date": "2025-12-17T11:38:12-05:00",
+ "files": {
+  "tests/misc.rs": "630a70358a7435e380014429a8adc5ce8438d949d3dbd8f676cbdec0324bdd78",
+  "tests/util.rs": "895e672f2d4de0bbc8c42f4f80392ee71771bebf2db77a8b364544fb4102edf4"
+ },
+ "id": "A-ripgrep-0a88cccd51-1",
+ "language": "rust",
+ "license": "MIT OR Unlicense",
+ "parent": "cd1f981beafaeb9b61537e47e91314cea125400b",
+ "project": "ripgrep",
+ "signature": "# [ cfg ( not ( target_arch = \"riscv64\" ) ) ]  =>  <nothing>",
+ "sites": [
+  {
+   "added": [],
+   "is_test": true,
+   "new_count": 0,
+   "new_start": 925,
+   "old_count": 2,
+   "old_start": 925,
+   "patch": "--- a/tests/misc.rs\n+++ b/tests/misc.rs\n@@ -922,8 +922,6 @@\n     eqnice!(expected, cmd.stdout());\n });\n \n-// lz4 decompression tool doesn't work under RISC-V QEMU emulation in CI\n-#[cfg(not(target_arch = \"riscv64\"))]\n rgtest!(compressed_lz4, |dir: Dir, mut cmd: TestCommand| {\n     if !cmd_exists(\"lz4\") {\n         return;\n",
+   "path": "tests/misc.rs",
+   "removed": [
+    "// lz4 decompression tool doesn't work under RISC-V QEMU emulation in CI",
+    "#[cfg(not(target_arch = \"riscv64\"))]"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": true,
+   "new_count": 0,
+   "new_start": 955,
+   "old_count": 2,
+   "old_start": 957,
+   "patch": "--- a/tests/misc.rs\n+++ b/tests/misc.rs\n@@ -954,8 +954,6 @@\n     eqnice!(expected, cmd.stdout());\n });\n \n-// brotli decompression tool doesn't work under RISC-V QEMU emulation in CI\n-#[cfg(not(target_arch = \"riscv64\"))]\n rgtest!(compressed_brotli, |dir: Dir, mut cmd: TestCommand| {\n     if !cmd_exists(\"brotli\") {\n         return;\n",
+   "path": "tests/misc.rs",
+   "removed": [
+    "// brotli decompression tool doesn't work under RISC-V QEMU emulation in CI",
+    "#[cfg(not(target_arch = \"riscv64\"))]"
+   ]
+  },
+  {
+   "added": [],
+   "is_test": true,
+   "new_count": 0,
+   "new_start": 970,
+   "old_count": 2,
+   "old_start": 974,
+   "patch": "--- a/tests/misc.rs\n+++ b/tests/misc.rs\n@@ -971,8 +971,6 @@\n     eqnice!(expected, cmd.stdout());\n });\n \n-// zstd decompression tool doesn't work under RISC-V QEMU emulation in CI\n-#[cfg(not(target_arch = \"riscv64\"))]\n rgtest!(compressed_zstd, |dir: Dir, mut cmd: TestCommand| {\n     if !cmd_exists(\"zstd\") {\n         return;\n",
+   "path": "tests/misc.rs",
+   "removed": [
+    "// zstd decompression tool doesn't work under RISC-V QEMU emulation in CI",
+    "#[cfg(not(target_arch = \"riscv64\"))]"
+   ]
+  }
+ ],
+ "subject": "Fix compression tests in QEMU cross-compilation environments (#3248)",
+ "textually_identical": false,
+ "url": "https://github.com/BurntSushi/ripgrep"
+}

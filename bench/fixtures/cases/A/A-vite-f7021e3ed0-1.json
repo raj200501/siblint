@@ -1,0 +1,51 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "f7021e3ed00ce316e0d04e86fdc1a760c863979d",
+ "date": "2022-10-26T14:59:16+02:00",
+ "files": {
+  "packages/vite/src/node/build.ts": "738a0586ec39bdc7e9d1dae9c7e679c5ec2191bbaa04f6d7af9cbaf57ec7a3ec",
+  "packages/vite/src/node/config.ts": "a362a73d8a9c07f4bc8b20ecee5e1b592104ebfa2a59e59303b3cbc03f190a52"
+ },
+ "id": "A-vite-f7021e3ed0-1",
+ "language": "typescript",
+ "license": "MIT",
+ "parent": "bb954672e3ee863e5cb37fa78167e5fc6df9ae4e",
+ "project": "vite",
+ "signature": "raw ?.  =>  userBuildOptions .",
+ "sites": [
+  {
+   "added": [
+    "      ...userBuildOptions.commonjsOptions"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 337,
+   "old_count": 1,
+   "old_start": 329,
+   "patch": "--- a/packages/vite/src/node/build.ts\n+++ b/packages/vite/src/node/build.ts\n@@ -326,7 +326,7 @@\n     commonjsOptions: {\n       include: [/node_modules/],\n       extensions: ['.js', '.cjs'],\n-      ...raw?.commonjsOptions\n+      ...userBuildOptions.commonjsOptions\n     },\n     dynamicImportVarsOptions: {\n       warnOnError: true,\n",
+   "path": "packages/vite/src/node/build.ts",
+   "removed": [
+    "      ...raw?.commonjsOptions"
+   ]
+  },
+  {
+   "added": [
+    "      ...userBuildOptions.dynamicImportVarsOptions"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 342,
+   "old_count": 1,
+   "old_start": 334,
+   "patch": "--- a/packages/vite/src/node/build.ts\n+++ b/packages/vite/src/node/build.ts\n@@ -331,7 +331,7 @@\n     dynamicImportVarsOptions: {\n       warnOnError: true,\n       exclude: [/node_modules/],\n-      ...raw?.dynamicImportVarsOptions\n+      ...userBuildOptions.dynamicImportVarsOptions\n     },\n     // Resolve to false | object\n     modulePreload:\n",
+   "path": "packages/vite/src/node/build.ts",
+   "removed": [
+    "      ...raw?.dynamicImportVarsOptions"
+   ]
+  }
+ ],
+ "subject": "fix(config): resolve build options with fallback (#10645)",
+ "textually_identical": false,
+ "url": "https://github.com/vitejs/vite"
+}

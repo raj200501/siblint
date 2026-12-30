@@ -1,0 +1,69 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "54474ceb0d1467d90bf047415d1c1f135263d983",
+ "date": "2025-06-06T12:47:38+05:00",
+ "files": {
+  "scrapy/core/scraper.py": "e795c994d8cd204166a66ccbde23c50265da2d5efe33b12973000cdd526715b5",
+  "scrapy/logformatter.py": "682f40ff356799c675b6e158f6691714b3c5ec98f922038020821c7646713612",
+  "tests/test_crawl.py": "d6bc6f4b1dd0f4a00a727cb3c89972edf943e6625b358ce8840a983ccb111dec"
+ },
+ "id": "A-scrapy-54474ceb0d-2",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "3d382aa650735827647093dfb157d5bd2f15efc1",
+ "project": "scrapy",
+ "signature": "<nothing>  =>  Failure |",
+ "sites": [
+  {
+   "added": [
+    "    async def start_itemproc(",
+    "        self, item: Any, *, response: Response | Failure | None",
+    "    ) -> None:"
+   ],
+   "is_test": false,
+   "new_count": 3,
+   "new_start": 376,
+   "old_count": 1,
+   "old_start": 371,
+   "patch": "--- a/scrapy/core/scraper.py\n+++ b/scrapy/core/scraper.py\n@@ -368,7 +368,9 @@\n             )\n \n     @deferred_f_from_coro_f\n-    async def start_itemproc(self, item: Any, *, response: Response | None) -> None:\n+    async def start_itemproc(\n+        self, item: Any, *, response: Response | Failure | None\n+    ) -> None:\n         \"\"\"Send *item* to the item pipelines for processing.\n \n         *response* is the source of the item data. If the item does not come\n",
+   "path": "scrapy/core/scraper.py",
+   "removed": [
+    "    async def start_itemproc(self, item: Any, *, response: Response | None) -> None:"
+   ]
+  },
+  {
+   "added": [
+    "        response: Response | Failure | None,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 119,
+   "old_count": 1,
+   "old_start": 119,
+   "patch": "--- a/scrapy/logformatter.py\n+++ b/scrapy/logformatter.py\n@@ -116,7 +116,7 @@\n         self,\n         item: Any,\n         exception: BaseException,\n-        response: Response | None,\n+        response: Response | Failure | None,\n         spider: Spider,\n     ) -> LogFormatterResult:\n         \"\"\"Logs a message when an item is dropped while it is passing through the item pipeline.\"\"\"\n",
+   "path": "scrapy/logformatter.py",
+   "removed": [
+    "        response: Response | None,"
+   ]
+  },
+  {
+   "added": [
+    "        response: Response | Failure | None,"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 140,
+   "old_count": 1,
+   "old_start": 140,
+   "patch": "--- a/scrapy/logformatter.py\n+++ b/scrapy/logformatter.py\n@@ -137,7 +137,7 @@\n         self,\n         item: Any,\n         exception: BaseException,\n-        response: Response | None,\n+        response: Response | Failure | None,\n         spider: Spider,\n     ) -> LogFormatterResult:\n         \"\"\"Logs a message when an item causes an error while it is passing\n",
+   "path": "scrapy/logformatter.py",
+   "removed": [
+    "        response: Response | None,"
+   ]
+  }
+ ],
+ "subject": "Fix a regression in errback result handling. (#6863)",
+ "textually_identical": false,
+ "url": "https://github.com/scrapy/scrapy"
+}

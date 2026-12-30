@@ -1,0 +1,96 @@
+{
+ "benchmark": "A",
+ "category": "replace",
+ "commit": "d2fe5817b8c4e4c1a00cb466cddfb56b32ec223b",
+ "date": "2023-10-05T23:17:18+04:00",
+ "files": {
+  "doc/conf.py": "748ceff903b665c9eb8346f26fccf6bd49f83440d42d930a8dbb15f598fe7aa6",
+  "networkx/utils/backends.py": "b07cc2acbcfb73053376097c3ae9e5f8f9b4242019fe0eff341a7dd7a42251f6"
+ },
+ "id": "A-networkx-d2fe5817b8-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "ba11717e40ac4466f322f1c448eb70a5914c8b6e",
+ "project": "networkx",
+ "signature": "plugins [ ] . load (  =>  $1 . _load_backend (",
+ "sites": [
+  {
+   "added": [
+    "            backend = self._load_backend(plugin_name)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 504,
+   "old_count": 1,
+   "old_start": 465,
+   "patch": "--- a/networkx/utils/backends.py\n+++ b/networkx/utils/backends.py\n@@ -462,7 +462,7 @@\n                     f\"{self.name}() has networkx and {plugin_name} graphs, but NetworkX is not \"\n                     f\"configured to automatically convert graphs from networkx to {plugin_name}.\"\n                 )\n-            backend = plugins[plugin_name].load()\n+            backend = self._load_backend(plugin_name)\n             if hasattr(backend, self.name):\n                 if \"networkx\" in plugin_names:\n                     # We need to convert networkx graphs to backend graphs\n",
+   "path": "networkx/utils/backends.py",
+   "removed": [
+    "            backend = plugins[plugin_name].load()"
+   ]
+  },
+  {
+   "added": [
+    "        backend = self._load_backend(plugin_name)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 544,
+   "old_count": 1,
+   "old_start": 499,
+   "patch": "--- a/networkx/utils/backends.py\n+++ b/networkx/utils/backends.py\n@@ -496,7 +496,7 @@\n \n     def _can_backend_run(self, plugin_name, /, *args, **kwargs):\n         \"\"\"Can the specified backend run this algorithms with these arguments?\"\"\"\n-        backend = plugins[plugin_name].load()\n+        backend = self._load_backend(plugin_name)\n         return hasattr(backend, self.name) and (\n             not hasattr(backend, \"can_run\") or backend.can_run(self.name, args, kwargs)\n         )\n",
+   "path": "networkx/utils/backends.py",
+   "removed": [
+    "        backend = plugins[plugin_name].load()"
+   ]
+  },
+  {
+   "added": [
+    "        backend = self._load_backend(plugin_name)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 693,
+   "old_count": 1,
+   "old_start": 648,
+   "patch": "--- a/networkx/utils/backends.py\n+++ b/networkx/utils/backends.py\n@@ -645,7 +645,7 @@\n \n         # It should be safe to assume that we either have networkx graphs or backend graphs.\n         # Future work: allow conversions between backends.\n-        backend = plugins[plugin_name].load()\n+        backend = self._load_backend(plugin_name)\n         for gname in self.graphs:\n             if gname in self.list_graphs:\n                 bound.arguments[gname] = [\n",
+   "path": "networkx/utils/backends.py",
+   "removed": [
+    "        backend = plugins[plugin_name].load()"
+   ]
+  },
+  {
+   "added": [
+    "        backend = self._load_backend(plugin_name)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 752,
+   "old_count": 1,
+   "old_start": 707,
+   "patch": "--- a/networkx/utils/backends.py\n+++ b/networkx/utils/backends.py\n@@ -704,7 +704,7 @@\n \n     def _convert_and_call(self, plugin_name, args, kwargs, *, fallback_to_nx=False):\n         \"\"\"Call this dispatchable function with a backend, converting graphs if necessary.\"\"\"\n-        backend = plugins[plugin_name].load()\n+        backend = self._load_backend(plugin_name)\n         if not self._can_backend_run(plugin_name, *args, **kwargs):\n             if fallback_to_nx:\n                 return self.orig_func(*args, **kwargs)\n",
+   "path": "networkx/utils/backends.py",
+   "removed": [
+    "        backend = plugins[plugin_name].load()"
+   ]
+  },
+  {
+   "added": [
+    "        backend = self._load_backend(plugin_name)"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 777,
+   "old_count": 1,
+   "old_start": 732,
+   "patch": "--- a/networkx/utils/backends.py\n+++ b/networkx/utils/backends.py\n@@ -729,7 +729,7 @@\n         self, plugin_name, args, kwargs, *, fallback_to_nx=False\n     ):\n         \"\"\"Call this dispatchable function with a backend; for use with testing.\"\"\"\n-        backend = plugins[plugin_name].load()\n+        backend = self._load_backend(plugin_name)\n         if not self._can_backend_run(plugin_name, *args, **kwargs):\n             if fallback_to_nx:\n                 return self.orig_func(*args, **kwargs)\n",
+   "path": "networkx/utils/backends.py",
+   "removed": [
+    "        backend = plugins[plugin_name].load()"
+   ]
+  }
+ ],
+ "subject": "Add \"networkx.plugin_info\" entry point and update docstring (#6911)",
+ "textually_identical": true,
+ "url": "https://github.com/networkx/networkx"
+}

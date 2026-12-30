@@ -1,0 +1,57 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2026-07-08T17:49:29+05:00",
+  "followup": "2026-07-29T14:39:27+05:00"
+ },
+ "days_between": 20,
+ "files": {
+  "scrapy/downloadermiddlewares/httpcache.py": "b464de743bf1ef64d2d532f815c79433ce54cd5e48a8dc73d11c6bb358713913",
+  "scrapy/exporters.py": "64204df3e6d2128c8d2060fbc29c52b886118f7ccc10b7c2cfe306fbb58b15f3",
+  "tests/test_exporters.py": "a3d0340ae09f2ba4558dbf7210ce7abdf64accf91607650a0b939089480a47fb"
+ },
+ "first_commit": "9d9950df69477ee1916bb0b9102fb5385e77d027",
+ "first_parent": "61f99f2df1d373d3387c5d2dffa33b38e14164fb",
+ "followup_commit": "0cbb20e8e83996a4d8a3339254c2d7e9b763ce7f",
+ "followup_parent": "8b5147ae2ec62bca66e3b957a8d0f1c3654ecf2e",
+ "id": "B-scrapy-9d9950df69-0cbb20e8e8-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "project": "scrapy",
+ "seed_patch": "diff --git a/scrapy/exporters.py b/scrapy/exporters.py\nindex c3540d72..5a11df83 100644\n--- a/scrapy/exporters.py\n+++ b/scrapy/exporters.py\n@@ -5,6 +5,7 @@ Item Exporters are used to export/serialize items into different formats.\n from __future__ import annotations\n \n import csv\n+import logging\n import marshal\n import pickle\n import pprint\n@@ -24,6 +25,8 @@ from scrapy.utils.serialize import ScrapyJSONEncoder\n if TYPE_CHECKING:\n     from json import JSONEncoder\n \n+logger = logging.getLogger(__name__)\n+\n __all__ = [\n     \"BaseItemExporter\",\n     \"CsvItemExporter\",\n@@ -254,6 +257,8 @@ class CsvItemExporter(BaseItemExporter):\n         self.csv_writer = csv.writer(self.stream, **self._kwargs)\n         self._headers_not_written = True\n         self._join_multivalued = join_multivalued\n+        self._autodetected_fields = False\n+        self._data_loss_warned = False\n \n     def serialize_field(\n         self, field: Mapping[str, Any] | Field, name: str, value: Any\n@@ -274,6 +279,22 @@ class CsvItemExporter(BaseItemExporter):\n             self._headers_not_written = False\n             self._write_headers_and_set_fields_to_export(item)\n \n+        if (\n+            self._autodetected_fields\n+            and self.fields_to_export is not None\n+            and not self._data_loss_warned\n+        ):\n+            item_fields = ItemAdapter(item).field_names()\n+            dropped_fields = set(item_fields) - set(self.fields_to_export)\n+\n+            if dropped_fields:\n+                dropped_fields_display = sorted(dropped_fields)\n+                logger.warning(\n+                    f\"CSVExporter dropped fields {dropped_fields_display}. \"\n+                    f\"To avoid this, fully configure your FEED_EXPORT_FIELDS setting. \"\n+                    f\"See: https://docs.scrapy.org/en/latest/topics/feed-exports.html#feed-export-fields\",\n+                )\n+                self._data_loss_warned = True\n         fields = self._get_serialized_fields(item, default_value=\"\", include_empty=True)\n         values = list(self._build_row(x for _, x in fields))\n         self.csv_writer.writerow(values)\n@@ -293,6 +314,7 @@ class CsvItemExporter(BaseItemExporter):\n             if not self.fields_to_export:\n                 # use declared field names, or keys if the item is a dict\n                 self.fields_to_export = ItemAdapter(item).field_names()\n+                self._autodetected_fields = True\n             fields: Iterable[str]\n             if isinstance(self.fields_to_export, Mapping):\n                 fields = self.fields_to_export.values()\n",
+ "seed_sites": [
+  {
+   "added": [
+    "logger = logging.getLogger(__name__)",
+    ""
+   ],
+   "is_test": false,
+   "new_count": 2,
+   "new_start": 28,
+   "old_count": 0,
+   "old_start": 27,
+   "path": "scrapy/exporters.py",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  logger = logging . getLogger ( __name__ )",
+ "subjects": {
+  "first": "Fix silent data loss in CsvItemExporter (closes #4002) (#7651)",
+  "followup": "Treat broken cache records as cache misses (#7805)"
+ },
+ "target": {
+  "added": [
+   "logger = logging.getLogger(__name__)",
+   "",
+   ""
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 31,
+  "path": "scrapy/downloadermiddlewares/httpcache.py",
+  "removed": []
+ },
+ "textually_identical": false,
+ "url": "https://github.com/scrapy/scrapy"
+}

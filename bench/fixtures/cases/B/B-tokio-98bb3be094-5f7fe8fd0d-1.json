@@ -1,0 +1,57 @@
+{
+ "benchmark": "B",
+ "category": "insert",
+ "dates": {
+  "first": "2023-09-19T00:16:15+02:00",
+  "followup": "2023-12-29T17:22:54+01:00"
+ },
+ "days_between": 101,
+ "files": {
+  "tokio/src/future/block_on.rs": "9de4bd3737836583d864fc6e8b7dbce0d03061247295b8647f82d49c53628958",
+  "tokio/src/future/maybe_done.rs": "9042619f2a907e81763ac6082c080faa28af5d571dd49e82b60f3f14d58598f3",
+  "tokio/src/future/mod.rs": "6f28857347c50cd6467f1ca7d1b1028b633de7d142c3f3ca710a8693d1e839f9",
+  "tokio/src/future/poll_fn.rs": "13c8e4b1e26fea2b2b86a0184d7cfee62b0884312c152a5e281faf20958a8427",
+  "tokio/src/future/trace.rs": "c42712a8d372922eba7e05cd21382fe5df5eec02cbcc870062100b59ab99654f",
+  "tokio/src/future/try_join.rs": "0ea5a069b17a34bbc091acbd74b9d51794a55a85dfa63fe2404d5ee91a4f0038"
+ },
+ "first_commit": "98bb3be0943920d29889b2200ea0cdb206d4d7a5",
+ "first_parent": "edd172cd3257e36cdfb2925716cdfddb91c4c038",
+ "followup_commit": "5f7fe8fd0d3d529a7282e674240cdd76b11d3730",
+ "followup_parent": "52f28dcb4f12dd6b626776b3297f0bf3c11b9169",
+ "id": "B-tokio-98bb3be094-5f7fe8fd0d-1",
+ "language": "rust",
+ "license": "MIT",
+ "project": "tokio",
+ "seed_patch": "diff --git a/tokio/src/future/mod.rs b/tokio/src/future/mod.rs\nindex 084ddc57..7c883eb3 100644\n--- a/tokio/src/future/mod.rs\n+++ b/tokio/src/future/mod.rs\n@@ -20,6 +20,7 @@ cfg_sync! {\n \n cfg_trace! {\n     mod trace;\n+    #[allow(unused_imports)]\n     pub(crate) use trace::InstrumentedFuture as Future;\n }\n \n",
+ "seed_sites": [
+  {
+   "added": [
+    "    #[allow(unused_imports)]"
+   ],
+   "is_test": false,
+   "new_count": 1,
+   "new_start": 23,
+   "old_count": 0,
+   "old_start": 23,
+   "path": "tokio/src/future/mod.rs",
+   "removed": []
+  }
+ ],
+ "signature": "<nothing>  =>  # [ allow ( unused_imports ) ]",
+ "subjects": {
+  "first": "ci: fix ci on tokio-1.20.x (#5999)",
+  "followup": "ci: fix new warnings on 1.75.0 (#6255)"
+ },
+ "target": {
+  "added": [
+   "#[allow(unused_imports)]"
+  ],
+  "is_test": false,
+  "old_count": 0,
+  "old_start": 9,
+  "path": "tokio/src/future/mod.rs",
+  "removed": []
+ },
+ "textually_identical": true,
+ "url": "https://github.com/tokio-rs/tokio"
+}

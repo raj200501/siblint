@@ -1,0 +1,80 @@
+{
+ "benchmark": "A",
+ "category": "update-operator",
+ "commit": "826514b8eb18f6c314cf566630253d35c89e42c3",
+ "date": "2023-08-16T13:37:56-07:00",
+ "files": {
+  "tests/test_basic.py": "79a92e9c8f047275be8bd603f628433e58941e9e945be0897f168f2910554570"
+ },
+ "id": "A-flask-826514b8eb-1",
+ "language": "python",
+ "license": "BSD-3-Clause",
+ "parent": "6d266f63633f5f127165d4ef836db14a59bbc106",
+ "project": "flask",
+ "signature": "==  =>  is",
+ "sites": [
+  {
+   "added": [
+    "        assert type(s[\"b\"]) is bytes"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 434,
+   "old_count": 1,
+   "old_start": 434,
+   "patch": "--- a/tests/test_basic.py\n+++ b/tests/test_basic.py\n@@ -431,7 +431,7 @@\n         client.get(\"/\")\n         s = flask.session\n         assert s[\"t\"] == (1, 2, 3)\n-        assert type(s[\"b\"]) == bytes\n+        assert type(s[\"b\"]) is bytes\n         assert s[\"b\"] == b\"\\xff\"\n         assert type(s[\"m\"]) == Markup\n         assert s[\"m\"] == Markup(\"<html>\")\n",
+   "path": "tests/test_basic.py",
+   "removed": [
+    "        assert type(s[\"b\"]) == bytes"
+   ]
+  },
+  {
+   "added": [
+    "        assert type(s[\"m\"]) is Markup"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 436,
+   "old_count": 1,
+   "old_start": 436,
+   "patch": "--- a/tests/test_basic.py\n+++ b/tests/test_basic.py\n@@ -433,7 +433,7 @@\n         assert s[\"t\"] == (1, 2, 3)\n         assert type(s[\"b\"]) == bytes\n         assert s[\"b\"] == b\"\\xff\"\n-        assert type(s[\"m\"]) == Markup\n+        assert type(s[\"m\"]) is Markup\n         assert s[\"m\"] == Markup(\"<html>\")\n         assert s[\"u\"] == the_uuid\n         assert s[\"d\"] == now\n",
+   "path": "tests/test_basic.py",
+   "removed": [
+    "        assert type(s[\"m\"]) == Markup"
+   ]
+  },
+  {
+   "added": [
+    "        assert type(exc) is ZeroDivisionError"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 763,
+   "old_count": 1,
+   "old_start": 763,
+   "patch": "--- a/tests/test_basic.py\n+++ b/tests/test_basic.py\n@@ -760,7 +760,7 @@\n \n     @app.teardown_request\n     def teardown_request1(exc):\n-        assert type(exc) == ZeroDivisionError\n+        assert type(exc) is ZeroDivisionError\n         called.append(True)\n         # This raises a new error and blows away sys.exc_info(), so we can\n         # test that all teardown_requests get passed the same original\n",
+   "path": "tests/test_basic.py",
+   "removed": [
+    "        assert type(exc) == ZeroDivisionError"
+   ]
+  },
+  {
+   "added": [
+    "        assert type(exc) is ZeroDivisionError"
+   ],
+   "is_test": true,
+   "new_count": 1,
+   "new_start": 775,
+   "old_count": 1,
+   "old_start": 775,
+   "patch": "--- a/tests/test_basic.py\n+++ b/tests/test_basic.py\n@@ -772,7 +772,7 @@\n \n     @app.teardown_request\n     def teardown_request2(exc):\n-        assert type(exc) == ZeroDivisionError\n+        assert type(exc) is ZeroDivisionError\n         called.append(True)\n         # This raises a new error and blows away sys.exc_info(), so we can\n         # test that all teardown_requests get passed the same original\n",
+   "path": "tests/test_basic.py",
+   "removed": [
+    "        assert type(exc) == ZeroDivisionError"
+   ]
+  }
+ ],
+ "subject": "fix flake8 bugbear findings",
+ "textually_identical": false,
+ "url": "https://github.com/pallets/flask"
+}

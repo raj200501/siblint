@@ -1,0 +1,62 @@
+{
+ "benchmark": "A",
+ "category": "insert",
+ "commit": "183a1a9f674fd0d0694446cc1431e62215fcb3b7",
+ "date": "2021-09-13T16:31:34-04:00",
+ "files": {
+  "src/elements/element.arc.js": "86505b63580278b4e623425149f84badb8d8ee3eae12a7204747aab10e0c1a84",
+  "src/elements/element.line.js": "4a1839a8adf65f5fb2c7ea45f1dd116ed087125934e94d11571577920503fc74",
+  "src/elements/element.point.js": "fbcfd1086d6cb225330590492b4315790b19a4b09f0e3626f006a64aa3f6d4cb",
+  "src/elements/index.js": "16597b54f2b4d3919804bec96dac595933e74ce476985d5f80331a953f5f38a7",
+  "src/helpers/helpers.color.js": "f4979d4630ea63b495c9036cc65ac801592346a158b5872bc61d8ffb36b601f5",
+  "src/helpers/helpers.interpolation.js": "b14631c64ffadb3b49e9401f98610f669e44317d7af03cadb86bffcfa935c343",
+  "src/helpers/helpers.intl.js": "a1814f9e533ecce1997f02bbc62d276c007b5bea8dca2e1e62a7748c0b4f11ab",
+  "src/helpers/helpers.segment.js": "2d8e94e844f4573e8059470876ebae7a80b023d76cad76c422e86a778b4d4bcc",
+  "test/fixtures/controller.line/segments/gap.js": "d9ed4cd83d83fd5c0e10a62129076f41852dc53b116bde53ab191565350b52e3",
+  "test/fixtures/controller.line/segments/single.js": "c5600276f007bc4ad19a4760a296017a2f4c3a975ad69953fca8207f7749377d",
+  "test/fixtures/plugin.filler/line/segments/gap.js": "973fe24cce3f952ece184f98a5f1d94e2bb8453e49138409fc71cccd4f408f0a"
+ },
+ "id": "A-chartjs-183a1a9f67-1",
+ "language": "javascript",
+ "license": "MIT",
+ "parent": "0e64e53a59df1e0ba8ab6bd429334badb0a2afbc",
+ "project": "chartjs",
+ "signature": "<nothing>  =>  , spanGaps : true",
+ "sites": [
+  {
+   "added": [
+    "        },",
+    "        spanGaps: true"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 12,
+   "old_count": 1,
+   "old_start": 12,
+   "patch": "--- a/test/fixtures/controller.line/segments/gap.js\n+++ b/test/fixtures/controller.line/segments/gap.js\n@@ -9,7 +9,8 @@\n         segment: {\n           borderColor: ctx => ctx.p0.skip || ctx.p1.skip ? 'red' : undefined,\n           borderDash: ctx => ctx.p0.skip || ctx.p1.skip ? [5, 5] : undefined\n-        }\n+        },\n+        spanGaps: true\n       }]\n     },\n     options: {\n",
+   "path": "test/fixtures/controller.line/segments/gap.js",
+   "removed": [
+    "        }"
+   ]
+  },
+  {
+   "added": [
+    "        },",
+    "        spanGaps: true"
+   ],
+   "is_test": true,
+   "new_count": 2,
+   "new_start": 13,
+   "old_count": 1,
+   "old_start": 13,
+   "patch": "--- a/test/fixtures/plugin.filler/line/segments/gap.js\n+++ b/test/fixtures/plugin.filler/line/segments/gap.js\n@@ -10,7 +10,8 @@\n         fill: true,\n         segment: {\n           backgroundColor: ctx => ctx.p0.skip || ctx.p1.skip ? 'red' : undefined,\n-        }\n+        },\n+        spanGaps: true\n       }]\n     },\n     options: {\n",
+   "path": "test/fixtures/plugin.filler/line/segments/gap.js",
+   "removed": [
+    "        }"
+   ]
+  }
+ ],
+ "subject": "Fix segment styling with gaps (#9644)",
+ "textually_identical": true,
+ "url": "https://github.com/chartjs/Chart.js"
+}
