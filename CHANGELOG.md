@@ -69,4 +69,5 @@ First release.
   containing the changed token. The two twin cases, in which the edit is
   reported above the token, are pinned and described in `docs/DESIGN.md`.
 - Tests: `tests/test_docs.py` checks every Markdown file against the
-  repository: links, heading anchors, back-quoted paths, code blocks, tables.
+  repository: links, heading anchors, back-quoted paths, tables, and code
+  blocks, whose lines must fit 88 columns.

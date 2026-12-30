@@ -97,6 +97,12 @@ pytest -m hypothesis --hypothesis-seed=12345
   entry in `docs/SCHEMA.md` and, if it is not backwards compatible, a new
   schema version.
 - **Design decisions** go into `docs/DESIGN.md`, including what did not work.
+- **Markdown files are checked against the repository.** `tests/test_docs.py`
+  fails on a link or heading anchor that does not resolve, on a back-quoted
+  path that does not exist, and on a code block that is not closed, names no
+  language or has a line wider than 88 characters, which GitHub would cut
+  off. The tables of `docs/PAPER.md` are copies of the README's; copy a block
+  again when `tests/test_paper.py` says that it differs.
 
 ## The benchmark corpus
 
