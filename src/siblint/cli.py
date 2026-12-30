@@ -33,7 +33,12 @@ _LAST_RUN = "last-run.json"
 
 
 def _add_diff_args(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--repo", default=".", metavar="DIR", help="repository root (default: .)")
+    p.add_argument(
+        "--repo",
+        default=".",
+        metavar="DIR",
+        help="repository root, or a directory in it to check only that directory (default: .)",
+    )
     src = p.add_mutually_exclusive_group()
     src.add_argument(
         "--base", metavar="REF", help="compare the working tree with this git ref (default: HEAD)"

@@ -177,6 +177,13 @@ above the threshold (`--min-confidence`, a probability from 0 to 1, default
 threshold outside that range is a usage error: `--min-confidence 50` would
 otherwise report nothing and pass every diff.
 
+`--repo DIR` (default: the current directory) names the repository root. It
+may also be a directory inside a work tree: the check is then limited to that
+directory, and paths, and with them candidate ids, are relative to it. Without
+`--patch`, only changes below DIR are read; the paths in a patch file are
+taken relative to DIR, and a file that is not there is reported as skipped.
+Run from the root to check the whole repository.
+
 Output formats: `text` for people, `json` following the versioned schema in
 [`docs/SCHEMA.md`](docs/SCHEMA.md), `sarif` (2.1.0) for code-scanning upload and
 `github` for workflow annotations. Candidate ids (`SIB-` and twelve hex digits)
