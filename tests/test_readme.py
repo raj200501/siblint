@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+import siblint
+from conftest import RepoFactory, edit
 from siblint.bench import perf, readme
 from siblint.bench.run import render_markdown
 from siblint.cli import main
@@ -97,6 +99,32 @@ def test_quickstart_output_is_what_the_commands_print(
     capsys.readouterr()
     assert main(["check", "--repo", str(dest), "--patch", str(dest / "seed.patch")]) == 1
     assert capsys.readouterr().out == shown.group(1)
+
+
+def test_python_example_runs_as_written(
+    make_repo: RepoFactory, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The Python API example, with only the repository path filled in."""
+    blocks = re.findall(r"```python\n(.*?)```", README, re.S)
+    assert len(blocks) == 1
+    code = blocks[0]
+    assert '"path/to/repo"' in code
+    repo = make_repo(
+        {
+            "store.py": (
+                "def drop(d, k):\n    del d[k]\n\n\ndef evict(cache, key):\n    del cache[key]\n"
+            ),
+        }
+    )
+    edit(repo, "store.py", "del d[k]", "d.pop(k, None)")
+    exec(compile(code.replace('"path/to/repo"', repr(str(repo))), "README.md", "exec"), {})
+    printed = capsys.readouterr().out
+    (candidate,) = siblint.check(repo)
+    head = f"{candidate.id} store.py {candidate.location.start_line} "
+    assert printed.startswith(head + f"{round(candidate.confidence, 2)}\n")
+    assert candidate.patch is not None
+    assert printed.endswith(candidate.patch + "\n")
+    assert "+    cache.pop(key, None)" in printed
 
 
 def test_readme_names_files_that_exist() -> None:
