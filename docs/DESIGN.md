@@ -494,6 +494,17 @@ must not be skipped in silence.
   for a mechanical migration and right for `i += 1`.
 * **A file with one very long line is minified**, including a hand-written
   one. It is not searched.
+* **A directory inside a work tree is a repository of its own.** `--repo DIR`
+  for such a directory checks that directory only, with paths and ids
+  relative to it. Looking up the work tree's root instead would make a check
+  from a subdirectory equal to one from the root, and would change what the
+  argument means for anyone who uses it to check one package of a large
+  repository. The behaviour is kept, documented and tested.
+* **The command line refuses a threshold that cannot be met.**
+  `--min-confidence` outside 0 to 1 is a usage error, because a threshold in
+  percent would otherwise pass every diff without a word. The Python API
+  takes any number, as before.
+* **Indentation is translated only between tabs and spaces** (section 6).
 * **The seed is described as it was.** A candidate's `seed` gives the path
   and lines of the edited code before the change, also when the diff renames
   the file.
