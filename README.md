@@ -374,10 +374,10 @@ k.
   found that the sampled benchmark A cases are all real sibling sets, but only
   about half of them are behaviour fixes; the rest are refactors, renames,
   typing and test-expectation updates applied at several sites.
-- **In-sample ranking.** The coefficients of the confidence model were fitted
-  on benchmark A (next section), so the ranking figures for siblint on
-  benchmark A are in-sample for those ten coefficients. Benchmark B was not
-  used for fitting.
+- **In-sample ranking.** The ten coefficients of the confidence model and the
+  factor for parity candidates were fitted on benchmark A (next section), so
+  the ranking figures for siblint on benchmark A are in-sample for them.
+  Benchmark B was not used for fitting.
 
 ### Confidence
 
@@ -393,8 +393,9 @@ siblint bench calibrate
 ```
 
 The figures below are cross-validated by project: every candidate is scored by
-a model fitted on the other projects. Calibration error is the mean distance
-between confidence and observed hit rate over ten bins.
+a model fitted on the other projects. Calibration error is the distance
+between mean confidence and observed hit rate in ten bins of equal width,
+averaged with each bin weighted by its size.
 
 <!-- generated:calibration-summary -->
 | candidates | model | number | hits | calibration error (%) | Brier score |
@@ -588,8 +589,9 @@ Siblings siblint cannot find:
 - Sites of an edit that is one of several unrelated edits in a hunk that the
   tree diff could not separate. Each edit is generalized on its own; several
   hunks are never merged into one pattern.
-- Enumeration sites that share fewer than two members with the changed one, or
-  whose members are computed.
+- Enumeration sites that share fewer than two members with the changed one,
+  or less than 60% of the smaller of the two member sets, or whose members are
+  computed.
 
 False positives to expect:
 
