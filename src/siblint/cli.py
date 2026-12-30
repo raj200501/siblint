@@ -43,9 +43,35 @@ def _add_diff_args(p: argparse.ArgumentParser) -> None:
     )
 
 
+def _probability(text: str) -> float:
+    """``--min-confidence``: a number from 0 to 1.
+
+    A value above 1 would report nothing and let every check pass, which is
+    what ``--min-confidence 50`` did before it was rejected.
+    """
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text!r} is not a number") from None
+    if not 0.0 <= value <= 1.0:
+        hint = "; confidence is a probability, not a percentage" if value > 1.0 else ""
+        raise argparse.ArgumentTypeError(f"{text} is not between 0 and 1{hint}")
+    return value
+
+
+def _count(text: str) -> int:
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text!r} is not a whole number") from None
+    if value < 0:
+        raise argparse.ArgumentTypeError(f"{text} is negative")
+    return value
+
+
 def _add_engine_args(p: argparse.ArgumentParser) -> None:
     p.add_argument(
-        "--ring", type=int, default=3, metavar="K", help="context ring depth (default 3)"
+        "--ring", type=_count, default=3, metavar="K", help="context ring depth (default 3)"
     )
     p.add_argument(
         "--strict", action="store_true", help="no loose matching: holes bind leaves only"
@@ -69,14 +95,14 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--format", choices=FORMATS, default="text", help="output format")
     check.add_argument(
         "--min-confidence",
-        type=float,
+        type=_probability,
         default=DEFAULT_MIN_CONFIDENCE,
         metavar="X",
         help=f"report candidates with confidence >= X (default {DEFAULT_MIN_CONFIDENCE})",
     )
     check.add_argument(
         "--max-candidates",
-        type=int,
+        type=_count,
         default=DEFAULT_MAX_CANDIDATES,
         metavar="N",
         help=f"report at most N candidates, 0 for all (default {DEFAULT_MAX_CANDIDATES})",

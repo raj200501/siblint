@@ -172,8 +172,10 @@ GitHub Actions annotations.
 | `siblint bench run\|report\|case\|calibrate\|perf\|readme` | The offline benchmark, see below. |
 
 Exit status: 0 when nothing is reported, 1 when at least one candidate is at or
-above the threshold (`--min-confidence`, default 0.2; see
-[Confidence](#confidence)), 2 for usage and internal errors.
+above the threshold (`--min-confidence`, a probability from 0 to 1, default
+0.2; see [Confidence](#confidence)), 2 for usage and internal errors. A
+threshold outside that range is a usage error: `--min-confidence 50` would
+otherwise report nothing and pass every diff.
 
 Output formats: `text` for people, `json` following the versioned schema in
 [`docs/SCHEMA.md`](docs/SCHEMA.md), `sarif` (2.1.0) for code-scanning upload and

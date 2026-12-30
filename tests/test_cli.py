@@ -31,7 +31,7 @@ def run(*args: str) -> subprocess.CompletedProcess[str]:
 
 def test_exit_codes(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["check", "--repo", str(repo)]) == 1
-    assert main(["check", "--repo", str(repo), "--min-confidence", "1.01"]) == 0
+    assert main(["check", "--repo", str(repo), "--min-confidence", "1"]) == 0
     capsys.readouterr()
     assert main(["check", "--repo", str(repo), "--base", "no-such-ref"]) == 2
     assert "siblint: error:" in capsys.readouterr().err
@@ -149,3 +149,47 @@ def test_baseline_that_cannot_be_used_is_an_error(
     assert main(["check", "--repo", str(repo)]) == 1
     default.unlink()
     assert main(["check", "--repo", str(repo)]) == 1  # no default baseline is fine
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["--min-confidence", "2"],
+        ["--min-confidence", "50"],
+        ["--min-confidence", "-0.1"],
+        ["--min-confidence", "nan"],
+        ["--min-confidence", "high"],
+        ["--max-candidates", "-1"],
+        ["--max-candidates", "1.5"],
+        ["--ring", "-1"],
+    ],
+)
+def test_a_threshold_or_limit_that_cannot_mean_anything_is_a_usage_error(
+    repo: Path, capsys: pytest.CaptureFixture[str], args: list[str]
+) -> None:
+    """``--min-confidence 50`` used to be accepted and to report nothing, so a
+    check configured in percent passed whatever the diff was."""
+    with pytest.raises(SystemExit) as exc:
+        main(["check", "--repo", str(repo), *args])
+    assert exc.value.code == 2
+    err = capsys.readouterr().err
+    assert f"argument {args[0]}" in err
+    assert args[1] in err
+
+
+@pytest.mark.parametrize(
+    ("args", "code"),
+    [
+        (["--min-confidence", "0"], 1),
+        (["--min-confidence", "0.5"], 0),
+        (["--min-confidence", "1"], 0),
+        (["--max-candidates", "0"], 1),
+        (["--max-candidates", "1"], 1),
+        (["--ring", "0"], 0),
+    ],
+)
+def test_the_ends_of_the_valid_ranges_are_accepted(
+    repo: Path, capsys: pytest.CaptureFixture[str], args: list[str], code: int
+) -> None:
+    assert main(["check", "--repo", str(repo), *args]) == code
+    capsys.readouterr()
