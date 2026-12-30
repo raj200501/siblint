@@ -58,7 +58,7 @@ it did touch.
 | `analysis` | string | The analysis that produced the candidate: `"pattern"` or `"parity"`. See [analyses](#analyses). |
 | `location` | [location](#location) | Where the candidate is. |
 | `snippet` | string | The complete source line or lines that the span of `location` lies on, without their common indentation and without a trailing newline. The span itself can be narrower than a line, for example a single operator. Bytes that are not valid UTF-8 appear as U+FFFD. |
-| `confidence` | number | Calibrated probability, from 0 to 1, that the candidate needs the seed's change. |
+| `confidence` | number | Fitted probability, from 0 to 1, that the author of the change would have changed this site too. The model is fitted on the benchmark; the README section "Confidence" shows how reliable it is. |
 | `message` | string | One-line summary for display. |
 | `seed` | [seed](#seed) | The edit in the diff that the candidate was derived from. |
 | `bindings` | array of [binding](#binding) | What each hole of the seed's pattern stands for at the seed and at the candidate, in hole order. Empty when the analysis binds no holes. |

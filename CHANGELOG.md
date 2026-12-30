@@ -27,6 +27,10 @@ First release.
 - `siblint explain`, `siblint apply`, `siblint index`.
 - Noise control: git-ignored, generated, vendored, minified, binary and very
   large files are not searched; `siblint: ignore` comments and a baseline file.
+- Confidence is a logistic model fitted on the benchmark
+  (`siblint bench calibrate`), with a reliability table cross-validated by
+  project in `bench/CALIBRATION.md`. `siblint check` reports from confidence
+  0.2 by default.
 - Python API: `siblint.check(repo, diff)`.
 - Offline benchmark (`siblint bench run`): 242 multi-site fixes and 77
   follow-up fixes mined from 22 projects, two baselines, four ablations;

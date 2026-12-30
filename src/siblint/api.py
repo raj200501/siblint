@@ -41,6 +41,14 @@ _SUPPRESS_RE = re.compile(rb"siblint:\s*ignore(?!-file)(?:\[([A-Za-z0-9_,\- ]+)\
 _SUPPRESS_FILE_RE = re.compile(rb"siblint:\s*ignore-file")
 
 
+#: What ``siblint check`` reports by default.  Confidence is a fitted
+#: probability; the threshold was chosen from the sweep in bench/CALIBRATION.md
+#: (see docs/DESIGN.md, "Ranking and confidence").
+DEFAULT_MIN_CONFIDENCE = 0.2
+#: The most candidates ``siblint check`` reports by default.
+DEFAULT_MAX_CANDIDATES = 50
+
+
 @dataclass(frozen=True)
 class Config:
     """Knobs of one check run.  The defaults are what the CLI uses."""
@@ -58,6 +66,7 @@ class Config:
     max_matches_per_pattern: int = 5000
     baseline: str | None = None  # path of a baseline file (default: repo root)
     only: tuple[str, ...] = ()  # report only candidates whose id starts with one of these
+    hand_set_weights: bool = False  # score as before the fit (a benchmark ablation)
     index_dir: str | None = None  # where the index lives (default: <repo>/.siblint)
 
 
@@ -301,13 +310,29 @@ def _site_span(pat: Pattern, tree: FlatTree, m: Match) -> tuple[int, int]:
     return tree.start[kids[m.lo]], tree.end[kids[m.lo + len(pat.focus) - 1]]
 
 
-def score(features: dict[str, float]) -> float:
+#: The coefficients siblint had before any fit.  Kept as the point of
+#: comparison for the calibration report and as a benchmark ablation.
+HAND_SET_WEIGHTS: dict[str, float] = {
+    "bias": -3.0,
+    "focus_sim": 1.0,
+    "ring_sim": 2.2,
+    "bind_same": 2.0,
+    "proximity": 1.2,
+    "exact_shape": 0.6,
+    "sig": 0.5,
+    "log_matches": -0.9,
+    "partial": -1.5,
+}
+
+
+def score(features: dict[str, float], weights: dict[str, float] | None = None) -> float:
     """Confidence in [0, 1] from the ranking features.
 
     A logistic model; the coefficients live in ``siblint/calibration.json`` and
     are fitted by ``siblint bench calibrate`` (see docs/DESIGN.md).
     """
-    weights = _weights()
+    if weights is None:
+        weights = _weights()
     z = weights.get("bias", 0.0)
     for name, w in weights.items():
         if name != "bias":
@@ -315,15 +340,26 @@ def score(features: dict[str, float]) -> float:
     return 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z))))
 
 
-_WEIGHTS: dict[str, float] | None = None
+_MODEL: tuple[dict[str, float], float] | None = None
+
+
+def _model() -> tuple[dict[str, float], float]:
+    """The coefficients for pattern candidates and the factor for parity scores."""
+    global _MODEL
+    if _MODEL is None:
+        data = json.loads(Path(__file__).with_name("calibration.json").read_text())
+        weights = {k: float(v) for k, v in data["weights"].items()}
+        _MODEL = (weights, float(data.get("parity_scale", 1.0)))
+    return _MODEL
 
 
 def _weights() -> dict[str, float]:
-    global _WEIGHTS
-    if _WEIGHTS is None:
-        path = Path(__file__).with_name("calibration.json")
-        _WEIGHTS = {k: float(v) for k, v in json.loads(path.read_text())["weights"].items()}
-    return _WEIGHTS
+    return _model()[0]
+
+
+def parity_scale() -> float:
+    """Factor from a hand-set parity score to a confidence."""
+    return _model()[1]
 
 
 @dataclass
@@ -365,37 +401,59 @@ def _pattern_candidates(
         use_ring=cfg.ring > 0,
         max_matches=cfg.max_matches_per_pattern,
     )
+    model = HAND_SET_WEIGHTS if cfg.hand_set_weights else None
     by_lang: dict[str, list[_Seeded]] = {}
     for s in seeded:
         by_lang.setdefault(s.pattern.lang.name, []).append(s)
-    raw: list[tuple[_Seeded, str, FlatTree, Match]] = []
+    # Matches at sites the diff itself changes are not matches to report, and
+    # they are not counted either: a tree from before the change has them (the
+    # seed's own site among them) and a tree from after it does not, and the
+    # same diff must be judged the same on both.  Where the whole of a
+    # coalesced edit matches, its parts say nothing new, and that holds for a
+    # site the diff touched as well: the parts are not reported in its place.
+    raw: list[tuple[_Seeded, str, FlatTree, Match, int, int, int, int]] = []
     counts: dict[str, int] = {}
+    whole_sites: dict[tuple[int, str], list[tuple[int, int]]] = {}
+    wholes = {id(s.whole) for s in seeded if s.whole is not None}
+    found = 0
     for lang_name, group in by_lang.items():
         lang = get_lang(lang_name)
         for path, tree in corpus.trees(lang, [s.pattern for s in group]):
+            ranges = covered.get(path)
             for s in group:
-                if not corpus.may_match(s.pattern, path):
+                pat = s.pattern
+                if not corpus.may_match(pat, path):
                     continue
-                for m in find_matches(s.pattern, tree, opts):
-                    counts[s.pattern.fingerprint] = counts.get(s.pattern.fingerprint, 0) + 1
-                    raw.append((s, path, tree, m))
-    stats["raw_matches"] = float(len(raw))
-
-    # Where the whole of a coalesced edit matches, its parts say nothing new.
-    whole_sites: dict[tuple[int, str], list[tuple[int, int]]] = {}
-    wholes = {id(s.whole) for s in seeded if s.whole is not None}
-    for s, path, tree, m in raw:
-        if id(s) in wholes:
-            whole_sites.setdefault((id(s), path), []).append(_site_span(s.pattern, tree, m))
+                for m in find_matches(pat, tree, opts):
+                    found += 1
+                    start, end = _site_span(pat, tree, m)
+                    if id(s) in wholes:
+                        whole_sites.setdefault((id(s), path), []).append((start, end))
+                    first = tree.line_of_byte(start)
+                    last = tree.line_of_byte(max(start, end - 1))
+                    if ranges is not None:
+                        # An insertion point sits just after (or before) its anchor.
+                        reach = last + 1 if pat.mode == MODE_INSERT else last
+                        if _overlaps(ranges, first, reach):
+                            continue
+                        if (
+                            path == s.change.path
+                            and s.change.disk_side == "before"
+                            and tree.start[m.parent] == _seed_parent_start(s)
+                            and m.lo == pat.seed_lo
+                        ):
+                            continue
+                    counts[pat.fingerprint] = counts.get(pat.fingerprint, 0) + 1
+                    raw.append((s, path, tree, m, start, end, first, last))
+    stats["raw_matches"] = float(found)
 
     # Everything cheap first: position filters, features, confidence and the
     # id, for every match.  The id's ordinal counts matches in file order, so
     # it cannot depend on which candidates are transplanted or reported later.
     pending: list[_Pending] = []
     ordinals: dict[tuple[str, str, str], int] = {}
-    for s, path, tree, m in raw:
+    for s, path, tree, m, start, end, first, last in raw:
         pat = s.pattern
-        start, end = _site_span(pat, tree, m)
         if s.whole is not None and any(
             start < hi and lo < end for lo, hi in whole_sites.get((id(s.whole), path), ())
         ):
@@ -404,23 +462,6 @@ def _pattern_candidates(
             lo <= start and end <= hi for lo, hi in claimed.get(path, ())
         ):
             continue  # the parity analysis reports this container
-        first, last = tree.line_of_byte(start), tree.line_of_byte(max(start, end - 1))
-        ranges = covered.get(path)
-        if ranges is not None:
-            if pat.mode == MODE_INSERT:
-                # The insertion point sits just after (or before) the anchor.
-                probe_first, probe_last = first, last + 1
-            else:
-                probe_first, probe_last = first, last
-            if _overlaps(ranges, probe_first, probe_last):
-                continue
-            if (
-                path == s.change.path
-                and s.change.disk_side == "before"
-                and tree.start[m.parent] == _seed_parent_start(s)
-                and m.lo == pat.seed_lo
-            ):
-                continue
         feats = match_features(pat, tree, m)
         feats["proximity"] = _proximity(path, s.change.path)
         feats["sig"] = min(pat.n_sig, 6) / 6.0
@@ -434,7 +475,7 @@ def _pattern_candidates(
         cid = _candidate_id(ANALYSIS_PATTERN, pat.fingerprint, path, norm, ordinal)
         pending.append(
             _Pending(
-                score(feats),
+                score(feats, model),
                 s,
                 path,
                 tree,

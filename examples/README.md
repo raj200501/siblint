@@ -35,6 +35,6 @@ What to look at in the output:
 - It also reports candidates that are not siblings: `round(order.subtotal / 10)` counts
   loyalty points and is right as it is. siblint ranks it below the real ones and says
   why it matched; it does not know what the code means. An inline comment
-  `# siblint: ignore` on that line, or its id in `.siblint-baseline`, silences it.
+  `# siblint: ignore` on that line, or its id in `.siblint-baseline.json`, silences it.
 - `round(done / planned, 3)` is never reported as a full match: the pattern is the
   call that was rewritten, `round(<expr>, 2)`, and its literal `2` is part of it.

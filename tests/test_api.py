@@ -369,3 +369,97 @@ def test_an_appended_element_gives_one_candidate_per_container(make_repo: RepoFa
     both = siblint.check(repo)
     assert [(c.analysis, c.location.start_line) for c in both] == [("parity", 9)]
     assert both[0].patch is None
+
+
+def test_a_diff_is_judged_the_same_before_and_after_it_is_applied(make_repo: RepoFactory) -> None:
+    """``check --patch`` on the tree before the change and ``check`` on the tree
+    after it see the same diff, so they must report the same candidates with
+    the same confidence.  The seed's own site is in the first tree only, and
+    used to be counted there as one more match of the pattern."""
+    seed = "def drop(d, k):\n    del d[k]\n"
+    sibling = "def evict(cache, key):\n    del cache[key]\n"
+    repo = make_repo({"store.py": seed + "\n\n" + sibling, "pkg/other.py": sibling})
+    edit(repo, "store.py", "del d[k]", "d.pop(k, None)")
+    after = siblint.run(repo)
+    patch = git(repo, "diff", "HEAD")
+    git(repo, "checkout", "-q", "--", "store.py")
+    before = siblint.run(repo, patch)
+
+    def summary(report: siblint.Report) -> list[tuple[str, str, int, float, float]]:
+        return [
+            (
+                c.id,
+                c.location.path,
+                c.location.start_line,
+                round(c.confidence, 9),
+                c.features["log_matches"],
+            )
+            for c in report.candidates
+        ]
+
+    assert len(after.candidates) == 2
+    assert summary(before) == summary(after)
+    assert before.candidates[0].patch == after.candidates[0].patch
+
+
+def test_hand_set_weights_score_as_before_the_fit(make_repo: RepoFactory) -> None:
+    """``Config(hand_set_weights=True)`` is the benchmark's point of comparison
+    for the fitted model: the same candidates and features, scored with the
+    coefficients siblint had before any fit, parity candidates unscaled."""
+    from siblint.api import HAND_SET_WEIGHTS, score
+
+    statuses = (
+        'ACTIVE = "active"\nCLOSED = "closed"\n\n'
+        'LABELS = {\n    ACTIVE: "Active",\n    CLOSED: "Closed",\n}\n\n'
+        'COLOURS = {\n    ACTIVE: "green",\n    CLOSED: "grey",\n}\n'
+    )
+    repo = make_repo({**PY, "statuses.py": statuses})
+    _fix_py(repo)
+    edit(repo, "statuses.py", 'CLOSED = "closed"\n', 'CLOSED = "closed"\nPAUSED = "paused"\n')
+    edit(
+        repo,
+        "statuses.py",
+        '    CLOSED: "Closed",\n',
+        '    CLOSED: "Closed",\n    PAUSED: "Paused",\n',
+    )
+
+    fitted = siblint.run(repo).candidates
+    hand_set = siblint.run(repo, config=Config(hand_set_weights=True)).candidates
+    assert {c.analysis for c in hand_set} == {"pattern", "parity"}
+    assert sorted(c.id for c in hand_set) == sorted(c.id for c in fitted)
+    by_id = {c.id: c for c in fitted}
+    for cand in hand_set:
+        assert cand.features == by_id[cand.id].features
+        if cand.analysis == "pattern":
+            assert cand.confidence == pytest.approx(score(cand.features, HAND_SET_WEIGHTS))
+            assert by_id[cand.id].confidence == pytest.approx(score(cand.features))
+        else:
+            assert cand.confidence == cand.features["score"]
+            assert by_id[cand.id].confidence < cand.confidence
+    # The two models disagree, or the comparison would show nothing.
+    assert any(
+        abs(c.confidence - by_id[c.id].confidence) > 0.01
+        for c in hand_set
+        if c.analysis == "pattern"
+    )
+
+
+def test_parts_stay_hidden_where_the_whole_matches_code_the_diff_touched(
+    make_repo: RepoFactory,
+) -> None:
+    """The diff rewrote one call and touched a line inside a second one.  The
+    whole edit matches the second call, which is not reported because the diff
+    was there; its parts must not be reported in its place on the lines of that
+    call the diff left alone."""
+    repo = make_repo(
+        {
+            "m.py": (
+                "def a(x, y):\n    return foo(x, y)\n\n\n"
+                "def b(p, q, y):\n    return foo(\n        p,\n        y,\n    )\n"
+            )
+        }
+    )
+    edit(repo, "m.py", "    return foo(x, y)\n", "    return bar(x)\n")
+    edit(repo, "m.py", "        p,\n", "        q,\n")
+    rewrite = [c for c in siblint.check(repo) if c.seed.before in ("foo", "y")]
+    assert [(c.location.start_line, c.snippet) for c in rewrite] == []

@@ -15,7 +15,13 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from siblint import __version__
-from siblint.api import Config, run, write_baseline
+from siblint.api import (
+    DEFAULT_MAX_CANDIDATES,
+    DEFAULT_MIN_CONFIDENCE,
+    Config,
+    run,
+    write_baseline,
+)
 from siblint.model import Candidate, Report
 from siblint.report import FORMATS, render, render_explain
 
@@ -23,8 +29,6 @@ EXIT_CLEAN = 0
 EXIT_CANDIDATES = 1
 EXIT_ERROR = 2
 
-DEFAULT_MIN_CONFIDENCE = 0.5
-DEFAULT_MAX_CANDIDATES = 50
 _LAST_RUN = "last-run.json"
 
 

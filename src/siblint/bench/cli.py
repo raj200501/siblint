@@ -13,6 +13,8 @@ DEFAULT_JSON = "bench/results.json"
 DEFAULT_MARKDOWN = "bench/RESULTS.md"
 DEFAULT_PERF_JSON = "bench/perf.json"
 DEFAULT_PERF_MARKDOWN = "bench/PERF.md"
+DEFAULT_CALIBRATION_JSON = "bench/calibration.json"
+DEFAULT_CALIBRATION_MARKDOWN = "bench/CALIBRATION.md"
 
 
 def add_parser(sub: Any) -> None:
@@ -60,6 +62,7 @@ def add_parser(sub: Any) -> None:
     readme.add_argument("--readme", default="README.md", metavar="FILE")
     readme.add_argument("--json", default=DEFAULT_JSON, metavar="FILE")
     readme.add_argument("--perf", default=DEFAULT_PERF_JSON, metavar="FILE")
+    readme.add_argument("--calibration", default=DEFAULT_CALIBRATION_JSON, metavar="FILE")
     readme.add_argument(
         "--check", action="store_true", help="change nothing; exit 1 if the file is out of date"
     )
@@ -77,6 +80,23 @@ def add_parser(sub: Any) -> None:
     perf.add_argument("--repeats", type=int, default=3, metavar="N", help="runs per warm timing")
     perf.add_argument("--json", default=DEFAULT_PERF_JSON, metavar="FILE")
     perf.add_argument("--markdown", default=DEFAULT_PERF_MARKDOWN, metavar="FILE")
+
+    calibrate = commands.add_parser(
+        "calibrate", help="fit the confidence model on benchmark A and report its reliability"
+    )
+    calibrate.add_argument("--fixtures", default=DEFAULT_FIXTURES, metavar="DIR")
+    calibrate.add_argument("--jobs", type=int, default=1, metavar="N", help="worker processes")
+    calibrate.add_argument(
+        "--limit", type=int, default=0, metavar="N", help="use only N cases per benchmark"
+    )
+    calibrate.add_argument("--json", default=DEFAULT_CALIBRATION_JSON, metavar="FILE")
+    calibrate.add_argument("--markdown", default=DEFAULT_CALIBRATION_MARKDOWN, metavar="FILE")
+    calibrate.add_argument(
+        "--model",
+        metavar="FILE",
+        help="also write the fitted model here (the installed one is siblint/calibration.json)",
+    )
+    calibrate.add_argument("--quiet", action="store_true", help="no progress on standard error")
 
 
 def main(args: argparse.Namespace) -> int:
@@ -106,6 +126,8 @@ def main(args: argparse.Namespace) -> int:
         return _unpack(args)
     if args.bench_command == "readme":
         return _readme(args)
+    if args.bench_command == "calibrate":
+        return _calibrate(args)
     if args.bench_command == "perf":
         from siblint.bench import perf
 
@@ -118,13 +140,48 @@ def main(args: argparse.Namespace) -> int:
     return 2
 
 
+def _calibrate(args: argparse.Namespace) -> int:
+    from siblint.bench import calibrate
+    from siblint.bench import run as runner
+
+    def progress(done: int, total: int) -> None:
+        if done == total or done % 20 == 0:
+            print(f"calibrate: {done}/{total} cases", file=sys.stderr)
+
+    tasks = calibrate.collect(
+        args.fixtures,
+        jobs=max(1, args.jobs),
+        limit=args.limit,
+        progress=None if args.quiet else progress,
+    )
+    report = calibrate.calibrate(tasks)
+    env = runner.environment()
+    report["environment"] = {
+        "date": env["date"],
+        "siblint": env["siblint"],
+        "fixtures": runner.fixture_digest(args.fixtures),
+        "limit": args.limit,
+    }
+    text = calibrate.render_markdown(report)
+    Path(args.json).write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
+    Path(args.markdown).write_text(text)
+    if args.model:
+        document = calibrate.model_document(
+            report, report["environment"]["fixtures"], report["environment"]["date"]
+        )
+        Path(args.model).write_text(json.dumps(document, indent=2) + "\n")
+    sys.stdout.write(text)
+    return 0
+
+
 def _readme(args: argparse.Namespace) -> int:
     from siblint.bench import readme
 
     target = Path(args.readme)
-    perf_file = Path(args.perf)
-    perf = json.loads(perf_file.read_text()) if perf_file.exists() else None
-    generated = readme.blocks(json.loads(Path(args.json).read_text()), perf)
+    optional = []
+    for name in (args.perf, args.calibration):
+        optional.append(json.loads(Path(name).read_text()) if Path(name).exists() else None)
+    generated = readme.blocks(json.loads(Path(args.json).read_text()), *optional)
     before = target.read_text(encoding="utf-8")
     try:
         after = readme.sync(before, generated)

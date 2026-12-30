@@ -113,7 +113,7 @@ siblint check --repo /tmp/vue-case --patch /tmp/vue-case/seed.patch
 
 <!-- output:quickstart -->
 ```text
-packages/compiler-sfc/src/script/definePropsDestructure.ts:106:7  SIB-85df4225ce07  confidence 0.70  [pattern]
+packages/compiler-sfc/src/script/definePropsDestructure.ts:106:7  SIB-85df4225ce07  confidence 0.23  [pattern]
   possible missed sibling: has the same shape as code this diff rewrote at packages/compiler-sfc/src/script/definePropsDestructure.ts:30
     if (!ctx.options.propsDestructure) {
   because:
@@ -121,7 +121,7 @@ packages/compiler-sfc/src/script/definePropsDestructure.ts:106:7  SIB-85df4225ce
     - 7 of 13 holes bound, 4 to the same text as the seed
     - context ring similarity 0.69 (seed ring: if_statement > statement_block > function_declaration)
     - matched loosely: a hole bound a larger expression or the shapes differ
-    - the pattern matches 16 site(s) in the searched files; transplanted edit parses
+    - the pattern matches 15 site(s) in the searched files; transplanted edit parses
   bindings: $1: ctx -> ctx, $2: options -> options, $3: propsDestructure -> propsDestructure, $10: declId -> vueImportAliases, $11: ScriptCompileContext -> ScriptCompileContext, $12: ObjectPattern -> Record<string, string>*, $13: processPropsDestructure -> transformDestructuredProps
   seed: packages/compiler-sfc/src/script/definePropsDestructure.ts:30
   patch:
@@ -168,11 +168,11 @@ GitHub Actions annotations.
 | `siblint explain CANDIDATE_ID` | Show one candidate in full: features, the seed edit, the pattern and replacement, bindings, evidence, patch. |
 | `siblint apply CANDIDATE_ID...` | Apply the transplanted patches of the named candidates to the working tree (`--dry-run` prints them). |
 | `siblint index` | Build or refresh the search index under `.siblint/`. `check` does this on its own; the command is for warming a cache. |
-| `siblint bench run\|report\|case\|perf\|readme` | The offline benchmark, see below. |
+| `siblint bench run\|report\|case\|calibrate\|perf\|readme` | The offline benchmark, see below. |
 
 Exit status: 0 when nothing is reported, 1 when at least one candidate is at or
-above the threshold (`--min-confidence`, default 0.5), 2 for usage and internal
-errors.
+above the threshold (`--min-confidence`, default 0.2; see
+[Confidence](#confidence)), 2 for usage and internal errors.
 
 Output formats: `text` for people, `json` following the versioned schema in
 [`docs/SCHEMA.md`](docs/SCHEMA.md), `sarif` (2.1.0) for code-scanning upload and
@@ -254,25 +254,27 @@ candidates that hit a site.
 <!-- generated:benchmark-a -->
 | system | recall@1 | recall@5 | recall@10 | precision@1 | precision@5 | precision@10 | MRR | median ms/diff | p95 ms/diff |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| siblint | 46.6 | 72.1 | 74.5 | 70.9 | 46.3 | 30.3 | 0.686 | 60 | 176 |
-| siblint, no context ring | 34.7 | 58.9 | 62.9 | 51.6 | 32.8 | 21.9 | 0.533 | 61 | 179 |
-| siblint, no consistent bindings | 46.8 | 72.3 | 75.0 | 71.5 | 46.7 | 30.9 | 0.689 | 60 | 174 |
-| siblint, no transplant filter | 47.3 | 73.0 | 75.5 | 70.7 | 45.3 | 29.5 | 0.693 | 59 | 173 |
-| siblint, no edit coalescing | 46.6 | 71.5 | 74.5 | 70.9 | 46.1 | 30.2 | 0.684 | 59 | 176 |
-| identifier grep | 33.0 | 70.4 | 79.5 | 48.1 | 29.2 | 18.9 | 0.574 | 6 | 11 |
-| token-clone search | 28.7 | 62.4 | 71.8 | 47.3 | 28.3 | 17.5 | 0.533 | 11 | 23 |
+| siblint | 46.8 | 71.5 | 74.1 | 70.9 | 46.2 | 30.4 | 0.685 | 63 | 210 |
+| siblint, no context ring | 34.6 | 58.7 | 62.4 | 50.8 | 32.7 | 21.6 | 0.530 | 65 | 222 |
+| siblint, no consistent bindings | 46.9 | 71.9 | 74.6 | 71.3 | 46.9 | 31.1 | 0.688 | 63 | 204 |
+| siblint, no transplant filter | 47.4 | 72.5 | 75.1 | 70.7 | 45.3 | 29.7 | 0.693 | 64 | 210 |
+| siblint, no edit coalescing | 46.8 | 71.5 | 74.1 | 70.9 | 46.2 | 30.4 | 0.684 | 63 | 227 |
+| siblint, hand-set weights | 46.6 | 72.1 | 74.5 | 70.9 | 46.3 | 30.3 | 0.686 | 63 | 222 |
+| identifier grep | 33.0 | 70.4 | 79.5 | 48.1 | 29.2 | 18.9 | 0.574 | 6 | 14 |
+| token-clone search | 28.7 | 62.4 | 71.8 | 47.3 | 28.3 | 17.5 | 0.533 | 12 | 29 |
 <!-- /generated:benchmark-a -->
 
 At the default reporting threshold:
 
 <!-- generated:benchmark-a-threshold -->
-| system (confidence >= 0.5) | candidates per diff | precision | recall |
+| system (confidence >= 0.2) | candidates per diff | precision | recall |
 | --- | ---: | ---: | ---: |
-| siblint | 4.33 | 39.4 | 69.8 |
-| siblint, no context ring | 4.77 | 29.2 | 62.8 |
-| siblint, no consistent bindings | 4.37 | 39.9 | 70.3 |
-| siblint, no transplant filter | 4.33 | 39.4 | 69.8 |
-| siblint, no edit coalescing | 4.53 | 38.1 | 70.3 |
+| siblint | 2.91 | 51.7 | 65.0 |
+| siblint, no context ring | 2.86 | 45.6 | 57.4 |
+| siblint, no consistent bindings | 2.96 | 52.5 | 65.5 |
+| siblint, no transplant filter | 2.91 | 51.8 | 65.4 |
+| siblint, no edit coalescing | 2.95 | 51.3 | 64.7 |
+| siblint, hand-set weights | 11.68 | 16.8 | 77.1 |
 <!-- /generated:benchmark-a-threshold -->
 
 By language and by kind of edit (recall@10 and MRR, siblint and the baselines):
@@ -280,22 +282,22 @@ By language and by kind of edit (recall@10 and MRR, siblint and the baselines):
 <!-- generated:benchmark-a-languages -->
 | language | cases | siblint recall@10 | siblint MRR | identifier grep recall@10 | identifier grep MRR | token-clone search recall@10 | token-clone search MRR |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| go | 59 | 71.6 | 0.643 | 78.0 | 0.525 | 75.1 | 0.510 |
-| javascript | 35 | 80.0 | 0.617 | 82.9 | 0.546 | 61.0 | 0.406 |
-| python | 61 | 80.5 | 0.813 | 83.8 | 0.626 | 75.9 | 0.608 |
-| rust | 59 | 68.7 | 0.661 | 74.2 | 0.586 | 69.8 | 0.563 |
-| typescript | 28 | 73.2 | 0.638 | 80.1 | 0.570 | 73.8 | 0.509 |
+| go | 59 | 71.6 | 0.642 | 78.0 | 0.525 | 75.1 | 0.510 |
+| javascript | 35 | 80.0 | 0.645 | 82.9 | 0.546 | 61.0 | 0.406 |
+| python | 61 | 81.6 | 0.813 | 83.8 | 0.626 | 75.9 | 0.608 |
+| rust | 59 | 65.9 | 0.653 | 74.2 | 0.586 | 69.8 | 0.563 |
+| typescript | 28 | 73.2 | 0.615 | 80.1 | 0.570 | 73.8 | 0.509 |
 <!-- /generated:benchmark-a-languages -->
 
 <!-- generated:benchmark-a-categories -->
 | edit category | cases | siblint recall@10 | siblint MRR | identifier grep recall@10 | identifier grep MRR | token-clone search recall@10 | token-clone search MRR |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | delete | 21 | 81.4 | 0.739 | 88.3 | 0.717 | 90.2 | 0.676 |
-| insert | 94 | 59.0 | 0.510 | 65.7 | 0.404 | 63.7 | 0.432 |
-| replace | 72 | 89.0 | 0.842 | 89.4 | 0.708 | 80.9 | 0.672 |
-| update-identifier | 26 | 74.4 | 0.711 | 84.6 | 0.714 | 57.7 | 0.361 |
+| insert | 94 | 58.5 | 0.494 | 65.7 | 0.404 | 63.7 | 0.432 |
+| replace | 72 | 87.6 | 0.859 | 89.4 | 0.708 | 80.9 | 0.672 |
+| update-identifier | 26 | 74.4 | 0.713 | 84.6 | 0.714 | 57.7 | 0.361 |
 | update-literal | 14 | 95.2 | 0.964 | 92.3 | 0.677 | 88.1 | 0.626 |
-| update-operator | 15 | 73.8 | 0.655 | 84.4 | 0.448 | 63.3 | 0.503 |
+| update-operator | 15 | 77.1 | 0.663 | 84.4 | 0.448 | 63.3 | 0.503 |
 <!-- /generated:benchmark-a-categories -->
 
 ### Benchmark B: follow-up fixes
@@ -306,33 +308,35 @@ k.
 <!-- generated:benchmark-b -->
 | system | recall@1 | recall@5 | recall@10 | precision@1 | precision@5 | precision@10 | MRR | median ms/diff | p95 ms/diff |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| siblint | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.8 | 0.267 | 94 | 206 |
-| siblint, no context ring | 14.3 | 24.7 | 24.7 | 14.7 | 5.3 | 2.8 | 0.195 | 90 | 231 |
-| siblint, no consistent bindings | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.8 | 0.267 | 94 | 208 |
-| siblint, no transplant filter | 19.5 | 36.4 | 40.3 | 20.3 | 8.0 | 4.7 | 0.267 | 92 | 204 |
-| siblint, no edit coalescing | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.7 | 0.267 | 93 | 204 |
-| identifier grep | 7.8 | 18.2 | 24.7 | 7.9 | 3.7 | 2.5 | 0.141 | 7 | 13 |
-| token-clone search | 9.1 | 20.8 | 27.3 | 9.2 | 4.2 | 2.8 | 0.142 | 33 | 158 |
+| siblint | 16.9 | 35.1 | 40.3 | 17.6 | 7.8 | 4.8 | 0.253 | 102 | 235 |
+| siblint, no context ring | 16.9 | 27.3 | 28.6 | 17.3 | 5.9 | 3.2 | 0.219 | 96 | 261 |
+| siblint, no consistent bindings | 16.9 | 35.1 | 40.3 | 17.6 | 7.8 | 4.8 | 0.253 | 97 | 229 |
+| siblint, no transplant filter | 16.9 | 35.1 | 40.3 | 17.6 | 7.8 | 4.7 | 0.253 | 98 | 227 |
+| siblint, no edit coalescing | 16.9 | 35.1 | 40.3 | 17.6 | 7.8 | 4.7 | 0.253 | 105 | 222 |
+| siblint, hand-set weights | 18.2 | 37.7 | 40.3 | 18.9 | 8.4 | 4.8 | 0.259 | 99 | 238 |
+| identifier grep | 7.8 | 18.2 | 24.7 | 7.9 | 3.7 | 2.5 | 0.141 | 9 | 15 |
+| token-clone search | 9.1 | 20.8 | 27.3 | 9.2 | 4.2 | 2.8 | 0.142 | 35 | 164 |
 <!-- /generated:benchmark-b -->
 
 <!-- generated:benchmark-b-threshold -->
-| system (confidence >= 0.5) | candidates per diff | precision | recall |
+| system (confidence >= 0.2) | candidates per diff | precision | recall |
 | --- | ---: | ---: | ---: |
-| siblint | 11.08 | 2.8 | 31.2 |
-| siblint, no context ring | 14.55 | 2.0 | 28.6 |
-| siblint, no consistent bindings | 11.13 | 2.8 | 31.2 |
-| siblint, no transplant filter | 11.08 | 2.8 | 31.2 |
-| siblint, no edit coalescing | 11.31 | 2.8 | 31.2 |
+| siblint | 2.91 | 10.3 | 29.9 |
+| siblint, no context ring | 3.18 | 8.2 | 26.0 |
+| siblint, no consistent bindings | 2.92 | 10.2 | 29.9 |
+| siblint, no transplant filter | 2.92 | 10.2 | 29.9 |
+| siblint, no edit coalescing | 2.94 | 10.2 | 29.9 |
+| siblint, hand-set weights | 27.81 | 1.7 | 46.8 |
 <!-- /generated:benchmark-b-threshold -->
 
 <!-- generated:benchmark-b-languages -->
 | language | cases | siblint recall@10 | siblint MRR | identifier grep recall@10 | identifier grep MRR | token-clone search recall@10 | token-clone search MRR |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| go | 18 | 44.4 | 0.292 | 22.2 | 0.107 | 11.1 | 0.087 |
-| javascript | 11 | 63.6 | 0.441 | 45.5 | 0.162 | 45.5 | 0.149 |
-| python | 11 | 9.1 | 0.094 | 9.1 | 0.120 | 9.1 | 0.098 |
-| rust | 23 | 30.4 | 0.216 | 8.7 | 0.067 | 26.1 | 0.169 |
-| typescript | 14 | 57.1 | 0.318 | 50.0 | 0.309 | 50.0 | 0.197 |
+| go | 18 | 38.9 | 0.247 | 22.2 | 0.107 | 11.1 | 0.087 |
+| javascript | 11 | 81.8 | 0.465 | 45.5 | 0.162 | 45.5 | 0.149 |
+| python | 11 | 18.2 | 0.104 | 9.1 | 0.120 | 9.1 | 0.098 |
+| rust | 23 | 26.1 | 0.212 | 8.7 | 0.067 | 26.1 | 0.169 |
+| typescript | 14 | 50.0 | 0.279 | 50.0 | 0.309 | 50.0 | 0.197 |
 <!-- /generated:benchmark-b-languages -->
 
 ### Reading the numbers
@@ -352,24 +356,131 @@ k.
   perfect tool would not score 100% on it.
 - **Ablations.** Dropping the context ring costs the most on both benchmarks.
   Consistent (non-linear) bindings do not pay off on this corpus: without
-  them the numbers are the same on B and marginally higher on A. The
+  them the rank metrics are the same on B and marginally higher on A. The
   mechanism stays because it is what keeps a pattern from matching `f(a, b)`
   where the seed had `f(a, a)`, but these cases do not reward it. The
-  transplant filter trades a little recall for precision: it removes
-  candidates, some of them true sites, whose patch siblint could not build.
-  Edit coalescing changes the content of patches more than the ranking.
+  transplant filter trades a little recall for a little precision among the
+  first ten: it removes candidates, some of them true sites, whose patch
+  siblint could not build. Edit coalescing changes the content of patches
+  more than the ranking. The row with the hand-set weights is the model
+  siblint had before its coefficients were fitted ([Confidence](#confidence)).
 - **Weak spots.** Pure insertions are found less often than replacements.
-  Python does best on benchmark A and the other languages are close to each
-  other; benchmark B has too few cases per language to rank them. The tables
-  by language and by edit kind show by how much.
+  By language, Python does best on benchmark A and Rust has the lowest
+  recall@10; benchmark B has too few cases per language to rank them. The
+  tables by language and by edit kind show by how much.
 - **What the labels are.** The corpus is mined by a script
   (`bench/mine.py`) from commits whose message looks like a fix. The audit
   found that the sampled benchmark A cases are all real sibling sets, but only
   about half of them are behaviour fixes; the rest are refactors, renames,
   typing and test-expectation updates applied at several sites.
-- **Confidence.** The weights behind `confidence` are set by hand
-  (`src/siblint/calibration.json`); it orders candidates but is not yet a
-  calibrated probability. See the roadmap.
+- **In-sample ranking.** The coefficients of the confidence model were fitted
+  on benchmark A (next section), so the ranking figures for siblint on
+  benchmark A are in-sample for those ten coefficients. Benchmark B was not
+  used for fitting.
+
+### Confidence
+
+`confidence` is a fitted probability: a logistic model over the ranking
+features, with coefficients in `src/siblint/calibration.json`. It is fitted on
+every candidate siblint has for the seeded runs of benchmark A, where a
+candidate counts as a hit when the author of the commit changed that site in
+the same commit. A real sibling that the commit left alone counts as a miss, so
+a confidence is a lower bound on "this is a sibling". Regenerate with:
+
+```bash
+siblint bench calibrate
+```
+
+The figures below are cross-validated by project: every candidate is scored by
+a model fitted on the other projects. Calibration error is the mean distance
+between confidence and observed hit rate over ten bins.
+
+<!-- generated:calibration-summary -->
+| candidates | model | number | hits | calibration error (%) | Brier score |
+| --- | --- | ---: | ---: | ---: | ---: |
+| pattern | hand-set weights | 44018 | 1533 | 12.3 | 0.0451 |
+| pattern | fitted, held-out projects | 44018 | 1533 | 0.5 | 0.0203 |
+| pattern | fitted, in sample | 44018 | 1533 | 0.7 | 0.0193 |
+| parity | hand-set score | 432 | 112 | 62.0 | 0.5802 |
+| parity | rescaled, held-out projects | 432 | 112 | 22.4 | 0.2148 |
+<!-- /generated:calibration-summary -->
+
+Reliability of pattern candidates on held-out projects:
+
+<!-- generated:calibration-reliability -->
+| confidence | candidates | mean confidence (%) | observed hit rate (%) |
+| --- | ---: | ---: | ---: |
+| 0.0 to 0.1 | 41601 | 1.0 | 1.1 |
+| 0.1 to 0.2 | 732 | 14.6 | 17.2 |
+| 0.2 to 0.3 | 364 | 25.2 | 35.4 |
+| 0.3 to 0.4 | 239 | 34.6 | 38.1 |
+| 0.4 to 0.5 | 141 | 45.0 | 58.9 |
+| 0.5 to 0.6 | 115 | 55.2 | 45.2 |
+| 0.6 to 0.7 | 98 | 65.1 | 74.5 |
+| 0.7 to 0.8 | 136 | 73.6 | 64.7 |
+| 0.8 to 0.9 | 292 | 85.2 | 68.8 |
+| 0.9 to 1.0 | 300 | 94.4 | 84.0 |
+<!-- /generated:calibration-reliability -->
+
+What a reporting threshold costs and buys, benchmark A, held-out projects:
+
+<!-- generated:calibration-sweep -->
+| confidence at least | candidates per diff | precision (%) | recall (%) |
+| --- | ---: | ---: | ---: |
+| 0.1 | 4.07 | 40.2 | 70.0 |
+| 0.2 | 2.90 | 50.2 | 64.9 |
+| 0.3 | 2.27 | 53.8 | 57.7 |
+| 0.4 | 1.52 | 67.4 | 51.1 |
+| 0.5 | 1.33 | 69.3 | 47.1 |
+| 0.6 | 1.17 | 73.0 | 42.9 |
+| 0.7 | 1.03 | 72.9 | 37.9 |
+| 0.8 | 0.83 | 75.1 | 33.5 |
+| 0.9 | 0.40 | 82.2 | 22.3 |
+<!-- /generated:calibration-sweep -->
+
+The same on benchmark B, with the model fitted on benchmark A:
+
+<!-- generated:calibration-sweep-b -->
+| confidence at least | candidates per diff | precision (%) | recall (%) |
+| --- | ---: | ---: | ---: |
+| 0.1 | 7.51 | 5.2 | 39.0 |
+| 0.2 | 2.91 | 10.3 | 29.9 |
+| 0.3 | 1.66 | 11.7 | 19.5 |
+| 0.4 | 1.36 | 12.4 | 16.9 |
+| 0.5 | 0.87 | 16.4 | 14.3 |
+| 0.6 | 0.70 | 20.4 | 14.3 |
+| 0.7 | 0.58 | 20.0 | 11.7 |
+| 0.8 | 0.44 | 11.8 | 5.2 |
+| 0.9 | 0.17 | 23.1 | 3.9 |
+<!-- /generated:calibration-sweep-b -->
+
+How to read this:
+
+- The model is well calibrated where most candidates are, below 0.2, and
+  rougher above: single bins are off by ten points and more, too low between
+  0.2 and 0.5 and too high from 0.7 up.
+- `siblint check` reports from confidence 0.2 by default. The threshold was
+  chosen from the two sweep tables: against the hand-set weights that came
+  before, at their default of 0.5, it gives up about five points of recall on
+  each benchmark and reports fewer candidates per diff at higher precision
+  (`bench/CALIBRATION.md` has the hand-set tables, `docs/DESIGN.md` the
+  reasoning). For a check that should fail a build only when it is probably
+  right, use `--min-confidence 0.5`.
+- Fitting made confidence a probability; it did not make the ranking better.
+  The row "siblint, hand-set weights" in the benchmark tables scores with the
+  weights that came before. On benchmark A its rank metrics are within a
+  point of the fitted model's; on benchmark B, which the fit never saw, it
+  has one more site at rank 1 and two more among the first five. Benchmark A
+  teaches the model the siblings that authors find themselves, which look
+  like the seed down to the names; the ones they miss look less alike.
+- Enumeration-parity candidates come from too few benchmark cases to fit a
+  model on. Their hand-set score is multiplied by one fitted factor, which
+  puts them all near the same confidence; the summary table shows that this
+  is no better than predicting the base rate.
+- The model is fitted on snapshots of at most 24 files. In a full repository a
+  pattern has more matches, the `log_matches` feature is larger than anything
+  the fit saw, and confidence is lower than on the benchmark. Calibration on
+  whole repositories has not been measured.
 
 ### Performance
 
@@ -386,15 +497,15 @@ siblint bench perf bench/.cache/repos/flask bench/.cache/repos/vuecore bench/.ca
 - 2026-12-30, siblint 0.1.0, Python 3.11.18, Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39
 - CPU: Intel(R) Xeon(R) Processor @ 2.10GHz (4 cores), 15.7 GiB RAM; one process
 - a warm time is the median of 3 runs; cold (no index on disk yet) and no-index times are one run; the files themselves are in the page cache
-- times exclude interpreter start-up and grammar loading: `siblint --version` takes 74 ms here
+- times exclude interpreter start-up and grammar loading: `siblint --version` takes 75 ms here
 <!-- /generated:perf-environment -->
 
 <!-- generated:perf-index -->
 | repository | commit | files | MiB | index build (s) | index refresh, nothing changed (ms) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| flask | `49943b5a9441` | 83 | 0.6 | 0.45 | 6 |
-| vuecore | `c1031d139e39` | 534 | 4.8 | 3.52 | 20 |
-| cargo | `73d05cd19250` | 1264 | 10.5 | 5.97 | 60 |
+| flask | `49943b5a9441` | 83 | 0.6 | 0.35 | 4 |
+| vuecore | `c1031d139e39` | 534 | 4.8 | 3.56 | 20 |
+| cargo | `73d05cd19250` | 1264 | 10.5 | 6.14 | 63 |
 <!-- /generated:perf-index -->
 
 Check latency for the last commit (`HEAD~1`) and the last ten commits
@@ -404,12 +515,12 @@ the index; *warm* is every later check; *no index* scans every file.
 <!-- generated:perf-check -->
 | repository | base | files changed | edits | candidates | cold (ms) | warm (ms) | no index (ms) | files parsed, warm / no index |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| flask | HEAD~1 | 1 | 14 | 0 | 588 | 265 | 344 | 28 / 83 |
-| flask | HEAD~10 | 18 | 42 | 30 | 1267 | 964 | 994 | 83 / 83 |
-| vuecore | HEAD~1 | 2 | 8 | 0 | 11860 | 8042 | 8169 | 473 / 493 |
-| vuecore | HEAD~10 | 19 | 74 | 6 | 35881 | 32914 | 32727 | 493 / 493 |
-| cargo | HEAD~1 | 1 | 2 | 0 | 11909 | 6154 | 6189 | 1261 / 1261 |
-| cargo | HEAD~10 | 44 | 110 | 50 | 50470 | 47878 | 58706 | 1365 / 2522 |
+| flask | HEAD~1 | 1 | 14 | 0 | 592 | 275 | 364 | 28 / 83 |
+| flask | HEAD~10 | 18 | 42 | 17 | 1417 | 989 | 1115 | 83 / 83 |
+| vuecore | HEAD~1 | 2 | 8 | 0 | 12929 | 8823 | 7866 | 473 / 493 |
+| vuecore | HEAD~10 | 19 | 74 | 7 | 43985 | 36680 | 39163 | 493 / 493 |
+| cargo | HEAD~1 | 1 | 2 | 0 | 11890 | 6251 | 6693 | 1261 / 1261 |
+| cargo | HEAD~10 | 44 | 110 | 50 | 64553 | 57595 | 63559 | 1365 / 2522 |
 <!-- /generated:perf-check -->
 
 A check is not fast on a large checkout. The index rules out a file only when
@@ -439,9 +550,10 @@ edits with a distinctive signature and costs a few seconds once.
   skipped by path and content heuristics; a shape that occurs very often is
   treated as an idiom and ranked down. Both cost recall in repositories that
   check in generated code or repeat one idiom on purpose.
-- **Ranking is a small linear model** over context similarity, binding
-  agreement, path proximity and how common the pattern is. Transplant success
-  is a filter, not a weight.
+- **Ranking is a small logistic model** over context similarity, binding
+  agreement, path proximity and how common the pattern is, fitted on the
+  benchmark. Transplant success is a filter, not a feature, so that confidence
+  is known before the expensive step.
 
 ## Limitations
 
@@ -528,8 +640,8 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CHANGELOG.md`](CHANGELOG.md).
 
 Not done yet:
 
-- Fit the confidence weights on the benchmark with held-out projects and
-  publish a reliability table.
+- Measure calibration on whole repositories, and fit a model for
+  enumeration-parity candidates once enough cases produce them.
 - A GitHub Action that comments candidates on pull requests.
 - A fifth language adapter (Java or C).
 - A self-test that plants sibling defects into clean code and measures

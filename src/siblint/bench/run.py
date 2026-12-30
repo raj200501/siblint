@@ -24,7 +24,7 @@ from siblint import api
 from siblint.bench import baselines
 from siblint.bench.corpus import KS, Case, Prediction, label, load_cases, materialize, score
 
-DEFAULT_THRESHOLD = 0.5  # the CLI's default --min-confidence
+DEFAULT_THRESHOLD = api.DEFAULT_MIN_CONFIDENCE  # the CLI's default --min-confidence
 TOP = 50  # predictions kept per task
 
 Runner = Callable[[str, str], list[Prediction]]
@@ -92,6 +92,12 @@ SYSTEMS: tuple[System, ...] = (
         "no-coalescing",
         "siblint, no edit coalescing",
         _siblint(_config(coalesce=False)),
+        True,
+    ),
+    System(
+        "hand-set",
+        "siblint, hand-set weights",
+        _siblint(_config(hand_set_weights=True)),
         True,
     ),
     System("grep", "identifier grep", _baseline(baselines.grep)),

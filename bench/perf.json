@@ -9,6 +9,8 @@
     "siblint": "0.1.0"
   },
   "index_min_files": 64,
+  "max_candidates": 50,
+  "min_confidence": 0.2,
   "repeats": 3,
   "repositories": [
     {
@@ -23,22 +25,22 @@
           "files_parsed_with_index": 28,
           "files_parsed_without_index": 83,
           "indexed": true,
-          "seconds_cold": 0.5878211609997379,
-          "seconds_no_index": 0.34388864600077795,
-          "seconds_warm": 0.2647110249999969
+          "seconds_cold": 0.5924991049996606,
+          "seconds_no_index": 0.3641299599985359,
+          "seconds_warm": 0.27451243399991654
         },
         {
           "base": "HEAD~10",
           "base_commit": "d8eaaba824655046958d1a97f11780de460c3271",
-          "candidates": 30,
+          "candidates": 17,
           "edits": 42,
           "files_changed": 18,
           "files_parsed_with_index": 83,
           "files_parsed_without_index": 83,
           "indexed": true,
-          "seconds_cold": 1.2668676920002326,
-          "seconds_no_index": 0.9939501770004426,
-          "seconds_warm": 0.963512422000349
+          "seconds_cold": 1.4166403250001167,
+          "seconds_no_index": 1.115199545998621,
+          "seconds_warm": 0.9894258409985923
         }
       ],
       "commit": "49943b5a94413a530761350f04e896f76e8d620e",
@@ -46,8 +48,8 @@
       "index": {
         "blobs": 81,
         "postings": 33084,
-        "seconds_cold": 0.4535220219986513,
-        "seconds_warm": 0.005595704998995643
+        "seconds_cold": 0.35187965699878987,
+        "seconds_warm": 0.0036948400011169724
       },
       "languages": {
         "python": 83
@@ -66,22 +68,22 @@
           "files_parsed_with_index": 473,
           "files_parsed_without_index": 493,
           "indexed": true,
-          "seconds_cold": 11.86036000400054,
-          "seconds_no_index": 8.169473264000771,
-          "seconds_warm": 8.042464125001061
+          "seconds_cold": 12.929027022999435,
+          "seconds_no_index": 7.865501257001597,
+          "seconds_warm": 8.822934325999086
         },
         {
           "base": "HEAD~10",
           "base_commit": "79fb253e7fc416c8d38f2473cec57aa9527a74df",
-          "candidates": 6,
+          "candidates": 7,
           "edits": 74,
           "files_changed": 19,
           "files_parsed_with_index": 493,
           "files_parsed_without_index": 493,
           "indexed": true,
-          "seconds_cold": 35.88114269700054,
-          "seconds_no_index": 32.726717030000145,
-          "seconds_warm": 32.913559029999305
+          "seconds_cold": 43.98497713799952,
+          "seconds_no_index": 39.162665480000214,
+          "seconds_warm": 36.680296041000474
         }
       ],
       "commit": "c1031d139e39c0fded91ce4a8bb71c7d2b07c5ae",
@@ -89,8 +91,8 @@
       "index": {
         "blobs": 530,
         "postings": 262669,
-        "seconds_cold": 3.5154954890003864,
-        "seconds_warm": 0.019610667000961257
+        "seconds_cold": 3.563819507999142,
+        "seconds_warm": 0.019736045000172453
       },
       "languages": {
         "javascript": 36,
@@ -111,9 +113,9 @@
           "files_parsed_with_index": 1261,
           "files_parsed_without_index": 1261,
           "indexed": true,
-          "seconds_cold": 11.909411228998579,
-          "seconds_no_index": 6.188519609999275,
-          "seconds_warm": 6.154368440000326
+          "seconds_cold": 11.889517576000799,
+          "seconds_no_index": 6.6933947970010195,
+          "seconds_warm": 6.251400080000167
         },
         {
           "base": "HEAD~10",
@@ -124,9 +126,9 @@
           "files_parsed_with_index": 1365,
           "files_parsed_without_index": 2522,
           "indexed": true,
-          "seconds_cold": 50.469920270999864,
-          "seconds_no_index": 58.70635912600119,
-          "seconds_warm": 47.87818649200017
+          "seconds_cold": 64.55258892500024,
+          "seconds_no_index": 63.559177137000006,
+          "seconds_warm": 57.594722285999524
         }
       ],
       "commit": "73d05cd19250cb0130c8d0beea46838cdfcea62a",
@@ -134,8 +136,8 @@
       "index": {
         "blobs": 965,
         "postings": 436381,
-        "seconds_cold": 5.97186435599906,
-        "seconds_warm": 0.060158336000313284
+        "seconds_cold": 6.141894878999665,
+        "seconds_warm": 0.06283782599894039
       },
       "languages": {
         "javascript": 1,
@@ -146,5 +148,5 @@
     }
   ],
   "schema": "siblint-perf/1",
-  "startup_seconds": 0.07392265100133955
+  "startup_seconds": 0.07504140700075368
 }

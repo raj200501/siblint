@@ -8,8 +8,8 @@ Its tables therefore live between marker comments::
     <!-- /generated:benchmark-a -->
 
 and ``siblint bench readme`` rewrites what is between them from
-``bench/results.json`` and ``bench/perf.json``.  A test runs the same
-function and fails when the README is out of date.
+``bench/results.json``, ``bench/perf.json`` and ``bench/calibration.json``.  A
+test runs the same function and fails when the README is out of date.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
+from siblint.bench import calibrate as calibration_tables
 from siblint.bench import perf as perf_tables
 from siblint.bench.run import (
     render_main_table,
@@ -38,7 +39,11 @@ class ReadmeError(ValueError):
     """The README names a block that nothing generates."""
 
 
-def blocks(results: Mapping[str, Any], perf: Mapping[str, Any] | None = None) -> dict[str, str]:
+def blocks(
+    results: Mapping[str, Any],
+    perf: Mapping[str, Any] | None = None,
+    calibration: Mapping[str, Any] | None = None,
+) -> dict[str, str]:
     """Every generated block, by name, as Markdown without a trailing newline."""
     env = results["environment"]
     fixtures = results["fixtures"]
@@ -72,6 +77,16 @@ def blocks(results: Mapping[str, Any], perf: Mapping[str, Any] | None = None) ->
         out["perf-environment"] = "\n".join(perf_tables.render_notes(dict(perf)))
         out["perf-index"] = "\n".join(perf_tables.render_index_table(dict(perf)))
         out["perf-check"] = "\n".join(perf_tables.render_check_table(dict(perf)))
+    if calibration is not None:
+        tables = calibration_tables
+        out["calibration-summary"] = "\n".join(tables.render_summary(calibration))
+        out["calibration-reliability"] = "\n".join(
+            tables.render_reliability(calibration["pattern"]["held_out"])
+        )
+        out["calibration-sweep"] = "\n".join(tables.render_sweep(calibration["sweep"]["held_out"]))
+        out["calibration-sweep-b"] = "\n".join(
+            tables.render_sweep(calibration["sweep"]["benchmark_b"])
+        )
     return out
 
 

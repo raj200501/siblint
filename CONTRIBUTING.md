@@ -44,8 +44,17 @@ of the benchmark and `examples/demo.sh`.
 
   State the numbers before and after in the commit message. A change that
   makes a number worse is acceptable when it is the correct behaviour; say so.
+- **Changes to the ranking features** also need a new fit. The candidates a
+  run reports depend slightly on the installed model, so fit until the model
+  reproduces itself: run the command below, and again while the file it
+  writes still changes.
+
+  ```bash
+  siblint bench calibrate --model src/siblint/calibration.json
+  ```
 - **No number in the README by hand.** Tables live between `generated:`
-  markers and come from `bench/results.json` and `bench/perf.json`. Program
+  markers and come from `bench/results.json`, `bench/perf.json` and
+  `bench/calibration.json`. Program
   output lives between `output:` markers and is checked by
   `tests/test_readme.py`.
 - **Output formats are a contract.** A change to the JSON output needs an

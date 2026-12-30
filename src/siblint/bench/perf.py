@@ -47,7 +47,10 @@ __all__ = [
 DEFAULT_BASES = ("HEAD~1", "HEAD~10")
 REPEATS = 3
 #: What ``siblint check`` does unless told otherwise.
-CLI_LIMITS: dict[str, Any] = {"min_confidence": 0.5, "max_candidates": 50}
+CLI_LIMITS: dict[str, Any] = {
+    "min_confidence": api.DEFAULT_MIN_CONFIDENCE,
+    "max_candidates": api.DEFAULT_MAX_CANDIDATES,
+}
 
 
 def _git(repo: str, *args: str) -> str:
@@ -170,6 +173,8 @@ def measure_all(
         "environment": environment(),
         "index_min_files": INDEX_MIN_FILES,
         "repeats": repeats,
+        "min_confidence": CLI_LIMITS["min_confidence"],
+        "max_candidates": CLI_LIMITS["max_candidates"],
         "startup_seconds": startup_seconds(),
         "repositories": [measure(repo, bases, repeats=repeats) for repo in repos],
     }
@@ -242,7 +247,9 @@ def render_markdown(results: dict[str, Any]) -> str:
         "## Check latency",
         "",
         "The diff is everything between the base revision and the checked-out commit, checked"
-        " as `siblint check` does by default (confidence at least 0.5, at most 50 candidates).",
+        " as `siblint check` does by default (confidence at least"
+        f" {results.get('min_confidence', 0.5)}, at most {results.get('max_candidates', 50)}"
+        " candidates).",
         "",
         *render_check_table(results),
         "",

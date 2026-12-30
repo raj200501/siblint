@@ -1,15 +1,17 @@
 {
-  "note": "Logistic model over ranking features. Fitted by `siblint bench calibrate`; see docs/DESIGN.md.",
-  "source": "hand-set prior",
+  "note": "Logistic model over the ranking features of a pattern candidate, and the factor applied to the hand-set score of a parity candidate. Fitted by `siblint bench calibrate`; see docs/DESIGN.md and bench/CALIBRATION.md.",
+  "source": "fitted on benchmark A, fixtures b9569dac45825f19, 2026-12-30",
   "weights": {
-    "bias": -3.0,
-    "focus_sim": 1.0,
-    "ring_sim": 2.2,
-    "bind_same": 2.0,
-    "proximity": 1.2,
-    "exact_shape": 0.6,
-    "sig": 0.5,
-    "log_matches": -0.9,
-    "partial": -1.5
-  }
+    "bias": -2.5106,
+    "focus_sim": 0.5032,
+    "ring_sim": 1.9186,
+    "bind_same": 4.3504,
+    "bind_cover": -1.2213,
+    "proximity": 0.7204,
+    "exact_shape": -0.1795,
+    "sig": 1.1726,
+    "log_matches": -1.4852,
+    "partial": -1.3503
+  },
+  "parity_scale": 0.2972
 }

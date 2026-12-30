@@ -426,7 +426,7 @@ def parity_candidates(
     cfg: Config,
 ) -> list[Candidate]:
     """Report enumeration sites that diverge from a key set the diff changed."""
-    from siblint.api import _overlaps, _proximity, candidate_id
+    from siblint.api import _overlaps, _proximity, candidate_id, parity_scale
 
     out: list[Candidate] = []
     trees: dict[str, FlatTree | None] = {}
@@ -489,7 +489,10 @@ def parity_candidates(
                     conf = min(0.95, 0.2 + 0.7 * jaccard)
                     if site.has_default and not stale:
                         conf *= 0.6
-                    conf = min(0.95, conf + 0.05 * _proximity(path, ch.path))
+                    # The hand-set score, then the one fitted factor that turns
+                    # it into a hit rate (see bench/CALIBRATION.md).
+                    raw = min(0.95, conf + 0.05 * _proximity(path, ch.path))
+                    conf = raw if cfg.hand_set_weights else min(1.0, raw * parity_scale())
                     parts = []
                     if missing:
                         parts.append("lacks " + ", ".join(f"`{k}`" for k in missing))
@@ -526,6 +529,7 @@ def parity_candidates(
                                 "key_overlap": jaccard,
                                 "shared_keys": float(len(shared)),
                                 "has_default": 1.0 if site.has_default else 0.0,
+                                "score": raw,
                             },
                         )
                     )

@@ -16,15 +16,17 @@ ROOT = Path(__file__).resolve().parent.parent
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 RESULTS = json.loads((ROOT / "bench" / "results.json").read_text())
 PERF = json.loads((ROOT / "bench" / "perf.json").read_text())
+CALIBRATION = json.loads((ROOT / "bench" / "calibration.json").read_text())
 CASE = "B-vuecore-862edfd91a-287bd99994-1"
 
 
 def test_generated_tables_are_current() -> None:
     """``siblint bench readme`` would change nothing."""
-    generated = readme.blocks(RESULTS, PERF)
+    generated = readme.blocks(RESULTS, PERF, CALIBRATION)
     assert readme.sync(README, generated) == README, "run `siblint bench readme`"
     used = set(re.findall(r"<!-- generated:([a-z0-9-]+) -->", README))
     assert {"environment", "benchmark-a", "benchmark-b", "perf-index", "perf-check"} <= used
+    assert {"calibration-reliability", "calibration-sweep"} <= used
     assert used <= set(generated)
 
 
@@ -59,6 +61,8 @@ def test_readme_command_checks_and_updates(
         str(ROOT / "bench" / "results.json"),
         "--perf",
         str(ROOT / "bench" / "perf.json"),
+        "--calibration",
+        str(ROOT / "bench" / "calibration.json"),
     ]
     assert main([*argv, "--check"]) == 1
     assert stale.read_text() != README

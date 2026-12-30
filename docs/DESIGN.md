@@ -101,8 +101,8 @@ the ranking weighs.
 
 Measured on the frozen corpus (`bench/RESULTS.md`, row "no edit
 coalescing"): at the reporting threshold the candidates per diff on benchmark
-A fall from 4.53 to 4.33 and their precision rises from 38.1% to 39.4%, for
-0.5 points of recall. The effect is small on this corpus because its gold
+A fall from 2.95 to 2.91 and their precision rises from 51.3% to 51.7%, with
+0.3 points more recall. The effect is small on this corpus because its gold
 sites received the complete edit, where whole and parts point at the same
 place; the difference is in what the transplanted patch contains.
 
@@ -184,7 +184,7 @@ bytes with white space *and* brackets, commas and dots removed, because the
 normalized tree drops those. It was wrong: brackets and dots decide the kind
 of the node around them, so `(x for x in xs)` to `[x for x in xs]` and
 `ast.Str` to `astStr` were rejected as layout. On the frozen corpus that bug
-hid 3.3 points of recall@10 on benchmark A (71.2 to 74.5).
+hid 3.3 points of recall@10 on benchmark A (71.2 to 74.5 at the time).
 
 A template variable that the site does not bind takes the seed's text. This
 happens when the edit introduces a name that also occurs next to the seed: in
@@ -240,17 +240,99 @@ parent kind. A file without them cannot match and is not parsed.
 ## 8. Ranking and confidence
 
 `confidence = sigmoid(w . features)` over: edited-region similarity, context
-ring similarity, fraction of holes bound to the seed's text, path proximity
-(same file 1.0, same directory 0.7, shared prefix otherwise), exactness of
-shape, signature size, and log of the number of sites the pattern matches
-(a pattern that matches hundreds of sites is weak evidence at each of them).
-The weights live in `src/siblint/calibration.json`.
+ring similarity, the fraction of holes bound to the seed's text and the
+fraction bound at all, path proximity (same file 1.0, same directory 0.7,
+shared prefix otherwise), exactness of shape, signature size, whether the
+pattern is one part of a coalesced edit, and log10 of the number of sites the
+pattern matches (a pattern that matches hundreds of sites is weak evidence at
+each of them).
 
-Transplant success is deliberately not one of the weighted features. It acts
-as a filter: a candidate whose transplant fails is dropped, or, when the
-filter is switched off, kept without a patch at half its confidence. Keeping
-it out of the weighted sum is what allows confidence to be computed before the
-expensive step (section 6).
+Transplant success is deliberately not one of the features. It acts as a
+filter: a candidate whose transplant fails is dropped, or, when the filter is
+switched off, kept without a patch at half its confidence. Keeping it out of
+the model is what allows confidence to be computed before the expensive step
+(section 6).
+
+### Fitting
+
+The coefficients live in `src/siblint/calibration.json` and are fitted by
+`siblint bench calibrate`: L2-regularised logistic regression (Newton's
+method, written out, no dependency) on every candidate siblint has for the 672
+seeded runs of benchmark A, 44,018 pattern candidates of which 1,533 are sites
+the author of the commit changed in the same commit. `bench/CALIBRATION.md` is
+the generated report; the figures below are from it.
+
+* **The hand-set weights that came first were not a probability.** They
+  ordered candidates reasonably, but their mean distance between confidence
+  and observed hit rate was 12.3 points and their Brier score (0.0451) was
+  worse than always predicting the base rate (0.0336). Fitted, and
+  cross-validated by project so that no candidate is scored by a model that
+  saw its project, the distance is 0.5 points and the Brier score 0.0203.
+  In-sample it is 0.0193, so ten coefficients on 44,018 examples overfit
+  little.
+* **What the data says about the features.** The share of holes bound to the
+  seed's own text is by far the strongest signal: a site whose names all
+  differ from the seed's is rarely changed in the same commit. Holes bound to
+  *different* text count against a site (the negative coefficient on the
+  fraction bound). Exactness of shape and edited-region similarity carry
+  almost nothing once the rest is known. The penalty per decade of matches is
+  larger than the hand-set one.
+* **The label is a lower bound.** A hit is "the author changed it in this
+  commit". A real sibling the author missed is a miss, which is the very case
+  the tool exists for. Confidence therefore understates "is a sibling", by an
+  amount this corpus cannot measure.
+* **Collecting depends on the model, slightly.** When two patterns match the
+  same site, the more confident one reports it, so the candidates (and their
+  features) shift a little when the coefficients change. Collect-and-fit is
+  repeated until the installed model reproduces itself to four decimals,
+  which has taken two or three rounds.
+* **Parity is not fitted.** Parity candidates come from 16 of the 242 cases
+  and three projects supply most of them. A model on that would be a model of
+  those projects, so the hand-set parity score is only multiplied by one
+  factor (0.30), the ratio of hits to the sum of scores. Cross-validated, the
+  result is worse than predicting the base rate (Brier 0.2148 against 0.1920):
+  the score separates nothing. It is reported as it is.
+* **Fitted on small snapshots.** A benchmark snapshot has at most 24 files.
+  In a whole repository the same pattern has more matches, so `log_matches`
+  is outside the range the fit saw and confidence comes out lower.
+  Calibration on whole repositories is not measured.
+
+* **The fit did not improve the ranking.** The benchmark keeps the hand-set
+  weights as an ablation (`Config(hand_set_weights=True)`, row "siblint,
+  hand-set weights"). recall@k and MRR on benchmark A moved by less than a
+  point (recall@10 74.5 to 74.1, MRR 0.686 to 0.685). On benchmark B, which
+  the fit never saw, recall@1 lost one of 77 cases and recall@5 two (18.2% to
+  16.9%, 37.7% to 35.1%); recall@10 stayed at 40.3%. The likely reason is in
+  the labels: benchmark A holds the siblings authors found themselves, which
+  resemble the seed down to the identifiers, and the model learns to prefer
+  those; the missed ones of benchmark B resemble it less. What the fit bought
+  is at the threshold, below.
+
+### The default threshold
+
+With a fitted probability the old default of 0.5 means "more likely than not
+a site the author would have changed too". On held-out projects that reports
+1.33 candidates per diff at 69.3% precision and finds 47.1% of the sites,
+where the hand-set weights at 0.5 reported 4.48 at 38.2% and found 70.0%.
+A check whose purpose is to find the sites a patch missed should not give up
+a third of them for the sake of a round number, so the default is 0.2: 2.90
+candidates per diff, 50.2% precision, 64.9% recall on benchmark A, and on
+benchmark B 2.91 candidates per diff with 29.9% of the follow-up sites found
+(the hand-set weights at 0.5: 12.75 and 35.1%). That is about five points of
+recall less than before on each benchmark, for a third fewer candidates per
+diff on A and less than a quarter as many on B. Parity candidates, at 0.28,
+stay visible. 0.5 remains the line between `warning` and `note` in the SARIF
+and GitHub formats, and is the value to pass when a report should fail a
+build only if it is probably right.
+
+### What is counted as a match
+
+`log_matches` counts the matches of the pattern outside the lines the diff
+itself changes. It used to count every match, which made the same diff score
+differently depending on whether the tree was from before the change (the
+seed's own site still matches) or after it (it no longer does):
+`siblint check --patch` on the old tree and `siblint check` on the new one
+disagreed. A test now holds them equal.
 
 ## 9. Enumeration parity
 
@@ -286,8 +368,8 @@ must not be skipped in silence.
 
 ## 11. Decisions taken under uncertainty
 
-* **Conservative default threshold.** `siblint check` reports candidates with
-  confidence >= 0.5; the Python API returns everything.
+* **Default threshold.** `siblint check` reports candidates with confidence
+  >= 0.2 (section 8 has the reasoning); the Python API returns everything.
 * **No cross-language matching.** A pattern only searches files parsed by the
   same grammar. TypeScript and TSX are different grammars and are not
   searched across.
