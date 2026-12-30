@@ -20,7 +20,10 @@ transplant filter is disabled).
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
+
+from tree_sitter import Tree
 
 from siblint.match import Match
 from siblint.pattern import (
@@ -51,6 +54,8 @@ class Splice:
     start: int
     end: int
     text: bytes
+    #: Template variables the site did not bind; ``text`` has the seed's names for them.
+    seed_names: tuple[int, ...] = ()
 
 
 def _line_indent(src: bytes, offset: int) -> bytes:
@@ -95,9 +100,21 @@ def _shift(text: bytes, shift: int, unit: bytes) -> bytes:
 
 
 def instantiate(
-    template: Template, tree: FlatTree, m: Match, site_base: bytes, crlf: bool
+    template: Template,
+    tree: FlatTree,
+    m: Match,
+    site_base: bytes,
+    crlf: bool,
+    defaults: Sequence[bytes] = (),
+    seed_names: list[int] | None = None,
 ) -> bytes | None:
-    """Fill a template with the candidate's text; ``None`` if a part is unbound."""
+    """Fill a template with the candidate's text; ``None`` if a part is unbound.
+
+    A variable the candidate does not bind takes its text from ``defaults``
+    (indexed by variable) when that has one, and is recorded in ``seed_names``.
+    This is a name the edit introduced that also occurs in the seed's context:
+    a site whose context lacks it has nothing to rename it to.
+    """
     out: list[bytes] = []
     unit = b"\t" if site_base.startswith(b"\t") else b" "
     for part in template.parts:
@@ -106,9 +123,14 @@ def instantiate(
             out.append(chunk.replace(b"\n", b"\r\n") if crlf else chunk)
         elif isinstance(part, VarRef):
             node = m.bind.get(part.var)
-            if node is None:
+            if node is not None:
+                out.append(tree.raw(node))
+            elif part.var < len(defaults) and defaults[part.var]:
+                out.append(defaults[part.var])
+                if seed_names is not None and part.var not in seed_names:
+                    seed_names.append(part.var)
+            else:
                 return None
-            out.append(tree.raw(node))
         else:
             assert isinstance(part, Ref)
             node = m.node_map.get(part.seed)
@@ -148,10 +170,12 @@ def plan_splice(pat: Pattern, tree: FlatTree, m: Match) -> Splice | None:
         anchor = start
     else:
         return None
-    text = instantiate(pat.template, tree, m, _line_indent(src, anchor), crlf)
+    seed_names: list[int] = []
+    defaults = [var.raw for var in pat.vars]
+    text = instantiate(pat.template, tree, m, _line_indent(src, anchor), crlf, defaults, seed_names)
     if text is None:
         return None
-    return Splice(start, end, text)
+    return Splice(start, end, text, tuple(seed_names))
 
 
 def apply_splice(src: bytes, splice: Splice) -> bytes:
@@ -169,21 +193,50 @@ def transplant(pat: Pattern, tree: FlatTree, m: Match) -> tuple[bytes, Splice] |
     if splice is None:
         return None
     src = tree.src
-    if _significant(src[splice.start : splice.end]) == _significant(splice.text):
-        return None  # only whitespace or punctuation would change
+    old = src[splice.start : splice.end]
+    if old == splice.text:
+        return None
     patched = apply_splice(src, splice)
-    if errors_after(tree, patched, splice) > errors_before(tree):
+    reparsed = _reparse(tree, patched, splice)
+    if count_errors(reparsed) > errors_before(tree):
+        return None
+    # Text that differs in more than whitespace has different tokens.  Text
+    # that differs only in whitespace is usually the same code laid out
+    # differently, but not always (a string literal, Python indentation), so
+    # the two syntax trees decide.
+    if old.translate(None, _SPACE) == splice.text.translate(None, _SPACE) and _same_syntax(
+        tree, reparsed, patched, splice
+    ):
         return None
     return patched, splice
 
 
-# Bytes that never reach the normalized tree: whitespace and the punctuation
-# ``siblint.tree`` drops.
-_LAYOUT = b" \t\r\n()[]{},;."
+_SPACE = b" \t\r\n"
 
 
-def _significant(text: bytes) -> bytes:
-    return text.translate(None, _LAYOUT)
+def _same_syntax(tree: FlatTree, reparsed: Tree, patched: bytes, splice: Splice) -> bool:
+    """Whether the splice left every syntax node it overlaps as it was."""
+    original = tree.ts if tree.ts is not None else tree.lang.parser.parse(tree.src)
+    return _overlapping(original, tree.src, splice.start, splice.end) == _overlapping(
+        reparsed, patched, splice.start, splice.start + len(splice.text)
+    )
+
+
+def _overlapping(ts: Tree, src: bytes, lo: int, hi: int) -> list[tuple[str, bytes | int]]:
+    """The syntax nodes that overlap ``src[lo:hi]``, in document order: a
+    token with its text, an inner node with its number of children."""
+    out: list[tuple[str, bytes | int]] = []
+    stack = [ts.root_node]
+    while stack:
+        node = stack.pop()
+        if node.end_byte <= lo or node.start_byte >= hi:
+            continue
+        if node.child_count == 0:
+            out.append((node.type, src[node.start_byte : node.end_byte]))
+        else:
+            out.append((node.type, node.child_count))
+            stack.extend(reversed(node.children))
+    return out
 
 
 def errors_before(tree: FlatTree) -> int:
@@ -195,7 +248,12 @@ def errors_before(tree: FlatTree) -> int:
 
 
 def errors_after(tree: FlatTree, patched: bytes, splice: Splice) -> int:
-    """Syntax errors of ``patched``, which is ``tree.src`` with ``splice`` applied.
+    """Syntax errors of ``patched``, which is ``tree.src`` with ``splice`` applied."""
+    return count_errors(_reparse(tree, patched, splice))
+
+
+def _reparse(tree: FlatTree, patched: bytes, splice: Splice) -> Tree:
+    """The tree-sitter tree of ``patched``, which is ``tree.src`` with ``splice`` applied.
 
     The original tree-sitter tree is reused: tree-sitter re-parses only the
     part of the file the splice invalidates, which is what makes validating
@@ -203,7 +261,7 @@ def errors_after(tree: FlatTree, patched: bytes, splice: Splice) -> int:
     """
     parser = tree.lang.parser
     if tree.ts is None:
-        return count_errors(parser.parse(patched))
+        return parser.parse(patched)
     src = tree.src
     new_end = splice.start + len(splice.text)
     old = tree.ts.copy()
@@ -215,7 +273,7 @@ def errors_after(tree: FlatTree, patched: bytes, splice: Splice) -> int:
         old_end_point=_point(src, splice.end),
         new_end_point=_point(patched, new_end),
     )
-    return count_errors(parser.parse(patched, old))
+    return parser.parse(patched, old)
 
 
 def _point(src: bytes, offset: int) -> tuple[int, int]:

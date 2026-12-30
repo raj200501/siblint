@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
@@ -10,7 +11,14 @@ from conftest import RepoFactory, edit
 from siblint import Config
 from siblint.api import FAILED_TRANSPLANT_FACTOR
 from siblint.langs import get_lang
-from siblint.transplant import Splice, apply_splice, errors_after, errors_before
+from siblint.transplant import (
+    Splice,
+    _reparse,
+    _same_syntax,
+    apply_splice,
+    errors_after,
+    errors_before,
+)
 from siblint.tree import count_errors, parse
 
 SOURCES = {
@@ -120,3 +128,118 @@ def test_failed_transplant_is_demoted_when_the_filter_is_off(make_repo: RepoFact
             assert cand.patch is None
             assert cand.features["transplant"] == 0.0
             assert cand.confidence <= FAILED_TRANSPLANT_FACTOR
+
+
+def test_a_change_of_brackets_or_dots_is_a_real_edit(make_repo: RepoFactory) -> None:
+    """The normalized tree has no brackets and no dots, but they decide the kind
+    of the node around them: a generator is not a list, ``ast.Str`` is not
+    ``astStr``.  Such a transplant must not be mistaken for a layout change."""
+    repo = make_repo(
+        {
+            "deg.py": (
+                "def a(G1):\n    d1 = (d for n, d in G1.degree())\n    return max(d1)\n\n\n"
+                "def b(G2):\n    d2 = (d for n, d in G2.degree())\n    return max(d2)\n"
+            ),
+            "rw.py": (
+                "import ast\n\n\ndef a(x):\n    return ast.Str(x)\n\n\n"
+                "def b(y):\n    return ast.Str(y)\n"
+            ),
+        }
+    )
+    edit(repo, "deg.py", "(d for n, d in G1.degree())", "[d for n, d in G1.degree()]")
+    edit(repo, "rw.py", "ast.Str(x)", "astStr(x)")
+    patches = {(c.location.path, c.location.start_line): c.patch for c in siblint.check(repo)}
+    assert set(patches) == {("deg.py", 7), ("rw.py", 9)}
+    assert "+    d2 = [d for n, d in G2.degree()]\n" in (patches[("deg.py", 7)] or "")
+    assert "+    return astStr(y)\n" in (patches[("rw.py", 9)] or "")
+
+
+def test_a_transplant_that_changes_only_layout_is_dropped(make_repo: RepoFactory) -> None:
+    """Swapping two arguments that are the same expression changes nothing,
+    however the site happens to be laid out."""
+    repo = make_repo(
+        {
+            "swap.py": (
+                "def a(p, q):\n    return pair(p, q)\n\n\n"
+                "def b(r):\n    return pair(lambda: r,\n                lambda: r)\n\n\n"
+                "def c(s, t):\n    return pair(s, t)\n"
+            )
+        }
+    )
+    edit(repo, "swap.py", "pair(p, q)", "pair(q, p)")
+    assert [c.location.start_line for c in siblint.check(repo)] == [11]
+    loose = siblint.check(repo, config=Config(transplant_filter=False))
+    assert {c.location.start_line: c.patch is not None for c in loose} == {6: False, 11: True}
+
+
+def test_whitespace_inside_a_string_is_not_layout(make_repo: RepoFactory) -> None:
+    repo = make_repo(
+        {
+            "msg.py": (
+                'def a(log):\n    log.warn("file  not found")\n\n\n'
+                'def b(log):\n    log.warn("file  not found")\n'
+            )
+        }
+    )
+    edit(repo, "msg.py", '"file  not found"', '"file not found"')
+    found = siblint.check(repo)
+    assert [c.location.start_line for c in found] == [6]
+    assert '+    log.warn("file not found")\n' in (found[0].patch or "")
+
+
+def test_a_name_the_site_does_not_bind_is_taken_from_the_seed(make_repo: RepoFactory) -> None:
+    """The inserted ``dict`` also occurs next to the seed, which makes it a
+    hole.  A site without that neighbour binds nothing to the hole; the patch
+    then uses the seed's own text, and says so."""
+    repo = make_repo(
+        {
+            "paths.py": (
+                "def a(nx, g):\n"
+                "    p = nx.shortest_path(g.cycle)\n"
+                "    assert p == dict(nx.all_pairs(g.cycle))\n\n\n"
+                "def b(nx, g):\n"
+                "    p = nx.shortest_path(g.grid)\n"
+                "    assert p[0] == [0]\n"
+            )
+        }
+    )
+    edit(repo, "paths.py", "p = nx.shortest_path(g.cycle)", "p = dict(nx.shortest_path(g.cycle))")
+    found = siblint.check(repo)
+    assert [c.location.start_line for c in found] == [7]
+    assert "+    p = dict(nx.shortest_path(g.grid))\n" in (found[0].patch or "")
+    assert found[0].features["seed_names"] == 1.0
+    assert any("`dict`" in line and "seed" in line for line in found[0].evidence)
+
+
+@pytest.mark.parametrize(
+    ("lang", "src", "old", "new", "same"),
+    [
+        # the same tokens, laid out differently
+        ("python", "x = f(a, b)\n", "a, b", "a,\n      b", True),
+        ("go", "package p\n\nvar x = f(a, b)\n", "a, b", "a,b", True),
+        # indentation is syntax in Python
+        ("python", "if a:\n    b = 1\n    c = 2\n", "\n    c = 2", "\nc = 2", False),
+        # white space inside a token
+        ("python", 'x = "a  b"\n', '"a  b"', '"a b"', False),
+        ("javascript", "x = `a  b`;\n", "`a  b`", "`a b`", False),
+        # white space that separates tokens
+        ("python", "x = not a\n", "not a", "nota", False),
+        ("rust", "fn f() { let a = 1; }\n", "let a", "leta", False),
+    ],
+)
+def test_same_syntax_tells_layout_from_code(
+    lang: str, src: str, old: str, new: str, same: bool
+) -> None:
+    """The cases the byte comparison cannot decide: text that is equal once
+    white space is removed."""
+    data = src.encode()
+    assert old.encode().translate(None, b" \t\r\n") == new.encode().translate(None, b" \t\r\n")
+    start = data.index(old.encode())
+    splice = Splice(start, start + len(old.encode()), new.encode())
+    tree = parse(get_lang(lang), data)
+    patched = apply_splice(data, splice)
+    for keep_parse in (True, False):
+        if not keep_parse:
+            tree.ts = None  # a tree that did not keep its parse is parsed again
+        reparsed = _reparse(tree, patched, splice)
+        assert _same_syntax(tree, reparsed, patched, splice) is same

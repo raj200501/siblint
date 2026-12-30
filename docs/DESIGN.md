@@ -99,9 +99,9 @@ change (an API rename with and without the dropped argument). A part is never
 reported where the whole matches, and carries the feature `partial`, which
 the ranking weighs.
 
-Measured on the frozen corpus (`siblint bench run`, row "no edit
+Measured on the frozen corpus (`bench/RESULTS.md`, row "no edit
 coalescing"): at the reporting threshold the candidates per diff on benchmark
-A fall from 4.20 to 3.99 and their precision rises from 37.0% to 38.5%, for
+A fall from 4.53 to 4.33 and their precision rises from 38.1% to 39.4%, for
 0.5 points of recall. The effect is small on this corpus because its gold
 sites received the complete edit, where whole and parts point at the same
 place; the difference is in what the transplanted patch contains.
@@ -168,11 +168,32 @@ seed, and whether the match is exact in shape. Ranking is separate (section 8).
 
 The template is instantiated with the candidate's bindings, re-indented from
 the seed's indentation to the site's, spliced into the file and re-parsed. A
-candidate is kept only if the splice changes more than layout (whitespace and
-the punctuation the normalized tree drops) and the result has no more syntax
-errors than the file had. The emitted patch is a unified diff of exactly that
-splice. Parsing is the only validity check: the patch is not type-checked or
-executed.
+candidate is kept only if the splice changes more than layout and the result
+has no more syntax errors than the file had. The emitted patch is a unified
+diff of exactly that splice. Parsing is the only validity check: the patch is
+not type-checked or executed.
+
+*Layout* is decided on the syntax trees, not on bytes. Text that differs in
+more than white space has different tokens and is a change. Text that is equal
+once white space is removed is compared node by node: the splice is layout
+only if every syntax node it overlaps has the same type, the same number of
+children and, for a token, the same text before and after. That keeps a
+re-wrapped argument list out of the report and lets through a changed string
+literal and a re-indented Python statement. An earlier version compared the
+bytes with white space *and* brackets, commas and dots removed, because the
+normalized tree drops those. It was wrong: brackets and dots decide the kind
+of the node around them, so `(x for x in xs)` to `[x for x in xs]` and
+`ast.Str` to `astStr` were rejected as layout. On the frozen corpus that bug
+hid 3.3 points of recall@10 on benchmark A (71.2 to 74.5).
+
+A template variable that the site does not bind takes the seed's text. This
+happens when the edit introduces a name that also occurs next to the seed: in
+`p = dict(nx.shortest_path(g))` beside a line that already calls `dict`, the
+inserted `dict` is a hole, so that the edit follows a rename where the site
+has one. A site without that neighbour has nothing to rename it to. The
+candidate says so in its evidence and in the feature `seed_names`. A kept
+*subtree* without a counterpart at the site is not defaulted: the transplant
+fails, because the seed's own expression is rarely right elsewhere.
 
 Validation is the expensive step of a check, so it is done as late and as
 cheaply as possible:

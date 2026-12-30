@@ -476,6 +476,8 @@ def _pattern_candidates(
         transplants += 1
         feats = item.features
         feats["transplant"] = 1.0 if result is not None else 0.0
+        seed_names = result[1].seed_names if result is not None else ()
+        feats["seed_names"] = float(len(seed_names))
         confidence = item.confidence
         patch = None
         if result is None:
@@ -505,7 +507,7 @@ def _pattern_candidates(
             message=_message(pat, item.seeded.seed),
             seed=item.seeded.seed,
             bindings=_bindings(pat, tree, m),
-            evidence=_evidence(pat, feats, item.n_matches, tree, m),
+            evidence=_evidence(pat, feats, item.n_matches, tree, m, seed_names),
             features=feats,
             patch=patch,
         )
@@ -584,7 +586,12 @@ def _clip(text: str, limit: int) -> str:
 
 
 def _evidence(
-    pat: Pattern, feats: dict[str, float], n_matches: int, tree: FlatTree, m: Match
+    pat: Pattern,
+    feats: dict[str, float],
+    n_matches: int,
+    tree: FlatTree,
+    m: Match,
+    seed_names: Sequence[int] = (),
 ) -> tuple[str, ...]:
     out: list[str] = []
     if pat.n_sig:
@@ -606,6 +613,9 @@ def _evidence(
         f"the pattern matches {n_matches} site(s) in the searched files"
         + ("; transplanted edit parses" if feats.get("transplant") else "; no transplant")
     )
+    if seed_names:
+        names = ", ".join(f"`{pat.vars[v].text}`" for v in seed_names[:4])
+        out.append(f"the patch takes {names} from the seed: this site has no counterpart for it")
     return tuple(out)
 
 

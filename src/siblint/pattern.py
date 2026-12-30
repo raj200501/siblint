@@ -142,6 +142,7 @@ class Var:
     text: str
     th: int  # leaf hash at the seed
     in_focus: bool
+    raw: bytes = b""  # the seed's bytes, the template's default for an unbound hole
 
     @property
     def name(self) -> str:
@@ -245,7 +246,7 @@ class _Builder:
         if idx is None:
             idx = len(self.vars)
             self.var_index[key] = idx
-            self.vars.append(Var(idx, t.kind[n], t.text(n), t.th[n], self.in_focus))
+            self.vars.append(Var(idx, t.kind[n], t.text(n), t.th[n], self.in_focus, t.raw(n)))
         return idx
 
     def keep(self, n: int) -> PNode:

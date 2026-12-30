@@ -18,38 +18,38 @@ Multi-site fixes: 242 cases from 22 projects, 672 seeded runs (every site is the
 
 | system | recall@1 | recall@5 | recall@10 | precision@1 | precision@5 | precision@10 | MRR | median ms/diff | p95 ms/diff |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| siblint | 44.5 | 69.5 | 71.2 | 70.5 | 45.9 | 29.9 | 0.655 | 59 | 183 |
-| siblint, no context ring | 34.0 | 57.7 | 61.4 | 50.6 | 32.0 | 20.5 | 0.520 | 61 | 199 |
-| siblint, no consistent bindings | 44.6 | 69.7 | 71.7 | 71.1 | 46.3 | 30.6 | 0.657 | 59 | 186 |
-| siblint, no transplant filter | 47.3 | 73.0 | 75.5 | 70.8 | 45.4 | 29.4 | 0.694 | 60 | 191 |
-| siblint, no edit coalescing | 44.5 | 68.9 | 71.2 | 70.5 | 45.7 | 29.9 | 0.653 | 58 | 182 |
+| siblint | 46.6 | 72.1 | 74.5 | 70.9 | 46.3 | 30.3 | 0.686 | 64 | 186 |
+| siblint, no context ring | 34.7 | 58.9 | 62.9 | 51.6 | 32.8 | 21.9 | 0.533 | 64 | 202 |
+| siblint, no consistent bindings | 46.8 | 72.3 | 75.0 | 71.5 | 46.7 | 30.9 | 0.689 | 63 | 186 |
+| siblint, no transplant filter | 47.3 | 73.0 | 75.5 | 70.7 | 45.3 | 29.5 | 0.693 | 63 | 188 |
+| siblint, no edit coalescing | 46.6 | 71.5 | 74.5 | 70.9 | 46.1 | 30.2 | 0.684 | 63 | 190 |
 | identifier grep | 33.0 | 70.4 | 79.5 | 48.1 | 29.2 | 18.9 | 0.574 | 6 | 11 |
-| token-clone search | 28.7 | 62.4 | 71.8 | 47.3 | 28.3 | 17.5 | 0.533 | 11 | 25 |
+| token-clone search | 28.7 | 62.4 | 71.8 | 47.3 | 28.3 | 17.5 | 0.533 | 12 | 25 |
 
 | system (confidence >= 0.5) | candidates per diff | precision | recall |
 | --- | ---: | ---: | ---: |
-| siblint | 3.99 | 38.5 | 66.4 |
-| siblint, no context ring | 4.50 | 27.5 | 61.2 |
-| siblint, no consistent bindings | 4.03 | 39.1 | 66.8 |
-| siblint, no transplant filter | 3.99 | 38.5 | 66.4 |
-| siblint, no edit coalescing | 4.20 | 37.0 | 66.9 |
+| siblint | 4.33 | 39.4 | 69.8 |
+| siblint, no context ring | 4.77 | 29.2 | 62.8 |
+| siblint, no consistent bindings | 4.37 | 39.9 | 70.3 |
+| siblint, no transplant filter | 4.33 | 39.4 | 69.8 |
+| siblint, no edit coalescing | 4.53 | 38.1 | 70.3 |
 
 | language | cases | siblint recall@10 | siblint MRR | identifier grep recall@10 | identifier grep MRR | token-clone search recall@10 | token-clone search MRR |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| go | 59 | 67.5 | 0.601 | 78.0 | 0.525 | 75.1 | 0.510 |
-| javascript | 35 | 80.0 | 0.620 | 82.9 | 0.546 | 61.0 | 0.406 |
-| python | 61 | 73.7 | 0.756 | 83.8 | 0.626 | 75.9 | 0.608 |
-| rust | 59 | 67.1 | 0.649 | 74.2 | 0.586 | 69.8 | 0.563 |
-| typescript | 28 | 70.8 | 0.603 | 80.1 | 0.570 | 73.8 | 0.509 |
+| go | 59 | 71.6 | 0.643 | 78.0 | 0.525 | 75.1 | 0.510 |
+| javascript | 35 | 80.0 | 0.617 | 82.9 | 0.546 | 61.0 | 0.406 |
+| python | 61 | 80.5 | 0.813 | 83.8 | 0.626 | 75.9 | 0.608 |
+| rust | 59 | 68.7 | 0.661 | 74.2 | 0.586 | 69.8 | 0.563 |
+| typescript | 28 | 73.2 | 0.638 | 80.1 | 0.570 | 73.8 | 0.509 |
 
 | edit category | cases | siblint recall@10 | siblint MRR | identifier grep recall@10 | identifier grep MRR | token-clone search recall@10 | token-clone search MRR |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | delete | 21 | 81.4 | 0.739 | 88.3 | 0.717 | 90.2 | 0.676 |
-| insert | 94 | 56.3 | 0.496 | 65.7 | 0.404 | 63.7 | 0.432 |
-| replace | 72 | 85.3 | 0.797 | 89.4 | 0.708 | 80.9 | 0.672 |
-| update-identifier | 26 | 72.4 | 0.692 | 84.6 | 0.714 | 57.7 | 0.361 |
-| update-literal | 14 | 88.1 | 0.893 | 92.3 | 0.677 | 88.1 | 0.626 |
-| update-operator | 15 | 64.4 | 0.559 | 84.4 | 0.448 | 63.3 | 0.503 |
+| insert | 94 | 59.0 | 0.510 | 65.7 | 0.404 | 63.7 | 0.432 |
+| replace | 72 | 89.0 | 0.842 | 89.4 | 0.708 | 80.9 | 0.672 |
+| update-identifier | 26 | 74.4 | 0.711 | 84.6 | 0.714 | 57.7 | 0.361 |
+| update-literal | 14 | 95.2 | 0.964 | 92.3 | 0.677 | 88.1 | 0.626 |
+| update-operator | 15 | 73.8 | 0.655 | 84.4 | 0.448 | 63.3 | 0.503 |
 
 ## Benchmark B
 
@@ -57,34 +57,34 @@ Follow-up fixes: 77 cases from 17 projects. The seed is the first commit; the on
 
 | system | recall@1 | recall@5 | recall@10 | precision@1 | precision@5 | precision@10 | MRR | median ms/diff | p95 ms/diff |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| siblint | 18.2 | 37.7 | 39.0 | 18.9 | 8.5 | 4.7 | 0.257 | 96 | 245 |
-| siblint, no context ring | 13.0 | 23.4 | 23.4 | 13.3 | 5.0 | 2.6 | 0.182 | 103 | 291 |
-| siblint, no consistent bindings | 18.2 | 37.7 | 39.0 | 18.9 | 8.5 | 4.7 | 0.257 | 99 | 219 |
-| siblint, no transplant filter | 18.2 | 35.1 | 40.3 | 18.9 | 7.8 | 4.7 | 0.256 | 101 | 229 |
-| siblint, no edit coalescing | 18.2 | 37.7 | 39.0 | 18.9 | 8.5 | 4.7 | 0.257 | 95 | 230 |
-| identifier grep | 7.8 | 18.2 | 24.7 | 7.9 | 3.7 | 2.5 | 0.141 | 8 | 16 |
-| token-clone search | 9.1 | 20.8 | 27.3 | 9.2 | 4.2 | 2.8 | 0.142 | 39 | 189 |
+| siblint | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.8 | 0.267 | 91 | 214 |
+| siblint, no context ring | 14.3 | 24.7 | 24.7 | 14.7 | 5.3 | 2.8 | 0.195 | 91 | 258 |
+| siblint, no consistent bindings | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.8 | 0.267 | 95 | 205 |
+| siblint, no transplant filter | 19.5 | 36.4 | 40.3 | 20.3 | 8.0 | 4.7 | 0.267 | 92 | 201 |
+| siblint, no edit coalescing | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.7 | 0.267 | 93 | 209 |
+| identifier grep | 7.8 | 18.2 | 24.7 | 7.9 | 3.7 | 2.5 | 0.141 | 7 | 14 |
+| token-clone search | 9.1 | 20.8 | 27.3 | 9.2 | 4.2 | 2.8 | 0.142 | 33 | 155 |
 
 | system (confidence >= 0.5) | candidates per diff | precision | recall |
 | --- | ---: | ---: | ---: |
-| siblint | 10.78 | 2.8 | 29.9 |
-| siblint, no context ring | 14.53 | 1.9 | 27.3 |
-| siblint, no consistent bindings | 10.83 | 2.8 | 29.9 |
-| siblint, no transplant filter | 10.77 | 2.8 | 29.9 |
-| siblint, no edit coalescing | 11.01 | 2.7 | 29.9 |
+| siblint | 11.08 | 2.8 | 31.2 |
+| siblint, no context ring | 14.55 | 2.0 | 28.6 |
+| siblint, no consistent bindings | 11.13 | 2.8 | 31.2 |
+| siblint, no transplant filter | 11.08 | 2.8 | 31.2 |
+| siblint, no edit coalescing | 11.31 | 2.8 | 31.2 |
 
 | language | cases | siblint recall@10 | siblint MRR | identifier grep recall@10 | identifier grep MRR | token-clone search recall@10 | token-clone search MRR |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| go | 18 | 50.0 | 0.303 | 22.2 | 0.107 | 11.1 | 0.087 |
-| javascript | 11 | 63.6 | 0.449 | 45.5 | 0.162 | 45.5 | 0.149 |
+| go | 18 | 44.4 | 0.292 | 22.2 | 0.107 | 11.1 | 0.087 |
+| javascript | 11 | 63.6 | 0.441 | 45.5 | 0.162 | 45.5 | 0.149 |
 | python | 11 | 9.1 | 0.094 | 9.1 | 0.120 | 9.1 | 0.098 |
-| rust | 23 | 21.7 | 0.169 | 8.7 | 0.067 | 26.1 | 0.169 |
+| rust | 23 | 30.4 | 0.216 | 8.7 | 0.067 | 26.1 | 0.169 |
 | typescript | 14 | 57.1 | 0.318 | 50.0 | 0.309 | 50.0 | 0.197 |
 
 | edit category | cases | siblint recall@10 | siblint MRR | identifier grep recall@10 | identifier grep MRR | token-clone search recall@10 | token-clone search MRR |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| delete | 11 | 54.5 | 0.439 | 18.2 | 0.130 | 27.3 | 0.233 |
-| insert | 51 | 37.3 | 0.230 | 27.5 | 0.147 | 33.3 | 0.139 |
-| replace | 8 | 25.0 | 0.164 | 12.5 | 0.081 | 0.0 | 0.020 |
+| delete | 11 | 54.5 | 0.432 | 18.2 | 0.130 | 27.3 | 0.233 |
+| insert | 51 | 39.2 | 0.232 | 27.5 | 0.147 | 33.3 | 0.139 |
+| replace | 8 | 25.0 | 0.262 | 12.5 | 0.081 | 0.0 | 0.020 |
 | update-identifier | 6 | 50.0 | 0.313 | 33.3 | 0.207 | 16.7 | 0.180 |
 | update-literal | 1 | 0.0 | 0.000 | 0.0 | 0.043 | 0.0 | 0.000 |
