@@ -54,4 +54,19 @@ First release.
   freeze the corpus; a hand audit of 44 cases in `bench/AUDIT.md`.
 - `siblint bench figure` draws `docs/results.svg`, the results figure of the
   README, from `bench/results.json`; a test fails when the file is stale.
+- `docs/PAPER.md`, a technical report on the method and the evaluation. Its
+  tables are copies of the README's generated tables, and a test fails when
+  they differ.
+- The README opens with one real case, the report siblint gives for it, and
+  the results figure. Its code blocks fit 88 columns, and it says why a
+  full-overlap enumeration-parity candidate is reported at 0.27 to 0.28.
 - An offline demo under `examples/`.
+- Tests: a plain `pytest` checks the same Hypothesis examples on every
+  machine. `pytest -m hypothesis --hypothesis-profile=random`, also a CI job,
+  draws new ones and prints the seed to repeat the run with.
+- Tests: the property for a one-token change states what the tree diff
+  guarantees, exactly one edit that is not a no-op and that replaces one node
+  containing the changed token. The two twin cases, in which the edit is
+  reported above the token, are pinned and described in `docs/DESIGN.md`.
+- Tests: `tests/test_docs.py` checks every Markdown file against the
+  repository: links, heading anchors, back-quoted paths, code blocks, tables.
