@@ -223,6 +223,20 @@ candidate says so in its evidence and in the feature `seed_names`. A kept
 *subtree* without a counterpart at the site is not defaulted: the transplant
 fails, because the seed's own expression is rarely right elsewhere.
 
+The re-parse is incremental: tree-sitter reuses the tree of the file and
+parses again only what the splice invalidates. A property test compares it
+with a parse from scratch, and found that the two can count the errors of
+code that does not parse differently, because error recovery depends on which
+parts of the old tree are reused (`function + 1a, b) {` in JavaScript: four
+errors against five). In 160,000 random splices into the test's four sample
+files the counts differed 75 times, all in JavaScript, and never on whether
+there was an error at all (a one-off measurement, not a command in the
+repository). For a file that parsed cleanly before, that is the whole
+decision, so the filter decides as a fresh parse would. For a file that
+already had syntax errors the filter compares two counts, and an off-by-one
+in the incremental one can keep or drop a transplant that a fresh parse would
+judge the other way. That is accepted, and on the roadmap.
+
 Validation is the expensive step of a check, so it is done as late and as
 cheaply as possible:
 

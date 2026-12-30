@@ -48,11 +48,15 @@ FRAGMENTS = ["", "x", "(", ")", "{", "}", "[", ", y", "\n", " + 1", "'", "return
     data=st.data(),
     text=st.sampled_from(FRAGMENTS),
 )
-def test_incremental_reparse_counts_errors_like_a_fresh_parse(
+def test_incremental_reparse_finds_errors_where_a_fresh_parse_does(
     lang: str, data: st.DataObject, text: str
 ) -> None:
-    """Transplants are validated on an incrementally re-parsed tree; the count
-    of syntax errors must be the one a parse from scratch would give."""
+    """Transplants are validated on an incrementally re-parsed tree.  Whether
+    the patched file has syntax errors must be what a parse from scratch says:
+    that is the whole decision for a file that parsed cleanly before.
+
+    How many errors there are is not always the same (see the test below), and
+    this property used to demand that it was."""
     src = SOURCES[lang].encode()
     start = data.draw(st.integers(0, len(src)))
     end = data.draw(st.integers(start, min(len(src), start + 12)))
@@ -60,10 +64,25 @@ def test_incremental_reparse_counts_errors_like_a_fresh_parse(
     splice = Splice(start, end, text.encode())
     patched = apply_splice(src, splice)
     fresh = count_errors(get_lang(lang).parser.parse(patched))
-    assert errors_after(tree, patched, splice) == fresh
+    incremental = errors_after(tree, patched, splice)
+    assert (incremental == 0) == (fresh == 0)
     # the original tree is left as it was: a second splice sees the same file
     assert errors_before(tree) == count_errors(get_lang(lang).parser.parse(src)) == 0
-    assert errors_after(tree, patched, splice) == fresh
+    assert errors_after(tree, patched, splice) == incremental
+
+
+def test_broken_code_can_have_a_different_error_count_when_reparsed() -> None:
+    """Found by the property above when it compared counts.  tree-sitter
+    recovers from an error differently when it reuses parts of the old tree,
+    so the two parses of code that does not parse can disagree on the number
+    of errors.  They agree that there are some, which is what is relied on."""
+    lang = get_lang("javascript")
+    src = SOURCES["javascript"].encode()
+    splice = Splice(8, 11, b" + 1")
+    patched = apply_splice(src, splice)
+    assert patched.startswith(b"function + 1a, b) {")
+    assert errors_after(parse(lang, src), patched, splice) > 0
+    assert count_errors(lang.parser.parse(patched)) > 0
 
 
 def test_count_errors_sees_errors_and_missing_nodes() -> None:

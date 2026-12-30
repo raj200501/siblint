@@ -688,6 +688,9 @@ Not done yet:
 - Analyse an unapplied patch against the files as they will be once it is
   applied, so that `check --patch` reports the same before and after the
   patch is applied.
+- Validate a transplant with a parse from scratch where the file already has
+  syntax errors: the incremental re-parse can count the errors of broken code
+  differently (`docs/DESIGN.md`, section 6).
 - A GitHub Action that comments candidates on pull requests.
 - A fifth language adapter (Java or C).
 - A self-test that plants sibling defects into clean code and measures
