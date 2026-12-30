@@ -16,6 +16,12 @@ Contents: [conventions](#conventions), [document](#document), [candidate](#candi
 - The document is UTF-8 without a byte order mark. Characters outside ASCII are written
   as they are, not as `\u` escapes. The output is indented by two spaces and ends with a
   newline; neither is significant.
+- **Bytes that are not UTF-8.** A file name, or a line of a `patch`, can contain bytes
+  that are not valid UTF-8. Each such byte is written as the JSON escape of a lone
+  surrogate, `\udc80` to `\udcff` for the bytes 0x80 to 0xFF (the `surrogateescape`
+  convention of Python). These are the only `\u` escapes for characters outside ASCII in
+  the output, and a consumer that needs the exact bytes maps them back; in Python,
+  `value.encode("utf-8", "surrogateescape")`.
 - Every field on this page is always present. `patch` is the only field that can be
   `null`.
 - **Lines** are 1-based. A line span includes both its first and its last line.

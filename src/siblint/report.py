@@ -485,7 +485,8 @@ def render_json(report: Report) -> str:
 
     This is the versioned schema of ``docs/SCHEMA.md``; the shape is owned by
     the model, not by this function.  Non-ASCII text is written as is (the
-    output is UTF-8), and a non-finite number raises :class:`ValueError`.
+    output is UTF-8) except lone surrogates, which are written as ``\\udXXX``
+    escapes; a non-finite number raises :class:`ValueError`.
     """
     return _dump(report.to_json())
 
@@ -572,14 +573,39 @@ def _sarif_location(loc: Location) -> dict[str, Any]:
 def _sarif_artifact(path: str) -> dict[str, str]:
     # Everything outside the unreserved set is percent-encoded, including ":"
     # (a first segment containing one would otherwise parse as a URI scheme).
-    # ``surrogateescape`` turns a file name that is not valid UTF-8 back into
-    # the bytes it has on disk.
-    uri = quote(path, safe="/", errors="surrogateescape")
-    return {"uri": uri, "uriBaseId": _SRCROOT}
+    return {"uri": quote(_path_bytes(path), safe="/"), "uriBaseId": _SRCROOT}
+
+
+def _path_bytes(path: str) -> bytes:
+    """The bytes of a file name, as far as a string can tell.
+
+    Paths are decoded with ``surrogateescape``: a byte that is not valid UTF-8
+    arrives as a lone surrogate in U+DC80..U+DCFF and becomes that byte again.
+    Any other lone surrogate stands for no byte (a Windows file name can hold
+    one) and is kept in the generalized UTF-8 form.
+    """
+    try:
+        return path.encode("utf-8", "surrogateescape")
+    except UnicodeEncodeError:
+        return b"".join(
+            ch.encode("utf-8", "surrogateescape" if "\udc80" <= ch <= "\udcff" else "surrogatepass")
+            for ch in path
+        )
+
+
+_LONE_SURROGATE = re.compile(r"[\ud800-\udfff]")
 
 
 def _dump(document: dict[str, Any]) -> str:
-    return json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+    """Serialize as UTF-8 text: non-ASCII characters as is, lone surrogates escaped.
+
+    A string holds a lone surrogate where the source had a byte that is not
+    valid UTF-8 (file names, patches of files in another encoding).  UTF-8
+    cannot encode one, a JSON escape can, and a JSON parser gives the same
+    string back.
+    """
+    text = json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False)
+    return _LONE_SURROGATE.sub(lambda m: f"\\u{ord(m[0]):04x}", text) + "\n"
 
 
 # -- github --------------------------------------------------------------------

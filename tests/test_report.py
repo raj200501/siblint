@@ -14,7 +14,7 @@ from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote
+from urllib.parse import unquote, unquote_to_bytes
 
 import pytest
 from hypothesis import given, settings
@@ -651,6 +651,30 @@ def test_json_keeps_non_ascii_text() -> None:
     assert '"message": "na\u00efve caf\u00e9 \u540d\u524d"' in render_json(one(candidate))
 
 
+def test_json_writes_lone_surrogates_as_escapes() -> None:
+    """A byte that is not UTF-8 reaches the report as a lone surrogate; UTF-8 cannot hold one."""
+    location = replace(PATTERN_CANDIDATE.location, path="caf\udce9.py")
+    report = one(replace(PATTERN_CANDIDATE, location=location, message="half \ud83d pair"))
+    out = render_json(report)
+    assert '"path": "caf\\udce9.py"' in out
+    assert '"message": "half \\ud83d pair"' in out
+    assert out.encode("utf-8").decode("utf-8") == out
+    assert json.loads(out) == report.to_json()
+
+
+@settings(max_examples=100, deadline=None)
+@given(_REPORTS, st.sampled_from(FORMATS))
+def test_every_format_is_utf8_text_for_any_report(report: Report, fmt: str) -> None:
+    out = render(report, fmt)
+    assert out.encode("utf-8").decode("utf-8") == out
+
+
+@settings(max_examples=60, deadline=None)
+@given(_REPORTS)
+def test_json_round_trips_for_any_report(report: Report) -> None:
+    assert json.loads(render_json(report)) == report.to_json()
+
+
 @pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf")])
 def test_json_formats_refuse_non_finite_numbers(value: float) -> None:
     report = one(replace(PATTERN_CANDIDATE, features={"bad": value}))
@@ -823,10 +847,19 @@ def test_schema_doc_states_the_exit_codes() -> None:
 # -- sarif ---------------------------------------------------------------------
 
 
+def path_bytes(path: str) -> bytes:
+    """The bytes of a file name: escaped bytes restored, any other lone surrogate as is."""
+    return b"".join(
+        ch.encode("utf-8", "surrogateescape" if "\udc80" <= ch <= "\udcff" else "surrogatepass")
+        for ch in path
+    )
+
+
 def sarif(report: Report) -> dict[str, Any]:
     out = render_sarif(report)
-    assert out == json.dumps(json.loads(out), indent=2, ensure_ascii=False) + "\n"
     log: dict[str, Any] = json.loads(out)
+    canonical = json.dumps(log, indent=2, ensure_ascii=False) + "\n"
+    assert out == re.sub(r"[\ud800-\udfff]", lambda m: f"\\u{ord(m[0]):04x}", canonical)
     return log
 
 
@@ -954,6 +987,9 @@ def test_sarif_paths_are_uri_references() -> None:
     assert unquote(uri("src/\u540d\u524d.py")) == "src/\u540d\u524d.py"
     # The byte a non-UTF-8 file name really has, not a replacement character.
     assert uri("caf\udce9.py") == "caf%E9.py"
+    # A lone surrogate that stands for no byte (a Windows file name can hold one).
+    assert uri("\udd00.py") == "%ED%B4%80.py"
+    assert uri("caf\udce9/\ud83d.py") == "caf%E9/%ED%A0%BD.py"
 
 
 def test_sarif_region_of_a_span_that_ends_with_its_newline() -> None:
@@ -998,8 +1034,13 @@ def test_sarif_is_consistent_for_any_report(report: Report) -> None:
     assert len(results) == len(report.candidates)
     for candidate, result in zip(report.candidates, results, strict=True):
         physical = result["locations"][0]["physicalLocation"]
-        assert unquote(physical["artifactLocation"]["uri"]) == candidate.location.path
-        assert re.fullmatch(r"[A-Za-z0-9_.~/%-]*", physical["artifactLocation"]["uri"])
+        related = result["relatedLocations"][0]["physicalLocation"]
+        for uri, path in (
+            (physical["artifactLocation"]["uri"], candidate.location.path),
+            (related["artifactLocation"]["uri"], candidate.seed.path),
+        ):
+            assert unquote_to_bytes(uri) == path_bytes(path)
+            assert re.fullmatch(r"[A-Za-z0-9_.~/%-]*", uri)
         assert all(value >= 1 for value in physical["region"].values())
         assert result["partialFingerprints"] == {"siblint/v1": candidate.id}
         assert result["ruleId"] == ("sibling-site", "enum-parity")[result["ruleIndex"]]
