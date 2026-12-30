@@ -84,6 +84,26 @@ def test_prose_counts_match_the_results() -> None:
     assert len(manifest["projects"]) == len(projects)
 
 
+def test_parity_confidence_note_is_what_the_calibration_data_says() -> None:
+    data = json.loads((ROOT / "bench" / "calibration.json").read_text())
+    scale = data["parity_scale"]
+    before = data["parity"]["before"]
+    top = before["bins"][-1]  # hand-set score from 0.9 to 1.0
+    hits = round(top["observed"] * top["n"])
+    flat = " ".join(README.split())
+    # full key overlap scores 0.9, and 0.05 more in the file of the change
+    assert (
+        f"is therefore reported at {0.9 * scale:.2f}, or {0.95 * scale:.2f} in the file of "
+        "the change"
+    ) in flat
+    assert (
+        f"Of the {before['n']} parity candidates on the benchmark, {top['n']} have a "
+        "hand-set score of 0.9 or more, which takes full or nearly full key overlap, and "
+        f"{hits} of them ({100 * hits / top['n']:.1f}%) are sites the fix changed."
+    ) in flat
+    assert f"The parity figure rests on {data['parity_cases']} cases" in flat
+
+
 def _fold(text: str, width: int = 88) -> str:
     """Break longer lines at a space; what follows hangs four columns in.
 

@@ -518,6 +518,17 @@ How to read this:
   model on. Their hand-set score is multiplied by one fitted factor, which
   puts them all near the same confidence; the summary table shows that this
   is no better than predicting the base rate.
+- A `switch` that has every key of the changed enumeration, no `default` arm,
+  and lacks the new member is therefore reported at 0.27, or 0.28 in the file
+  of the change, below a loosely matched pattern candidate at 0.30. That order
+  is the measured one. Of the 432 parity candidates on the benchmark, 349 have
+  a hand-set score of 0.9 or more, which takes full or nearly full key
+  overlap, and 100 of them (28.7%) are sites the fix changed. The others
+  enumerate the same members and were left alone by the fix; the benchmark
+  cannot tell whether they needed the new member. Pattern candidates reported
+  between 0.3 and 0.4 were missed sites at about that rate (reliability table
+  above). The parity figure rests on 16 cases, so read it as "about one in
+  four", and do not read the order among parity candidates as a ranking.
 - The model is fitted on snapshots of at most 24 files. In a full repository a
   pattern has more matches, the `log_matches` feature is larger than anything
   the fit saw, and confidence is lower than on the benchmark. Calibration on
