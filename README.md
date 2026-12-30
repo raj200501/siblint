@@ -235,8 +235,8 @@ siblint bench run
 siblint bench readme
 ```
 
-The first command writes `bench/results.json` and `bench/RESULTS.md` (five to
-six minutes on the machine below); the second copies the tables into this file.
+The first command writes `bench/results.json` and `bench/RESULTS.md` (six to
+seven minutes on the machine below); the second copies the tables into this file.
 The tables here were produced on:
 
 <!-- generated:environment -->
@@ -608,6 +608,13 @@ Patches:
 - When a name the edit introduces also occurs next to the seed and has no
   counterpart at the site, the patch uses the seed's name and says so.
 
+Unapplied patches: `siblint check --patch` on a tree the patch has not been
+applied to analyses the changed files as they are on disk; `siblint check` on
+the working tree analyses them with the change in. The two usually give the
+same candidates with the same confidence, and not always: close to the seed,
+code can match in one tree and not in the other. `docs/DESIGN.md` (section 8)
+has a measurement. The benchmarks run in the first mode.
+
 Languages: Python, JavaScript, TypeScript (including TSX), Go and Rust. Code
 inside Rust macro invocations is a token tree in the grammar, without expression
 structure, which weakens matching there. Enumeration parity understands
@@ -661,6 +668,9 @@ Not done yet:
   enumeration-parity candidates once enough cases produce them.
 - Build the index from the files a check parses anyway, so that the first
   check after a clone does not pay for a full index build.
+- Analyse an unapplied patch against the files as they will be once it is
+  applied, so that `check --patch` reports the same before and after the
+  patch is applied.
 - A GitHub Action that comments candidates on pull requests.
 - A fifth language adapter (Java or C).
 - A self-test that plants sibling defects into clean code and measures

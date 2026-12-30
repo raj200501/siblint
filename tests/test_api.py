@@ -371,11 +371,15 @@ def test_an_appended_element_gives_one_candidate_per_container(make_repo: RepoFa
     assert both[0].patch is None
 
 
-def test_a_diff_is_judged_the_same_before_and_after_it_is_applied(make_repo: RepoFactory) -> None:
+def test_the_seeds_own_site_is_not_counted_as_a_match(make_repo: RepoFactory) -> None:
     """``check --patch`` on the tree before the change and ``check`` on the tree
-    after it see the same diff, so they must report the same candidates with
-    the same confidence.  The seed's own site is in the first tree only, and
-    used to be counted there as one more match of the pattern."""
+    after it see the same diff.  The seed's own site is in the first tree
+    only, and used to be counted there as one more match of the pattern, which
+    gave every candidate a lower confidence before the patch was applied.
+
+    The two modes still analyse two different trees, and next to the seed they
+    can differ in other ways (docs/DESIGN.md, section 8); this case has none
+    of those."""
     seed = "def drop(d, k):\n    del d[k]\n"
     sibling = "def evict(cache, key):\n    del cache[key]\n"
     repo = make_repo({"store.py": seed + "\n\n" + sibling, "pkg/other.py": sibling})

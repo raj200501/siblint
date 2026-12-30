@@ -447,7 +447,9 @@ def _pattern_candidates(
     # Matches at sites the diff itself changes are not matches to report, and
     # they are not counted either: a tree from before the change has them (the
     # seed's own site among them) and a tree from after it does not, and the
-    # same diff must be judged the same on both.  Where the whole of a
+    # count should not depend on whether the patch has been applied yet.  (The
+    # two trees can still differ next to the seed; docs/DESIGN.md, section 8,
+    # says how.)  Where the whole of a
     # coalesced edit matches, its parts say nothing new, and that holds for a
     # site the diff touched as well: the parts are not reported in its place.
     raw: list[tuple[_Seeded, str, FlatTree, Match, int, int, int, int]] = []

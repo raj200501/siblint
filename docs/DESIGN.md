@@ -381,11 +381,36 @@ build only if it is probably right.
 ### What is counted as a match
 
 `log_matches` counts the matches of the pattern outside the lines the diff
-itself changes. It used to count every match, which made the same diff score
-differently depending on whether the tree was from before the change (the
-seed's own site still matches) or after it (it no longer does):
-`siblint check --patch` on the old tree and `siblint check` on the new one
-disagreed. A test now holds them equal.
+itself changes. It used to count every match, which gave every candidate of a
+diff a lower confidence when the tree was from before the change (the seed's
+own site still matches) than when it was from after it. A test holds that
+case equal.
+
+### An unapplied patch and an applied one
+
+The two ways of giving siblint a diff still analyse two different trees.
+`check --patch` on a tree the patch has not been applied to sees the changed
+files as they are on disk; `check` on the working tree sees them with the
+change in. Next to the seed that matters. An insertion point two statements
+below the seed's own matches before the patch is applied and counts as
+already fixed afterwards. The seed's own function is part of a neighbour's
+context ring, with the old code in one tree and the new code in the other.
+
+Measured once, not by a command in the repository: for each of the 749
+seeded runs of the corpus the case was unpacked and checked with the patch,
+the patch was applied, and the case was checked again, without a threshold;
+ids, confidences and code were compared. 628 runs gave the same report. Of
+the other 121, 70 had candidates only before applying (352 candidates, 337
+of them in a file the patch changes, 62 with confidence 0.2 or more), 40 had
+candidates only after (173, 166 and 12), and in 30 only confidences
+differed. The largest shift in the confidence of a candidate both reports
+have was 0.004 in the median of those runs, above 0.06 in a tenth of them,
+and 0.53 at most.
+
+The benchmarks run in the first mode. Analysing an unapplied patch against
+the files as they will be once it is applied would make the two modes equal
+by construction. It is on the roadmap and not done, because locations and
+patches then have to be mapped back to the tree on disk.
 
 ## 9. Enumeration parity
 
