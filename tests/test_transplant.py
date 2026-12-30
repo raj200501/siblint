@@ -243,3 +243,21 @@ def test_same_syntax_tells_layout_from_code(
             tree.ts = None  # a tree that did not keep its parse is parsed again
         reparsed = _reparse(tree, patched, splice)
         assert _same_syntax(tree, reparsed, patched, splice) is same
+
+
+def test_only_validates_the_candidates_it_is_asked_for(make_repo: RepoFactory) -> None:
+    """``explain`` and ``apply`` name their candidates.  Finding them must not
+    cost a re-parse for every other match of the diff."""
+    repo = _repo(make_repo)
+    everything = siblint.run(repo)
+    assert everything.stats["transplants"] == 30
+    wanted = everything.candidates[17]
+    report = siblint.run(repo, config=Config(only=(wanted.id,)))
+    assert [c.id for c in report.candidates] == [wanted.id]
+    assert report.candidates[0].patch == wanted.patch
+    assert report.stats["transplants"] == 1
+    # a prefix of an id selects like the full id; an unknown id selects nothing
+    prefix = siblint.run(repo, config=Config(only=(wanted.id[:9],)))
+    assert wanted.id in [c.id for c in prefix.candidates]
+    assert prefix.stats["transplants"] < 30
+    assert siblint.run(repo, config=Config(only=("SIB-nothing",))).candidates == ()

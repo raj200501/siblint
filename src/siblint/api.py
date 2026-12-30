@@ -57,6 +57,7 @@ class Config:
     max_file_size: int = 1_000_000  # bytes; larger files are not analysed
     max_matches_per_pattern: int = 5000
     baseline: str | None = None  # path of a baseline file (default: repo root)
+    only: tuple[str, ...] = ()  # report only candidates whose id starts with one of these
     index_dir: str | None = None  # where the index lives (default: <repo>/.siblint)
 
 
@@ -172,6 +173,8 @@ def analyze(
                     claimed.setdefault(c.location.path, []).append(span)
         candidates.extend(_pattern_candidates(corpus, seeded, covered, cfg, stats, hidden, claimed))
         stats.update(corpus.stats())
+    if cfg.only:
+        candidates = [c for c in candidates if c.id.startswith(cfg.only)]
     candidates.sort(key=lambda c: (-c.confidence, c.location.path, c.location.start_byte, c.id))
     if cfg.min_confidence > 0:
         candidates = [c for c in candidates if c.confidence >= cfg.min_confidence]
@@ -462,6 +465,8 @@ def _pattern_candidates(
             break
         if 0 < cfg.max_candidates <= len(floor) and item.confidence <= floor[0]:
             break
+        if cfg.only and not item.id.startswith(cfg.only):
+            continue  # ids are known before the transplant: skip what was not asked for
         site = (item.path, item.start, item.end)
         if site in taken:
             continue  # a more confident pattern already reported this site
@@ -633,14 +638,36 @@ def _dedupe(cands: list[Candidate]) -> list[Candidate]:
 # -- suppression ------------------------------------------------------------
 
 
+class BaselineError(ValueError):
+    """The baseline file cannot be used."""
+
+
 def load_baseline(root: str, cfg: Config) -> set[str]:
+    """Ids hidden by the baseline file.
+
+    The default file may be absent.  A file that was asked for by name, or
+    that exists but does not hold a baseline, raises :class:`BaselineError`:
+    a baseline hides findings, so one that is not read must not go unnoticed.
+    """
     path = Path(cfg.baseline) if cfg.baseline else Path(root) / BASELINE_FILE
     try:
-        data = json.loads(path.read_text())
-    except (OSError, ValueError):
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        if cfg.baseline:
+            raise BaselineError(f"cannot read the baseline {path}: no such file") from None
         return set()
-    ids = data.get("ignored", []) if isinstance(data, dict) else []
-    return {str(i) for i in ids}
+    except (OSError, UnicodeDecodeError) as err:
+        raise BaselineError(f"cannot read the baseline {path}: {err}") from None
+    try:
+        data = json.loads(text)
+    except ValueError as err:
+        raise BaselineError(f"the baseline {path} is not JSON: {err}") from None
+    ids = data.get("ignored") if isinstance(data, dict) else None
+    if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
+        raise BaselineError(
+            f'the baseline {path} must be an object with a list of ids under "ignored"'
+        )
+    return set(ids)
 
 
 def write_baseline(path: str | os.PathLike[str], candidates: Iterable[Candidate]) -> None:

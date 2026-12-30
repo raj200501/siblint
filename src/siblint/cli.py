@@ -106,15 +106,17 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _config(args: argparse.Namespace, *, everything: bool = False) -> Config:
+def _config(args: argparse.Namespace, *, only: Sequence[str] = ()) -> Config:
+    """The run ``check`` does, or, given ids, the run that finds those candidates."""
     return Config(
         ring=max(0, args.ring),
         widen=not args.strict,
         parity=not args.no_parity,
         use_index=not args.no_index,
         baseline=args.baseline,
-        min_confidence=0.0 if everything else args.min_confidence,
-        max_candidates=0 if everything else args.max_candidates,
+        min_confidence=0.0 if only else args.min_confidence,
+        max_candidates=0 if only else args.max_candidates,
+        only=tuple(only),
     )
 
 
@@ -194,7 +196,7 @@ def _find(report: Report, wanted: Sequence[str]) -> tuple[list[Candidate], list[
 
 def _cmd_explain(args: argparse.Namespace) -> int:
     _recall(args.repo, args)
-    report = _run(args, _config(args, everything=True))
+    report = _run(args, _config(args, only=[args.candidate_id]))
     found, missing = _find(report, [args.candidate_id])
     if missing:
         print(f"siblint: error: no candidate {missing[0]} for this diff", file=sys.stderr)
@@ -207,7 +209,7 @@ def _cmd_apply(args: argparse.Namespace) -> int:
     from siblint.diffio import apply_patch, parse_unified_diff
 
     _recall(args.repo, args)
-    report = _run(args, _config(args, everything=True))
+    report = _run(args, _config(args, only=args.candidate_ids))
     found, missing = _find(report, args.candidate_ids)
     if missing:
         print(f"siblint: error: no candidate {', '.join(missing)} for this diff", file=sys.stderr)

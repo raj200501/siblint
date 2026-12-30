@@ -131,3 +131,21 @@ def test_index_command(repo: Path) -> None:
     assert "0 parsed, 2 unchanged" in again.stdout
     # the index directory ignores itself, so it never shows up in git status
     assert ".siblint" not in git(repo, "status", "--porcelain")
+
+
+def test_baseline_that_cannot_be_used_is_an_error(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A baseline hides findings.  One that is named but missing, or present
+    but not a baseline, must not be skipped in silence."""
+    assert main(["check", "--repo", str(repo), "--baseline", str(repo / "nope.json")]) == 2
+    assert "nope.json" in capsys.readouterr().err
+    default = repo / ".siblint-baseline.json"
+    for content in ("{not json", "[]", '{"ignored": "SIB-1"}', '{"ignored": [1]}'):
+        default.write_text(content)
+        assert main(["check", "--repo", str(repo)]) == 2, content
+        assert ".siblint-baseline.json" in capsys.readouterr().err
+    default.write_text('{"version": 1, "ignored": []}')
+    assert main(["check", "--repo", str(repo)]) == 1
+    default.unlink()
+    assert main(["check", "--repo", str(repo)]) == 1  # no default baseline is fine
