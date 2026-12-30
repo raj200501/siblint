@@ -11,6 +11,8 @@ from typing import Any
 DEFAULT_FIXTURES = "bench/fixtures"
 DEFAULT_JSON = "bench/results.json"
 DEFAULT_MARKDOWN = "bench/RESULTS.md"
+DEFAULT_PERF_JSON = "bench/perf.json"
+DEFAULT_PERF_MARKDOWN = "bench/PERF.md"
 
 
 def add_parser(sub: Any) -> None:
@@ -52,6 +54,30 @@ def add_parser(sub: Any) -> None:
     )
     case.add_argument("--fixtures", default=DEFAULT_FIXTURES, metavar="DIR")
 
+    readme = commands.add_parser(
+        "readme", help="rewrite the generated tables of README.md from the result files"
+    )
+    readme.add_argument("--readme", default="README.md", metavar="FILE")
+    readme.add_argument("--json", default=DEFAULT_JSON, metavar="FILE")
+    readme.add_argument("--perf", default=DEFAULT_PERF_JSON, metavar="FILE")
+    readme.add_argument(
+        "--check", action="store_true", help="change nothing; exit 1 if the file is out of date"
+    )
+
+    perf = commands.add_parser(
+        "perf", help="measure index build time and check latency on git checkouts"
+    )
+    perf.add_argument("repos", nargs="+", metavar="REPO", help="a git checkout to measure")
+    perf.add_argument(
+        "--base",
+        action="append",
+        metavar="REV",
+        help="check the diff from this revision to the checkout (default: HEAD~1 and HEAD~10)",
+    )
+    perf.add_argument("--repeats", type=int, default=3, metavar="N", help="runs per warm timing")
+    perf.add_argument("--json", default=DEFAULT_PERF_JSON, metavar="FILE")
+    perf.add_argument("--markdown", default=DEFAULT_PERF_MARKDOWN, metavar="FILE")
+
 
 def main(args: argparse.Namespace) -> int:
     from siblint.bench import run as runner
@@ -78,7 +104,42 @@ def main(args: argparse.Namespace) -> int:
         return 0
     if args.bench_command == "case":
         return _unpack(args)
+    if args.bench_command == "readme":
+        return _readme(args)
+    if args.bench_command == "perf":
+        from siblint.bench import perf
+
+        measured = perf.measure_all(
+            args.repos, args.base or perf.DEFAULT_BASES, repeats=max(1, args.repeats)
+        )
+        perf.write(measured, args.json, args.markdown)
+        sys.stdout.write(perf.render_markdown(measured))
+        return 0
     return 2
+
+
+def _readme(args: argparse.Namespace) -> int:
+    from siblint.bench import readme
+
+    target = Path(args.readme)
+    perf_file = Path(args.perf)
+    perf = json.loads(perf_file.read_text()) if perf_file.exists() else None
+    generated = readme.blocks(json.loads(Path(args.json).read_text()), perf)
+    before = target.read_text(encoding="utf-8")
+    try:
+        after = readme.sync(before, generated)
+    except readme.ReadmeError as exc:
+        print(f"siblint: error: {target}: {exc}", file=sys.stderr)
+        return 2
+    if after == before:
+        print(f"{target} is up to date")
+        return 0
+    if args.check:
+        print(f"{target} is out of date: run `siblint bench readme`")
+        return 1
+    target.write_text(after, encoding="utf-8")
+    print(f"updated {target}")
+    return 0
 
 
 def _unpack(args: argparse.Namespace) -> int:

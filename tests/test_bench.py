@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 import siblint
-from conftest import RepoFactory
+from conftest import RepoFactory, edit, git
 from siblint.bench import baselines
 from siblint.bench.corpus import (
     FixtureError,
@@ -247,3 +247,41 @@ def test_bench_case_seed_selects_the_site(
         assert main(["bench", "case", case.id, "--to", str(dest), "--seed", str(seed)]) == 0
         assert (dest / "seed.patch").read_text() == case.tasks[seed].patch
     capsys.readouterr()
+
+
+def test_bench_perf_measures_a_checkout(
+    make_repo: RepoFactory, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    files = {f"pkg/m{i}.py": f"def f{i}(d, k):\n    del d[k]\n    return {i}\n" for i in range(5)}
+    repo = make_repo(files)
+    edit(repo, "pkg/m0.py", "    del d[k]\n", "    d.pop(k, None)\n")
+    git(repo, "commit", "-q", "-am", "fix m0")
+    out_json, out_md = tmp_path / "perf.json", tmp_path / "PERF.md"
+    argv = ["bench", "perf", str(repo), "--base", "HEAD~1", "--repeats", "1"]
+    assert main([*argv, "--json", str(out_json), "--markdown", str(out_md)]) == 0
+    assert out_md.read_text() == capsys.readouterr().out
+    measured = json.loads(out_json.read_text())
+    assert measured["schema"] == "siblint-perf/1"
+    (row,) = measured["repositories"]
+    assert row["name"] == "repo"
+    assert row["files"] == 5
+    assert row["languages"] == {"python": 5}
+    assert row["bytes"] == sum(len(text) for text in files.values()) + len("d.pop(k, None)") - len(
+        "del d[k]"
+    )
+    assert row["index"]["blobs"] == 5
+    (check,) = row["checks"]
+    assert check["base"] == "HEAD~1"
+    assert check["files_changed"] == 1
+    assert check["edits"] == 1
+    assert check["candidates"] == 4
+    # a small repository is scanned: the index is not used for the check itself
+    assert check["indexed"] is False
+    assert check["files_parsed_with_index"] == check["files_parsed_without_index"]
+    for key in ("seconds_cold", "seconds_warm", "seconds_no_index"):
+        assert check[key] > 0
+    # nothing is written into the checkout
+    assert not (repo / ".siblint").exists()
+    assert git(repo, "status", "--porcelain") == ""
+    table = out_md.read_text()
+    assert "| repo | HEAD~1 | 1 | 1 | 4 |" in table
