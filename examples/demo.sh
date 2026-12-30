@@ -6,6 +6,12 @@
 #
 set -euo pipefail
 
+if ! command -v siblint > /dev/null; then
+    echo "examples/demo.sh: siblint is not installed in this environment." >&2
+    echo "From the repository root: python3 -m venv .venv && . .venv/bin/activate && pip install -e ." >&2
+    exit 2
+fi
+
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT

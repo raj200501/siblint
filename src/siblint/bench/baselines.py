@@ -143,12 +143,12 @@ def grep(
                 frequency.update(names)
                 matched.append((path, number, frozenset(names)))
     weight = {name: math.log(1.0 + total_lines / count) for name, count in frequency.items()}
-    norm = sum(weight.values()) or 1.0
+    norm = math.fsum(weight.values()) or 1.0  # fsum: independent of set and dict order
     ranked: list[tuple[float, bool, str, int]] = []
     for path, number, found in matched:
         if number in corpus.seed_lines.get(path, ()):
             continue
-        value = sum(weight[name] for name in found) / norm
+        value = math.fsum(weight[name] for name in found) / norm
         ranked.append((-value, path not in seed_paths, path, number))
     ranked.sort()
     return [Prediction(path, number, number, -value) for value, _, path, number in ranked[:limit]]

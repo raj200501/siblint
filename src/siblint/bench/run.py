@@ -7,6 +7,7 @@ import datetime
 import functools
 import hashlib
 import json
+import math
 import os
 import platform
 import statistics
@@ -186,8 +187,9 @@ def run_benchmark(
 
 
 def _mean(values: Iterable[float]) -> float:
+    """The exactly rounded mean: the same on every interpreter and in every order."""
     items = list(values)
-    return sum(items) / len(items) if items else 0.0
+    return math.fsum(items) / len(items) if items else 0.0
 
 
 def _percentile(values: Sequence[float], q: float) -> float:

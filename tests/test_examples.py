@@ -87,3 +87,27 @@ def test_demo_patch_applies_to_the_demo_repository(tmp_path: Path) -> None:
 def test_demo_repository_is_importable_python() -> None:
     for path in sorted((EXAMPLES / "shop").rglob("*.py")):
         compile(path.read_text(encoding="utf-8"), str(path), "exec")
+
+
+@needs_shell
+def test_demo_script_says_so_when_siblint_is_not_installed(tmp_path: Path) -> None:
+    """Without ``siblint`` on the PATH the script stops at once and says why."""
+    tools = tmp_path / "bin"
+    tools.mkdir()
+    for name in ("bash", "git", "python3", "mktemp", "dirname", "rm", "cp", "cat", "sed", "env"):
+        found = shutil.which(name)
+        if found is not None:
+            (tools / name).symlink_to(found)
+    done = subprocess.run(
+        ["bash", str(EXAMPLES / "demo.sh")],
+        capture_output=True,
+        text=True,
+        env={"PATH": str(tools), "HOME": str(tmp_path)},
+        timeout=60,
+        check=False,
+    )
+    assert done.returncode == 2
+    assert done.stdout == ""
+    assert "siblint is not installed" in done.stderr
+    assert "pip install" in done.stderr
+    assert "Traceback" not in done.stderr

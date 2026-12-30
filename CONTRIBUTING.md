@@ -73,6 +73,21 @@ the sample that `bench/AUDIT.md` reviews). It does not import siblint.
 
 See "How to add a language" in the README.
 
+## Release checklist
+
+From a fresh clone, in a new virtual environment:
+
+1. Run the README quickstart exactly as written. The output of the last
+   command must equal the block the README shows.
+2. `pip install -e ".[dev]"`, then the commands under "Before you send a
+   change".
+3. `siblint bench run --json /tmp/results.json --markdown /tmp/RESULTS.md` and
+   compare with `bench/results.json`: every figure except the timings must be
+   identical. Then `siblint bench readme --check`.
+4. `examples/demo.sh`.
+5. `git status` must show a clean tree afterwards: no command above may leave
+   files behind in the checkout.
+
 ## Commits
 
 Small, self-contained commits on a linear history, with a message that says

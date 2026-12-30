@@ -285,3 +285,20 @@ def test_bench_perf_measures_a_checkout(
     assert git(repo, "status", "--porcelain") == ""
     table = out_md.read_text()
     assert "| repo | HEAD~1 | 1 | 1 | 4 |" in table
+
+
+def test_aggregates_do_not_depend_on_the_interpreter_or_the_order_of_runs() -> None:
+    """Results are compared between machines: an average must be the same on
+    every Python version (``sum`` of floats is not: 3.12 made it compensated)
+    and in every order of the runs."""
+
+    def run(case: str, golds: int, new_golds: list[int]) -> dict[str, object]:
+        return {"case": case, "golds": golds, "new_golds": new_golds, "seconds": 0.1}
+
+    runs = [run(f"c{i}", 10, [1]) for i in range(10)] + [run("d", 3, [0, 1, 1])]
+    forward = aggregate(runs, siblint=False)
+    backward = aggregate(list(reversed(runs)), siblint=False)
+    assert forward == backward
+    # ten cases at 0.1: exactly rounded, not accumulated (plain addition gives 0.0999...)
+    assert aggregate(runs[:10], siblint=False)["recall@10"] == 0.1
+    assert aggregate(runs[:10], siblint=False)["seconds_mean"] == 0.1

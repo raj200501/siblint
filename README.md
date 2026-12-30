@@ -254,13 +254,13 @@ candidates that hit a site.
 <!-- generated:benchmark-a -->
 | system | recall@1 | recall@5 | recall@10 | precision@1 | precision@5 | precision@10 | MRR | median ms/diff | p95 ms/diff |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| siblint | 46.6 | 72.1 | 74.5 | 70.9 | 46.3 | 30.3 | 0.686 | 64 | 186 |
-| siblint, no context ring | 34.7 | 58.9 | 62.9 | 51.6 | 32.8 | 21.9 | 0.533 | 64 | 202 |
-| siblint, no consistent bindings | 46.8 | 72.3 | 75.0 | 71.5 | 46.7 | 30.9 | 0.689 | 63 | 186 |
-| siblint, no transplant filter | 47.3 | 73.0 | 75.5 | 70.7 | 45.3 | 29.5 | 0.693 | 63 | 188 |
-| siblint, no edit coalescing | 46.6 | 71.5 | 74.5 | 70.9 | 46.1 | 30.2 | 0.684 | 63 | 190 |
+| siblint | 46.6 | 72.1 | 74.5 | 70.9 | 46.3 | 30.3 | 0.686 | 60 | 176 |
+| siblint, no context ring | 34.7 | 58.9 | 62.9 | 51.6 | 32.8 | 21.9 | 0.533 | 61 | 179 |
+| siblint, no consistent bindings | 46.8 | 72.3 | 75.0 | 71.5 | 46.7 | 30.9 | 0.689 | 60 | 174 |
+| siblint, no transplant filter | 47.3 | 73.0 | 75.5 | 70.7 | 45.3 | 29.5 | 0.693 | 59 | 173 |
+| siblint, no edit coalescing | 46.6 | 71.5 | 74.5 | 70.9 | 46.1 | 30.2 | 0.684 | 59 | 176 |
 | identifier grep | 33.0 | 70.4 | 79.5 | 48.1 | 29.2 | 18.9 | 0.574 | 6 | 11 |
-| token-clone search | 28.7 | 62.4 | 71.8 | 47.3 | 28.3 | 17.5 | 0.533 | 12 | 25 |
+| token-clone search | 28.7 | 62.4 | 71.8 | 47.3 | 28.3 | 17.5 | 0.533 | 11 | 23 |
 <!-- /generated:benchmark-a -->
 
 At the default reporting threshold:
@@ -306,13 +306,13 @@ k.
 <!-- generated:benchmark-b -->
 | system | recall@1 | recall@5 | recall@10 | precision@1 | precision@5 | precision@10 | MRR | median ms/diff | p95 ms/diff |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| siblint | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.8 | 0.267 | 91 | 214 |
-| siblint, no context ring | 14.3 | 24.7 | 24.7 | 14.7 | 5.3 | 2.8 | 0.195 | 91 | 258 |
-| siblint, no consistent bindings | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.8 | 0.267 | 95 | 205 |
-| siblint, no transplant filter | 19.5 | 36.4 | 40.3 | 20.3 | 8.0 | 4.7 | 0.267 | 92 | 201 |
-| siblint, no edit coalescing | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.7 | 0.267 | 93 | 209 |
-| identifier grep | 7.8 | 18.2 | 24.7 | 7.9 | 3.7 | 2.5 | 0.141 | 7 | 14 |
-| token-clone search | 9.1 | 20.8 | 27.3 | 9.2 | 4.2 | 2.8 | 0.142 | 33 | 155 |
+| siblint | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.8 | 0.267 | 94 | 206 |
+| siblint, no context ring | 14.3 | 24.7 | 24.7 | 14.7 | 5.3 | 2.8 | 0.195 | 90 | 231 |
+| siblint, no consistent bindings | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.8 | 0.267 | 94 | 208 |
+| siblint, no transplant filter | 19.5 | 36.4 | 40.3 | 20.3 | 8.0 | 4.7 | 0.267 | 92 | 204 |
+| siblint, no edit coalescing | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.7 | 0.267 | 93 | 204 |
+| identifier grep | 7.8 | 18.2 | 24.7 | 7.9 | 3.7 | 2.5 | 0.141 | 7 | 13 |
+| token-clone search | 9.1 | 20.8 | 27.3 | 9.2 | 4.2 | 2.8 | 0.142 | 33 | 158 |
 <!-- /generated:benchmark-b -->
 
 <!-- generated:benchmark-b-threshold -->
