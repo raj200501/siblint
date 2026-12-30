@@ -20,7 +20,7 @@ that matches, and transplants the edit to each match as a patch that must
 still parse. A second analysis reports enumerations that lack a member the
 diff added elsewhere. On a frozen corpus mined from 22 open-source projects,
 siblint's top candidate hits a site the author also changed 70.9% of the time
-on 242 multi-site commits, and 74.1% of the other sites are among its first
+on 242 multi-site cases, and 74.1% of the other sites are among its first
 ten candidates. An identifier-grep baseline finds more of them within ten
 (79.5%) and ranks them worse (48.1% for the top candidate). On 77 follow-up
 fixes, where the author of the first commit missed the site, siblint has it
@@ -457,8 +457,9 @@ confidence of 94.4% are hits 84.0% of the time.
 
 Calibration of enumeration-parity candidates is poor. After rescaling, the
 432 candidates have a calibration error of 22.4% and a Brier score of 0.2148,
-which is worse than predicting their base rate (0.1920). The one factor puts
-them all near the same confidence, and the score separates nothing.
+which is worse than the 0.1920 that predicting their base rate scores. The
+one factor puts them all near the same confidence, and the score separates
+nothing.
 
 What a threshold costs and buys, on benchmark A with held-out projects and
 then on benchmark B with the model fitted on benchmark A:

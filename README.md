@@ -242,7 +242,7 @@ ones).
 ## Benchmarks
 
 Both benchmarks are mined from the history of 22 permissively licensed projects
-in the four languages (`bench/manifest.json` lists the URLs and commit ids) and
+in the supported languages (`bench/manifest.json` lists the URLs and commit ids) and
 frozen under `bench/fixtures`, so that they run offline. Only the files a case
 needs are stored, at pinned commits, with license notices under
 `bench/fixtures/THIRD_PARTY/`.
@@ -535,9 +535,10 @@ How to read this:
   overlap, and 100 of them (28.7%) are sites the fix changed. The others
   enumerate the same members and were left alone by the fix; the benchmark
   cannot tell whether they needed the new member. Pattern candidates reported
-  between 0.3 and 0.4 were missed sites at about that rate (reliability table
-  above). The parity figure rests on 16 cases, so read it as "about one in
-  four", and do not read the order among parity candidates as a ranking.
+  between 0.3 and 0.4 were sites the fix changed at about the rate their
+  confidence states (reliability table above). The parity figure rests on
+  16 cases, so read it as "about one in four", and do not read the order
+  among parity candidates as a ranking.
 - The model is fitted on snapshots of at most 24 files. In a full repository a
   pattern has more matches, the `log_matches` feature is larger than anything
   the fit saw, and confidence is lower than on the benchmark. Calibration on
