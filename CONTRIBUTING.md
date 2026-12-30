@@ -48,8 +48,14 @@ pytest -m hypothesis --hypothesis-seed=12345
   cases:
 
   ```bash
-  for seed in $(seq 1 50); do pytest -q -m hypothesis --hypothesis-seed=$seed || break; done
+  for seed in $(seq 1 50); do
+    pytest -q -m hypothesis --hypothesis-seed=$seed || break
+  done
   ```
+
+  On 30 December 2026 every property was run with 300 seeds, and the
+  single-token property of `tests/test_treediff.py` with 330. The one
+  counterexample found is the second twin case pinned in that file.
 
 - **A property that fails with new examples is a finding.** The output names
   the failing example, and the seed reproduces it. Either the code is wrong

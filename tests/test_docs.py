@@ -217,16 +217,25 @@ def is_run_time_path(token: str) -> bool:
     return any(token.startswith(prefix) for prefix in RUN_TIME_PATHS)
 
 
-def path_problem(token: str, tree: Tree) -> str | None:
-    """What is wrong with a back-quoted token, if it names a repository path at all."""
+def path_problem(token: str, tree: Tree, folder: str = "") -> str | None:
+    """What is wrong with a back-quoted token, if it names a repository path at all.
+
+    A path starts with the name of a top-level directory, or of a directory next
+    to the document that quotes it (``folder``), followed by a slash.  A bare
+    ``NAME.md`` names a document at the top level or next to that document.  Any
+    other top-level file name is a path too, and exists by definition.
+    """
     if is_run_time_path(token):
         return None
-    if "/" not in token or token.split("/", 1)[0] not in tree.top_dirs:
-        return None  # a top-level file name counts as a path too, and exists by definition
     path = re.split(r"[:#]", token, maxsplit=1)[0]
+    if "/" in path:
+        first = path.split("/", 1)[0]
+        bases = [base for base in {"", folder} if posixpath.join(base, first) in tree.dirs]
+    else:
+        bases = ["", folder] if path.endswith(".md") else []
     pattern = PLACEHOLDER.sub("*", path)
-    is_glob = pattern != path or any(char in path for char in "*?[")
-    if tree.matches(pattern) if is_glob else tree.has(path):
+    look_up = tree.matches if pattern != path or re.search(r"[*?\[]", path) else tree.has
+    if not bases or any(look_up(posixpath.join(base, pattern)) for base in bases):
         return None
     return f"`{token}` is not a path in the repository"
 
@@ -286,9 +295,11 @@ def test_links_resolve(name: str) -> None:
 
 @pytest.mark.parametrize("name", DOCUMENTS)
 def test_quoted_paths_exist(name: str) -> None:
-    """A back-quoted path under a top-level directory is a tracked file or directory."""
+    """A back-quoted repository path is a tracked file or directory, or a glob of some."""
+    folder = posixpath.dirname(name)
     checked = (
-        (line, path_problem(token, TREE)) for line, token in quoted_tokens(prose_of(name)[0])
+        (line, path_problem(token, TREE, folder))
+        for line, token in quoted_tokens(prose_of(name)[0])
     )
     report(name, [(line, problem) for line, problem in checked if problem])
 
@@ -348,8 +359,8 @@ def test_each_check_names_the_line_of_the_error() -> None:
             "![flow](img/flow.svg) and [gone](img/gone.svg), not `[code](nowhere.md)`.",  # 3
             '<img src="img/missing.png" alt="missing">',  # 4
             "`src/pkg/mod.py:12`, `src/pkg/*.py`, `src/<name>/mod.py`, `README.md`, `a/b.py`.",
-            "`src/pkg/old.py` and `docs/*.rst` are gone; `bench/.cache/x` is never tracked.",  # 6
-            "",
+            "`src/pkg/old.py`, `docs/*.rst`, `img/gone.svg` and `OLD.md` are gone.",  # 6
+            "`img/flow.svg`, `GUIDE.md`, `.siblint/index.sqlite` and `v1.0/notes` are fine.",
             "| a | b |",  # 8
             "|---|---|",
             "| 1 | 2 |",
@@ -377,8 +388,9 @@ def test_each_check_names_the_line_of_the_error() -> None:
     assert "'#set-up'" in links[0][1]
     assert "'../README.md#guide'" in links[1][1]
     assert "'img/gone.svg'" in links[2][1]
-    paths = [(line, token) for line, token in quoted_tokens(prose) if path_problem(token, tree)]
-    assert paths == [(6, "src/pkg/old.py"), (6, "docs/*.rst")]
+    paths = [token for _, token in quoted_tokens(prose) if path_problem(token, tree, "docs")]
+    assert paths == ["src/pkg/old.py", "docs/*.rst", "img/gone.svg", "OLD.md"]
+    assert {line for line, token in quoted_tokens(prose) if token in paths} == {6}
     assert [line for line, _ in table_problems(prose)] == [11, 13]
     assert fences == [
         (18, "code block opens without a language tag"),
