@@ -231,9 +231,11 @@ def one(candidate: Candidate) -> Report:
 
 # -- generated reports ---------------------------------------------------------
 
-# Biased towards the characters the formats have to escape.
+# Biased towards the characters the formats have to escape, among them an
+# escaped byte of a non-UTF-8 file name and half a surrogate pair.
 _CHARS = st.one_of(
-    st.sampled_from("ab1 \t\n\r\x00\x1b\x7f\x9b%:,=\\$*[]'\"\u00e9\u540d"), st.characters()
+    st.sampled_from("ab1 \t\n\r\x00\x1b\x7f\x9b%:,=\\$*[]'\"\u00e9\u540d\udce9\ud83d"),
+    st.characters(),
 )
 _TEXT = st.text(_CHARS, max_size=24)
 _LINE = st.integers(min_value=1, max_value=100_000)
@@ -1063,6 +1065,14 @@ def test_github_commands_never_carry_a_lone_surrogate() -> None:
     assert out.encode("utf-8").decode("utf-8") == out
 
 
+LONE_SURROGATE = re.compile(r"[\ud800-\udfff]")
+
+
+def escaped(text: str) -> str:
+    """``text`` with every lone surrogate spelled out, as the text and github formats show it."""
+    return LONE_SURROGATE.sub(lambda m: f"\\u{ord(m[0]):04x}", text)
+
+
 def parse_command(line: str) -> tuple[str, dict[str, str], str]:
     """Split a workflow command the way the Actions runner does."""
     assert line.startswith("::"), line
@@ -1158,13 +1168,13 @@ def test_github_commands_survive_the_runner_for_any_report(report: Report) -> No
         name, properties, message = parse_command(line)
         assert name in ("warning", "notice")
         assert list(properties) == ["file", "line", "endLine", "col", "title"]
-        assert properties["file"] == candidate.location.path
+        assert properties["file"] == LONE_SURROGATE.sub("\ufffd", candidate.location.path)
         assert properties["line"] == str(candidate.location.start_line)
         assert properties["endLine"] == str(candidate.location.end_line)
         assert properties["col"] == str(candidate.location.start_col + 1)
         assert candidate.id in properties["title"]
-        assert message.startswith(candidate.message.strip())
-        assert message.endswith(f"seed: {candidate.seed.path}:{candidate.seed.start_line}")
+        assert message.startswith(escaped(candidate.message.strip()))
+        assert message.endswith(escaped(f"seed: {candidate.seed.path}:{candidate.seed.start_line}"))
 
 
 # -- empty report --------------------------------------------------------------
