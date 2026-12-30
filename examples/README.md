@@ -13,7 +13,7 @@
    the benchmark corpus: the files of `vuejs/core` as they were before commit
    `862edfd91a2c`, and that commit as `seed.patch`. The commit changed a guard in one
    function of `definePropsDestructure.ts`; the same guard in a second function of that
-   file was fixed a day later in `287bd999942e`. `siblint check` on the first commit
+   file was fixed two days later in `287bd999942e`. `siblint check` on the first commit
    reports exactly that second site.
 
 ```bash

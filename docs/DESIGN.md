@@ -279,7 +279,10 @@ include line numbers, so unrelated edits above a site do not change its id.
 Suppression: `siblint: ignore` on the site's line or in a comment on the line
 above; `siblint: ignore[ID,...]` restricts it to given candidate or pattern
 ids; `siblint: ignore-file` in the first 2 KB skips a file. A baseline file
-(`.siblint-baseline.json`) lists ids to hide.
+(`.siblint-baseline.json`) lists ids to hide. The default baseline may be
+absent; a baseline that is named on the command line and missing, or present
+and not a baseline, is an error (exit status 2). A file that hides findings
+must not be skipped in silence.
 
 ## 11. Decisions taken under uncertainty
 
@@ -296,6 +299,25 @@ ids; `siblint: ignore-file` in the first 2 KB skips a file. A baseline file
   counts every match of the pattern in the file, reported or not, so the id of
   a site does not change with `--min-confidence`, `--max-candidates` or the
   transplant filter.
+* **A very common shape is an idiom.** The more sites a pattern matches,
+  the lower each one ranks; a shape with thousands of matches stays below the
+  default threshold however similar the sites are. Fixing one of two thousand
+  identical statements therefore reports nothing by default, which is wrong
+  for a mechanical migration and right for `i += 1`.
+* **A file with one very long line is minified**, including a hand-written
+  one. It is not searched.
+* **The seed is described as it was.** A candidate's `seed` gives the path
+  and lines of the edited code before the change, also when the diff renames
+  the file.
+* **`explain` and `apply` do not validate what they were not asked for.** A
+  candidate id is known before its transplant, so a run that names ids
+  (`Config.only`) re-parses only for those. Finding the matches still costs
+  what `check` costs.
+* **README numbers are generated.** Tables in the README sit between markers
+  and are written by `siblint bench readme` from `bench/results.json` and
+  `bench/perf.json`; the pasted quickstart output is compared with a real run.
+  Both are tests, so the README cannot drift from the code without a red
+  build.
 * **Commit signing.** Commits in this repository are unsigned. The signing key
   available in the environment they were made in is not registered with the
   hosting account, and an unverifiable signature is worse than none.

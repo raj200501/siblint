@@ -1,0 +1,104 @@
+"""The README shows only what commands in the repository produce."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from siblint.bench import perf, readme
+from siblint.bench.run import render_markdown
+from siblint.cli import main
+
+ROOT = Path(__file__).resolve().parent.parent
+README = (ROOT / "README.md").read_text(encoding="utf-8")
+RESULTS = json.loads((ROOT / "bench" / "results.json").read_text())
+PERF = json.loads((ROOT / "bench" / "perf.json").read_text())
+CASE = "B-vuecore-862edfd91a-287bd99994-1"
+
+
+def test_generated_tables_are_current() -> None:
+    """``siblint bench readme`` would change nothing."""
+    generated = readme.blocks(RESULTS, PERF)
+    assert readme.sync(README, generated) == README, "run `siblint bench readme`"
+    used = set(re.findall(r"<!-- generated:([a-z0-9-]+) -->", README))
+    assert {"environment", "benchmark-a", "benchmark-b", "perf-index", "perf-check"} <= used
+    assert used <= set(generated)
+
+
+def test_result_files_are_rendered_from_their_json() -> None:
+    assert (ROOT / "bench" / "RESULTS.md").read_text() == render_markdown(RESULTS)
+    assert (ROOT / "bench" / "PERF.md").read_text() == perf.render_markdown(PERF)
+
+
+def test_sync_replaces_only_marked_blocks() -> None:
+    text = "intro\n<!-- generated:x -->\nold\nrows\n<!-- /generated:x -->\noutro\n"
+    assert readme.sync(text, {"x": "new"}) == (
+        "intro\n<!-- generated:x -->\nnew\n<!-- /generated:x -->\noutro\n"
+    )
+    assert readme.sync("no markers\n", {"x": "new"}) == "no markers\n"
+    with pytest.raises(readme.ReadmeError, match="'y'"):
+        readme.sync("<!-- generated:y -->\n<!-- /generated:y -->\n", {"x": "new"})
+
+
+def test_readme_command_checks_and_updates(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    stale = tmp_path / "README.md"
+    stale.write_text(
+        re.sub(r"(<!-- generated:benchmark-a -->\n).*?(<!-- /)", r"\1\2", README, flags=re.S)
+    )
+    argv = [
+        "bench",
+        "readme",
+        "--readme",
+        str(stale),
+        "--json",
+        str(ROOT / "bench" / "results.json"),
+        "--perf",
+        str(ROOT / "bench" / "perf.json"),
+    ]
+    assert main([*argv, "--check"]) == 1
+    assert stale.read_text() != README
+    assert main(argv) == 0
+    assert stale.read_text() == README
+    assert main([*argv, "--check"]) == 0
+    assert "up to date" in capsys.readouterr().out
+
+
+def test_prose_counts_match_the_results() -> None:
+    a, b = RESULTS["benchmarks"]["A"], RESULTS["benchmarks"]["B"]
+    assert f"{a['cases']} cases, {a['tasks']} seeded runs." in README
+    assert f"{b['cases']} cases, one site each." in README
+    projects = set(a["projects"]) | set(b["projects"])
+    assert f"history of {len(projects)} permissively licensed projects" in README
+    manifest = json.loads((ROOT / "bench" / "manifest.json").read_text())
+    assert len(manifest["projects"]) == len(projects)
+
+
+def test_quickstart_output_is_what_the_commands_print(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert f"siblint bench case {CASE} --to /tmp/vue-case\n" in README
+    assert "siblint check --repo /tmp/vue-case --patch /tmp/vue-case/seed.patch\n" in README
+    shown = re.search(
+        r"<!-- output:quickstart -->\n```text\n(.*?)```\n<!-- /output:quickstart -->", README, re.S
+    )
+    assert shown is not None
+    dest = tmp_path / "vue-case"
+    fixtures = str(ROOT / "bench" / "fixtures")
+    assert main(["bench", "case", CASE, "--to", str(dest), "--fixtures", fixtures]) == 0
+    capsys.readouterr()
+    assert main(["check", "--repo", str(dest), "--patch", str(dest / "seed.patch")]) == 1
+    assert capsys.readouterr().out == shown.group(1)
+
+
+def test_readme_names_files_that_exist() -> None:
+    for path in sorted(set(re.findall(r"`((?:src|docs|bench|examples|tests)/[\w./-]+)`", README))):
+        if "<" in path or path.startswith("bench/.cache"):
+            continue
+        assert (ROOT / path).exists(), path
+    for link in re.findall(r"\]\(((?!https?://|#)[^)]+)\)", README):
+        assert (ROOT / link).exists(), link

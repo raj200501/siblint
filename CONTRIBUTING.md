@@ -1,0 +1,79 @@
+# Contributing
+
+## Setup
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate && pip install -e ".[dev]"
+```
+
+## Before you send a change
+
+```bash
+pytest
+```
+
+```bash
+ruff check src tests bench examples && ruff format --check src tests bench examples
+```
+
+```bash
+mypy && mypy --strict bench/mine.py
+```
+
+CI runs the same commands on Python 3.11 and 3.12, plus a twelve-case smoke run
+of the benchmark and `examples/demo.sh`.
+
+## What a change should look like
+
+- **A bug fix starts with a failing test.** Put the smallest input that shows
+  the bug into the test suite first, then fix it.
+- **Property tests.** `tests/test_treediff.py`, `tests/test_tree.py`,
+  `tests/test_report.py` and `tests/test_transplant.py` hold Hypothesis
+  properties. When you touch the code under them, run them with a few seeds
+  (`pytest --hypothesis-seed=N`); a single run draws few of the awkward cases.
+- **Changes to matching, generalization, transplanting or ranking** move the
+  benchmark. Re-run it and commit the result with the change:
+
+  ```bash
+  siblint bench run
+  ```
+
+  ```bash
+  siblint bench readme
+  ```
+
+  State the numbers before and after in the commit message. A change that
+  makes a number worse is acceptable when it is the correct behaviour; say so.
+- **No number in the README by hand.** Tables live between `generated:`
+  markers and come from `bench/results.json` and `bench/perf.json`. Program
+  output lives between `output:` markers and is checked by
+  `tests/test_readme.py`.
+- **Output formats are a contract.** A change to the JSON output needs an
+  entry in `docs/SCHEMA.md` and, if it is not backwards compatible, a new
+  schema version.
+- **Design decisions** go into `docs/DESIGN.md`, including what did not work.
+
+## The benchmark corpus
+
+`bench/mine.py` clones the projects, mines candidate cases, and freezes a seeded
+sample into `bench/fixtures` (`clone`, `mine`, `stats`, `freeze`; `audit` prints
+the sample that `bench/AUDIT.md` reviews). It does not import siblint.
+
+- Add only projects under a permissive license, and add their license files to
+  `bench/fixtures/THIRD_PARTY/`.
+- The corpus is limited to ordinary correctness and behaviour fixes. Commits
+  and repositories about security (vulnerabilities, CVEs, exploits,
+  sanitization, cryptography, malware) and biology or chemistry projects are
+  excluded; the miner enforces the commit rule by message and path before it
+  reads a diff. Keep it that way.
+- After the corpus changes, re-audit a sample by hand and update
+  `bench/AUDIT.md`.
+
+## Adding a language
+
+See "How to add a language" in the README.
+
+## Commits
+
+Small, self-contained commits on a linear history, with a message that says
+what changed and why. The repository should pass its checks at every commit.

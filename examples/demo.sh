@@ -52,6 +52,6 @@ vue="$work/vue"
 run siblint bench case B-vuecore-862edfd91a-287bd99994-1 --to "$vue" --fixtures "$here/../bench/fixtures"
 echo
 echo "seed.patch is the first commit (862edfd91a2c).  The site listed above is the one"
-echo "that upstream fixed a day later in a second commit (287bd999942e)."
+echo "that upstream fixed two days later in a second commit (287bd999942e)."
 echo
 run siblint check --repo "$vue" --patch "$vue/seed.patch"

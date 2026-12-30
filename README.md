@@ -1,20 +1,544 @@
 # siblint
 
-siblint is a deterministic pre-merge check. Given a repository and a diff, it
-reports *sibling sites*: other places with the same defective pattern, or a
-parallel construct that should have received the same change, that the diff
-did not touch. Each candidate comes with evidence and a transplanted patch.
+siblint is a deterministic pre-merge check. It takes a repository and a diff, and
+reports the *sibling sites* the diff did not touch: other places that have the
+code the diff rewrote, or that enumerate the same members as a construct the
+diff extended. Every candidate comes with the evidence it was found on and,
+where one can be built, the diff's own edit transplanted to that site as a
+patch.
 
-Status: under construction. The core (tree differencing, pattern
-generalization, structural search, transplant, enumeration parity, the
-`check`/`explain`/`apply`/`index` commands) works for Python, JavaScript,
-TypeScript, Go and Rust. Benchmarks and full documentation follow.
+## The problem
 
+A fix is often needed in more than one place: the defective expression was
+copied into a second function, or a new enum member has to be handled by every
+`switch` over that enum. A patch that fixes the site named in the bug report and
+stops there passes review and the tests, because nothing in the diff shows what
+is missing. The same thing is reported for patches written by coding agents;
+Cognition's [FrontierCode 2.0 write-up](https://cognition.com/blog/frontier-code-2.0)
+is one account of it.
+
+A real case from `vuejs/core`. Commit `862edfd91a2c` changed a guard in
+`processPropsDestructure`:
+
+```diff
+ export function processPropsDestructure(
+   ctx: ScriptCompileContext,
+   declId: ObjectPattern
+ ) {
+-  if (!ctx.options.propsDestructure) {
++  if (!ctx.options.propsDestructure && !ctx.options.reactivityTransform) {
+     return
+   }
 ```
+
+The same guard in `transformDestructuredProps`, further down in the same file,
+was left as it was. It was fixed two days later in a second commit,
+`287bd999942e`. Run on the first commit alone, siblint reports that one site
+and proposes the change the second commit made (the output is in the
+[quickstart](#quickstart)).
+
+## How it works
+
+```mermaid
+flowchart TD
+    diff["diff: working tree vs base ref, or a patch file"] --> parse
+    parse["parse before and after of each changed file (tree-sitter)"] --> script
+    script["edit script: GumTree-style tree matching, one edit per changed child range"] --> gen
+    gen["generalize each edit from its one example:<br/>rewritten nodes stay concrete, untouched names and literals become typed holes,<br/>k enclosing ancestors are kept as a context ring"] --> prune
+    prune["prune files with an inverted index of AST-shape n-grams (.siblint/)"] --> match
+    match["structural match with consistent hole binding"] --> transplant
+    transplant["transplant the edit to the match, re-parse, drop it if it breaks the syntax"] --> rank
+    parse --> parity["enumeration parity: match/switch arms, if/elif chains, mapping keys, enum members"]
+    parity --> rank
+    rank["rank by context similarity, binding agreement, path proximity; suppressions and baseline"] --> out["text, JSON, SARIF, GitHub annotations"]
+```
+
+1. **Edit script.** Before and after of every changed file are parsed and
+   matched node to node. Each edit is one replaced run of children under a
+   matched parent, which covers updates, insertions, deletions and wraps with
+   one mechanism. Edits that are parts of one change to one expression
+   (`round(x, 2)` to `money(x)` is a new callee and a dropped argument) are
+   treated as one.
+2. **Generalization.** A diff hunk is a single example, so the before/after
+   pair decides what matters. Nodes the edit deleted or rewrote are the defect
+   signature and stay concrete. Identifiers and literals the edit left alone
+   become typed holes; the same name is the same hole everywhere, so a match
+   has to bind it consistently.
+3. **Search.** An inverted index over hashed shape n-grams and signature tokens
+   rules out files that cannot match. The index is keyed by content hash and
+   refreshed incrementally; repositories with fewer than 64 source files are
+   scanned without it. Exact structural matching then confirms each site and
+   binds the holes.
+4. **Transplant.** The after-side of the edit is instantiated with the site's
+   own bindings, re-indented, spliced in and re-parsed. A candidate whose patch
+   adds syntax errors, or changes nothing but layout, is dropped.
+5. **Enumeration parity.** Independently of patterns: when the diff adds or
+   removes a member of a `match`/`switch`, an `if`/`elif` chain over one
+   subject, a mapping literal or an enum, other sites that enumerate the same
+   family and lack the member are reported.
+6. **Noise control.** Generated, vendored, minified and git-ignored files are
+   not searched; sites the diff already covers are dropped; `siblint: ignore`
+   comments and a baseline file hide accepted candidates.
+
+`docs/DESIGN.md` has the reasoning behind each step and what was measured.
+
+## Quickstart
+
+Python 3.11 or newer and git. Installing fetches the tree-sitter grammar wheels;
+after that siblint never uses the network.
+
+```bash
+git clone https://github.com/raj200501/siblint
+```
+
+```bash
+cd siblint
+```
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate && pip install -e .
+```
+
+Unpack the Vue case above from the benchmark fixtures (ten files: the one both
+commits changed and nine others from its directory, as they were before the
+first commit, plus the first commit as a patch) and check it:
+
+```bash
+siblint bench case B-vuecore-862edfd91a-287bd99994-1 --to /tmp/vue-case
+```
+
+```bash
+siblint check --repo /tmp/vue-case --patch /tmp/vue-case/seed.patch
+```
+
+<!-- output:quickstart -->
+```text
+packages/compiler-sfc/src/script/definePropsDestructure.ts:106:7  SIB-85df4225ce07  confidence 0.70  [pattern]
+  possible missed sibling: has the same shape as code this diff rewrote at packages/compiler-sfc/src/script/definePropsDestructure.ts:30
+    if (!ctx.options.propsDestructure) {
+  because:
+    - has the code shape the edit was applied to and lacks the edit's result
+    - 7 of 13 holes bound, 4 to the same text as the seed
+    - context ring similarity 0.69 (seed ring: if_statement > statement_block > function_declaration)
+    - matched loosely: a hole bound a larger expression or the shapes differ
+    - the pattern matches 16 site(s) in the searched files; transplanted edit parses
+  bindings: $1: ctx -> ctx, $2: options -> options, $3: propsDestructure -> propsDestructure, $10: declId -> vueImportAliases, $11: ScriptCompileContext -> ScriptCompileContext, $12: ObjectPattern -> Record<string, string>*, $13: processPropsDestructure -> transformDestructuredProps
+  seed: packages/compiler-sfc/src/script/definePropsDestructure.ts:30
+  patch:
+    --- a/packages/compiler-sfc/src/script/definePropsDestructure.ts
+    +++ b/packages/compiler-sfc/src/script/definePropsDestructure.ts
+    @@ -103,7 +103,7 @@
+       ctx: ScriptCompileContext,
+       vueImportAliases: Record<string, string>
+     ) {
+    -  if (!ctx.options.propsDestructure) {
+    +  if (!ctx.options.propsDestructure && !ctx.options.reactivityTransform) {
+         return
+       }
+
+
+1 candidate (1 pattern)
+```
+<!-- /output:quickstart -->
+
+The exit status is 1 because a candidate was reported. `examples/demo.sh` walks
+through `check`, `explain` and `apply` on a small repository, including
+candidates that are not siblings; it runs offline in about a second.
+
+On your own repository:
+
+```bash
+siblint check
+```
+
+checks the uncommitted changes against `HEAD`, and
+
+```bash
+siblint check --base origin/main --format github
+```
+
+checks everything the working tree changed since `origin/main` and prints
+GitHub Actions annotations.
+
+## Usage
+
+| command | what it does |
+| --- | --- |
+| `siblint check [--base REF \| --patch FILE] [--format text\|json\|sarif\|github] [--min-confidence X] [--max-candidates N]` | Report candidate sibling sites. Without `--patch` the diff is the working tree against `--base` (default `HEAD`); `--patch -` reads a unified diff from standard input. |
+| `siblint explain CANDIDATE_ID` | Show one candidate in full: features, the seed edit, the pattern and replacement, bindings, evidence, patch. |
+| `siblint apply CANDIDATE_ID...` | Apply the transplanted patches of the named candidates to the working tree (`--dry-run` prints them). |
+| `siblint index` | Build or refresh the search index under `.siblint/`. `check` does this on its own; the command is for warming a cache. |
+| `siblint bench run\|report\|case\|perf\|readme` | The offline benchmark, see below. |
+
+Exit status: 0 when nothing is reported, 1 when at least one candidate is at or
+above the threshold (`--min-confidence`, default 0.5), 2 for usage and internal
+errors.
+
+Output formats: `text` for people, `json` following the versioned schema in
+[`docs/SCHEMA.md`](docs/SCHEMA.md), `sarif` (2.1.0) for code-scanning upload and
+`github` for workflow annotations. Candidate ids (`SIB-` and twelve hex digits)
+are stable: they depend on the generalized edit, the path and the code of the
+site, not on line numbers, thresholds or the order of the report.
+
+Python API:
+
+```python
+import siblint
+
+for candidate in siblint.check("path/to/repo", diff=None):  # None: working tree vs HEAD
+    print(candidate.id, candidate.location.path, candidate.location.start_line,
+          round(candidate.confidence, 2))
+    print(candidate.patch)
+```
+
+`diff` may also be the text of a unified diff or the path of a patch file.
+`siblint.check` returns a list of `siblint.Candidate`, best first.
+
+Suppressing a candidate: put `siblint: ignore` (or `siblint: ignore[SIB-...]`)
+in a comment on the line or the line before it, `siblint: ignore-file` near the
+top of a file, or list ids in `.siblint-baseline.json`
+(`siblint check --write-baseline .siblint-baseline.json` writes the current
+ones).
+
+## Benchmarks
+
+Both benchmarks are mined from the history of 22 permissively licensed projects
+in the four languages (`bench/manifest.json` lists the URLs and commit ids) and
+frozen under `bench/fixtures`, so that they run offline. Only the files a case
+needs are stored, at pinned commits, with license notices under
+`bench/fixtures/THIRD_PARTY/`.
+
+- **Benchmark A, multi-site fixes.** One commit applied the same generalized
+  edit at several sites. The repository is put at the parent commit, siblint
+  gets one site's hunk as the seed, and is scored on the other sites the human
+  changed. Every site is the seed once.
+- **Benchmark B, follow-up fixes.** A commit, and a later commit that applies
+  the same generalized edit somewhere else. siblint gets the first commit and
+  is scored on whether it flags the code the second commit had to fix.
+
+A prediction is a hit when its line range overlaps a site the human changed.
+Everything else counts against precision, including real siblings the human
+did not change in that commit. The baselines get the same inputs:
+*identifier grep* ranks lines by the rarity-weighted identifiers they share
+with the deleted lines of the seed, *token-clone search* ranks code windows by
+similarity of their normalized token sequence to the seed's, without
+anti-unification.
+
+Regenerate everything below with:
+
+```bash
+siblint bench run
+```
+
+```bash
+siblint bench readme
+```
+
+The first command writes `bench/results.json` and `bench/RESULTS.md` (five to
+six minutes on the machine below); the second copies the tables into this file.
+The tables here were produced on:
+
+<!-- generated:environment -->
+- Date: 2026-12-30
+- siblint 0.1.0, Python 3.11.18, Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39
+- CPU: Intel(R) Xeon(R) Processor @ 2.10GHz (4 cores), 15.7 GiB RAM, 1 worker process(es)
+- Fixtures: digest `b9569dac45825f19`
+<!-- /generated:environment -->
+
+### Benchmark A: multi-site fixes
+
+242 cases, 672 seeded runs. recall@k is the share of the other sites found in
+the top k candidates, averaged over cases; precision@k is the share of the top k
+candidates that hit a site.
+
+<!-- generated:benchmark-a -->
+| system | recall@1 | recall@5 | recall@10 | precision@1 | precision@5 | precision@10 | MRR | median ms/diff | p95 ms/diff |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| siblint | 46.6 | 72.1 | 74.5 | 70.9 | 46.3 | 30.3 | 0.686 | 64 | 186 |
+| siblint, no context ring | 34.7 | 58.9 | 62.9 | 51.6 | 32.8 | 21.9 | 0.533 | 64 | 202 |
+| siblint, no consistent bindings | 46.8 | 72.3 | 75.0 | 71.5 | 46.7 | 30.9 | 0.689 | 63 | 186 |
+| siblint, no transplant filter | 47.3 | 73.0 | 75.5 | 70.7 | 45.3 | 29.5 | 0.693 | 63 | 188 |
+| siblint, no edit coalescing | 46.6 | 71.5 | 74.5 | 70.9 | 46.1 | 30.2 | 0.684 | 63 | 190 |
+| identifier grep | 33.0 | 70.4 | 79.5 | 48.1 | 29.2 | 18.9 | 0.574 | 6 | 11 |
+| token-clone search | 28.7 | 62.4 | 71.8 | 47.3 | 28.3 | 17.5 | 0.533 | 12 | 25 |
+<!-- /generated:benchmark-a -->
+
+At the default reporting threshold:
+
+<!-- generated:benchmark-a-threshold -->
+| system (confidence >= 0.5) | candidates per diff | precision | recall |
+| --- | ---: | ---: | ---: |
+| siblint | 4.33 | 39.4 | 69.8 |
+| siblint, no context ring | 4.77 | 29.2 | 62.8 |
+| siblint, no consistent bindings | 4.37 | 39.9 | 70.3 |
+| siblint, no transplant filter | 4.33 | 39.4 | 69.8 |
+| siblint, no edit coalescing | 4.53 | 38.1 | 70.3 |
+<!-- /generated:benchmark-a-threshold -->
+
+By language and by kind of edit (recall@10 and MRR, siblint and the baselines):
+
+<!-- generated:benchmark-a-languages -->
+| language | cases | siblint recall@10 | siblint MRR | identifier grep recall@10 | identifier grep MRR | token-clone search recall@10 | token-clone search MRR |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| go | 59 | 71.6 | 0.643 | 78.0 | 0.525 | 75.1 | 0.510 |
+| javascript | 35 | 80.0 | 0.617 | 82.9 | 0.546 | 61.0 | 0.406 |
+| python | 61 | 80.5 | 0.813 | 83.8 | 0.626 | 75.9 | 0.608 |
+| rust | 59 | 68.7 | 0.661 | 74.2 | 0.586 | 69.8 | 0.563 |
+| typescript | 28 | 73.2 | 0.638 | 80.1 | 0.570 | 73.8 | 0.509 |
+<!-- /generated:benchmark-a-languages -->
+
+<!-- generated:benchmark-a-categories -->
+| edit category | cases | siblint recall@10 | siblint MRR | identifier grep recall@10 | identifier grep MRR | token-clone search recall@10 | token-clone search MRR |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| delete | 21 | 81.4 | 0.739 | 88.3 | 0.717 | 90.2 | 0.676 |
+| insert | 94 | 59.0 | 0.510 | 65.7 | 0.404 | 63.7 | 0.432 |
+| replace | 72 | 89.0 | 0.842 | 89.4 | 0.708 | 80.9 | 0.672 |
+| update-identifier | 26 | 74.4 | 0.711 | 84.6 | 0.714 | 57.7 | 0.361 |
+| update-literal | 14 | 95.2 | 0.964 | 92.3 | 0.677 | 88.1 | 0.626 |
+| update-operator | 15 | 73.8 | 0.655 | 84.4 | 0.448 | 63.3 | 0.503 |
+<!-- /generated:benchmark-a-categories -->
+
+### Benchmark B: follow-up fixes
+
+77 cases, one site each. recall@k is the share of cases whose site is in the top
+k.
+
+<!-- generated:benchmark-b -->
+| system | recall@1 | recall@5 | recall@10 | precision@1 | precision@5 | precision@10 | MRR | median ms/diff | p95 ms/diff |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| siblint | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.8 | 0.267 | 91 | 214 |
+| siblint, no context ring | 14.3 | 24.7 | 24.7 | 14.7 | 5.3 | 2.8 | 0.195 | 91 | 258 |
+| siblint, no consistent bindings | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.8 | 0.267 | 95 | 205 |
+| siblint, no transplant filter | 19.5 | 36.4 | 40.3 | 20.3 | 8.0 | 4.7 | 0.267 | 92 | 201 |
+| siblint, no edit coalescing | 19.5 | 37.7 | 40.3 | 20.3 | 8.4 | 4.7 | 0.267 | 93 | 209 |
+| identifier grep | 7.8 | 18.2 | 24.7 | 7.9 | 3.7 | 2.5 | 0.141 | 7 | 14 |
+| token-clone search | 9.1 | 20.8 | 27.3 | 9.2 | 4.2 | 2.8 | 0.142 | 33 | 155 |
+<!-- /generated:benchmark-b -->
+
+<!-- generated:benchmark-b-threshold -->
+| system (confidence >= 0.5) | candidates per diff | precision | recall |
+| --- | ---: | ---: | ---: |
+| siblint | 11.08 | 2.8 | 31.2 |
+| siblint, no context ring | 14.55 | 2.0 | 28.6 |
+| siblint, no consistent bindings | 11.13 | 2.8 | 31.2 |
+| siblint, no transplant filter | 11.08 | 2.8 | 31.2 |
+| siblint, no edit coalescing | 11.31 | 2.8 | 31.2 |
+<!-- /generated:benchmark-b-threshold -->
+
+<!-- generated:benchmark-b-languages -->
+| language | cases | siblint recall@10 | siblint MRR | identifier grep recall@10 | identifier grep MRR | token-clone search recall@10 | token-clone search MRR |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| go | 18 | 44.4 | 0.292 | 22.2 | 0.107 | 11.1 | 0.087 |
+| javascript | 11 | 63.6 | 0.441 | 45.5 | 0.162 | 45.5 | 0.149 |
+| python | 11 | 9.1 | 0.094 | 9.1 | 0.120 | 9.1 | 0.098 |
+| rust | 23 | 30.4 | 0.216 | 8.7 | 0.067 | 26.1 | 0.169 |
+| typescript | 14 | 57.1 | 0.318 | 50.0 | 0.309 | 50.0 | 0.197 |
+<!-- /generated:benchmark-b-languages -->
+
+### Reading the numbers
+
+- **Against the baselines.** On benchmark A siblint puts a correct site first
+  more often than either baseline (precision@1, MRR), and its top five are
+  about as complete as grep's. Grep finds more of the sites within ten
+  candidates: it matches on identifiers alone, so it also reaches sites whose
+  syntax differs from the seed, at the price of ranking them among many lines
+  that merely mention the same names. On benchmark B, where the humans missed
+  the site too, siblint finds more of them than either baseline at every k.
+- **Benchmark B is hard and its labels are noisy.** Most follow-up sites are
+  not found. Precision on B is low by construction: there is one gold site per
+  case, and every other candidate counts as wrong whether or not it is a real
+  sibling. A hand audit of 44 mined cases (`bench/AUDIT.md`) judged 9 of 14
+  sampled B cases to be genuine missed siblings and 5 to be coincidences, so a
+  perfect tool would not score 100% on it.
+- **Ablations.** Dropping the context ring costs the most on both benchmarks.
+  Consistent (non-linear) bindings do not pay off on this corpus: without
+  them the numbers are the same on B and marginally higher on A. The
+  mechanism stays because it is what keeps a pattern from matching `f(a, b)`
+  where the seed had `f(a, a)`, but these cases do not reward it. The
+  transplant filter trades a little recall for precision: it removes
+  candidates, some of them true sites, whose patch siblint could not build.
+  Edit coalescing changes the content of patches more than the ranking.
+- **Weak spots.** Pure insertions are found less often than replacements.
+  Python does best on benchmark A and the other languages are close to each
+  other; benchmark B has too few cases per language to rank them. The tables
+  by language and by edit kind show by how much.
+- **What the labels are.** The corpus is mined by a script
+  (`bench/mine.py`) from commits whose message looks like a fix. The audit
+  found that the sampled benchmark A cases are all real sibling sets, but only
+  about half of them are behaviour fixes; the rest are refactors, renames,
+  typing and test-expectation updates applied at several sites.
+- **Confidence.** The weights behind `confidence` are set by hand
+  (`src/siblint/calibration.json`); it orders candidates but is not yet a
+  calibrated probability. See the roadmap.
+
+### Performance
+
+Index build time and check latency on three checkouts of different size
+(Python, TypeScript, Rust). The checkouts are the mining clones
+(`python bench/mine.py clone`); the table names the commit that was measured,
+and a clone made later will be at a newer one:
+
+```bash
+siblint bench perf bench/.cache/repos/flask bench/.cache/repos/vuecore bench/.cache/repos/cargo
+```
+
+<!-- generated:perf-environment -->
+- 2026-12-30, siblint 0.1.0, Python 3.11.18, Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39
+- CPU: Intel(R) Xeon(R) Processor @ 2.10GHz (4 cores), 15.7 GiB RAM; one process
+- a warm time is the median of 3 runs; cold (no index on disk yet) and no-index times are one run; the files themselves are in the page cache
+- times exclude interpreter start-up and grammar loading: `siblint --version` takes 74 ms here
+<!-- /generated:perf-environment -->
+
+<!-- generated:perf-index -->
+| repository | commit | files | MiB | index build (s) | index refresh, nothing changed (ms) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| flask | `49943b5a9441` | 83 | 0.6 | 0.45 | 6 |
+| vuecore | `c1031d139e39` | 534 | 4.8 | 3.52 | 20 |
+| cargo | `73d05cd19250` | 1264 | 10.5 | 5.97 | 60 |
+<!-- /generated:perf-index -->
+
+Check latency for the last commit (`HEAD~1`) and the last ten commits
+(`HEAD~10`) as one diff. *Cold* is the first check after a clone, which builds
+the index; *warm* is every later check; *no index* scans every file.
+
+<!-- generated:perf-check -->
+| repository | base | files changed | edits | candidates | cold (ms) | warm (ms) | no index (ms) | files parsed, warm / no index |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| flask | HEAD~1 | 1 | 14 | 0 | 588 | 265 | 344 | 28 / 83 |
+| flask | HEAD~10 | 18 | 42 | 30 | 1267 | 964 | 994 | 83 / 83 |
+| vuecore | HEAD~1 | 2 | 8 | 0 | 11860 | 8042 | 8169 | 473 / 493 |
+| vuecore | HEAD~10 | 19 | 74 | 6 | 35881 | 32914 | 32727 | 493 / 493 |
+| cargo | HEAD~1 | 1 | 2 | 0 | 11909 | 6154 | 6189 | 1261 / 1261 |
+| cargo | HEAD~10 | 44 | 110 | 50 | 50470 | 47878 | 58706 | 1365 / 2522 |
+<!-- /generated:perf-check -->
+
+A check is not fast on a large checkout. The index rules out a file only when
+the file lacks something the edit's signature requires, and an edit to a common
+construct (an added statement, a changed call argument) requires nothing rare:
+nearly every file is parsed and matched, and the time goes into building trees
+and matching patterns that end up ranked as idioms. The index pays off for
+edits with a distinctive signature and costs a few seconds once.
+
+## Design decisions and trade-offs
+
+- **One example, not two.** Anti-unification normally generalizes two
+  examples. siblint has one edit, so it uses the edit itself as the second
+  signal: what the edit rewrote is essential and stays concrete, what it left
+  alone is incidental and becomes a hole. This gives precise patterns from a
+  single hunk and misses siblings that spell the defect differently.
+- **Syntax only.** No type information, no data flow, no build. A check works
+  on any checkout, including one that does not compile, and needs nothing but
+  the files; it is also why a candidate is a suggestion to look at, not a
+  proven defect.
+- **Patches are validated by parsing.** A transplant is kept if the patched
+  file has no more syntax errors than before. It is not type-checked or run,
+  and it does not add imports.
+- **Deterministic.** The same repository and diff give the same report with
+  the same ids. There is no model, no randomness and no network access.
+- **Conservative noise control.** Generated, vendored and minified files are
+  skipped by path and content heuristics; a shape that occurs very often is
+  treated as an idiom and ranked down. Both cost recall in repositories that
+  check in generated code or repeat one idiom on purpose.
+- **Ranking is a small linear model** over context similarity, binding
+  agreement, path proximity and how common the pattern is. Transplant success
+  is a filter, not a weight.
+
+## Limitations
+
+Siblings siblint cannot find:
+
+- Sites that have the same defect in different syntax. A seed that replaces
+  `del d[k]` matches other `del` statements, not `d.__delitem__(k)`; a seed
+  that changes `<` matches `<`, not a negated `>=`.
+- Sites that need the same fix for a semantic reason: the same bug through an
+  alias, in a subclass override, or in a caller. There is no type or data-flow
+  analysis.
+- Sites in another language, in files it does not search (git-ignored,
+  generated, vendored, minified, binary, larger than 1 MB), or in files that
+  were added or deleted by the diff.
+- Sites of an edit that is one of several unrelated edits in a hunk that the
+  tree diff could not separate. Each edit is generalized on its own; several
+  hunks are never merged into one pattern.
+- Enumeration sites that share fewer than two members with the changed one, or
+  whose members are computed.
+
+False positives to expect:
+
+- Code that has the same shape and is correct as it is. The demo's
+  `round(order.subtotal / 10)` counts loyalty points and is not a money
+  amount; siblint cannot know.
+- Idioms: a shape that repeats many times in a repository (test boilerplate,
+  logging calls). They are ranked down, not removed.
+- Candidates from parts of an edit, when no site matches the whole edit.
+- Enumerations that leave a member out on purpose and have no default arm.
+
+Patches:
+
+- Parsed, not type-checked or executed. They can reference a name that is not
+  in scope at the site, and they never add an import.
+- When a name the edit introduces also occurs next to the seed and has no
+  counterpart at the site, the patch uses the seed's name and says so.
+
+Languages: Python, JavaScript, TypeScript (including TSX), Go and Rust. Code
+inside Rust macro invocations is a token tree in the grammar, without expression
+structure, which weakens matching there. Enumeration parity understands
+`match`/`switch`, `if`/`elif` chains over one subject (equality, membership,
+`isinstance`), mapping and object literals, and enum definitions.
+
+Benchmark corpus: commits and repositories about security (vulnerabilities,
+CVEs, exploits, sanitization, cryptography, malware) and biology or chemistry
+projects were excluded from mining: by keyword on the commit message, by path,
+and by the choice of projects. The numbers above say nothing about how siblint
+does on security fixes. Other biases of the corpus (fix-like commit messages only,
+22 projects, small edits) are listed in `bench/AUDIT.md`.
+
+## How to add a language
+
+A language is one `LanguageSpec` (see `src/siblint/langs/go.py`, 36 lines):
+
+1. Add the grammar wheel (`tree-sitter-<language>`) to `dependencies` in
+   `pyproject.toml`.
+2. Create `src/siblint/langs/<language>.py` with a `SPECS` tuple: the file
+   extensions, the grammar, and the node kinds that are identifiers, literals,
+   atomic strings and scope boundaries. Print a parse of sample code with
+   `tree-sitter` to find the kind names.
+3. List the module in `_SPEC_MODULES` in `src/siblint/langs/__init__.py`.
+4. Optional: an `enum_extractor` so that the parity analysis sees the
+   language's `switch` statements and mapping literals (`src/siblint/parity.py`
+   has the existing ones).
+5. Add the language to the parametrized tests in `tests/test_langs.py` and
+   `tests/test_hardening.py`, and mine cases for it by adding projects to
+   `bench/mine.py`.
+
+Diffing, generalization, matching, transplanting and ranking need no change.
+
+## Development
+
+```bash
 pip install -e ".[dev]"
-siblint check                 # working tree against HEAD
-siblint check --patch fix.diff --format json
 ```
 
-See `docs/DESIGN.md` for how it works and `docs/SCHEMA.md` for the JSON
-output.
+```bash
+pytest && ruff check src tests bench examples && ruff format --check src tests bench examples && mypy
+```
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CHANGELOG.md`](CHANGELOG.md).
+
+## Roadmap
+
+Not done yet:
+
+- Fit the confidence weights on the benchmark with held-out projects and
+  publish a reliability table.
+- A GitHub Action that comments candidates on pull requests.
+- A fifth language adapter (Java or C).
+- A self-test that plants sibling defects into clean code and measures
+  detection.
+- Merging several hunks that make the same edit into one, more general
+  pattern.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE). The benchmark fixtures are excerpts of
+third-party projects under their own licenses, see
+`bench/fixtures/THIRD_PARTY/`.
