@@ -279,19 +279,55 @@ def _check_groups(t1, t2, es, groups) -> None:  # type: ignore[no-untyped-def]
             for n in part.b_nodes:
                 assert b_lo <= t1.start[n]
                 assert t1.end[n] <= b_hi
-        # The children outside the merged ranges pair up, in order.
+        # The children outside the merged ranges pair up, in order.  An edit
+        # that is not a part of this group can change other children of the
+        # same parent (an unchanged child between them keeps it apart), so the
+        # children such an edit touches are left out of the comparison.
+        others_b = {
+            n for e in es if e not in g.parts and e.parent_b == whole.parent_b for n in e.b_nodes
+        }
+        others_a = {
+            n for e in es if e not in g.parts and e.parent_a == whole.parent_a for n in e.a_nodes
+        }
         outside_b = [
             t1.kind[k]
             for i, k in enumerate(kids_b)
-            if not whole.b_lo <= i < whole.b_lo + len(whole.b_nodes)
+            if not whole.b_lo <= i < whole.b_lo + len(whole.b_nodes) and k not in others_b
         ]
         outside_a = [
             t2.kind[k]
             for j, k in enumerate(kids_a)
-            if not whole.a_lo <= j < whole.a_lo + len(whole.a_nodes)
+            if not whole.a_lo <= j < whole.a_lo + len(whole.a_nodes) and k not in others_a
         ]
         assert outside_b == outside_a
     assert sorted(map(repr, seen)) == sorted(map(repr, es))
+
+
+def test_a_separate_edit_under_the_parent_of_a_merged_one_stays_separate() -> None:
+    """A case the property test below found, against its own invariant.
+
+    The after-side does not parse, and the tree diff pairs the second function
+    of the before-side with the first of the after-side.  Name and parameters
+    merge into one edit; the body is an edit of its own under the same parent,
+    apart from them because the colon between is unchanged, and it replaces
+    one child by two.  The invariant used to compare all children outside the
+    merged range and so counted the body edit against the merged one.
+    """
+    before = (
+        "def a_0(a, b):\n    if a():\n        a = a\n    a = a\n    a = a\n    return a\n\n"
+        "def a_1(a, b):\n    a = a\n    if a:\n        a = a\n\n"
+    )
+    after = before.replace("    if a():", "    if_x a():")
+    t1, t2, es, groups = _groups("python", before, after)
+    merged = [g for g in groups if g.parts]
+    assert len(merged) == 1
+    whole = merged[0].edit
+    assert _texts(t1, whole.b_nodes) == ["a_1", "(a, b)"]
+    assert _texts(t2, whole.a_nodes) == ["a_0", "(a, b)"]
+    body = [g.edit for g in groups if not g.parts and g.edit.parent_b == whole.parent_b]
+    assert len(body) == 1
+    assert (len(body[0].b_nodes), len(body[0].a_nodes)) == (1, 2)
+    _check_groups(t1, t2, es, groups)
 
 
 @settings(max_examples=150, deadline=None)
