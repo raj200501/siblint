@@ -11,6 +11,7 @@ from typing import Any
 DEFAULT_FIXTURES = "bench/fixtures"
 DEFAULT_JSON = "bench/results.json"
 DEFAULT_MARKDOWN = "bench/RESULTS.md"
+DEFAULT_FIGURE = "docs/results.svg"
 DEFAULT_PERF_JSON = "bench/perf.json"
 DEFAULT_PERF_MARKDOWN = "bench/PERF.md"
 DEFAULT_CALIBRATION_JSON = "bench/calibration.json"
@@ -64,6 +65,15 @@ def add_parser(sub: Any) -> None:
     readme.add_argument("--perf", default=DEFAULT_PERF_JSON, metavar="FILE")
     readme.add_argument("--calibration", default=DEFAULT_CALIBRATION_JSON, metavar="FILE")
     readme.add_argument(
+        "--check", action="store_true", help="change nothing; exit 1 if the file is out of date"
+    )
+
+    figure = commands.add_parser(
+        "figure", help="redraw the results figure of README.md from the results document"
+    )
+    figure.add_argument("--json", default=DEFAULT_JSON, metavar="FILE")
+    figure.add_argument("--svg", default=DEFAULT_FIGURE, metavar="FILE")
+    figure.add_argument(
         "--check", action="store_true", help="change nothing; exit 1 if the file is out of date"
     )
 
@@ -126,6 +136,8 @@ def main(args: argparse.Namespace) -> int:
         return _unpack(args)
     if args.bench_command == "readme":
         return _readme(args)
+    if args.bench_command == "figure":
+        return _figure(args)
     if args.bench_command == "calibrate":
         return _calibrate(args)
     if args.bench_command == "perf":
@@ -195,6 +207,26 @@ def _readme(args: argparse.Namespace) -> int:
         print(f"{target} is out of date: run `siblint bench readme`")
         return 1
     target.write_text(after, encoding="utf-8")
+    print(f"updated {target}")
+    return 0
+
+
+def _figure(args: argparse.Namespace) -> int:
+    from siblint.bench import figure
+
+    target = Path(args.svg)
+    try:
+        generated = figure.render(json.loads(Path(args.json).read_text()))
+    except figure.FigureError as exc:
+        print(f"siblint: error: {args.json}: {exc}", file=sys.stderr)
+        return 2
+    if target.exists() and target.read_text(encoding="utf-8") == generated:
+        print(f"{target} is up to date")
+        return 0
+    if args.check:
+        print(f"{target} is out of date: run `siblint bench figure`")
+        return 1
+    target.write_text(generated, encoding="utf-8", newline="\n")
     print(f"updated {target}")
     return 0
 

@@ -52,4 +52,6 @@ First release.
   follow-up fixes mined from 22 projects, two baselines, five ablations;
   `siblint bench perf` for index and check latency; `bench/mine.py` to mine and
   freeze the corpus; a hand audit of 44 cases in `bench/AUDIT.md`.
+- `siblint bench figure` draws `docs/results.svg`, the results figure of the
+  README, from `bench/results.json`; a test fails when the file is stale.
 - An offline demo under `examples/`.

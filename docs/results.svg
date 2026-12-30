@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="412" viewBox="0 0 760 412" role="img" aria-labelledby="results-title results-desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="results-title">Missed sites found in the top k candidates: siblint and two baselines</title>
+  <desc id="results-desc">Two panels of grouped bars on one scale from 0 to 100 percent, one bar per system for each k. Benchmark A: multi-site fixes (242 cases, 672 seeded runs, 22 projects). recall@1: siblint 46.8, identifier grep 33.0, token-clone search 28.7; recall@5: siblint 71.5, identifier grep 70.4, token-clone search 62.4; recall@10: siblint 74.1, identifier grep 79.5, token-clone search 71.8. Benchmark B: follow-up fixes (77 cases, 17 projects). recall@1: siblint 16.9, identifier grep 7.8, token-clone search 9.1; recall@5: siblint 35.1, identifier grep 18.2, token-clone search 20.8; recall@10: siblint 40.3, identifier grep 24.7, token-clone search 27.3.</desc>
+  <rect x="0.5" y="0.5" width="759" height="411" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="24" y="34" font-size="15" fill="#191919" font-weight="600">Missed sites found in the top k candidates</text>
+  <text x="24" y="54" font-size="12" fill="#666666">recall@k in percent: the share of the sites a patch missed that are in the top k candidates. Both panels use one scale.</text>
+  <rect x="24" y="70" width="11" height="11" rx="2" fill="#257de0"/>
+  <text x="41" y="80" font-size="12" fill="#191919">siblint</text>
+  <rect x="108" y="70" width="11" height="11" rx="2" fill="#e0621a"/>
+  <text x="125" y="80" font-size="12" fill="#191919">identifier grep</text>
+  <rect x="240" y="70" width="11" height="11" rx="2" fill="#00967e"/>
+  <text x="257" y="80" font-size="12" fill="#191919">token-clone search</text>
+  <text x="34" y="234" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 34 234)">recall@k (%)</text>
+  <text x="72" y="108" font-size="13" fill="#191919" font-weight="600">Benchmark A: multi-site fixes</text>
+  <line x1="72" y1="289.5" x2="372" y2="289.5" stroke="#e7e7e7"/>
+  <text x="64" y="293" font-size="11" fill="#666666" text-anchor="end">25</text>
+  <line x1="72" y1="234.5" x2="372" y2="234.5" stroke="#e7e7e7"/>
+  <text x="64" y="238" font-size="11" fill="#666666" text-anchor="end">50</text>
+  <line x1="72" y1="179.5" x2="372" y2="179.5" stroke="#e7e7e7"/>
+  <text x="64" y="183" font-size="11" fill="#666666" text-anchor="end">75</text>
+  <line x1="72" y1="124.5" x2="372" y2="124.5" stroke="#e7e7e7"/>
+  <text x="64" y="128" font-size="11" fill="#666666" text-anchor="end">100</text>
+  <line x1="72" y1="344.5" x2="372" y2="344.5" stroke="#c2c2c2"/>
+  <text x="64" y="348" font-size="11" fill="#666666" text-anchor="end">0</text>
+  <path d="M82 344V245.03A4 4 0 0 1 86 241.03H102A4 4 0 0 1 106 245.03V344Z" fill="#257de0"/>
+  <text x="94" y="236.03" font-size="11" fill="#191919" text-anchor="middle">46.8</text>
+  <path d="M110 344V275.33A4 4 0 0 1 114 271.33H130A4 4 0 0 1 134 275.33V344Z" fill="#e0621a"/>
+  <text x="122" y="266.33" font-size="11" fill="#191919" text-anchor="middle">33.0</text>
+  <path d="M138 344V284.77A4 4 0 0 1 142 280.77H158A4 4 0 0 1 162 284.77V344Z" fill="#00967e"/>
+  <text x="150" y="275.77" font-size="11" fill="#191919" text-anchor="middle">28.7</text>
+  <text x="122" y="363" font-size="12" fill="#666666" text-anchor="middle">recall@1</text>
+  <path d="M182 344V190.62A4 4 0 0 1 186 186.62H202A4 4 0 0 1 206 190.62V344Z" fill="#257de0"/>
+  <text x="194" y="181.62" font-size="11" fill="#191919" text-anchor="middle">71.5</text>
+  <path d="M210 344V193.19A4 4 0 0 1 214 189.19H230A4 4 0 0 1 234 193.19V344Z" fill="#e0621a"/>
+  <text x="222" y="184.19" font-size="11" fill="#191919" text-anchor="middle">70.4</text>
+  <path d="M238 344V210.67A4 4 0 0 1 242 206.67H258A4 4 0 0 1 262 210.67V344Z" fill="#00967e"/>
+  <text x="250" y="201.67" font-size="11" fill="#191919" text-anchor="middle">62.4</text>
+  <text x="222" y="363" font-size="12" fill="#666666" text-anchor="middle">recall@5</text>
+  <path d="M282 344V184.91A4 4 0 0 1 286 180.91H302A4 4 0 0 1 306 184.91V344Z" fill="#257de0"/>
+  <text x="294" y="175.91" font-size="11" fill="#191919" text-anchor="middle">74.1</text>
+  <path d="M310 344V173.17A4 4 0 0 1 314 169.17H330A4 4 0 0 1 334 173.17V344Z" fill="#e0621a"/>
+  <text x="322" y="164.17" font-size="11" fill="#191919" text-anchor="middle">79.5</text>
+  <path d="M338 344V189.95A4 4 0 0 1 342 185.95H358A4 4 0 0 1 362 189.95V344Z" fill="#00967e"/>
+  <text x="350" y="180.95" font-size="11" fill="#191919" text-anchor="middle">71.8</text>
+  <text x="322" y="363" font-size="12" fill="#666666" text-anchor="middle">recall@10</text>
+  <text x="436" y="108" font-size="13" fill="#191919" font-weight="600">Benchmark B: follow-up fixes</text>
+  <line x1="436" y1="289.5" x2="736" y2="289.5" stroke="#e7e7e7"/>
+  <text x="428" y="293" font-size="11" fill="#666666" text-anchor="end">25</text>
+  <line x1="436" y1="234.5" x2="736" y2="234.5" stroke="#e7e7e7"/>
+  <text x="428" y="238" font-size="11" fill="#666666" text-anchor="end">50</text>
+  <line x1="436" y1="179.5" x2="736" y2="179.5" stroke="#e7e7e7"/>
+  <text x="428" y="183" font-size="11" fill="#666666" text-anchor="end">75</text>
+  <line x1="436" y1="124.5" x2="736" y2="124.5" stroke="#e7e7e7"/>
+  <text x="428" y="128" font-size="11" fill="#666666" text-anchor="end">100</text>
+  <line x1="436" y1="344.5" x2="736" y2="344.5" stroke="#c2c2c2"/>
+  <text x="428" y="348" font-size="11" fill="#666666" text-anchor="end">0</text>
+  <path d="M446 344V310.86A4 4 0 0 1 450 306.86H466A4 4 0 0 1 470 310.86V344Z" fill="#257de0"/>
+  <text x="458" y="301.86" font-size="11" fill="#191919" text-anchor="middle">16.9</text>
+  <path d="M474 344V330.86A4 4 0 0 1 478 326.86H494A4 4 0 0 1 498 330.86V344Z" fill="#e0621a"/>
+  <text x="486" y="321.86" font-size="11" fill="#191919" text-anchor="middle">7.8</text>
+  <path d="M502 344V328A4 4 0 0 1 506 324H522A4 4 0 0 1 526 328V344Z" fill="#00967e"/>
+  <text x="514" y="319" font-size="11" fill="#191919" text-anchor="middle">9.1</text>
+  <text x="486" y="363" font-size="12" fill="#666666" text-anchor="middle">recall@1</text>
+  <path d="M546 344V270.86A4 4 0 0 1 550 266.86H566A4 4 0 0 1 570 270.86V344Z" fill="#257de0"/>
+  <text x="558" y="261.86" font-size="11" fill="#191919" text-anchor="middle">35.1</text>
+  <path d="M574 344V308A4 4 0 0 1 578 304H594A4 4 0 0 1 598 308V344Z" fill="#e0621a"/>
+  <text x="586" y="299" font-size="11" fill="#191919" text-anchor="middle">18.2</text>
+  <path d="M602 344V302.29A4 4 0 0 1 606 298.29H622A4 4 0 0 1 626 302.29V344Z" fill="#00967e"/>
+  <text x="614" y="293.29" font-size="11" fill="#191919" text-anchor="middle">20.8</text>
+  <text x="586" y="363" font-size="12" fill="#666666" text-anchor="middle">recall@5</text>
+  <path d="M646 344V259.43A4 4 0 0 1 650 255.43H666A4 4 0 0 1 670 259.43V344Z" fill="#257de0"/>
+  <text x="658" y="250.43" font-size="11" fill="#191919" text-anchor="middle">40.3</text>
+  <path d="M674 344V293.71A4 4 0 0 1 678 289.71H694A4 4 0 0 1 698 293.71V344Z" fill="#e0621a"/>
+  <text x="686" y="284.71" font-size="11" fill="#191919" text-anchor="middle">24.7</text>
+  <path d="M702 344V288A4 4 0 0 1 706 284H722A4 4 0 0 1 726 288V344Z" fill="#00967e"/>
+  <text x="714" y="279" font-size="11" fill="#191919" text-anchor="middle">27.3</text>
+  <text x="686" y="363" font-size="12" fill="#666666" text-anchor="middle">recall@10</text>
+  <text x="24" y="393" font-size="11" fill="#666666">A: 242 cases, 672 seeded runs, 22 projects. B: 77 cases, 17 projects. Data: bench/results.json</text>
+</svg>

@@ -68,6 +68,10 @@ pytest -m hypothesis --hypothesis-seed=12345
   siblint bench readme
   ```
 
+  ```bash
+  siblint bench figure
+  ```
+
   State the numbers before and after in the commit message. A change that
   makes a number worse is acceptable when it is the correct behaviour; say so.
 - **Changes to the ranking features** also need a new fit. The candidates a
@@ -118,7 +122,8 @@ From a fresh clone, in a new virtual environment:
    change".
 3. `siblint bench run --json /tmp/results.json --markdown /tmp/RESULTS.md` and
    compare with `bench/results.json`: every figure except the timings must be
-   identical. Then `siblint bench readme --check`.
+   identical. Then `siblint bench readme --check` and
+   `siblint bench figure --check`.
 4. `siblint bench calibrate --json /tmp/calibration.json --markdown
    /tmp/CALIBRATION.md --model /tmp/model.json`: the weights in
    `/tmp/model.json` must equal those in `src/siblint/calibration.json`, and

@@ -229,6 +229,11 @@ needs are stored, at pinned commits, with license notices under
   the same generalized edit somewhere else. siblint gets the first commit and
   is scored on whether it flags the code the second commit had to fix.
 
+![Recall at 1, 5 and 10 of siblint, identifier grep and token-clone search on benchmarks A and B](docs/results.svg)
+
+The figure is drawn from `bench/results.json` by `siblint bench figure`; the
+tables below have the same numbers and the rest.
+
 A prediction is a hit when its line range overlaps a site the human changed.
 Everything else counts against precision, including real siblings the human
 did not change in that commit. The baselines get the same inputs:
