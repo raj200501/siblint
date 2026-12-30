@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/raj200501/siblint/main/docs/schema/siblint-report-1.0.schema.json",
+  "title": "siblint report, schema version 1.0",
+  "description": "The document written by `siblint check --format json`. docs/SCHEMA.md describes the meaning of every field, the units and the compatibility policy. This schema describes version 1.0 exactly and rejects unknown fields; a later 1.x version adds fields and has a schema file of its own.",
+  "type": "object",
+  "required": ["schema_version", "tool", "candidates", "skipped", "stats"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "description": "Version of this document format, as MAJOR.MINOR.",
+      "type": "string",
+      "enum": ["1.0"]
+    },
+    "tool": {
+      "description": "The program that wrote the document.",
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": ["siblint"]
+        },
+        "version": {
+          "description": "Version of the siblint release.",
+          "type": "string"
+        }
+      }
+    },
+    "candidates": {
+      "description": "The sibling sites the diff did not touch, in rank order: highest confidence first.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/candidate"}
+    },
+    "skipped": {
+      "description": "Changed files and edits the analysis could not use.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/skipped"}
+    },
+    "stats": {
+      "description": "Counters and timings of the run. Keys are informative and may change between minor versions.",
+      "type": "object",
+      "additionalProperties": {"type": "number"}
+    }
+  },
+  "$defs": {
+    "candidate": {
+      "description": "One sibling site.",
+      "type": "object",
+      "required": [
+        "id",
+        "analysis",
+        "location",
+        "snippet",
+        "confidence",
+        "message",
+        "seed",
+        "bindings",
+        "evidence",
+        "features",
+        "patch"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable id: 'SIB-' followed by 12 lowercase hexadecimal digits.",
+          "type": "string",
+          "pattern": "^SIB-[0-9a-f]{12}$"
+        },
+        "analysis": {
+          "description": "The analysis that produced the candidate.",
+          "type": "string",
+          "enum": ["pattern", "parity"]
+        },
+        "location": {"$ref": "#/$defs/location"},
+        "snippet": {
+          "description": "Source text of the span given by location.",
+          "type": "string"
+        },
+        "confidence": {
+          "description": "Calibrated probability that the candidate needs the seed's change, rounded to four decimal places.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "message": {
+          "description": "One-line summary.",
+          "type": "string"
+        },
+        "seed": {"$ref": "#/$defs/seed"},
+        "bindings": {
+          "description": "What each hole of the pattern bound to, in hole order.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/binding"}
+        },
+        "evidence": {
+          "description": "Human-readable reasons, most important first.",
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "features": {
+          "description": "Ranking features by name, rounded to four decimal places. Keys are informative and may change between minor versions.",
+          "type": "object",
+          "additionalProperties": {"type": "number"}
+        },
+        "patch": {
+          "description": "Unified diff that makes the seed's change at this site, or null when there is none.",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "location": {
+      "description": "A span of source text in a file of the checked repository.",
+      "type": "object",
+      "required": [
+        "path",
+        "start_line",
+        "end_line",
+        "start_col",
+        "end_col",
+        "start_byte",
+        "end_byte"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Repository-relative path with '/' separators.",
+          "type": "string"
+        },
+        "start_line": {
+          "description": "Line of the first byte; 1-based.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "description": "Line of the last byte; 1-based, inclusive.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "start_col": {
+          "description": "Byte column of the first byte within start_line; 0-based.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_col": {
+          "description": "Byte column one past the last byte; 0-based.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "start_byte": {
+          "description": "Byte offset of the first byte from the start of the file; 0-based.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_byte": {
+          "description": "Byte offset one past the last byte; 0-based.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "seed": {
+      "description": "The edit in the diff that a candidate was derived from.",
+      "type": "object",
+      "required": [
+        "path",
+        "start_line",
+        "end_line",
+        "before",
+        "after",
+        "pattern",
+        "replacement",
+        "pattern_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Repository-relative path of the edited file, as named before the change.",
+          "type": "string"
+        },
+        "start_line": {
+          "description": "First line of the edited code in the file before the change; 1-based.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "description": "Last line of the edited code in the file before the change; 1-based, inclusive.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "before": {
+          "description": "The edited code before the change; empty for an insertion. For a parity candidate, the members of the changed enumeration site before the change.",
+          "type": "string"
+        },
+        "after": {
+          "description": "The edited code after the change; empty for a deletion. For a parity candidate, the members of the changed enumeration site after the change.",
+          "type": "string"
+        },
+        "pattern": {
+          "description": "The generalized before side, with holes written $1, $2, and so on. For display.",
+          "type": "string"
+        },
+        "replacement": {
+          "description": "The generalized after side, written with the holes of the pattern. For display.",
+          "type": "string"
+        },
+        "pattern_id": {
+          "description": "Fingerprint of the generalized edit. Candidates with the same pattern_id share one seed.",
+          "type": "string"
+        }
+      }
+    },
+    "binding": {
+      "description": "What one hole of the pattern bound to at the seed and at the candidate.",
+      "type": "object",
+      "required": ["hole", "kind", "seed", "site", "widened"],
+      "additionalProperties": false,
+      "properties": {
+        "hole": {
+          "description": "Name of the hole as it appears in the pattern.",
+          "type": "string",
+          "pattern": "^\\$[1-9][0-9]*$"
+        },
+        "kind": {
+          "description": "Syntax node kind the hole was generalized from, for example 'identifier'.",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Text the hole stands for at the seed.",
+          "type": "string"
+        },
+        "site": {
+          "description": "Text the hole bound to at the candidate. Long texts are abbreviated.",
+          "type": "string"
+        },
+        "widened": {
+          "description": "True if the hole bound a whole subtree instead of a single leaf.",
+          "type": "boolean"
+        }
+      }
+    },
+    "skipped": {
+      "description": "A changed file or an edit the analysis could not use, and why.",
+      "type": "object",
+      "required": ["path", "reason", "detail"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Repository-relative path of the file.",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Short reason code.",
+          "type": "string"
+        },
+        "detail": {
+          "description": "Free-form detail; may be empty.",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

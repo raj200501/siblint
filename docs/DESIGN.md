@@ -1,0 +1,208 @@
+# Design notes
+
+This file records the engineering decisions behind siblint and the reasons
+for them. It is the place to look before changing the matcher.
+
+## 1. Pipeline
+
+```
+diff ──► before/after trees ──► edit script ──► generalized patterns
+                                                      │
+repository files ──► index (shortlist) ──► structural matcher ──► transplant
+                                                      │                │
+                                                      └──► ranking ◄───┘ ──► report
+```
+
+Module map (`src/siblint/`):
+
+| module | role |
+| --- | --- |
+| `langs/` | language adapters: one `LanguageSpec` per grammar |
+| `tree.py` | `FlatTree`, the normalized AST all later stages use |
+| `treediff.py` | GumTree-style matching and the edit script |
+| `pattern.py` | generalization of one edit into a pattern + template |
+| `match.py` | structural matching with hole binding |
+| `transplant.py` | instantiating the edit at a match and re-parsing |
+| `search.py` | file corpus and the on-disk inverted index |
+| `parity.py` | enumeration-parity analysis |
+| `api.py` | orchestration, ranking features, ids, suppression |
+| `diffio.py`, `walk.py`, `report.py`, `cli.py` | input, file discovery, output |
+
+## 2. The normalized tree
+
+tree-sitter produces a concrete syntax tree. `FlatTree` is a pre-order,
+parallel-array copy of it with three normalizations:
+
+* comments ("extras") and pure punctuation `( ) [ ] { } , ; .` are dropped, so
+  layout and comment changes are not edits and argument lists are plain child
+  sequences;
+* operators and keywords are kept as leaves, because `<` versus `<=` is exactly
+  the kind of change the tool exists to find;
+* string literals without interpolation are single leaves.
+
+Every node carries two hashes: `th` over kind, field and leaf text ("is this
+subtree identical"), and `sh` with identifier and literal text abstracted
+("does this subtree have the same shape"). Hashes are process-local and are
+never written to disk.
+
+Arrays instead of node objects were chosen for speed: building the tree is a
+single cursor walk, and matching is integer comparisons on list columns.
+
+## 3. Tree differencing
+
+`treediff.match_trees` follows GumTree (Falleri et al., 2014) with changes:
+
+1. *Top-down*: identical subtrees (equal `th`) are matched greedily from the
+   tallest down, minimum height 2. When a subtree occurs several times, pairs
+   are chosen by the similarity of their parents, then by equal child
+   position, then by document distance. (Ranking by position within the two
+   candidate lists is wrong when one side has more copies; a property test
+   found this.)
+2. *Bottom-up*: containers are matched when the Dice coefficient of their
+   already-matched descendants is at least 0.5.
+3. *Recovery* inside each matched pair: longest common subsequence on `th`,
+   then on shape, then a weighted alignment of same-kind children.
+
+The edit script is not the usual insert/delete/update/move list. Every edit is
+one **child-range replacement** under a matched parent pair:
+`Edit(parent_before, parent_after, before_children[lo:hi], after_children[lo:hi])`.
+A leaf update, an insertion, a deletion, a wrap and a move are all instances
+of it. This is the smallest unit that can be generalized, searched for and
+transplanted with one mechanism. Reordered children become a single edit
+spanning the affected range, so `f(a, b) -> f(b, a)` is one edit, not two.
+
+## 4. Generalization (anti-unification from one example)
+
+Classic anti-unification needs two examples. A diff hunk is one example, so
+the before/after pair itself decides what is essential:
+
+* Nodes of the before side that do **not** survive into the after side are the
+  *defect signature* (`SIG`). They stay concrete: same kind, same shape, same
+  token text. A candidate must contain them exactly.
+* Subtrees that survive unchanged are *kept* (`KEEP`). Identifiers and
+  literals inside them become typed holes `$1, $2, ...`; a hole is keyed by
+  `(kind, text)`, so the same name is the same hole everywhere (non-linear
+  pattern).
+* Context is kept too: up to two siblings on each side of the edit and a ring
+  of `k` enclosing ancestors (default 3) with their other children. The ring
+  stops at a function/class boundary. Large context subtrees are reduced to
+  their kind.
+
+The right-hand side is a template: literal text, references to kept subtrees
+of the seed, and hole references. Insertions carry an anchor rule (start, end,
+after or before a neighbour) derived from which holes the inserted code shares
+with its neighbours.
+
+`pattern.anti_unify` is the ordinary two-example least general generalization
+(Plotkin). It is used for tests and explanations, and is the building block
+for merging several seeds, which the tool does not do yet.
+
+### What stays concrete and why
+
+Making untouched names holes is what lets `del cache[key]` match a seed
+`del d[k]`. Making rewritten nodes concrete is what keeps precision: a pattern
+derived from `<` -> `<=` only matches `<`. The cost is recall on siblings that
+express the same defect with different syntax (see README, Limitations).
+
+## 5. Matching
+
+Matching a pattern against a file is constrained anti-unification between the
+seed and the candidate:
+
+* signature nodes must match exactly;
+* kept nodes match softly. A hole may bind any expression in the same
+  syntactic field ("widening", half credit); kept internal nodes must have the
+  same kind and their children are aligned in order. Holes never bind
+  operators or keywords;
+* a binding conflict inside the edited region rejects the match; a conflict in
+  the context only lowers the similarity;
+* a site that already contains the after-side of the edit is rejected.
+
+The matcher returns features, not a verdict: similarity of the edited region,
+similarity of the context ring, how many holes bind the same text as in the
+seed, and whether the match is exact in shape. Ranking is separate (section 8).
+
+## 6. Transplant
+
+The template is instantiated with the candidate's bindings, re-indented from
+the seed's indentation to the site's, spliced into the file and re-parsed. A
+candidate is kept only if the result differs from the input and has no more
+syntax errors than before. The emitted patch is a unified diff of exactly that
+splice. Parsing is the only validity check: the patch is not type-checked or
+executed.
+
+## 7. Search and the index
+
+`search.Corpus` lists files (via `walk.py`: `.gitignore` semantics without
+calling git, generated/vendored/minified/binary/oversized files skipped).
+
+The index (`.siblint/index.sqlite`) stores per *blob* a set of 63-bit feature
+hashes: node kinds, parent/child and grandparent/parent/child kind chains
+(normalized AST-shape n-grams), identifier and literal tokens, and enumeration
+keys. A pattern *requires* the features of its signature and of the edited
+parent kind. A file without them cannot match and is not parsed.
+
+* Pruning is sound by construction: it uses only features exact matching also
+  requires. It cannot lose a true match; it can only fail to prune.
+* Blobs are keyed by content hash and language, files by path with size and
+  mtime. A refresh parses only files whose stat changed *and* whose content
+  hash is new, so branch switches and renames are cheap.
+* Corpora under 64 files are scanned directly and no index is written.
+* The directory writes its own `.gitignore` (`*`), so it never shows up in
+  `git status`.
+
+## 8. Ranking and confidence
+
+`confidence = sigmoid(w . features)` over: edited-region similarity, context
+ring similarity, fraction of holes bound to the seed's text, path proximity
+(same file 1.0, same directory 0.7, shared prefix otherwise), exactness of
+shape, signature size, and log of the number of sites the pattern matches
+(a pattern that matches hundreds of sites is weak evidence at each of them).
+The weights live in `src/siblint/calibration.json`.
+
+## 9. Enumeration parity
+
+A second, independent analysis (`parity.py`). An enumeration site is a
+`match`/`switch`, an `if`/`elif` chain testing one subject (equality,
+membership, `isinstance`), a dict/object/map literal's keys, or an enum
+definition. When the diff adds or removes a key at one site, other sites that
+share at least two keys and at least 60% of the smaller key set are the same
+family; those that lack the added key or still have the removed key are
+reported. A default arm multiplies confidence by 0.6. Parity candidates have
+no patch: the tool cannot know what the missing arm should do.
+
+## 10. Identity, suppression, baseline
+
+A candidate id is `SIB-` plus 12 hex digits of SHA-256 over the analysis, the
+pattern fingerprint, the file path, the whitespace-collapsed source lines of
+the site and an ordinal among identical sites in that file. It does not
+include line numbers, so unrelated edits above a site do not change its id.
+
+Suppression: `siblint: ignore` on the site's line or in a comment on the line
+above; `siblint: ignore[ID,...]` restricts it to given candidate or pattern
+ids; `siblint: ignore-file` in the first 2 KB skips a file. A baseline file
+(`.siblint-baseline.json`) lists ids to hide.
+
+## 11. Decisions taken under uncertainty
+
+* **Conservative default threshold.** `siblint check` reports candidates with
+  confidence >= 0.5; the Python API returns everything.
+* **No cross-language matching.** A pattern only searches files parsed by the
+  same grammar. TypeScript and TSX are different grammars and are not
+  searched across.
+* **Added and deleted files are not seeds.** Only modified files produce
+  patterns.
+* **Whole-file and oversized edits are skipped** (reported under `skipped`)
+  rather than generalized badly.
+* **Commit signing.** Commits in this repository are made with the
+  repository's configured identity. Whether the hosting service marks them as
+  verified depends on its key registry, not on this project.
+
+## 12. Benchmark corpus exclusion
+
+The benchmark corpus deliberately excludes security-related material: commits
+and repositories about vulnerabilities, CVEs, exploits, sanitization,
+cryptography or malware are filtered out by the miner, and biology and
+chemistry projects are not mined. The corpus covers ordinary correctness and
+behaviour fixes only. Results therefore say nothing about how well siblint
+finds sibling sites of security fixes.

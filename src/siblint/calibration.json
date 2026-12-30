@@ -1,0 +1,14 @@
+{
+  "note": "Logistic model over ranking features. Fitted by `siblint bench calibrate`; see docs/DESIGN.md.",
+  "source": "hand-set prior",
+  "weights": {
+    "bias": -3.0,
+    "focus_sim": 1.0,
+    "ring_sim": 2.2,
+    "bind_same": 2.0,
+    "proximity": 1.2,
+    "exact_shape": 0.6,
+    "sig": 0.5,
+    "log_matches": -0.9
+  }
+}

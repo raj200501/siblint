@@ -1,0 +1,552 @@
+"""The check pipeline: diff -> patterns -> matches -> ranked candidates."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import re
+import time
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass, replace
+from pathlib import Path
+from typing import TYPE_CHECKING, Protocol
+
+from siblint import __version__
+from siblint.langs import Lang, get_lang, spec_for_path
+from siblint.match import Match, MatchOptions, find_matches, match_features
+from siblint.model import (
+    ANALYSIS_PATTERN,
+    Binding,
+    Candidate,
+    Location,
+    Report,
+    Seed,
+    Skipped,
+)
+from siblint.pattern import MODE_INSERT, GeneralizeOptions, Pattern, generalize
+from siblint.transplant import transplant
+from siblint.tree import FlatTree, parse
+from siblint.treediff import extract_edits, match_trees
+
+if TYPE_CHECKING:
+    from siblint.search import Corpus
+
+__all__ = ["Config", "analyze", "check", "run"]
+
+BASELINE_FILE = ".siblint-baseline.json"
+_SUPPRESS_RE = re.compile(rb"siblint:\s*ignore(?!-file)(?:\[([A-Za-z0-9_,\- ]+)\])?")
+_SUPPRESS_FILE_RE = re.compile(rb"siblint:\s*ignore-file")
+
+
+@dataclass(frozen=True)
+class Config:
+    """Knobs of one check run.  The defaults are what the CLI uses."""
+
+    ring: int = 3  # enclosing ancestors kept as context (0 disables the ring)
+    widen: bool = True  # let holes bind subtrees / kept nodes align partially
+    consistent: bool = True  # non-linear patterns: same name binds consistently
+    transplant_filter: bool = True  # drop candidates whose transplant fails
+    parity: bool = True  # run the enumeration-parity analysis
+    use_index: bool = True  # prune files with the on-disk index
+    min_confidence: float = 0.0  # drop candidates below this confidence
+    max_candidates: int = 0  # keep only the top N (0 = all)
+    max_file_size: int = 1_000_000  # bytes; larger files are not analysed
+    max_matches_per_pattern: int = 5000
+    baseline: str | None = None  # path of a baseline file (default: repo root)
+    index_dir: str | None = None  # where the index lives (default: <repo>/.siblint)
+
+
+class ChangeLike(Protocol):
+    """What the pipeline needs to know about one changed file."""
+
+    @property
+    def path(self) -> str: ...
+    @property
+    def old_path(self) -> str: ...
+    @property
+    def before(self) -> bytes: ...
+    @property
+    def after(self) -> bytes: ...
+    @property
+    def before_ranges(self) -> tuple[tuple[int, int], ...]: ...
+    @property
+    def after_ranges(self) -> tuple[tuple[int, int], ...]: ...
+    @property
+    def disk_side(self) -> str: ...
+
+
+@dataclass
+class _Seeded:
+    pattern: Pattern
+    change: ChangeLike
+    seed: Seed
+
+
+def check(
+    repo: str | os.PathLike[str],
+    diff: str | bytes | os.PathLike[str] | None = None,
+    *,
+    base: str = "HEAD",
+    config: Config | None = None,
+) -> list[Candidate]:
+    """Find sibling sites that ``diff`` did not touch.
+
+    ``diff`` is unified-diff text, or a path to a patch file.  When it is
+    ``None`` the working tree of ``repo`` is compared with the git ref
+    ``base``.  Returns candidates ordered by decreasing confidence.
+    """
+    return list(run(repo, diff, base=base, config=config).candidates)
+
+
+def run(
+    repo: str | os.PathLike[str],
+    diff: str | bytes | os.PathLike[str] | None = None,
+    *,
+    base: str = "HEAD",
+    config: Config | None = None,
+) -> Report:
+    """Like :func:`check` but returns the full :class:`~siblint.model.Report`."""
+    from siblint import diffio
+
+    changes: Sequence[ChangeLike]
+    if diff is None:
+        changes, skipped = diffio.changes_from_git(repo, base)
+    else:
+        if isinstance(diff, os.PathLike) or (
+            isinstance(diff, str) and "\n" not in diff and os.path.isfile(diff)
+        ):
+            data: str | bytes = Path(os.fspath(diff)).read_bytes()
+        else:
+            data = diff
+        changes, skipped = diffio.changes_from_patch(repo, data)
+    return analyze(repo, changes, config=config, skipped=skipped)
+
+
+def analyze(
+    repo: str | os.PathLike[str],
+    changes: Iterable[ChangeLike],
+    *,
+    config: Config | None = None,
+    skipped: Iterable[Skipped] = (),
+) -> Report:
+    """Run the analysis for already-loaded file changes."""
+    cfg = config or Config()
+    root = os.fspath(repo)
+    t_start = time.perf_counter()
+    skips = list(skipped)
+    changes = list(changes)
+
+    seeded = _patterns(changes, cfg, skips)
+    t_patterns = time.perf_counter()
+
+    covered: dict[str, tuple[tuple[int, int], ...]] = {}
+    disk_bytes: dict[str, bytes] = {}
+    for ch in changes:
+        ranges = ch.before_ranges if ch.disk_side == "before" else ch.after_ranges
+        covered[ch.path] = ranges
+        disk_bytes[ch.path] = ch.before if ch.disk_side == "before" else ch.after
+
+    stats: dict[str, float] = {"edits": float(len(seeded))}
+    candidates: list[Candidate] = []
+    if seeded or (cfg.parity and changes):
+        from siblint.search import Corpus
+
+        corpus = Corpus(root, cfg)
+        candidates.extend(_pattern_candidates(corpus, seeded, covered, cfg, stats))
+        if cfg.parity:
+            from siblint.parity import parity_candidates
+
+            candidates.extend(parity_candidates(corpus, changes, covered, cfg))
+        stats.update(corpus.stats())
+    candidates = _dedupe(candidates)
+    candidates = _apply_suppressions(root, candidates, cfg, disk_bytes)
+    candidates.sort(key=lambda c: (-c.confidence, c.location.path, c.location.start_byte, c.id))
+    if cfg.min_confidence > 0:
+        candidates = [c for c in candidates if c.confidence >= cfg.min_confidence]
+    if cfg.max_candidates > 0:
+        candidates = candidates[: cfg.max_candidates]
+    t_end = time.perf_counter()
+    stats["seconds_patterns"] = t_patterns - t_start
+    stats["seconds_total"] = t_end - t_start
+    return Report(tuple(candidates), tuple(skips), stats, __version__)
+
+
+# -- diff -> patterns -------------------------------------------------------
+
+
+def _patterns(changes: Sequence[ChangeLike], cfg: Config, skips: list[Skipped]) -> list[_Seeded]:
+    out: list[_Seeded] = []
+    seen: set[str] = set()
+    opts = GeneralizeOptions(ring=cfg.ring, sibling_window=2 if cfg.ring else 0)
+    for ch in changes:
+        spec = spec_for_path(ch.path)
+        if spec is None:
+            continue
+        if max(len(ch.before), len(ch.after)) > cfg.max_file_size:
+            skips.append(Skipped(ch.path, "too_large", "changed file exceeds max_file_size"))
+            continue
+        if b"\0" in ch.before[:8192] or b"\0" in ch.after[:8192]:
+            skips.append(Skipped(ch.path, "binary"))
+            continue
+        lang = get_lang(spec.name)
+        t1 = parse(lang, ch.before)
+        t2 = parse(lang, ch.after)
+        mapping = match_trees(t1, t2)
+        for edit in extract_edits(t1, t2, mapping):
+            pat = generalize(lang, ch.path, t1, t2, edit, opts)
+            if isinstance(pat, str):
+                line = 0
+                if edit.b_nodes:
+                    line = t1.line_of_byte(t1.start[edit.b_nodes[0]])
+                skips.append(Skipped(ch.path, f"edit_{pat}", f"line {line}" if line else ""))
+                continue
+            if pat.fingerprint in seen:
+                continue
+            seen.add(pat.fingerprint)
+            seed = Seed(
+                path=ch.old_path,
+                start_line=pat.seed_lines[0],
+                end_line=pat.seed_lines[1],
+                before=pat.before_text,
+                after=pat.after_text,
+                pattern=pat.rendered,
+                replacement=pat.rendered_replacement,
+                pattern_id=pat.fingerprint,
+            )
+            out.append(_Seeded(pat, ch, seed))
+    return out
+
+
+# -- patterns -> candidates -------------------------------------------------
+
+
+def _overlaps(ranges: tuple[tuple[int, int], ...], first: int, last: int) -> bool:
+    for lo, hi in ranges:
+        if hi < lo:  # empty range: an insertion point between lines hi and lo
+            if first <= lo and last >= hi:
+                return True
+        elif first <= hi and last >= lo:
+            return True
+    return False
+
+
+def _proximity(a: str, b: str) -> float:
+    if a == b:
+        return 1.0
+    pa, pb = a.split("/")[:-1], b.split("/")[:-1]
+    if pa == pb:
+        return 0.7
+    common = 0
+    for x, y in zip(pa, pb, strict=False):
+        if x != y:
+            break
+        common += 1
+    depth = max(len(pa), len(pb), 1)
+    return 0.5 * common / depth
+
+
+def _site_span(pat: Pattern, tree: FlatTree, m: Match) -> tuple[int, int]:
+    kids = m.kids
+    if pat.mode == MODE_INSERT:
+        anchor = kids[m.lo - 1] if m.lo > 0 else kids[m.lo]
+        return tree.start[anchor], tree.end[anchor]
+    return tree.start[kids[m.lo]], tree.end[kids[m.lo + len(pat.focus) - 1]]
+
+
+def score(features: dict[str, float]) -> float:
+    """Confidence in [0, 1] from the ranking features.
+
+    A logistic model; the coefficients live in ``siblint/calibration.json`` and
+    are fitted by ``siblint bench calibrate`` (see docs/DESIGN.md).
+    """
+    weights = _weights()
+    z = weights.get("bias", 0.0)
+    for name, w in weights.items():
+        if name != "bias":
+            z += w * features.get(name, 0.0)
+    return 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z))))
+
+
+_WEIGHTS: dict[str, float] | None = None
+
+
+def _weights() -> dict[str, float]:
+    global _WEIGHTS
+    if _WEIGHTS is None:
+        path = Path(__file__).with_name("calibration.json")
+        _WEIGHTS = {k: float(v) for k, v in json.loads(path.read_text())["weights"].items()}
+    return _WEIGHTS
+
+
+def _pattern_candidates(
+    corpus: Corpus,
+    seeded: list[_Seeded],
+    covered: dict[str, tuple[tuple[int, int], ...]],
+    cfg: Config,
+    stats: dict[str, float],
+) -> list[Candidate]:
+    opts = MatchOptions(
+        widen=cfg.widen,
+        consistent=cfg.consistent,
+        use_ring=cfg.ring > 0,
+        max_matches=cfg.max_matches_per_pattern,
+    )
+    by_lang: dict[str, list[_Seeded]] = {}
+    for s in seeded:
+        by_lang.setdefault(s.pattern.lang.name, []).append(s)
+    raw: list[tuple[_Seeded, str, FlatTree, Match]] = []
+    counts: dict[str, int] = {}
+    for lang_name, group in by_lang.items():
+        lang = get_lang(lang_name)
+        for path, tree in corpus.trees(lang, [s.pattern for s in group]):
+            for s in group:
+                if not corpus.may_match(s.pattern, path):
+                    continue
+                for m in find_matches(s.pattern, tree, opts):
+                    counts[s.pattern.fingerprint] = counts.get(s.pattern.fingerprint, 0) + 1
+                    raw.append((s, path, tree, m))
+    stats["raw_matches"] = float(len(raw))
+
+    out: list[Candidate] = []
+    ordinals: dict[tuple[str, str, str], int] = {}
+    for s, path, tree, m in raw:
+        pat = s.pattern
+        start, end = _site_span(pat, tree, m)
+        first, last = tree.line_of_byte(start), tree.line_of_byte(max(start, end - 1))
+        ranges = covered.get(path)
+        if ranges is not None:
+            if pat.mode == MODE_INSERT:
+                # The insertion point sits just after (or before) the anchor.
+                probe_first, probe_last = first, last + 1
+            else:
+                probe_first, probe_last = first, last
+            if _overlaps(ranges, probe_first, probe_last):
+                continue
+            if (
+                path == s.change.path
+                and s.change.disk_side == "before"
+                and tree.start[m.parent] == _seed_parent_start(s)
+                and m.lo == pat.seed_lo
+            ):
+                continue
+        feats = match_features(pat, tree, m)
+        feats["proximity"] = _proximity(path, s.change.path)
+        feats["sig"] = min(pat.n_sig, 6) / 6.0
+        feats["log_matches"] = math.log10(counts[pat.fingerprint])
+        result = transplant(pat, tree, m)
+        feats["transplant"] = 1.0 if result is not None else 0.0
+        if result is None and cfg.transplant_filter:
+            continue
+        patch = None
+        if result is not None:
+            from siblint.diffio import unified_diff
+
+            patch = unified_diff(path, tree.src, result[0]) or None
+        snippet = _lines(tree, first, last)
+        norm = " ".join(snippet.split())
+        key = (pat.fingerprint, path, norm)
+        ordinal = ordinals.get(key, 0)
+        ordinals[key] = ordinal + 1
+        cid = _candidate_id(ANALYSIS_PATTERN, pat.fingerprint, path, norm, ordinal)
+        conf = score(feats)
+        out.append(
+            Candidate(
+                id=cid,
+                analysis=ANALYSIS_PATTERN,
+                location=Location(
+                    path=path,
+                    start_line=first,
+                    end_line=last,
+                    start_col=tree.column(start),
+                    end_col=tree.column(end),
+                    start_byte=start,
+                    end_byte=end,
+                ),
+                snippet=snippet,
+                confidence=conf,
+                message=_message(pat, s.seed),
+                seed=s.seed,
+                bindings=_bindings(pat, tree, m),
+                evidence=_evidence(pat, feats, counts[pat.fingerprint], tree, m),
+                features=feats,
+                patch=patch,
+            )
+        )
+    return out
+
+
+def _lines(tree: FlatTree, first: int, last: int) -> str:
+    """Source lines ``first..last`` with their common indentation removed."""
+    import textwrap
+
+    start = tree.line_start(first)
+    end = tree.line_start(last + 1) if last < tree.line_count() else len(tree.src)
+    text = tree.src[start:end].decode("utf-8", "replace").replace("\r\n", "\n")
+    return textwrap.dedent(text).rstrip("\n")
+
+
+def _seed_parent_start(s: _Seeded) -> int:
+    return s.pattern.seed_parent_start
+
+
+def _candidate_id(analysis: str, pattern_id: str, path: str, norm: str, ordinal: int) -> str:
+    h = hashlib.sha256()
+    for part in (analysis, pattern_id, path, norm, str(ordinal)):
+        h.update(part.encode("utf-8", "replace"))
+        h.update(b"\0")
+    return "SIB-" + h.hexdigest()[:12]
+
+
+def candidate_id(analysis: str, pattern_id: str, path: str, snippet: str, ordinal: int) -> str:
+    """Stable candidate id (see docs/SCHEMA.md)."""
+    return _candidate_id(analysis, pattern_id, path, " ".join(snippet.split()), ordinal)
+
+
+def _message(pat: Pattern, seed: Seed) -> str:
+    what = {
+        "replace": "has the same shape as code this diff rewrote",
+        "insert": "is a parallel site where this diff inserted code",
+        "delete": "still contains code this diff removed elsewhere",
+    }[pat.mode]
+    return f"possible missed sibling: {what} at {seed.path}:{seed.start_line}"
+
+
+def _bindings(pat: Pattern, tree: FlatTree, m: Match) -> tuple[Binding, ...]:
+    out: list[Binding] = []
+    names = pat.lang.kind_names
+    for v in pat.vars:
+        node = m.bind.get(v.index)
+        if node is None:
+            continue
+        out.append(
+            Binding(
+                hole=v.name,
+                kind=names[v.kind],
+                seed=v.text,
+                site=_clip(tree.text(node), 120),
+                widened=v.index in m.widened,
+            )
+        )
+    return tuple(out)
+
+
+def _clip(text: str, limit: int) -> str:
+    text = " ".join(text.split())
+    return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+def _evidence(
+    pat: Pattern, feats: dict[str, float], n_matches: int, tree: FlatTree, m: Match
+) -> tuple[str, ...]:
+    out: list[str] = []
+    if pat.n_sig:
+        tokens = ", ".join(f"`{t}`" for t in pat.sig_token_texts[:4])
+        detail = f" including {tokens}" if tokens else ""
+        out.append(f"contains the {pat.n_sig} syntax node(s) the edit rewrote or deleted{detail}")
+    else:
+        out.append("has the code shape the edit was applied to and lacks the edit's result")
+    n_vars = len(pat.vars)
+    if n_vars:
+        same = round(feats["bind_same"] * n_vars)
+        out.append(f"{len(m.bind)} of {n_vars} holes bound, {same} to the same text as the seed")
+    if pat.ring:
+        chain = " > ".join(pat.lang.kind_names[level.kind] for level in pat.ring)
+        out.append(f"context ring similarity {feats['ring_sim']:.2f} (seed ring: {chain})")
+    if m.widened or not m.exact_shape:
+        out.append("matched loosely: a hole bound a larger expression or the shapes differ")
+    out.append(
+        f"the pattern matches {n_matches} site(s) in the searched files"
+        + ("; transplanted edit parses" if feats.get("transplant") else "; no transplant")
+    )
+    return tuple(out)
+
+
+def _dedupe(cands: list[Candidate]) -> list[Candidate]:
+    """Keep the most confident candidate per site."""
+    best: dict[tuple[str, int, int, str], Candidate] = {}
+    for c in cands:
+        key = (c.location.path, c.location.start_byte, c.location.end_byte, c.analysis)
+        cur = best.get(key)
+        if cur is None or c.confidence > cur.confidence:
+            best[key] = c
+    return list(best.values())
+
+
+# -- suppression ------------------------------------------------------------
+
+
+def load_baseline(root: str, cfg: Config) -> set[str]:
+    path = Path(cfg.baseline) if cfg.baseline else Path(root) / BASELINE_FILE
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return set()
+    ids = data.get("ignored", []) if isinstance(data, dict) else []
+    return {str(i) for i in ids}
+
+
+def write_baseline(path: str | os.PathLike[str], candidates: Iterable[Candidate]) -> None:
+    ids = sorted({c.id for c in candidates})
+    Path(path).write_text(json.dumps({"version": 1, "ignored": ids}, indent=2) + "\n")
+
+
+def _apply_suppressions(
+    root: str, cands: list[Candidate], cfg: Config, disk: dict[str, bytes]
+) -> list[Candidate]:
+    baseline = load_baseline(root, cfg)
+    cache: dict[str, list[bytes] | None] = {}
+    out: list[Candidate] = []
+    for c in cands:
+        if c.id in baseline:
+            continue
+        path = c.location.path
+        if path not in cache:
+            data: bytes | None
+            try:
+                data = Path(root, path).read_bytes()
+            except OSError:
+                data = disk.get(path)
+            if data is None or _SUPPRESS_FILE_RE.search(data[:2048]):
+                cache[path] = None if data is not None else []
+            else:
+                cache[path] = data.split(b"\n")
+        lines = cache[path]
+        if lines is None:
+            continue  # whole file suppressed
+        if _suppressed(lines, c):
+            continue
+        out.append(c)
+    return out
+
+
+def _suppressed(lines: list[bytes], c: Candidate) -> bool:
+    for ln in (c.location.start_line, c.location.start_line - 1):
+        if 1 <= ln <= len(lines):
+            m = _SUPPRESS_RE.search(lines[ln - 1])
+            if m is None:
+                continue
+            if ln != c.location.start_line and not _is_comment_line(lines[ln - 1]):
+                continue
+            ids = m.group(1)
+            if ids is None:
+                return True
+            wanted = {part.strip() for part in ids.decode().split(",")}
+            if c.id in wanted or c.seed.pattern_id in wanted:
+                return True
+    return False
+
+
+def _is_comment_line(line: bytes) -> bool:
+    stripped = line.strip()
+    return stripped.startswith((b"#", b"//", b"/*", b"*", b"--"))
+
+
+def with_confidence(c: Candidate, confidence: float) -> Candidate:
+    return replace(c, confidence=confidence)
+
+
+def lang_of(path: str) -> Lang | None:
+    spec = spec_for_path(path)
+    return get_lang(spec.name) if spec else None
