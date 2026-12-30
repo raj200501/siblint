@@ -690,6 +690,11 @@ Not done yet:
 - Analyse an unapplied patch against the files as they will be once it is
   applied, so that `check --patch` reports the same before and after the
   patch is applied.
+- When a changed subtree has an identical twin in the same function, pair
+  the copies by their ancestors and position, so that the edit is reported at
+  the changed token and not one or more levels above it, where it makes a
+  pattern that is more specific than it needs to be (`docs/DESIGN.md`,
+  section 3).
 - Validate a transplant with a parse from scratch where the file already has
   syntax errors: the incremental re-parse can count the errors of broken code
   differently (`docs/DESIGN.md`, section 6).

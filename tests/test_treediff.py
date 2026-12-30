@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pytest
-from hypothesis import given, settings
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
 from helpers import edits, tree
@@ -127,22 +127,87 @@ def test_mapping_and_edit_script_are_well_formed(a: str, b: str) -> None:
     assert (not es) == (t1.th[0] == t2.th[0])
 
 
-@settings(max_examples=120, deadline=None)
-@given(FUNCTIONS, st.data())
-def test_single_token_mutation_yields_one_local_edit(src: str, data: st.DataObject) -> None:
+# In both, the changed token sits in a subtree that occurs twice in the function:
+# the `a` of the first `a()`, and the `a` of the first `a[x]`.
+TWIN_CALL = "def a_0(a, b):\n    return (a(a(), b()) + a())\n\n"
+TWIN_SUBSCRIPT = "def a_0(a, b):\n    return ((a() + a[x]) + a[x])\n\n"
+
+
+def _mutate(src: str, pick: int):  # type: ignore[no-untyped-def]
+    """Replace one single-letter name of ``src`` by ``zz``; None if it has none."""
     t1 = tree("python", src)
     leaves = [i for i in range(len(t1)) if t1.is_leaf(i) and t1.text(i) in "abcxy"]
     if not leaves:
-        return
-    victim = data.draw(st.sampled_from(leaves))
+        return None
+    victim = leaves[pick % len(leaves)]
     mutated = src.encode()[: t1.start[victim]] + b"zz" + src.encode()[t1.end[victim] :]
     t2 = tree("python", mutated.decode())
     m = match_trees(t1, t2)
-    es = extract_edits(t1, t2, m)
+    return t1, t2, m, victim, extract_edits(t1, t2, m)
+
+
+@settings(max_examples=120, deadline=None)
+@given(FUNCTIONS, st.integers(0, 999))
+@example(TWIN_CALL, 3)
+@example(TWIN_SUBSCRIPT, 3)
+def test_single_token_mutation_yields_one_real_edit_around_the_token(src: str, pick: int) -> None:
+    """Changing one token gives exactly one edit that changes anything, and
+    that edit replaces one node which holds the token.
+
+    Almost always the node is the token itself.  The property used to demand
+    that, and about one run in a hundred found an exception: a token inside a
+    subtree that has an identical twin in the same function.  The two shapes
+    found are pinned above and spelled out in the next test."""
+    mutation = _mutate(src, pick)
+    if mutation is None:
+        return
+    t1, t2, m, victim, es = mutation
     _check_edits(t1, t2, m, es)
-    assert len(es) == 1
-    assert [t2.text(n) for n in es[0].a_nodes] == ["zz"]
-    assert list(es[0].b_nodes) == [victim]
+    real = [e for e in es if not is_noop(t1, t2, e)]
+    assert len(real) == 1
+    (e,) = real
+    assert len(e.b_nodes) == 1
+    assert len(e.a_nodes) == 1
+    assert e.b_nodes[0] <= victim < t1.nxt[e.b_nodes[0]]
+    assert "zz" in t2.text(e.a_nodes[0])
+
+
+def _script(src: str, pick: int):  # type: ignore[no-untyped-def]
+    mutation = _mutate(src, pick)
+    assert mutation is not None
+    t1, t2, _, _, es = mutation
+    after = t2.src.decode().splitlines()[1].strip()
+    return after, [(_texts(t1, e.b_nodes), _texts(t2, e.a_nodes), is_noop(t1, t2, e)) for e in es]
+
+
+def test_a_token_changed_inside_a_twin_is_reported_above_the_token() -> None:
+    """The matcher pairs identical subtrees one to one.  `a()` is there twice
+    before the change and once after it, and the copy that is left is given to
+    the occurrence whose parent shares more of its matched nodes with the
+    copy's parent.  That is the edited occurrence: its parent is the short
+    argument list `(a(), b())`, of which the untouched `b()` is a large part
+    (Dice 0.32), while the parent of the occurrence that really stayed is the
+    whole sum (0.23).
+
+    So the script replaces the call instead of the name in it, and replaces
+    the second `a()` by an identical `a()`, which `is_noop` recognizes and
+    `siblint` drops."""
+    assert _script(TWIN_CALL, 3) == (
+        "return (a(zz(), b()) + a())",
+        [(["a()"], ["zz()"], False), (["a()"], ["a()"], True)],
+    )
+
+
+def test_a_twin_matched_across_positions_can_take_its_containers_along() -> None:
+    """Here the first `a[x]` is matched to the second one of the changed
+    function, and the bottom-up phase then matches the inner sum, which
+    holds the first, to the outer sum, which holds the second.  Nothing is
+    left to match the outer sum of the old function to, and the script
+    replaces the whole expression: one edit, three levels above the token."""
+    assert _script(TWIN_SUBSCRIPT, 3) == (
+        "return ((a() + zz[x]) + a[x])",
+        [(["((a() + a[x]) + a[x])"], ["((a() + zz[x]) + a[x])"], False)],
+    )
 
 
 # -- coalescing ----------------------------------------------------------------

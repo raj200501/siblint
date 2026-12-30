@@ -5,7 +5,7 @@ for them. It is the place to look before changing the matcher.
 
 ## 1. Pipeline
 
-```
+```text
 diff ──► before/after trees ──► edit script ──► generalized patterns
                                                       │
 repository files ──► index (shortlist) ──► structural matcher ──► transplant
@@ -62,6 +62,38 @@ single cursor walk, and matching is integer comparisons on list columns.
    already-matched descendants is at least 0.5.
 3. *Recovery* inside each matched pair: longest common subsequence on `th`,
    then on shape, then a weighted alignment of same-kind children.
+
+*Twins.* Step 1 pairs identical subtrees one to one, and the rule for
+choosing among several copies can pick the wrong one. In
+
+```python
+def a_0(a, b):
+    return (a(a(), b()) + a())
+```
+
+change the first `a()` to `zz()`. Two copies of `a()` compete for the one
+that is left. The edited copy wins, because its parent is the short argument
+list `(a(), b())`, in which the untouched `b()` weighs more (Dice 0.32) than
+it does in the whole sum that is the parent of the copy that really stayed
+(0.23). The script then replaces the call `a()` by `zz()` instead of the name
+`a` by `zz`, and replaces the second `a()` by an identical `a()`. The second
+edit changes nothing, `is_noop` recognizes it and it is dropped; the first is
+correct but one level above the token. It can be more than one level: in
+`return ((a() + a[x]) + a[x])` with the first `a[x]` changed to `zz[x]`, the
+cross-position match of `a[x]` leads step 2 to match the inner sum to the
+outer one, and the script replaces the whole expression. The pattern made
+from such an edit is correct but larger than it needs to be, so it is more
+specific and can miss siblings that the token-level pattern would find.
+
+A property test that demanded "one changed token gives one edit, of that
+token" found both shapes, on about one run in a hundred with new examples.
+What the diff does guarantee for a single-token change, and what the property
+now states, is exactly one edit that is not a no-op, replacing one node that
+contains the changed token; the two cases are tests of their own. Preferring,
+among identical copies, the one whose ancestors and position correspond would
+give the token-level edit in both. It changes which nodes are matched in
+every diff with repeated subtrees, so it has to be judged on the benchmark,
+and is on the roadmap.
 
 The edit script is not the usual insert/delete/update/move list. Every edit is
 one **child-range replacement** under a matched parent pair:
