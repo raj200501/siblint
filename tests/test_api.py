@@ -467,3 +467,34 @@ def test_parts_stay_hidden_where_the_whole_matches_code_the_diff_touched(
     edit(repo, "m.py", "        p,\n", "        q,\n")
     rewrite = [c for c in siblint.check(repo) if c.seed.before in ("foo", "y")]
     assert [(c.location.start_line, c.snippet) for c in rewrite] == []
+
+
+def test_a_directory_inside_the_repository_limits_the_check_to_itself(
+    make_repo: RepoFactory,
+) -> None:
+    """What the README says about ``--repo DIR`` for a directory in a work tree:
+    only that directory is searched, and paths and ids are relative to it."""
+    repo = make_repo(
+        {
+            "pkg/store.py": (
+                "def drop(d, k):\n    del d[k]\n\n\ndef evict(cache, key):\n    del cache[key]\n"
+            ),
+            "pkg/sub/more.py": "def forget(seen, name):\n    del seen[name]\n",
+            "other/x.py": "def purge(items, ident):\n    del items[ident]\n",
+        }
+    )
+    edit(repo, "pkg/store.py", "del d[k]", "d.pop(k, None)")
+    whole = siblint.check(repo)
+    assert sorted(c.location.path for c in whole) == [
+        "other/x.py",
+        "pkg/store.py",
+        "pkg/sub/more.py",
+    ]
+    part = siblint.check(repo / "pkg")
+    assert sorted(c.location.path for c in part) == ["store.py", "sub/more.py"]
+    assert not {c.id for c in part} & {c.id for c in whole}
+    # A change outside the directory is not read from there.
+    assert siblint.check(repo / "other") == []
+    # The paths of a patch are relative to the directory too.
+    patch = git(repo / "pkg", "diff", "--relative")
+    assert [c.id for c in siblint.check(repo / "pkg", patch)] == [c.id for c in part]
