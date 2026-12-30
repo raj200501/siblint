@@ -276,8 +276,15 @@ siblint bench run
 siblint bench readme
 ```
 
+```bash
+siblint bench figure
+```
+
 The first command writes `bench/results.json` and `bench/RESULTS.md` (six to
-seven minutes on the machine below); the second copies the tables into this file.
+seven minutes on the machine below); the second copies the tables into this
+file, and the third redraws `docs/results.svg`. The tables of
+[`docs/PAPER.md`](docs/PAPER.md) are copies of the ones here, and a test fails
+when they differ.
 The tables here were produced on:
 
 <!-- generated:environment -->

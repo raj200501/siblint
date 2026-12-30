@@ -585,9 +585,11 @@ must not be skipped in silence.
   what `check` costs.
 * **README numbers are generated.** Tables in the README sit between markers
   and are written by `siblint bench readme` from `bench/results.json` and
-  `bench/perf.json`; the pasted quickstart output is compared with a real run.
-  Both are tests, so the README cannot drift from the code without a red
-  build.
+  `bench/perf.json`; the results figure is drawn from the same file by
+  `siblint bench figure`; the pasted quickstart output is compared with a
+  real run, folded at 88 columns; the tables of `docs/PAPER.md` are compared
+  with the README's. All of these are tests, so the documents cannot drift
+  from the code without a red build.
 * **Commit signing.** Commits in this repository are unsigned. The signing key
   available in the environment they were made in is not registered with the
   hosting account, and an unverifiable signature is worse than none.
