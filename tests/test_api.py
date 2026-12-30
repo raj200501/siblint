@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -206,3 +207,25 @@ def test_enumeration_parity(make_repo: RepoFactory) -> None:
     assert siblint.check(repo, config=Config(parity=False)) == [] or all(
         c.analysis == "pattern" for c in siblint.check(repo, config=Config(parity=False))
     )
+
+
+def test_candidate_id_follows_the_documented_recipe(make_repo: RepoFactory) -> None:
+    """docs/SCHEMA.md, "Stable ids": recompute the id from the report alone."""
+    files = dict(PY)
+    files["store.py"] += "\n\ndef evict_again(cache, key):\n    del cache[key]\n"
+    repo = make_repo(files)
+    _fix_py(repo)
+    cands = siblint.check(repo)
+    assert len(cands) == 3
+    ordinals: dict[tuple[str, str, str], int] = {}
+    for c in sorted(cands, key=lambda c: (c.location.path, c.location.start_byte)):
+        collapsed = " ".join(c.snippet.split())
+        key = (c.seed.pattern_id, c.location.path, collapsed)
+        ordinal = ordinals.get(key, 0)
+        ordinals[key] = ordinal + 1
+        digest = hashlib.sha256()
+        for part in (c.analysis, c.seed.pattern_id, c.location.path, collapsed, str(ordinal)):
+            digest.update(part.encode() + b"\0")
+        assert c.id == "SIB-" + digest.hexdigest()[:12]
+    # two textually identical sites in one file still get distinct ids
+    assert len({c.id for c in cands}) == 3

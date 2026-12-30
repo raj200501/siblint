@@ -7,7 +7,7 @@ import tree_sitter_typescript
 
 from siblint.langs import LanguageSpec
 
-_IDENTIFIERS = frozenset(
+_JS_IDENTIFIERS = frozenset(
     {
         "identifier",
         "property_identifier",
@@ -15,14 +15,19 @@ _IDENTIFIERS = frozenset(
         "shorthand_property_identifier",
         "shorthand_property_identifier_pattern",
         "statement_identifier",
-        "type_identifier",
-        "predefined_type",
     }
 )
+_TS_IDENTIFIERS = _JS_IDENTIFIERS | {"type_identifier", "predefined_type"}
+
 _LITERALS = frozenset({"number", "string", "template_string", "string_fragment", "regex"})
-_ATOMIC = frozenset({"string", "template_string", "regex", "predefined_type"})
+# Text between JSX tags is content, like a string literal.
+_JSX_LITERALS = _LITERALS | {"jsx_text", "html_character_reference"}
+
+_JS_ATOMIC = frozenset({"string", "template_string", "regex"})
+_TS_ATOMIC = _JS_ATOMIC | {"predefined_type"}
 _INTERPOLATION = frozenset({"template_substitution"})
-_SCOPES = frozenset(
+
+_JS_SCOPES = frozenset(
     {
         "function_declaration",
         "function_expression",
@@ -32,39 +37,39 @@ _SCOPES = frozenset(
         "method_definition",
         "class_declaration",
         "class",
-        "abstract_class_declaration",
     }
 )
+_TS_SCOPES = _JS_SCOPES | {"abstract_class_declaration"}
 
 SPECS = (
     LanguageSpec(
         name="javascript",
         extensions=(".js", ".jsx", ".mjs", ".cjs"),
         grammar=tree_sitter_javascript.language,
-        identifier_kinds=_IDENTIFIERS,
-        literal_kinds=_LITERALS,
-        atomic_kinds=_ATOMIC,
+        identifier_kinds=_JS_IDENTIFIERS,
+        literal_kinds=_JSX_LITERALS,
+        atomic_kinds=_JS_ATOMIC,
         interpolation_kinds=_INTERPOLATION,
-        scope_kinds=_SCOPES,
+        scope_kinds=_JS_SCOPES,
     ),
     LanguageSpec(
         name="typescript",
         extensions=(".ts", ".mts", ".cts"),
         grammar=tree_sitter_typescript.language_typescript,
-        identifier_kinds=_IDENTIFIERS,
+        identifier_kinds=_TS_IDENTIFIERS,
         literal_kinds=_LITERALS,
-        atomic_kinds=_ATOMIC,
+        atomic_kinds=_TS_ATOMIC,
         interpolation_kinds=_INTERPOLATION,
-        scope_kinds=_SCOPES,
+        scope_kinds=_TS_SCOPES,
     ),
     LanguageSpec(
         name="tsx",
         extensions=(".tsx",),
         grammar=tree_sitter_typescript.language_tsx,
-        identifier_kinds=_IDENTIFIERS,
-        literal_kinds=_LITERALS,
-        atomic_kinds=_ATOMIC,
+        identifier_kinds=_TS_IDENTIFIERS,
+        literal_kinds=_JSX_LITERALS,
+        atomic_kinds=_TS_ATOMIC,
         interpolation_kinds=_INTERPOLATION,
-        scope_kinds=_SCOPES,
+        scope_kinds=_TS_SCOPES,
     ),
 )

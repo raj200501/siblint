@@ -780,12 +780,15 @@ def test_schema_declares_every_field_as_required_and_nothing_else() -> None:
 
 # -- docs/SCHEMA.md ------------------------------------------------------------
 
-ID_DEFINITION = (
-    "id is 'SIB-' followed by the first 12 hex digits of SHA-256 over the analysis name, "
-    "the pattern fingerprint (pattern_id), the repository-relative path, the candidate's "
-    "source text with whitespace runs collapsed, and the ordinal of that text among "
-    "identical matches in the file. It therefore survives unrelated edits that only shift "
-    "line numbers, and changes when the candidate code or the seed edit changes."
+ID_INGREDIENTS = (
+    "SHA-256",
+    "12 hexadecimal digits",
+    "the analysis name",
+    "`seed.pattern_id`",
+    "the path of the file",
+    "`snippet` with every run of whitespace collapsed",
+    "the ordinal of the candidate",
+    "Line numbers are not part of it",
 )
 
 
@@ -796,8 +799,10 @@ def test_schema_doc_names_every_field() -> None:
     assert missing == []
 
 
-def test_schema_doc_states_the_id_definition_verbatim() -> None:
-    assert ID_DEFINITION in SCHEMA_DOC
+def test_schema_doc_states_every_ingredient_of_the_id() -> None:
+    section = SCHEMA_DOC.split("### Stable ids", 1)[1].split("\n## ", 1)[0]
+    missing = [text for text in ID_INGREDIENTS if text not in section]
+    assert missing == []
 
 
 def test_schema_doc_example_is_a_valid_document() -> None:

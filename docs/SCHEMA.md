@@ -51,7 +51,7 @@ it did touch.
 | `id` | string | Stable identifier, `SIB-` and 12 lowercase hexadecimal digits. See [stable ids](#stable-ids). |
 | `analysis` | string | The analysis that produced the candidate: `"pattern"` or `"parity"`. See [analyses](#analyses). |
 | `location` | [location](#location) | Where the candidate is. |
-| `snippet` | string | The source text of the span `location` describes, from its first byte to its last. The first line therefore starts at `start_col`, without the indentation before it. Bytes that are not valid UTF-8 appear as U+FFFD. |
+| `snippet` | string | The complete source line or lines that the span of `location` lies on, without their common indentation and without a trailing newline. The span itself can be narrower than a line, for example a single operator. Bytes that are not valid UTF-8 appear as U+FFFD. |
 | `confidence` | number | Calibrated probability, from 0 to 1, that the candidate needs the seed's change. |
 | `message` | string | One-line summary for display. |
 | `seed` | [seed](#seed) | The edit in the diff that the candidate was derived from. |
@@ -65,7 +65,18 @@ release; do not parse them.
 
 ### Stable ids
 
-id is 'SIB-' followed by the first 12 hex digits of SHA-256 over the analysis name, the pattern fingerprint (pattern_id), the repository-relative path, the candidate's source text with whitespace runs collapsed, and the ordinal of that text among identical matches in the file. It therefore survives unrelated edits that only shift line numbers, and changes when the candidate code or the seed edit changes.
+An id is `SIB-` followed by the first 12 hexadecimal digits of SHA-256 over these five
+parts, each encoded as UTF-8 and followed by one zero byte:
+
+1. the analysis name,
+2. the fingerprint of the generalized edit (`seed.pattern_id`),
+3. the path of the file,
+4. `snippet` with every run of whitespace collapsed to one space, and
+5. the ordinal of the candidate among candidates of the same pattern with the same
+   collapsed snippet in that file, counted from the top.
+
+Line numbers are not part of it. An id therefore survives unrelated edits that only move
+the code, and changes when the code of the candidate or the seed edit changes.
 
 The same id identifies the candidate in every output format and is the argument of
 `siblint explain`.

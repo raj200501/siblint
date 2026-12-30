@@ -317,12 +317,12 @@ def _if_chain(tree: FlatTree, n: int) -> EnumSite | None:
 
 _Extractor = Callable[[FlatTree, int], "EnumSite | None"]
 
-_COMMON_JS: dict[str, _Extractor] = {
+_JS: dict[str, _Extractor] = {
     "switch_statement": _js_switch,
     "object": _pairs,
     "if_statement": _if_chain,
-    "enum_declaration": _enum_members,
 }
+_TS: dict[str, _Extractor] = {**_JS, "enum_declaration": _enum_members}
 
 _EXTRACTORS: dict[str, dict[str, _Extractor]] = {
     "python": {
@@ -331,9 +331,9 @@ _EXTRACTORS: dict[str, dict[str, _Extractor]] = {
         "if_statement": _if_chain,
         "class_definition": _enum_members,
     },
-    "javascript": _COMMON_JS,
-    "typescript": _COMMON_JS,
-    "tsx": _COMMON_JS,
+    "javascript": _JS,
+    "typescript": _TS,
+    "tsx": _TS,
     "go": {
         "expression_switch_statement": _go_switch,
         "type_switch_statement": _go_switch,

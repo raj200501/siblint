@@ -255,7 +255,14 @@ def _parse_git_section(lines: list[bytes], i: int, out: list[FilePatch]) -> int:
             binary = True
             i += 1
     hunks: list[Hunk] = []
-    if i + 1 < total and lines[i].startswith(b"--- ") and lines[i + 1].startswith(b"+++ "):
+    # A binary section has no text hunks; a ``---``/``+++`` pair after it opens the next
+    # (plain) section and must not be read as part of this one.
+    if (
+        not binary
+        and i + 1 < total
+        and lines[i].startswith(b"--- ")
+        and lines[i + 1].startswith(b"+++ ")
+    ):
         old = _marker_name(_strip_cr(lines[i])[4:])[0]
         new = _marker_name(_strip_cr(lines[i + 1])[4:])[0]
         old = None if old == _DEV_NULL else old
@@ -941,6 +948,10 @@ def changes_from_git(
     root = os.fspath(repo_root)
     if not base or base.startswith("-"):
         raise GitError(f"not a revision: {base!r}")
+    # Outside a repository ``git diff`` quietly turns into ``git diff --no-index``, so the
+    # work tree is checked for first.
+    if _git(root, "rev-parse", "--is-inside-work-tree").strip() != b"true":
+        raise GitError(f"not inside a git work tree: {root}")
     listing = _git(root, "diff", "--name-status", "-z", "-M", "--relative", base, "--")
     fields = listing.split(b"\0")
     changes: list[FileChange] = []
