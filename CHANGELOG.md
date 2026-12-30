@@ -25,6 +25,15 @@ First release.
 - Output formats `text`, `json` (schema 1.0, `docs/SCHEMA.md`), `sarif` and
   `github`; stable candidate ids; exit status 0, 1 or 2.
 - `siblint explain`, `siblint apply`, `siblint index`.
+- `--repo DIR` may be a directory inside a work tree, to check that directory
+  only.
+- A check that is wired up wrongly fails instead of passing: `--min-confidence`
+  takes a probability from 0 to 1, so a percentage is a usage error, and a
+  patch file that holds text but no diff is refused (exit status 2,
+  `siblint.PatchError` from the Python API). An empty patch is a diff without
+  changes.
+- Transplanted patches take the indentation of their site, and nested lines
+  are translated between tabs and spaces.
 - Noise control: git-ignored, generated, vendored, minified, binary and very
   large files are not searched; `siblint: ignore` comments and a baseline file.
 - Confidence is a logistic model fitted on the benchmark
@@ -37,7 +46,8 @@ First release.
 - An exact cut-off for patterns that match too many sites to be reported at
   the confidence threshold: they are no longer matched to the end, and the
   report is unchanged (`bench/PERF.md` has check latency with and without).
-- Python API: `siblint.check(repo, diff)`.
+- Python API: `siblint.check(repo, diff)`, with `siblint.PatchError` and
+  `siblint.GitError` for input it cannot read.
 - Offline benchmark (`siblint bench run`): 242 multi-site fixes and 77
   follow-up fixes mined from 22 projects, two baselines, five ablations;
   `siblint bench perf` for index and check latency; `bench/mine.py` to mine and

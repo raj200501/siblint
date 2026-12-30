@@ -681,6 +681,8 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CHANGELOG.md`](CHANGELOG.md).
 
 Not done yet:
 
+- A larger benchmark corpus: more projects and more cases per language,
+  above all for benchmark B.
 - Measure calibration on whole repositories, and fit a model for
   enumeration-parity candidates once enough cases produce them.
 - Build the index from the files a check parses anyway, so that the first
@@ -697,6 +699,8 @@ Not done yet:
   detection.
 - Merging several hunks that make the same edit into one, more general
   pattern.
+- Translating the indentation of a transplant between files that indent by
+  different numbers of spaces.
 
 ## License
 
