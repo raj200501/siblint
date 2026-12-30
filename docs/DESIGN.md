@@ -186,6 +186,34 @@ of the node around them, so `(x for x in xs)` to `[x for x in xs]` and
 `ast.Str` to `astStr` were rejected as layout. On the frozen corpus that bug
 hid 3.3 points of recall@10 on benchmark A (71.2 to 74.5 at the time).
 
+*Indentation.* The replacement is written at the site's base indentation:
+a line of the template that starts with the indentation of the seed's line
+starts with the indentation of the site's line instead, and what it is
+indented beyond that is kept. Two cases needed more, and both were found by
+tests written to fail first:
+
+* A file indented with tabs and a file indented with spaces count a level
+  of nesting differently, and a nested line of the replacement used to keep
+  the seed's tab after the site's spaces. When the two files differ in this
+  way, the extra indentation is counted in steps of the seed's file and
+  written in steps of the site's. The step of a file is a tab, or the most
+  common increase in leading spaces from one line to the next. Code of the
+  site that the edit moves a level in or out (a wrapped statement) moves by
+  whole levels in the same way.
+* A line of the replacement that starts with the site's own code (a hole or
+  a kept subtree, not literal text of the edit) was not re-based when the
+  seed stood at column 0, and ended up to the left of the lines around it.
+
+Two files that both use spaces keep the seed's widths, also where one
+indents by two and the other by four. The step of a file is a guess, and a
+wrong guess would spoil a transplant that is at worst wider than its
+surroundings; this is the conservative choice and a known limit.
+
+Neither fix changes a patch in the frozen corpus: every id, confidence and
+patch of the 749 seeded runs is the same byte for byte before and after (a
+one-off comparison, not a command in the repository). A seed and its sites
+there come from one project, which has one indentation style.
+
 A template variable that the site does not bind takes the seed's text. This
 happens when the edit introduces a name that also occurs next to the seed: in
 `p = dict(nx.shortest_path(g))` beside a line that already calls `dict`, the

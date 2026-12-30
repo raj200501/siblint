@@ -35,6 +35,7 @@ from siblint.pattern import (
     Ref,
     Template,
     VarRef,
+    indent_unit,
 )
 from siblint.tree import FlatTree, count_errors
 
@@ -66,17 +67,53 @@ def _line_indent(src: bytes, offset: int) -> bytes:
     return src[start:end]
 
 
-def _rebase(chunk: bytes, seed_base: bytes, site_base: bytes) -> bytes:
-    """Re-indent the continuation lines of a literal template chunk."""
-    if b"\n" not in chunk or seed_base == site_base:
+def _levels(indent: bytes, unit: bytes) -> int | None:
+    """How many steps of ``unit`` the whitespace ``indent`` is, if a whole number."""
+    if not unit or indent.strip(unit[:1]):
+        return None
+    count, rest = divmod(len(indent), len(unit))
+    return count if rest == 0 else None
+
+
+def _restep(rest: bytes, seed_unit: bytes, site_unit: bytes) -> bytes:
+    """Rewrite the indentation at the start of ``rest`` from seed steps to site steps."""
+    if not seed_unit:
+        return rest
+    body = rest.lstrip(b" \t")
+    levels = _levels(rest[: len(rest) - len(body)], seed_unit)
+    if not levels:
+        return rest
+    return site_unit * levels + body
+
+
+def _rebase(
+    chunk: bytes,
+    seed_base: bytes,
+    site_base: bytes,
+    seed_unit: bytes = b"",
+    site_unit: bytes = b"",
+    continues: bool = False,
+) -> bytes:
+    """Re-indent the continuation lines of a literal template chunk.
+
+    The seed's base indentation becomes the site's.  What a line is indented
+    beyond that is kept as it is, unless ``seed_unit`` is given: then it is
+    counted in steps of ``seed_unit`` and written in steps of ``site_unit``.
+
+    ``continues`` says that another part of the template follows the chunk.
+    Its last line is then the indentation of that part, and is re-indented
+    like a line of code even though it is blank.
+    """
+    if b"\n" not in chunk or (seed_base == site_base and not seed_unit):
         return chunk
     lines = chunk.split(b"\n")
     out = [lines[0]]
-    for line in lines[1:]:
+    last = len(lines) - 1
+    for index, line in enumerate(lines[1:], 1):
         if seed_base and line.startswith(seed_base):
-            out.append(site_base + line[len(seed_base) :])
-        elif not seed_base and line.strip():
-            out.append(site_base + line)
+            out.append(site_base + _restep(line[len(seed_base) :], seed_unit, site_unit))
+        elif not seed_base and (line.strip() or (continues and index == last)):
+            out.append(site_base + _restep(line, seed_unit, site_unit))
         else:
             out.append(line)
     return b"\n".join(out)
@@ -117,9 +154,20 @@ def instantiate(
     """
     out: list[bytes] = []
     unit = b"\t" if site_base.startswith(b"\t") else b" "
-    for part in template.parts:
+    # A file indented with tabs and one indented with spaces count a level of
+    # nesting differently.  Only then is indentation translated; two files
+    # that both use spaces keep the seed's widths, because the step of a file
+    # is a guess and a wrong one would spoil a transplant that is fine as is.
+    seed_unit = template.indent_unit
+    site_unit = indent_unit(tree.src) if seed_unit else b""
+    if not site_unit or (seed_unit == b"\t") == (site_unit == b"\t"):
+        seed_unit = site_unit = b""
+    last = len(template.parts) - 1
+    for index, part in enumerate(template.parts):
         if isinstance(part, bytes):
-            chunk = _rebase(part, template.base_indent, site_base)
+            chunk = _rebase(
+                part, template.base_indent, site_base, seed_unit, site_unit, index < last
+            )
             out.append(chunk.replace(b"\n", b"\r\n") if crlf else chunk)
         elif isinstance(part, VarRef):
             node = m.bind.get(part.var)
@@ -136,7 +184,12 @@ def instantiate(
             node = m.node_map.get(part.seed)
             if node is None:
                 return None
-            out.append(_shift(tree.raw(node), part.shift, unit))
+            shift, step = part.shift, unit
+            levels = _levels(seed_unit[:1] * abs(shift), seed_unit)
+            if levels:
+                # The seed moved this code by whole levels: move it by as many here.
+                shift, step = (levels, site_unit) if shift > 0 else (-levels * len(site_unit), unit)
+            out.append(_shift(tree.raw(node), shift, step))
     return b"".join(out)
 
 

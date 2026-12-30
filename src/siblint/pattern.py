@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 from siblint.langs import CLS_IDENT, CLS_LITERAL, Lang
 from siblint.tree import FlatTree
@@ -175,6 +176,8 @@ class VarRef:
 class Template:
     parts: tuple[bytes | Ref | VarRef, ...]
     base_indent: bytes  # indentation of the seed line the replacement starts on
+    #: One level of indentation in the seed's file (see :func:`indent_unit`).
+    indent_unit: bytes = b""
 
     def variables(self) -> frozenset[int]:
         return frozenset(p.var for p in self.parts if isinstance(p, VarRef))
@@ -497,6 +500,40 @@ def _vars_of(siblings: tuple[tuple[int, PNode], ...], offset: int) -> frozenset[
     return frozenset()
 
 
+@lru_cache(maxsize=32)
+def indent_unit(src: bytes) -> bytes:
+    """One level of indentation in ``src``: a tab or a run of spaces.
+
+    Empty when no line of ``src`` is indented.  For spaces it is the most
+    common increase in indentation from one line to the next; the smallest
+    indentation would be thrown off by aligned continuation lines and by the
+    one-space indentation of block comments.
+    """
+    tabs = spaces = 0
+    steps: dict[int, int] = {}
+    previous = 0
+    for line in src.split(b"\n"):
+        body = line.lstrip(b" \t")
+        if not body.strip():
+            continue
+        indent = line[: len(line) - len(body)]
+        if indent.startswith(b"\t"):
+            tabs += 1
+            previous = -1
+            continue
+        width = len(indent)
+        if width:
+            spaces += 1
+        if 0 <= previous < width:
+            steps[width - previous] = steps.get(width - previous, 0) + 1
+        previous = width
+    if tabs > spaces:
+        return b"\t"
+    if not steps:
+        return b""
+    return b" " * max(steps, key=lambda width: (steps[width], -width))
+
+
 def _line_indent(tree: FlatTree, offset: int) -> bytes:
     start = tree.line_start(tree.line_of_byte(offset))
     end = start
@@ -545,7 +582,7 @@ def _template(
         pos = end
     if pos < span[1]:
         parts.append(src[pos : span[1]].replace(b"\r\n", b"\n"))
-    return Template(tuple(parts), _line_indent(t2, t2.start[indent_anchor]))
+    return Template(tuple(parts), _line_indent(t2, t2.start[indent_anchor]), indent_unit(src))
 
 
 def _after_node(t2: FlatTree, n: int, bound: dict[tuple[int, bytes], int], kept: set[int]) -> ANode:

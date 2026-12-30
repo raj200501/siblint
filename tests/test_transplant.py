@@ -11,8 +11,11 @@ from conftest import RepoFactory, edit
 from siblint import Config
 from siblint.api import FAILED_TRANSPLANT_FACTOR
 from siblint.langs import get_lang
+from siblint.pattern import indent_unit
 from siblint.transplant import (
     Splice,
+    _levels,
+    _rebase,
     _reparse,
     _same_syntax,
     apply_splice,
@@ -261,3 +264,176 @@ def test_only_validates_the_candidates_it_is_asked_for(make_repo: RepoFactory) -
     assert wanted.id in [c.id for c in prefix.candidates]
     assert prefix.stats["transplants"] < 30
     assert siblint.run(repo, config=Config(only=("SIB-nothing",))).candidates == ()
+
+
+# -- indentation of a transplant ---------------------------------------------
+
+_TABS = "function load(path) {\n\tconst data = read(path);\n\treturn parse(data);\n}\n"
+_TWO_SPACES = (
+    "function loadUser(file) {\n  const text = read(file);\n  return parse(text);\n}\n\n"
+    "function loadAll(dir) {\n  if (dir) {\n    const blob = read(dir);\n"
+    "    return parse(blob);\n  }\n  return null;\n}\n"
+)
+_GUARD = "if ({0} === null) {{\n{1}throw new Error(`cannot read ${{{2}}}`);\n{3}}}\n"
+
+
+def _added(patch: str | None) -> list[str]:
+    assert patch is not None
+    return [line[1:] for line in patch.splitlines() if line.startswith("+") and line[1:2] != "+"]
+
+
+def test_nested_lines_of_a_transplant_use_the_sites_indentation(make_repo: RepoFactory) -> None:
+    """The seed is indented with tabs, the sites with two spaces.  The lines the
+    edit nests one level deeper used to keep the seed's tab after the site's
+    spaces."""
+    repo = make_repo({"a.js": _TABS, "b.js": _TWO_SPACES})
+    edit(
+        repo,
+        "a.js",
+        "\tconst data = read(path);\n",
+        "\tconst data = read(path);\n\t" + _GUARD.format("data", "\t\t", "path", "\t"),
+    )
+    cands = siblint.check(repo)
+    assert [c.location.start_line for c in cands] == [2, 8]
+    assert _added(cands[0].patch) == [
+        "  if (text === null) {",
+        "    throw new Error(`cannot read ${file}`);",
+        "  }",
+    ]
+    assert _added(cands[1].patch) == [
+        "    if (blob === null) {",
+        "      throw new Error(`cannot read ${dir}`);",
+        "    }",
+    ]
+
+
+def test_nested_lines_of_a_transplant_become_tabs_at_a_tab_site(make_repo: RepoFactory) -> None:
+    spaces = _TABS.replace("\t", "    ")
+    tabs = _TWO_SPACES.replace("    ", "\t\t").replace("  ", "\t")
+    repo = make_repo({"a.js": spaces, "b.js": tabs})
+    edit(
+        repo,
+        "a.js",
+        "    const data = read(path);\n",
+        "    const data = read(path);\n    " + _GUARD.format("data", "        ", "path", "    "),
+    )
+    cands = siblint.check(repo)
+    assert [c.location.start_line for c in cands] == [2, 8]
+    assert _added(cands[0].patch) == [
+        "\tif (text === null) {",
+        "\t\tthrow new Error(`cannot read ${file}`);",
+        "\t}",
+    ]
+    assert _added(cands[1].patch) == [
+        "\t\tif (blob === null) {",
+        "\t\t\tthrow new Error(`cannot read ${dir}`);",
+        "\t\t}",
+    ]
+
+
+def test_code_a_transplant_moves_deeper_moves_by_the_sites_step(make_repo: RepoFactory) -> None:
+    """Wrapping a statement moves its own lines one level in: one tab in the
+    seed, four spaces at a site indented with four spaces."""
+    seed = "def send(q, m):\n\tq.put(\n\t\tm,\n\t)\n\treturn q\n"
+    site = "def emit(bus, event):\n    bus.put(\n        event,\n    )\n    return bus\n"
+    repo = make_repo({"a.py": seed, "b.py": site})
+    edit(
+        repo,
+        "a.py",
+        "\tq.put(\n\t\tm,\n\t)\n",
+        "\tif m is not None:\n\t\tq.put(\n\t\t\tm,\n\t\t)\n",
+    )
+    (cand,) = siblint.check(repo)
+    assert _added(cand.patch) == [
+        "    if event is not None:",
+        "        bus.put(",
+        "            event,",
+        "        )",
+    ]
+
+
+def test_a_line_that_starts_with_the_sites_own_code_gets_the_sites_indentation(
+    make_repo: RepoFactory,
+) -> None:
+    """The seed is at the top level, the site is in a function.  A line of the
+    replacement that starts with code taken from the site used to be left at
+    the seed's indentation, to the left of the lines around it."""
+    seed = "import app\n\nlimit = app.read(key)\nprint(limit)\n"
+    site = "import app\n\n\ndef quota(name):\n    size = app.read(name)\n    return size\n"
+    repo = make_repo({"a.py": seed, "b.py": site})
+    edit(
+        repo,
+        "a.py",
+        "limit = app.read(key)\n",
+        "limit = app.clamp(\n    app.read(key),\n    0,\n)\n",
+    )
+    (cand,) = siblint.check(repo)
+    assert cand.location.path == "b.py"
+    assert _added(cand.patch) == [
+        "    size = app.clamp(",
+        "        app.read(name),",
+        "        0,",
+        "    )",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("src", "unit"),
+    [
+        (b"", b""),
+        (b"x = 1\ny = 2\n", b""),
+        (b"def f():\n    return 1\n", b"    "),
+        (b"def f():\r\n    return 1\r\n", b"    "),
+        (b"def f():\n  if x:\n    return 1\n  return 2\n", b"  "),
+        (b"func f() {\n\treturn\n}\n", b"\t"),
+        # The one-space indentation of a block comment is not the step of the code.
+        (b"/**\n * a\n * b\n */\nfunction f() {\n  g();\n  if (x) {\n    h();\n  }\n}\n", b"  "),
+        # Nor is the width of an aligned continuation line.
+        (b"def f(a,\n      b):\n    if a:\n        return b\n    return a\n", b"    "),
+        # A file that mixes both is what most of its lines are.
+        (b"if (a) {\n\tb();\n\tc();\n  d();\n}\n", b"\t"),
+    ],
+)
+def test_indent_unit(src: bytes, unit: bytes) -> None:
+    assert indent_unit(src) == unit
+
+
+@pytest.mark.parametrize(
+    ("indent", "unit", "levels"),
+    [
+        (b"\t\t", b"\t", 2),
+        (b"    ", b"  ", 2),
+        (b"", b"\t", 0),
+        (b"   ", b"  ", None),
+        (b" \t", b"\t", None),
+        (b"  ", b"\t", None),
+        (b"\t", b"", None),
+    ],
+)
+def test_levels(indent: bytes, unit: bytes, levels: int | None) -> None:
+    assert _levels(indent, unit) == levels
+
+
+@settings(max_examples=200, deadline=None)
+@given(
+    lines=st.lists(
+        st.tuples(st.integers(0, 3), st.sampled_from([b"a()", b"if (b) {", b"}", b""])),
+        min_size=1,
+        max_size=6,
+    ),
+    base=st.integers(0, 3),
+    step=st.sampled_from([b"  ", b"    "]),
+)
+def test_rebase_between_tabs_and_spaces_is_exact(
+    lines: list[tuple[int, bytes]], base: int, step: bytes
+) -> None:
+    """Code written with tabs, re-indented for a file that uses spaces, is the
+    code written with spaces; and the other way round."""
+
+    def render(unit: bytes, depth: int) -> bytes:
+        body = b"\n".join((unit * (depth + n) + text) if text else b"" for n, text in lines)
+        return b"x = {\n" + body
+
+    tabs, spaces = render(b"\t", 1), render(step, base)
+    assert _rebase(tabs, b"\t", step * base, b"\t", step) == spaces
+    assert _rebase(spaces, step * base, b"\t", step, b"\t") == tabs

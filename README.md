@@ -609,6 +609,9 @@ Patches:
   in scope at the site, and they never add an import.
 - When a name the edit introduces also occurs next to the seed and has no
   counterpart at the site, the patch uses the seed's name and says so.
+- A patch takes the indentation of its site, and nested lines are translated
+  between tabs and spaces. Between two files that indent by a different
+  number of spaces, nested lines keep the seed's width.
 
 Unapplied patches: `siblint check --patch` on a tree the patch has not been
 applied to analyses the changed files as they are on disk; `siblint check` on
