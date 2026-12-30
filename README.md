@@ -649,6 +649,10 @@ Siblings siblint cannot find:
 - Sites of an edit that is one of several unrelated edits in a hunk that the
   tree diff could not separate. Each edit is generalized on its own; several
   hunks are never merged into one pattern.
+- Some sites of an edit made inside an expression that occurs twice in the
+  changed function. The tree diff can then report the edit one or more levels
+  above the changed token, and the pattern made from it is larger and more
+  specific than it needs to be (`docs/DESIGN.md`, section 3).
 - Enumeration sites that share fewer than two members with the changed one,
   or less than 60% of the smaller of the two member sets, or whose members are
   computed.
