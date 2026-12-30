@@ -1,0 +1,37 @@
+diff --git a/shop/models.py b/shop/models.py
+index 2a91bbc..774924b 100644
+--- a/shop/models.py
++++ b/shop/models.py
+@@ -9,6 +9,7 @@ class Status(Enum):
+     PAID = "paid"
+     SHIPPED = "shipped"
+     CANCELLED = "cancelled"
++    REFUNDED = "refunded"
+ 
+ 
+ @dataclass
+diff --git a/shop/notify.py b/shop/notify.py
+index 54397a2..d06c935 100644
+--- a/shop/notify.py
++++ b/shop/notify.py
+@@ -7,6 +7,7 @@ SUBJECTS = {
+     Status.PAID: "Payment confirmed",
+     Status.SHIPPED: "Your order is on its way",
+     Status.CANCELLED: "Your order was cancelled",
++    Status.REFUNDED: "Your refund is on its way",
+ }
+ 
+ BADGE_COLORS = {
+diff --git a/shop/pricing.py b/shop/pricing.py
+index e5e2230..7fa665a 100644
+--- a/shop/pricing.py
++++ b/shop/pricing.py
+@@ -15,7 +15,7 @@ def money(amount: float) -> float:
+ 
+ 
+ def tax(order: Order) -> float:
+-    return round(order.subtotal * TAX_RATE, 2)
++    return money(order.subtotal * TAX_RATE)
+ 
+ 
+ def shipping(order: Order) -> float:

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+import siblint
 from conftest import RepoFactory
 from siblint.bench import baselines
 from siblint.bench.corpus import (
@@ -214,3 +215,35 @@ def test_bench_cli_writes_both_files(tmp_path: Path, capsys: pytest.CaptureFixtu
     assert main(["bench", "report", "--json", str(out_json)]) == 0
     assert capsys.readouterr().out == printed
     assert main(["bench", "run", "--fixtures", str(FIXTURES), "--systems", "nope", "--quiet"]) == 2
+
+
+def test_bench_case_unpacks_one_case(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    case = load_cases(FIXTURES, "B")[0]
+    dest = tmp_path / "case"
+    assert main(["bench", "case", case.id, "--to", str(dest), "--fixtures", str(FIXTURES)]) == 0
+    out = capsys.readouterr().out
+    assert out.startswith(f"{case.id}: {case.project}, {case.language}, ")
+    for gold in case.tasks[0].golds:
+        assert f"site to find: {gold.path}:{gold.first}" in out
+    assert sorted(p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()) == sorted(
+        [*(path for path, _ in case.files), "seed.patch"]
+    )
+    # The unpacked directory is what the benchmark runs on.
+    found = siblint.check(dest, dest / "seed.patch")
+    assert isinstance(found, list)
+    # Refuses to write into a directory that has content, and unknown ids and seeds.
+    assert main(["bench", "case", case.id, "--to", str(dest), "--fixtures", str(FIXTURES)]) == 2
+    assert main(["bench", "case", "B-nope-1", "--to", str(tmp_path / "x")]) == 2
+    assert main(["bench", "case", case.id, "--to", str(tmp_path / "y"), "--seed", "7"]) == 2
+    assert "siblint: error:" in capsys.readouterr().err
+
+
+def test_bench_case_seed_selects_the_site(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    case = next(c for c in load_cases(FIXTURES, "A") if len(c.tasks) >= 2)
+    for seed in (0, 1):
+        dest = tmp_path / f"seed{seed}"
+        assert main(["bench", "case", case.id, "--to", str(dest), "--seed", str(seed)]) == 0
+        assert (dest / "seed.patch").read_text() == case.tasks[seed].patch
+    capsys.readouterr()
