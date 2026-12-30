@@ -384,3 +384,15 @@ def test_git_apply_accepts_our_diffs(
     )  # fmt: skip
     assert done.returncode == 0, done.stderr.decode()
     assert (root / "f.txt").read_bytes() == after
+
+
+def test_text_that_is_not_a_diff_is_an_error(make_repo: RepoFactory) -> None:
+    """A page of HTML saved as a patch, or the output of a failed command piped
+    in, used to count as a diff without changes: nothing reported, exit 0."""
+    repo = make_repo(FILES)
+    for text in ("this is not a patch\n", "<html><body>Not Found</body></html>\n", b"\x00\x01\n"):
+        with pytest.raises(PatchError, match="no unified diff"):
+            changes_from_patch(repo, text)
+    # Nothing at all is a diff without changes.
+    for nothing in ("", "\n\n", b"", b"  \r\n"):
+        assert changes_from_patch(repo, nothing) == ([], [])

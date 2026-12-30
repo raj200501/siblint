@@ -111,6 +111,11 @@ def check(
     ``diff`` is unified-diff text, or a path to a patch file.  When it is
     ``None`` the working tree of ``repo`` is compared with the git ref
     ``base``.  Returns candidates ordered by decreasing confidence.
+
+    Raises :class:`siblint.PatchError` when ``diff`` is malformed or has text
+    but no diff in it (one line of text that is not the path of a file is
+    taken for a mistyped path; an empty string is a diff without changes),
+    and :class:`siblint.GitError` when git fails.
     """
     return list(run(repo, diff, base=base, config=config).candidates)
 
@@ -135,6 +140,11 @@ def run(
             data: str | bytes = Path(os.fspath(diff)).read_bytes()
         else:
             data = diff
+            if isinstance(diff, str) and diff.strip() and "\n" not in diff.strip():
+                # One line cannot be a diff: it was meant as a path.
+                raise diffio.PatchError(
+                    f"{diff.strip()!r} is neither a unified diff nor the path of a file"
+                )
         changes, skipped = diffio.changes_from_patch(repo, data)
     return analyze(repo, changes, config=config, skipped=skipped)
 

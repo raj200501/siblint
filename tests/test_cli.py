@@ -193,3 +193,16 @@ def test_the_ends_of_the_valid_ranges_are_accepted(
 ) -> None:
     assert main(["check", "--repo", str(repo), *args]) == code
     capsys.readouterr()
+
+
+def test_a_patch_file_without_a_diff_is_an_error(
+    repo: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    page = tmp_path / "page.html"
+    page.write_text("<html><body>Not Found</body></html>\n")
+    assert main(["check", "--repo", str(repo), "--patch", str(page)]) == 2
+    assert "no unified diff" in capsys.readouterr().err
+    empty = tmp_path / "empty.patch"
+    empty.write_text("")
+    assert main(["check", "--repo", str(repo), "--patch", str(empty)]) == 0
+    capsys.readouterr()

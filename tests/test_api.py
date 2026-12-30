@@ -498,3 +498,14 @@ def test_a_directory_inside_the_repository_limits_the_check_to_itself(
     # The paths of a patch are relative to the directory too.
     patch = git(repo / "pkg", "diff", "--relative")
     assert [c.id for c in siblint.check(repo / "pkg", patch)] == [c.id for c in part]
+
+
+def test_a_path_that_does_not_exist_is_not_taken_for_an_empty_diff(
+    make_repo: RepoFactory,
+) -> None:
+    """``diff`` may be diff text or a path.  A mistyped path is one line of
+    text, which used to parse as a diff without changes."""
+    repo = make_repo(PY)
+    with pytest.raises(siblint.PatchError, match="neither a unified diff nor the path"):
+        siblint.check(repo, "no-such-file.patch")
+    assert siblint.check(repo, "") == []

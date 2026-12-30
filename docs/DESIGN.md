@@ -505,6 +505,12 @@ must not be skipped in silence.
   percent would otherwise pass every diff without a word. The Python API
   takes any number, as before.
 * **Indentation is translated only between tabs and spaces** (section 6).
+* **Text without a diff is an error; an empty patch is not.** A patch file
+  that holds something other than a diff (a saved error page, the output of
+  a command that failed) used to parse as a diff without changes and pass.
+  It is now refused, as `git apply` and `patch` refuse it. An empty patch
+  still means "no changes", so that `git diff | siblint check --patch -`
+  works on a clean tree.
 * **The seed is described as it was.** A candidate's `seed` gives the path
   and lines of the edited code before the change, also when the diff renames
   the file.

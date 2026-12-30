@@ -202,7 +202,10 @@ for candidate in siblint.check("path/to/repo", diff=None):  # None: working tree
 ```
 
 `diff` may also be the text of a unified diff or the path of a patch file.
-`siblint.check` returns a list of `siblint.Candidate`, best first.
+`siblint.check` returns a list of `siblint.Candidate`, best first. Text that
+holds no diff (a mistyped path, a saved error page) raises
+`siblint.PatchError`, and `siblint check --patch` exits with status 2 for it;
+an empty patch is a diff without changes.
 
 Suppressing a candidate: put `siblint: ignore` (or `siblint: ignore[SIB-...]`)
 in a comment on the line or the line before it, `siblint: ignore-file` near the

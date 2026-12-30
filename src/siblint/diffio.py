@@ -854,12 +854,16 @@ def changes_from_patch(
     symbolic link are skipped as ``unsafe_path`` without being opened.
 
     Each file section is handled on its own, against the tree.  Raises :class:`PatchError`
-    if the patch itself is malformed.
+    if the patch itself is malformed, and if it has text but no file section: an empty
+    patch is a diff without changes, a page of HTML or an error message is not a diff.
     """
     root = os.fspath(repo_root)
     changes: list[FileChange] = []
     skipped: list[Skipped] = []
-    for file_patch in parse_unified_diff(patch):
+    file_patches = parse_unified_diff(patch)
+    if not file_patches and patch.strip():
+        raise PatchError(f"no unified diff in the patch ({len(patch)} characters of other text)")
+    for file_patch in file_patches:
         outcome = _change_from_file_patch(root, file_patch)
         if isinstance(outcome, Skipped):
             skipped.append(outcome)
