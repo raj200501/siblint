@@ -557,6 +557,25 @@ must not be skipped in silence.
   It is now refused, as `git apply` and `patch` refuse it. An empty patch
   still means "no changes", so that `git diff | siblint check --patch -`
   works on a clean tree.
+* **The pairing of identical subtrees is left as it is** although it reports
+  some edits above the changed token (section 3, "Twins"). The alternative
+  rule changes the matching of every diff with repeated subtrees, and a
+  change of that reach is only kept when the full benchmark, the fit and the
+  tables have been redone with it. The property test states what the diff
+  guarantees today, and the roadmap has the rule.
+* **A full-overlap parity candidate stays at 0.27 to 0.28**, below some
+  loosely matched pattern candidates. On the benchmark 100 of the 349 parity
+  candidates with a hand-set score of 0.9 or more are sites the fix changed,
+  which is that rate; raising the number would make it look like stronger
+  evidence than the data shows. The README explains the order under
+  "Confidence".
+* **A plain `pytest` derives its examples; new examples are a run of their
+  own.** A test suite that passes or fails by the draw cannot gate a commit.
+  The randomized run is a separate command and CI job, its seed is printed,
+  and what it finds is added to the property with `@example`.
+* **The README shows the report folded at 88 columns**, which is where
+  GitHub cuts a code block off. The text format itself does not wrap its
+  lines; folding them to the terminal is on the roadmap.
 * **The seed is described as it was.** A candidate's `seed` gives the path
   and lines of the edited code before the change, also when the diff renames
   the file.

@@ -740,6 +740,8 @@ Not done yet:
 - Validate a transplant with a parse from scratch where the file already has
   syntax errors: the incremental re-parse can count the errors of broken code
   differently (`docs/DESIGN.md`, section 6).
+- Fold the long lines of the text report (paths, bindings) to the width of
+  the terminal.
 - A GitHub Action that comments candidates on pull requests.
 - A fifth language adapter (Java or C).
 - A self-test that plants sibling defects into clean code and measures
