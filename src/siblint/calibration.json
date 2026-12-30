@@ -9,6 +9,7 @@
     "proximity": 1.2,
     "exact_shape": 0.6,
     "sig": 0.5,
-    "log_matches": -0.9
+    "log_matches": -0.9,
+    "partial": -1.5
   }
 }

@@ -29,7 +29,7 @@ from siblint.model import (
 from siblint.pattern import MODE_INSERT, GeneralizeOptions, Pattern, generalize
 from siblint.transplant import transplant
 from siblint.tree import FlatTree, parse
-from siblint.treediff import extract_edits, match_trees
+from siblint.treediff import Edit, EditGroup, coalesce, extract_edits, is_noop, match_trees
 
 if TYPE_CHECKING:
     from siblint.search import Corpus
@@ -49,6 +49,7 @@ class Config:
     widen: bool = True  # let holes bind subtrees / kept nodes align partially
     consistent: bool = True  # non-linear patterns: same name binds consistently
     transplant_filter: bool = True  # drop candidates whose transplant fails
+    coalesce: bool = True  # treat the parts of one change to one expression as one edit
     parity: bool = True  # run the enumeration-parity analysis
     use_index: bool = True  # prune files with the on-disk index
     min_confidence: float = 0.0  # drop candidates below this confidence
@@ -83,6 +84,8 @@ class _Seeded:
     pattern: Pattern
     change: ChangeLike
     seed: Seed
+    #: For the pattern of one part of a coalesced edit: the pattern of the whole.
+    whole: _Seeded | None = None
 
 
 def check(
@@ -156,12 +159,18 @@ def analyze(
         from siblint.search import Corpus
 
         corpus = Corpus(root, cfg)
-        candidates.extend(_pattern_candidates(corpus, seeded, covered, cfg, stats, hidden))
+        # Parity first: an enumeration it reports as lacking a key is not also
+        # reported as a place to insert the seed's element.
+        claimed: dict[str, list[tuple[int, int]]] = {}
         if cfg.parity:
             from siblint.parity import parity_candidates
 
-            found = _dedupe(parity_candidates(corpus, changes, covered, cfg))
-            candidates.extend(c for c in found if not hidden(c))
+            for c in _dedupe(parity_candidates(corpus, changes, covered, cfg)):
+                if not hidden(c):
+                    candidates.append(c)
+                    span = (c.location.start_byte, c.location.end_byte)
+                    claimed.setdefault(c.location.path, []).append(span)
+        candidates.extend(_pattern_candidates(corpus, seeded, covered, cfg, stats, hidden, claimed))
         stats.update(corpus.stats())
     candidates.sort(key=lambda c: (-c.confidence, c.location.path, c.location.start_byte, c.id))
     if cfg.min_confidence > 0:
@@ -195,29 +204,60 @@ def _patterns(changes: Sequence[ChangeLike], cfg: Config, skips: list[Skipped]) 
         t1 = parse(lang, ch.before)
         t2 = parse(lang, ch.after)
         mapping = match_trees(t1, t2)
-        for edit in extract_edits(t1, t2, mapping):
-            pat = generalize(lang, ch.path, t1, t2, edit, opts)
-            if isinstance(pat, str):
-                line = 0
-                if edit.b_nodes:
-                    line = t1.line_of_byte(t1.start[edit.b_nodes[0]])
-                skips.append(Skipped(ch.path, f"edit_{pat}", f"line {line}" if line else ""))
-                continue
-            if pat.fingerprint in seen:
-                continue
-            seen.add(pat.fingerprint)
-            seed = Seed(
-                path=ch.old_path,
-                start_line=pat.seed_lines[0],
-                end_line=pat.seed_lines[1],
-                before=pat.before_text,
-                after=pat.after_text,
-                pattern=pat.rendered,
-                replacement=pat.rendered_replacement,
-                pattern_id=pat.fingerprint,
-            )
-            out.append(_Seeded(pat, ch, seed))
+        edits = [e for e in extract_edits(t1, t2, mapping) if not is_noop(t1, t2, e)]
+        groups = coalesce(t1, t2, edits) if cfg.coalesce else [EditGroup(e) for e in edits]
+        for group in groups:
+            pat = _generalized(lang, ch, t1, t2, group.edit, opts, seen, skips)
+            whole = None
+            if pat is not None:
+                whole = _seeded(pat, ch, None)
+                out.append(whole)
+            for part in group.parts:
+                # The parts stay in the search: a site can need half of a
+                # change.  They rank below the whole and never repeat it.
+                pat = _generalized(
+                    lang, ch, t1, t2, part, opts, seen, skips if whole is None else None
+                )
+                if pat is not None:
+                    out.append(_seeded(pat, ch, whole))
     return out
+
+
+def _generalized(
+    lang: Lang,
+    ch: ChangeLike,
+    t1: FlatTree,
+    t2: FlatTree,
+    edit: Edit,
+    opts: GeneralizeOptions,
+    seen: set[str],
+    skips: list[Skipped] | None,
+) -> Pattern | None:
+    """The pattern of ``edit`` unless it cannot be generalized or is a repeat."""
+    pat = generalize(lang, ch.path, t1, t2, edit, opts)
+    if isinstance(pat, str):
+        if skips is not None:
+            line = t1.line_of_byte(t1.start[edit.b_nodes[0]]) if edit.b_nodes else 0
+            skips.append(Skipped(ch.path, f"edit_{pat}", f"line {line}" if line else ""))
+        return None
+    if pat.fingerprint in seen:
+        return None
+    seen.add(pat.fingerprint)
+    return pat
+
+
+def _seeded(pat: Pattern, ch: ChangeLike, whole: _Seeded | None) -> _Seeded:
+    seed = Seed(
+        path=ch.old_path,
+        start_line=pat.seed_lines[0],
+        end_line=pat.seed_lines[1],
+        before=pat.before_text,
+        after=pat.after_text,
+        pattern=pat.rendered,
+        replacement=pat.rendered_replacement,
+        pattern_id=pat.fingerprint,
+    )
+    return _Seeded(pat, ch, seed, whole)
 
 
 # -- patterns -> candidates -------------------------------------------------
@@ -314,6 +354,7 @@ def _pattern_candidates(
     cfg: Config,
     stats: dict[str, float],
     hidden: Callable[[Candidate], bool],
+    claimed: dict[str, list[tuple[int, int]]],
 ) -> list[Candidate]:
     opts = MatchOptions(
         widen=cfg.widen,
@@ -337,6 +378,13 @@ def _pattern_candidates(
                     raw.append((s, path, tree, m))
     stats["raw_matches"] = float(len(raw))
 
+    # Where the whole of a coalesced edit matches, its parts say nothing new.
+    whole_sites: dict[tuple[int, str], list[tuple[int, int]]] = {}
+    wholes = {id(s.whole) for s in seeded if s.whole is not None}
+    for s, path, tree, m in raw:
+        if id(s) in wholes:
+            whole_sites.setdefault((id(s), path), []).append(_site_span(s.pattern, tree, m))
+
     # Everything cheap first: position filters, features, confidence and the
     # id, for every match.  The id's ordinal counts matches in file order, so
     # it cannot depend on which candidates are transplanted or reported later.
@@ -345,6 +393,14 @@ def _pattern_candidates(
     for s, path, tree, m in raw:
         pat = s.pattern
         start, end = _site_span(pat, tree, m)
+        if s.whole is not None and any(
+            start < hi and lo < end for lo, hi in whole_sites.get((id(s.whole), path), ())
+        ):
+            continue
+        if pat.mode == MODE_INSERT and any(
+            lo <= start and end <= hi for lo, hi in claimed.get(path, ())
+        ):
+            continue  # the parity analysis reports this container
         first, last = tree.line_of_byte(start), tree.line_of_byte(max(start, end - 1))
         ranges = covered.get(path)
         if ranges is not None:
@@ -366,6 +422,7 @@ def _pattern_candidates(
         feats["proximity"] = _proximity(path, s.change.path)
         feats["sig"] = min(pat.n_sig, 6) / 6.0
         feats["log_matches"] = math.log10(counts[pat.fingerprint])
+        feats["partial"] = 0.0 if s.whole is None else 1.0
         snippet = _lines(tree, first, last)
         norm = " ".join(snippet.split())
         key = (pat.fingerprint, path, norm)
@@ -397,6 +454,7 @@ def _pattern_candidates(
     pending.sort(key=lambda p: (-p.confidence, p.path, p.start, p.id))
     out: list[Candidate] = []
     taken: set[tuple[str, int, int]] = set()
+    appended: set[tuple[str, str, int]] = set()  # (pattern, path, container) of edge inserts
     floor: list[float] = []  # min-heap of the max_candidates best final confidences
     transplants = 0
     for item in pending:
@@ -409,6 +467,11 @@ def _pattern_candidates(
             continue  # a more confident pattern already reported this site
         pat = item.seeded.pattern
         tree, m = item.tree, item.match
+        # An element the seed put at the start or end of its container is
+        # missing from a similar container once, not once per element.
+        container = (pat.fingerprint, item.path, tree.start[m.parent])
+        if pat.edge_insert and container in appended:
+            continue
         result = transplant(pat, tree, m)
         transplants += 1
         feats = item.features
@@ -449,6 +512,7 @@ def _pattern_candidates(
         if hidden(candidate):
             continue
         taken.add(site)
+        appended.add(container)
         out.append(candidate)
         if cfg.max_candidates > 0:
             if len(floor) < cfg.max_candidates:

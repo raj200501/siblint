@@ -71,6 +71,41 @@ of it. This is the smallest unit that can be generalized, searched for and
 transplanted with one mechanism. Reordered children become a single edit
 spanning the affected range, so `f(a, b) -> f(b, a)` is one edit, not two.
 
+### Coalescing: the parts of one change
+
+The script is as fine-grained as the mapping allows, which is finer than the
+change a person made. Rewriting `round(x, 2)` to `money(x)` gives two edits:
+"replace the callee" under the call and "delete the second argument" under
+its argument list. Generalized separately, each half matches code the other
+half would not (`round(done / planned, 3)`), and transplants half of the
+change (`money(done / planned, 3)`). The demo under `examples/` showed this
+before it was fixed.
+
+`treediff.coalesce` therefore groups edits that are parts of one change to one
+expression and gives the group the single edit that covers it. Two edits are
+parts of one change when
+
+* their parents are at most two tree steps apart,
+* no statement sequence (block, body, module, case) lies between them, and
+* the children of their common ancestor that they touch are adjacent.
+
+The third condition is what keeps independent edits apart: an unchanged child
+between two edits (the operator of `a + b`, the `=` of an assignment, an
+untouched argument, an untouched dictionary entry) separates them, so two
+renames in one statement stay two patterns that are searched independently.
+
+The whole and its parts are all searched, because a site can need half of a
+change (an API rename with and without the dropped argument). A part is never
+reported where the whole matches, and carries the feature `partial`, which
+the ranking weighs.
+
+Measured on the frozen corpus (`siblint bench run`, row "no edit
+coalescing"): at the reporting threshold the candidates per diff on benchmark
+A fall from 4.20 to 3.99 and their precision rises from 37.0% to 38.5%, for
+0.5 points of recall. The effect is small on this corpus because its gold
+sites received the complete edit, where whole and parts point at the same
+place; the difference is in what the transplanted patch contains.
+
 ## 4. Generalization (anti-unification from one example)
 
 Classic anti-unification needs two examples. A diff hunk is one example, so
@@ -92,6 +127,13 @@ The right-hand side is a template: literal text, references to kept subtrees
 of the seed, and hole references. Insertions carry an anchor rule (start, end,
 after or before a neighbour) derived from which holes the inserted code shares
 with its neighbours.
+
+An element that the seed put at the start or the end of its container (a new
+last entry of a mapping, a new enum member) is reported at most once per
+container, at the most similar position. Without this rule a mapping with four
+entries produced four candidates, one after each entry. An insertion in the
+middle of a container is not limited this way: an attribute added in front of
+several functions of one `impl` block is several sites.
 
 `pattern.anti_unify` is the ordinary two-example least general generalization
 (Plotkin). It is used for tests and explanations, and is the building block
@@ -200,6 +242,12 @@ family; those that lack the added key or still have the removed key are
 reported. A default arm multiplies confidence by 0.6. Parity candidates have
 no patch: the tool cannot know what the missing arm should do.
 
+The two analyses can point at the same container: the pattern analysis sees a
+place to insert the seed's new entry, the parity analysis sees an enumeration
+that lacks a key. The parity candidate is the one reported. It names the
+missing key, and it does not propose the seed's value for it, which for a
+different mapping (colours instead of subjects) would be wrong.
+
 ## 10. Identity, suppression, baseline
 
 A candidate id is `SIB-` plus 12 hex digits of SHA-256 over the analysis, the
@@ -280,7 +328,7 @@ document frequency of the identifiers they share with the changed lines.
 `clone` abstracts identifiers and literals of the changed lines and ranks
 equally tall windows by the Dice similarity of token bigrams: token-clone
 search without anti-unification. The ablations switch off the context ring,
-consistent (non-linear) bindings, and the transplant filter.
+consistent (non-linear) bindings, the transplant filter, and edit coalescing.
 
 `bench/AUDIT.md` records a hand audit of a seeded sample of the frozen cases
 and the miner's own false-positive patterns.

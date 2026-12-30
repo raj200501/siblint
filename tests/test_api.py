@@ -8,7 +8,7 @@ import pytest
 
 import siblint
 from conftest import RepoFactory, edit, git
-from siblint import Config
+from siblint import Candidate, Config
 from siblint.api import BASELINE_FILE, write_baseline
 
 PY = {
@@ -251,3 +251,121 @@ def test_insert_pattern_meets_an_empty_container(make_repo: RepoFactory) -> None
         assert ("calls.py", 6) in [(c.location.path, c.location.start_line) for c in cands]
         for cand in cands:
             assert 1 <= cand.location.start_line <= cand.location.end_line <= 10
+
+
+PRICING = """\
+def tax(order):
+    return round(order.subtotal * TAX_RATE, 2)
+
+
+def total(order):
+    return round(order.subtotal * (1 + TAX_RATE) + shipping(order), 2)
+
+
+def discount(order, percent):
+    return round(order.subtotal * percent / 100, 2)
+
+
+def progress(done, planned):
+    return round(done / planned, 3)
+
+
+def points(order):
+    return round(order.subtotal / 10)
+"""
+
+
+def _patched(cands: list[Candidate]) -> dict[int, list[str]]:
+    """Added lines of every candidate's patch, by the line the candidate starts on."""
+    out: dict[int, list[str]] = {}
+    for c in cands:
+        assert c.patch is not None
+        added = [
+            line[1:].strip()
+            for line in c.patch.splitlines()
+            if line.startswith("+") and not line.startswith("+++")
+        ]
+        out.setdefault(c.location.start_line, []).extend(added)
+    return out
+
+
+def test_a_two_part_edit_is_transplanted_whole(make_repo: RepoFactory) -> None:
+    """``round(x, 2)`` -> ``money(x)`` renames the callee and drops an argument.
+
+    A site that needs the change needs both halves; a patch that renames the
+    callee and keeps the argument, or the reverse, is not the seed's edit.
+    """
+    repo = make_repo({"pricing.py": PRICING})
+    edit(
+        repo,
+        "pricing.py",
+        "round(order.subtotal * TAX_RATE, 2)",
+        "money(order.subtotal * TAX_RATE)",
+    )
+    whole = [c for c in siblint.check(repo) if c.features["partial"] == 0.0]
+    # ``round(done / planned, 3)`` and ``round(x)`` are not the code that was fixed.
+    assert _patched(whole) == {
+        6: ["return money(order.subtotal * (1 + TAX_RATE) + shipping(order))"],
+        10: ["return money(order.subtotal * percent / 100)"],
+    }
+
+
+def test_parts_of_an_edit_are_still_searched_but_rank_below_the_whole(
+    make_repo: RepoFactory,
+) -> None:
+    repo = make_repo({"pricing.py": PRICING})
+    edit(
+        repo,
+        "pricing.py",
+        "round(order.subtotal * TAX_RATE, 2)",
+        "money(order.subtotal * TAX_RATE)",
+    )
+    cands = siblint.check(repo)
+    whole = [c for c in cands if c.features["partial"] == 0.0]
+    parts = [c for c in cands if c.features["partial"] == 1.0]
+    assert sorted(c.location.start_line for c in whole) == [6, 10]
+    assert parts, "the renamed callee alone still matches round(done / planned, 3)"
+    # No part is reported where the whole edit applies.
+    assert not {c.location.start_line for c in parts} & {6, 10}
+    assert max(c.confidence for c in parts) < min(c.confidence for c in whole)
+    # Without coalescing every site gets the halves, as separate candidates.
+    fine = siblint.check(repo, config=Config(coalesce=False))
+    assert all("partial" not in c.features or c.features["partial"] == 0.0 for c in fine)
+    assert len([c for c in fine if c.location.start_line == 6]) == 2
+
+
+NOTIFY = """\
+SUBJECTS = {
+    Status.PENDING: "We received your order",
+    Status.PAID: "Payment confirmed",
+    Status.SHIPPED: "Your order is on its way",
+    Status.CANCELLED: "Your order was cancelled",
+}
+
+BADGE_COLORS = {
+    Status.PENDING: "grey",
+    Status.PAID: "blue",
+    Status.SHIPPED: "green",
+    Status.CANCELLED: "red",
+}
+"""
+
+
+def test_an_appended_element_gives_one_candidate_per_container(make_repo: RepoFactory) -> None:
+    """A new last entry of one mapping is missing from the parallel mapping once, not
+    once after each of its entries."""
+    repo = make_repo({"notify.py": NOTIFY})
+    edit(
+        repo,
+        "notify.py",
+        '    Status.CANCELLED: "Your order was cancelled",\n',
+        '    Status.CANCELLED: "Your order was cancelled",\n'
+        '    Status.REFUNDED: "Your refund is on its way",\n',
+    )
+    without_parity = siblint.check(repo, config=Config(parity=False))
+    assert [(c.analysis, c.location.start_line) for c in without_parity] == [("pattern", 13)]
+    # With the parity analysis on, it speaks for the container: it names the
+    # missing key and does not invent a value for it.
+    both = siblint.check(repo)
+    assert [(c.analysis, c.location.start_line) for c in both] == [("parity", 9)]
+    assert both[0].patch is None

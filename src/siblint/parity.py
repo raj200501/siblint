@@ -415,6 +415,10 @@ def _key_changes(path: str, t1: FlatTree, t2: FlatTree) -> list[_Change]:
     return out
 
 
+# How a message names a construct: "this mapping lacks `X`".
+_NOUN = {"keys": "mapping", "if-chain": "if/elif chain"}
+
+
 def parity_candidates(
     corpus: Corpus,
     changes: Iterable[ChangeLike],
@@ -492,6 +496,7 @@ def parity_candidates(
                     if stale:
                         parts.append("still has " + ", ".join(f"`{k}`" for k in stale))
                     snippet = tree.src[site.start : site.end].decode("utf-8", "replace")
+                    noun = _NOUN.get(site.construct, site.construct)
                     evidence = [
                         f"shares {len(shared)} of {len(change.family)} keys with the "
                         f"{change.construct} changed at {ch.old_path}:{change.line}",
@@ -514,9 +519,7 @@ def parity_candidates(
                             ),
                             snippet=snippet,
                             confidence=conf,
-                            message=(
-                                f"enumeration parity: this {site.construct} {' and '.join(parts)}"
-                            ),
+                            message=f"enumeration parity: this {noun} {' and '.join(parts)}",
                             seed=seed,
                             evidence=tuple(evidence),
                             features={

@@ -5,7 +5,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from helpers import edits, tree
-from siblint.treediff import extract_edits, match_trees
+from siblint.treediff import coalesce, extract_edits, is_noop, match_trees
 from test_tree import FUNCTIONS
 
 
@@ -60,6 +60,18 @@ def test_statement_insertion_and_deletion() -> None:
     _, _, back = edits("python", after, before)
     assert len(back) == 1
     assert back[0].is_delete
+
+
+def test_replacing_a_node_by_its_twin_is_recognized_as_a_noop() -> None:
+    # The parameter list of the deleted function is the one matched to the
+    # surviving list, so in the pair of functions that stays the two lists are
+    # not linked, and the script replaces "(a, b)" by "(a, b)".
+    before = "def a_0(a, b):\n    return a\n\ndef a_1(a, b):\n    a = b\n"
+    after = "def a_0(a, b):\n    a = a\n"
+    t1, t2, es = edits("python", before, after)
+    noops = [e for e in es if is_noop(t1, t2, e)]
+    assert [_texts(t1, e.b_nodes) for e in noops] == [["(a, b)"]]
+    assert [_texts(t2, e.a_nodes) for e in noops] == [["(a, b)"]]
 
 
 def test_two_sites_give_two_edits() -> None:
@@ -131,3 +143,171 @@ def test_single_token_mutation_yields_one_local_edit(src: str, data: st.DataObje
     assert len(es) == 1
     assert [t2.text(n) for n in es[0].a_nodes] == ["zz"]
     assert list(es[0].b_nodes) == [victim]
+
+
+# -- coalescing ----------------------------------------------------------------
+
+
+def _groups(lang: str, before: str, after: str):  # type: ignore[no-untyped-def]
+    t1, t2, es = edits(lang, before, after)
+    return t1, t2, es, coalesce(t1, t2, es)
+
+
+def test_callee_and_argument_edits_are_one_logical_edit() -> None:
+    before = "def tax(o):\n    return round(o.subtotal * RATE, 2)\n"
+    after = "def tax(o):\n    return money(o.subtotal * RATE)\n"
+    t1, t2, es, groups = _groups("python", before, after)
+    assert sorted(_texts(t1, e.b_nodes) for e in es) == [["2"], ["round"]]
+    assert len(groups) == 1
+    whole = groups[0].edit
+    assert _texts(t1, whole.b_nodes) == ["round", "(o.subtotal * RATE, 2)"]
+    assert _texts(t2, whole.a_nodes) == ["money", "(o.subtotal * RATE)"]
+    assert t1.kind_name(whole.parent_b) == t2.kind_name(whole.parent_a) == "call"
+    assert sorted(_texts(t1, e.b_nodes) for e in groups[0].parts) == [["2"], ["round"]]
+
+
+@pytest.mark.parametrize(
+    ("lang", "before", "after", "removed", "added"),
+    [
+        (
+            "python",
+            "y = self.round(x, 2)\n",
+            "y = self.money(x)\n",
+            ["self.round", "(x, 2)"],
+            ["self.money", "(x)"],
+        ),
+        (
+            "typescript",
+            "const y = obj.load(key, false);\n",
+            "const y = obj.loadSync(key);\n",
+            ["obj.load", "(key, false)"],
+            ["obj.loadSync", "(key)"],
+        ),
+        (
+            "go",
+            "package p\nfunc f() { x := conv.Atoi(s, 10) }\n",
+            "package p\nfunc f() { x := conv.ParseInt(s) }\n",
+            ["conv.Atoi", "(s, 10)"],
+            ["conv.ParseInt", "(s)"],
+        ),
+        (
+            "rust",
+            "fn f() { let n = parse(s, 10); }\n",
+            "fn f() { let n = parse_int(s); }\n",
+            ["parse", "(s, 10)"],
+            ["parse_int", "(s)"],
+        ),
+        (
+            "python",
+            "f(x, timeout=5)\n",
+            "f(x, timeout=10, retries=3)\n",
+            ["timeout=5"],
+            ["timeout=10", "retries=3"],
+        ),
+    ],
+)
+def test_adjacent_parts_of_one_expression_coalesce(lang, before, after, removed, added) -> None:  # type: ignore[no-untyped-def]
+    t1, t2, es, groups = _groups(lang, before, after)
+    assert len(es) == 2
+    assert len(groups) == 1
+    assert _texts(t1, groups[0].edit.b_nodes) == removed
+    assert _texts(t2, groups[0].edit.a_nodes) == added
+    assert len(groups[0].parts) == 2
+
+
+@pytest.mark.parametrize(
+    ("lang", "before", "after", "count"),
+    [
+        # Two statements that received the same edit.
+        ("python", "x = g(a)\ny = g(b)\n", "x = g(a, True)\ny = g(b, True)\n", 2),
+        # A signature and the body below it.
+        (
+            "python",
+            "def f(o) -> float:\n    return o.x\n",
+            "def f(o) -> Decimal:\n    return o.y\n",
+            2,
+        ),
+        # A condition and the block it guards.
+        ("python", "if a < b:\n    f(a)\n", "if a <= b:\n    g(a)\n", 2),
+        ("python", "if a:\n    f(a)\n", "if b:\n    f(a)\n    g(a)\n", 2),
+        # Two renames in the operands of one expression: an unchanged operator between.
+        ("python", "t = a.foo(x) + b.bar(y)\n", "t = a.foo2(x) + b.bar2(y)\n", 2),
+        ("python", "x = f(a)\n", "y = g(a)\n", 2),
+        # Entries of a collection that stay apart.
+        ("python", "d = {'a': 1, 'b': 2, 'c': 3}\n", "d = {'a': 10, 'b': 2, 'c': 30}\n", 2),
+        ("javascript", "f(a, b, c);\n", "f(a2, b, c2);\n", 2),
+        (
+            "javascript",
+            "switch (x) { case 1: f(); break; case 2: g(); }\n",
+            "switch (x) { case 1: f2(); break; case 2: g2(); }\n",
+            2,
+        ),
+    ],
+)
+def test_independent_edits_stay_apart(lang: str, before: str, after: str, count: int) -> None:
+    _, _, es, groups = _groups(lang, before, after)
+    assert len(es) == count
+    assert [g.edit for g in groups] == es
+    assert all(not g.parts for g in groups)
+
+
+def test_a_chain_of_touching_edits_is_one_group() -> None:
+    t1, t2, es, groups = _groups("python", "r = f(a, g(b), c)\n", "r = f(a2, g(b2), c2)\n")
+    assert len(es) == 3
+    assert len(groups) == 1
+    assert _texts(t1, groups[0].edit.b_nodes) == ["a", "g(b)", "c"]
+    assert _texts(t2, groups[0].edit.a_nodes) == ["a2", "g(b2)", "c2"]
+
+
+def _check_groups(t1, t2, es, groups) -> None:  # type: ignore[no-untyped-def]
+    """Every edit is in exactly one group, and a merged edit covers its parts."""
+    seen = []
+    for g in groups:
+        if not g.parts:
+            seen.append(g.edit)
+            continue
+        assert len(g.parts) >= 2
+        seen.extend(g.parts)
+        whole = g.edit
+        assert t1.kind[whole.parent_b] == t2.kind[whole.parent_a]
+        kids_b, kids_a = t1.children(whole.parent_b), t2.children(whole.parent_a)
+        assert tuple(kids_b[whole.b_lo : whole.b_lo + len(whole.b_nodes)]) == whole.b_nodes
+        assert tuple(kids_a[whole.a_lo : whole.a_lo + len(whole.a_nodes)]) == whole.a_nodes
+        b_lo = t1.start[whole.b_nodes[0]] if whole.b_nodes else 0
+        b_hi = t1.end[whole.b_nodes[-1]] if whole.b_nodes else len(t1.src)
+        for part in g.parts:
+            for n in part.b_nodes:
+                assert b_lo <= t1.start[n]
+                assert t1.end[n] <= b_hi
+        # The children outside the merged ranges pair up, in order.
+        outside_b = [
+            t1.kind[k]
+            for i, k in enumerate(kids_b)
+            if not whole.b_lo <= i < whole.b_lo + len(whole.b_nodes)
+        ]
+        outside_a = [
+            t2.kind[k]
+            for j, k in enumerate(kids_a)
+            if not whole.a_lo <= j < whole.a_lo + len(whole.a_nodes)
+        ]
+        assert outside_b == outside_a
+    assert sorted(map(repr, seen)) == sorted(map(repr, es))
+
+
+@settings(max_examples=150, deadline=None)
+@given(FUNCTIONS, FUNCTIONS)
+def test_coalescing_partitions_the_edit_script(a: str, b: str) -> None:
+    t1, t2, es, groups = _groups("python", a, b)
+    _check_groups(t1, t2, es, groups)
+
+
+@settings(max_examples=150, deadline=None)
+@given(FUNCTIONS, st.data())
+def test_coalescing_after_two_token_mutations(src: str, data: st.DataObject) -> None:
+    tokens = src.split(" ")
+    picks = data.draw(st.lists(st.integers(0, len(tokens) - 1), min_size=2, max_size=3))
+    for i in picks:
+        if tokens[i].isidentifier():
+            tokens[i] = tokens[i] + "_x"
+    t1, t2, es, groups = _groups("python", src, " ".join(tokens))
+    _check_groups(t1, t2, es, groups)

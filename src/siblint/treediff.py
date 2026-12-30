@@ -19,15 +19,20 @@ operations are child-range replacements: "under this matched parent pair,
 children ``[b_lo, b_hi)`` of the before node became children ``[a_lo, a_hi)``
 of the after node".  Leaf updates, insertions, deletions, wraps and moves all
 reduce to this one operation, which is what the generalizer consumes.
+
+``coalesce`` groups the edits of a script that are parts of one change to one
+expression and gives each group the single edit that covers it.
 """
 
 from __future__ import annotations
 
+import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from siblint.tree import FlatTree
 
-__all__ = ["Edit", "Mapping", "extract_edits", "match_trees"]
+__all__ = ["Edit", "EditGroup", "Mapping", "coalesce", "extract_edits", "is_noop", "match_trees"]
 
 _MIN_HEIGHT = 2  # top-down only matches subtrees with at least one child
 _MIN_DICE = 0.5
@@ -441,6 +446,17 @@ def extract_edits(t1: FlatTree, t2: FlatTree, m: Mapping) -> list[Edit]:
     return edits
 
 
+def is_noop(t1: FlatTree, t2: FlatTree, e: Edit) -> bool:
+    """True if ``e`` replaces nodes by nodes with the same text.
+
+    The mapping is one-to-one, so of two identical subtrees on one side only
+    one can be matched to their single counterpart on the other.  When the
+    parents are then paired the other way round, the script reports the
+    unmatched twin as replaced by an identical node.
+    """
+    return [t1.th[n] for n in e.b_nodes] == [t2.th[n] for n in e.a_nodes]
+
+
 def _insert_offset(t1: FlatTree, e: Edit) -> int:
     kids = t1.children(e.parent_b) if e.parent_b >= 0 else []
     if e.b_lo < len(kids):
@@ -468,3 +484,168 @@ def _increasing(pairs: list[tuple[int, int]]) -> list[tuple[int, int]]:
         end = prev[end]
     out.reverse()
     return out
+
+
+# -- coalescing ---------------------------------------------------------------
+
+# Node kinds that hold a sequence of statements, members or cases.  Two edits
+# on different sides of such a node belong to different statements.
+_SEQUENCE_KIND = re.compile(
+    r"block|body|suite|_case$|^switch_default$"
+    r"|^(module|program|source_file|translation_unit)$"
+    r"|declaration_list$|variant_list$"
+)
+_MAX_STEPS = 2  # tree distance between the parents of two parts of one edit
+_COALESCE_WINDOW = 8  # only edits this close in document order are compared
+_MAX_MERGED_NODES = 120
+
+
+@dataclass(frozen=True)
+class EditGroup:
+    """One logical edit.
+
+    ``parts`` is empty when the group is a single edit of the script.
+    Otherwise ``edit`` was assembled from the edits in ``parts`` and replaces
+    the smallest range of sibling nodes that contains all of them.
+    """
+
+    edit: Edit
+    parts: tuple[Edit, ...] = ()
+
+
+def coalesce(t1: FlatTree, t2: FlatTree, edits: Sequence[Edit]) -> list[EditGroup]:
+    """Group the edits that are parts of one change to one expression.
+
+    The edit script is as fine-grained as the mapping allows: rewriting
+    ``round(x, 2)`` to ``money(x)`` yields "replace the callee" and "delete the
+    second argument".  Generalized separately, each half matches code the
+    other half would not, and transplants half of the change.
+
+    Two edits are parts of one change when their parents are at most two tree
+    steps apart, no statement sequence lies between them, and the children of
+    their common ancestor that they touch are adjacent: an unchanged child
+    between two edits (the operator of ``a + b``, the ``=`` of an assignment,
+    an untouched argument) keeps them apart.  Groups are the connected
+    components of that relation.
+    """
+    count = len(edits)
+    if count < 2:
+        return [EditGroup(e) for e in edits]
+    sequence = _SequenceKinds(t1)
+    leader = list(range(count))
+
+    def find(i: int) -> int:
+        while leader[i] != i:
+            leader[i] = leader[leader[i]]
+            i = leader[i]
+        return i
+
+    for i in range(count):
+        for j in range(i + 1, min(count, i + 1 + _COALESCE_WINDOW)):
+            if _are_parts(t1, edits[i], edits[j], sequence):
+                leader[find(j)] = find(i)
+    members: dict[int, list[int]] = {}
+    for i in range(count):
+        members.setdefault(find(i), []).append(i)
+    out: list[EditGroup] = []
+    for i in range(count):
+        group = members.get(i)
+        if group is None:
+            continue  # emitted with the first edit of its group
+        merged = _merge(t1, t2, [edits[k] for k in group]) if len(group) > 1 else None
+        if merged is None:
+            out.extend(EditGroup(edits[k]) for k in group)
+        else:
+            out.append(EditGroup(merged, tuple(edits[k] for k in group)))
+    return out
+
+
+class _SequenceKinds:
+    def __init__(self, tree: FlatTree) -> None:
+        self.tree = tree
+        self.cache: dict[int, bool] = {}
+
+    def __call__(self, node: int) -> bool:
+        kind = self.tree.kind[node]
+        known = self.cache.get(kind)
+        if known is None:
+            known = bool(_SEQUENCE_KIND.search(self.tree.kind_name(node)))
+            self.cache[kind] = known
+        return known
+
+
+def _are_parts(t1: FlatTree, x: Edit, y: Edit, sequence: _SequenceKinds) -> bool:
+    if x.parent_b < 0 or y.parent_b < 0:
+        return False
+    chain_x = _chain(t1, x.parent_b)
+    chain_y = _chain(t1, y.parent_b)
+    for steps in range(_MAX_STEPS + 1):
+        for dx in range(steps + 1):
+            dy = steps - dx
+            if dx < len(chain_x) and dy < len(chain_y) and chain_x[dx] == chain_y[dy]:
+                if any(sequence(n) for n in (*chain_x[: dx + 1], *chain_y[:dy])):
+                    return False
+                top = chain_x[dx]
+                lo_x, hi_x = _touched(t1, top, x, chain_x, dx)
+                lo_y, hi_y = _touched(t1, top, y, chain_y, dy)
+                return max(lo_x, lo_y) <= min(hi_x, hi_y)
+    return False
+
+
+def _chain(tree: FlatTree, node: int) -> list[int]:
+    """``node`` and up to ``_MAX_STEPS`` of its ancestors, nearest first."""
+    out = [node]
+    while len(out) <= _MAX_STEPS and tree.parent[out[-1]] >= 0:
+        out.append(tree.parent[out[-1]])
+    return out
+
+
+def _touched(tree: FlatTree, top: int, e: Edit, chain: list[int], steps: int) -> tuple[int, int]:
+    """Half-open range of the children of ``top`` that ``e`` changes or lies in."""
+    if steps == 0:
+        return e.b_lo, e.b_lo + len(e.b_nodes)
+    at = tree.child_index(chain[steps - 1])
+    return at, at + 1
+
+
+def _merge(t1: FlatTree, t2: FlatTree, parts: list[Edit]) -> Edit | None:
+    """The single edit that replaces everything ``parts`` touch, or None if too large."""
+    top = parts[0].parent_b
+    for e in parts[1:]:
+        top = _common_ancestor(t1, top, e.parent_b)
+    b_lo = b_hi = a_lo = a_hi = -1
+    top_a = -1
+    for e in parts:
+        node_b, node_a = e.parent_b, e.parent_a
+        lo_b, hi_b = e.b_lo, e.b_lo + len(e.b_nodes)
+        lo_a, hi_a = e.a_lo, e.a_lo + len(e.a_nodes)
+        # Parents are matched pairs all the way up, so the same number of
+        # steps on the after side reaches the node matched to ``top``.
+        while node_b != top:
+            lo_b = t1.child_index(node_b)
+            lo_a = t2.child_index(node_a)
+            hi_b, hi_a = lo_b + 1, lo_a + 1
+            node_b, node_a = t1.parent[node_b], t2.parent[node_a]
+            if node_b < 0 or node_a < 0:
+                return None
+        if top_a not in (-1, node_a):
+            return None
+        top_a = node_a
+        b_lo = lo_b if b_lo < 0 else min(b_lo, lo_b)
+        a_lo = lo_a if a_lo < 0 else min(a_lo, lo_a)
+        b_hi, a_hi = max(b_hi, hi_b), max(a_hi, hi_a)
+    b_nodes = tuple(t1.children(top)[b_lo:b_hi])
+    a_nodes = tuple(t2.children(top_a)[a_lo:a_hi])
+    if sum(t1.size(n) for n in b_nodes) > _MAX_MERGED_NODES:
+        return None
+    if sum(t2.size(n) for n in a_nodes) > _MAX_MERGED_NODES:
+        return None
+    return Edit(top, top_a, b_lo, a_lo, b_nodes, a_nodes)
+
+
+def _common_ancestor(tree: FlatTree, x: int, y: int) -> int:
+    # Pre-order numbering: an ancestor has a smaller index than its descendants
+    # and its subtree is the index range [node, nxt[node]).
+    while not (x <= y < tree.nxt[x]):
+        x = tree.parent[x]
+    return x

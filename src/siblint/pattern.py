@@ -207,6 +207,7 @@ class Pattern:
     insert_pos: str = ""
     require_left: bool = False
     require_right: bool = False
+    edge_insert: bool = False  # the seed inserted at the start or end of its container
     # provenance
     seed_parent: int = -1
     seed_parent_start: int = -1  # byte offset of the seed's parent node
@@ -367,6 +368,7 @@ def generalize(
     template: Template | None = None
     insert_pos = ""
     require_left = require_right = False
+    edge_insert = False
     if not a_nodes:
         mode, splice = MODE_DELETE, SPLICE_DELETE
         after_span = (0, 0)
@@ -377,6 +379,7 @@ def generalize(
         mode = MODE_INSERT
         has_left = lo > 0
         has_right = lo < len(kids_b)
+        edge_insert = not (has_left and has_right)
         if has_left and a_lo > 0:
             splice = SPLICE_INSERT_AFTER
             after_span = (t2.end[kids_a[a_lo - 1]], t2.end[a_nodes[-1]])
@@ -446,6 +449,7 @@ def generalize(
         insert_pos=insert_pos,
         require_left=require_left,
         require_right=require_right,
+        edge_insert=edge_insert,
         seed_parent=edit.parent_b,
         seed_parent_start=t1.start[edit.parent_b],
         seed_lo=lo,

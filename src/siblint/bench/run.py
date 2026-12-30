@@ -87,6 +87,12 @@ SYSTEMS: tuple[System, ...] = (
         _siblint(_config(transplant_filter=False)),
         True,
     ),
+    System(
+        "no-coalescing",
+        "siblint, no edit coalescing",
+        _siblint(_config(coalesce=False)),
+        True,
+    ),
     System("grep", "identifier grep", _baseline(baselines.grep)),
     System("clone", "token-clone search", _baseline(baselines.clone)),
 )
