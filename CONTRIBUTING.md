@@ -27,10 +27,16 @@ of the benchmark and `examples/demo.sh`.
 
 - **A bug fix starts with a failing test.** Put the smallest input that shows
   the bug into the test suite first, then fix it.
-- **Property tests.** `tests/test_treediff.py`, `tests/test_tree.py`,
-  `tests/test_report.py` and `tests/test_transplant.py` hold Hypothesis
-  properties. When you touch the code under them, run them with a few seeds
-  (`pytest --hypothesis-seed=N`); a single run draws few of the awkward cases.
+- **Property tests.** Nine test files hold Hypothesis properties, among them
+  `tests/test_treediff.py`, `tests/test_tree.py`, `tests/test_diffio.py` and
+  `tests/test_transplant.py`. When you touch the code under them, run them
+  with a few seeds (`pytest --hypothesis-seed=N`); a single run draws few of
+  the awkward cases.
+- **A property that fails on code you did not touch is a finding.** The
+  inputs are drawn anew on every run. The output names the failing example,
+  and the seed reproduces it. Either the code is wrong or the property
+  claims more than is true; both have happened here, and each case is now a
+  test of its own next to the property that found it.
 - **Changes to matching, generalization, transplanting or ranking** move the
   benchmark. Re-run it and commit the result with the change:
 
