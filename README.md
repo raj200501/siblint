@@ -77,7 +77,9 @@ several places, benchmark B on the site that a later commit had to fix. The
 figure is drawn from `bench/results.json` by `siblint bench figure`.
 [Benchmarks](#benchmarks) has the tables, the ablations, how far the confidence
 values can be trusted and where the baselines are ahead;
-[Limitations](#limitations) says what the tool does not do.
+[Limitations](#limitations) says what the tool does not do, and
+[`docs/PAPER.md`](docs/PAPER.md) has the method, the evaluation and the
+related work as a technical report.
 
 ## The problem
 
