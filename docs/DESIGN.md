@@ -237,6 +237,51 @@ parent kind. A file without them cannot match and is not parsed.
 * The directory writes its own `.gitignore` (`*`), so it never shows up in
   `git status`.
 
+### Cutting off patterns that match too much
+
+An edit to a common construct generalises to a pattern that matches thousands
+of sites. All of them rank as idioms and none is reported, but finding them
+all dominated a check on a large checkout: the index cannot help, because
+such a pattern requires nothing rare.
+
+The confidence model makes it possible to stop early without changing the
+report. Confidence falls with the number of matches of the pattern
+(`log_matches` has a negative coefficient) and every other feature is
+bounded: the features of one match lie in [0, 1], and no more holes are bound
+to the seed's text than are bound at all. `api.match_limit` computes, from the
+coefficients, the size of the pattern's signature and whether it is a part of
+a coalesced edit, the number of matches beyond which even a perfect match is
+below `--min-confidence`. With the shipped model at the default threshold that
+is about 4,000 matches for a pattern with one signature node and about 18,000
+for six or more; a part of a coalesced edit is cut at an eighth of that. A
+pattern over its limit is no longer matched, and a file that only such
+patterns could match is not read.
+
+* **The report is the same.** The count only grows, so a pattern over its
+  limit stays over it whatever the rest of the repository holds. This is
+  tested three ways: a property test that no feature vector past the limit
+  scores at or above the threshold, for arbitrary coefficients; a comparison
+  of the reports with and without the cut-off on benchmark cases at three
+  thresholds; and `siblint bench perf`, which runs every diff both ways and
+  fails if id, confidence or patch of any candidate differ.
+* **The whole of a coalesced edit** keeps being matched while one of its
+  parts is still in the running, because its sites hide the parts.
+* **No threshold, no cut-off.** The Python API's default
+  (`min_confidence=0`), `explain`, `apply`, the benchmark runner and the
+  calibration see every match.
+* `stats.raw_matches` counts the matches found before a pattern was cut, and
+  `stats.patterns_cut` the patterns that were. `Config(cutoff=False)` switches
+  the cut-off off, for measuring it.
+
+Measured by `siblint bench perf` on 30 December 2026 (`bench/PERF.md`), a
+warm check with the default limits, without and with the cut-off: the last
+ten commits of vuejs/core as one diff 35.7 s and 8.3 s (21 patterns cut, the
+same 7 candidates); the last ten commits of cargo 44.7 s and 16.9 s (28 cut,
+the same 50 candidates); the last commit of cargo 6.9 s and 2.2 s, where
+1,261 files were parsed before and 353 are now. On Flask (83 files) no
+pattern reaches its limit and nothing changes. What remains is mostly
+parsing and the patterns that stay under their limit.
+
 ## 8. Ranking and confidence
 
 `confidence = sigmoid(w . features)` over: edited-region similarity, context

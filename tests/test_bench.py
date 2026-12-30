@@ -278,7 +278,9 @@ def test_bench_perf_measures_a_checkout(
     # a small repository is scanned: the index is not used for the check itself
     assert check["indexed"] is False
     assert check["files_parsed_with_index"] == check["files_parsed_without_index"]
-    for key in ("seconds_cold", "seconds_warm", "seconds_no_index"):
+    assert check["files_parsed_with_index"] == check["files_parsed_without_cutoff"]
+    assert check["patterns_cut"] == 0
+    for key in ("seconds_cold", "seconds_warm", "seconds_warm_no_cutoff", "seconds_no_index"):
         assert check[key] > 0
     # nothing is written into the checkout
     assert not (repo / ".siblint").exists()

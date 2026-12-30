@@ -68,7 +68,8 @@ flowchart TD
    rules out files that cannot match. The index is keyed by content hash and
    refreshed incrementally; repositories with fewer than 64 source files are
    scanned without it. Exact structural matching then confirms each site and
-   binds the holes.
+   binds the holes. A pattern that turns out to match more sites than a
+   reportable candidate can have is an idiom, and is not matched to the end.
 4. **Transplant.** The after-side of the edit is instantiated with the site's
    own bindings, re-indented, spliced in and re-parsed. A candidate whose patch
    adds syntax errors, or changes nothing but layout, is dropped.
@@ -496,39 +497,48 @@ siblint bench perf bench/.cache/repos/flask bench/.cache/repos/vuecore bench/.ca
 <!-- generated:perf-environment -->
 - 2026-12-30, siblint 0.1.0, Python 3.11.18, Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39
 - CPU: Intel(R) Xeon(R) Processor @ 2.10GHz (4 cores), 15.7 GiB RAM; one process
-- a warm time is the median of 3 runs; cold (no index on disk yet) and no-index times are one run; the files themselves are in the page cache
-- times exclude interpreter start-up and grammar loading: `siblint --version` takes 75 ms here
+- a warm time is the median of 3 runs; the cold (no index on disk yet), no-cut-off and no-index times are one run; the files themselves are in the page cache
+- times exclude interpreter start-up and grammar loading: `siblint --version` takes 71 ms here
 <!-- /generated:perf-environment -->
 
 <!-- generated:perf-index -->
 | repository | commit | files | MiB | index build (s) | index refresh, nothing changed (ms) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| flask | `49943b5a9441` | 83 | 0.6 | 0.35 | 4 |
-| vuecore | `c1031d139e39` | 534 | 4.8 | 3.56 | 20 |
-| cargo | `73d05cd19250` | 1264 | 10.5 | 6.14 | 63 |
+| flask | `49943b5a9441` | 83 | 0.6 | 0.34 | 4 |
+| vuecore | `c1031d139e39` | 534 | 4.8 | 3.54 | 21 |
+| cargo | `73d05cd19250` | 1264 | 10.5 | 6.24 | 61 |
 <!-- /generated:perf-index -->
 
 Check latency for the last commit (`HEAD~1`) and the last ten commits
 (`HEAD~10`) as one diff. *Cold* is the first check after a clone, which builds
-the index; *warm* is every later check; *no index* scans every file.
+the index; *warm* is every later check; *no cut-off* is a warm check that
+matches every pattern to the end; *no index* scans every file.
 
 <!-- generated:perf-check -->
-| repository | base | files changed | edits | candidates | cold (ms) | warm (ms) | no index (ms) | files parsed, warm / no index |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| flask | HEAD~1 | 1 | 14 | 0 | 592 | 275 | 364 | 28 / 83 |
-| flask | HEAD~10 | 18 | 42 | 17 | 1417 | 989 | 1115 | 83 / 83 |
-| vuecore | HEAD~1 | 2 | 8 | 0 | 12929 | 8823 | 7866 | 473 / 493 |
-| vuecore | HEAD~10 | 19 | 74 | 7 | 43985 | 36680 | 39163 | 493 / 493 |
-| cargo | HEAD~1 | 1 | 2 | 0 | 11890 | 6251 | 6693 | 1261 / 1261 |
-| cargo | HEAD~10 | 44 | 110 | 50 | 64553 | 57595 | 63559 | 1365 / 2522 |
+| repository | base | files changed | edits | candidates | cold (ms) | warm (ms) | warm, no cut-off (ms) | no index (ms) | patterns cut | files parsed, warm / no cut-off / no index |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| flask | HEAD~1 | 1 | 14 | 0 | 599 | 274 | 277 | 347 | 0 | 28 / 28 / 83 |
+| flask | HEAD~10 | 18 | 42 | 17 | 1299 | 997 | 970 | 1013 | 0 | 83 / 83 / 83 |
+| vuecore | HEAD~1 | 2 | 8 | 0 | 7277 | 5287 | 9276 | 3662 | 3 | 464 / 473 / 493 |
+| vuecore | HEAD~10 | 19 | 74 | 7 | 12050 | 8268 | 35749 | 9361 | 21 | 493 / 493 / 493 |
+| cargo | HEAD~1 | 1 | 2 | 0 | 8349 | 2243 | 6906 | 2305 | 2 | 353 / 1261 / 353 |
+| cargo | HEAD~10 | 44 | 110 | 50 | 22756 | 16884 | 44704 | 20602 | 28 | 1365 / 1365 / 2522 |
 <!-- /generated:perf-check -->
 
-A check is not fast on a large checkout. The index rules out a file only when
-the file lacks something the edit's signature requires, and an edit to a common
-construct (an added statement, a changed call argument) requires nothing rare:
-nearly every file is parsed and matched, and the time goes into building trees
-and matching patterns that end up ranked as idioms. The index pays off for
-edits with a distinctive signature and costs a few seconds once.
+An edit to a common construct (an added statement, a changed call argument)
+generalizes to a pattern that matches thousands of sites, and the index cannot
+rule out files for it, because such a pattern requires nothing rare. These
+patterns are cut: once a pattern has more matches than a candidate can have
+and still reach the confidence threshold, it is not matched any further, and a
+file that only cut patterns could match is not read. The report is the same
+with and without the cut-off (the measurement fails otherwise); the *no
+cut-off* column is what a check costs without it.
+
+A check on a large checkout still takes seconds. Every file that a pattern
+still in the running could match is parsed, and a diff of many edits has many
+patterns. The index pays off for edits with a distinctive signature and costs
+a few seconds once. Single timings vary between runs by tens of percent on
+this machine; the table is one run of the command above.
 
 ## Design decisions and trade-offs
 
@@ -545,7 +555,8 @@ edits with a distinctive signature and costs a few seconds once.
   file has no more syntax errors than before. It is not type-checked or run,
   and it does not add imports.
 - **Deterministic.** The same repository and diff give the same report with
-  the same ids. There is no model, no randomness and no network access.
+  the same ids. Nothing is sampled, nothing is learned at run time, and there
+  is no network access.
 - **Conservative noise control.** Generated, vendored and minified files are
   skipped by path and content heuristics; a shape that occurs very often is
   treated as an idiom and ranked down. Both cost recall in repositories that

@@ -23,11 +23,14 @@
           "edits": 14,
           "files_changed": 1,
           "files_parsed_with_index": 28,
+          "files_parsed_without_cutoff": 28,
           "files_parsed_without_index": 83,
           "indexed": true,
-          "seconds_cold": 0.5924991049996606,
-          "seconds_no_index": 0.3641299599985359,
-          "seconds_warm": 0.27451243399991654
+          "patterns_cut": 0,
+          "seconds_cold": 0.5994335600007616,
+          "seconds_no_index": 0.34722101999977895,
+          "seconds_warm": 0.2735570229997393,
+          "seconds_warm_no_cutoff": 0.276798778999364
         },
         {
           "base": "HEAD~10",
@@ -36,11 +39,14 @@
           "edits": 42,
           "files_changed": 18,
           "files_parsed_with_index": 83,
+          "files_parsed_without_cutoff": 83,
           "files_parsed_without_index": 83,
           "indexed": true,
-          "seconds_cold": 1.4166403250001167,
-          "seconds_no_index": 1.115199545998621,
-          "seconds_warm": 0.9894258409985923
+          "patterns_cut": 0,
+          "seconds_cold": 1.2991148929995688,
+          "seconds_no_index": 1.013418892998743,
+          "seconds_warm": 0.9969901639997261,
+          "seconds_warm_no_cutoff": 0.9700814259995241
         }
       ],
       "commit": "49943b5a94413a530761350f04e896f76e8d620e",
@@ -48,8 +54,8 @@
       "index": {
         "blobs": 81,
         "postings": 33084,
-        "seconds_cold": 0.35187965699878987,
-        "seconds_warm": 0.0036948400011169724
+        "seconds_cold": 0.3407026120003138,
+        "seconds_warm": 0.0037189880004007136
       },
       "languages": {
         "python": 83
@@ -65,12 +71,15 @@
           "candidates": 0,
           "edits": 8,
           "files_changed": 2,
-          "files_parsed_with_index": 473,
+          "files_parsed_with_index": 464,
+          "files_parsed_without_cutoff": 473,
           "files_parsed_without_index": 493,
           "indexed": true,
-          "seconds_cold": 12.929027022999435,
-          "seconds_no_index": 7.865501257001597,
-          "seconds_warm": 8.822934325999086
+          "patterns_cut": 3,
+          "seconds_cold": 7.2768930649999675,
+          "seconds_no_index": 3.6622226899999077,
+          "seconds_warm": 5.287057765999634,
+          "seconds_warm_no_cutoff": 9.275599130000046
         },
         {
           "base": "HEAD~10",
@@ -79,11 +88,14 @@
           "edits": 74,
           "files_changed": 19,
           "files_parsed_with_index": 493,
+          "files_parsed_without_cutoff": 493,
           "files_parsed_without_index": 493,
           "indexed": true,
-          "seconds_cold": 43.98497713799952,
-          "seconds_no_index": 39.162665480000214,
-          "seconds_warm": 36.680296041000474
+          "patterns_cut": 21,
+          "seconds_cold": 12.050062480000634,
+          "seconds_no_index": 9.360640099999728,
+          "seconds_warm": 8.268360707999818,
+          "seconds_warm_no_cutoff": 35.74883977299942
         }
       ],
       "commit": "c1031d139e39c0fded91ce4a8bb71c7d2b07c5ae",
@@ -91,8 +103,8 @@
       "index": {
         "blobs": 530,
         "postings": 262669,
-        "seconds_cold": 3.563819507999142,
-        "seconds_warm": 0.019736045000172453
+        "seconds_cold": 3.5418928079998295,
+        "seconds_warm": 0.020557993000693386
       },
       "languages": {
         "javascript": 36,
@@ -110,12 +122,15 @@
           "candidates": 0,
           "edits": 2,
           "files_changed": 1,
-          "files_parsed_with_index": 1261,
-          "files_parsed_without_index": 1261,
+          "files_parsed_with_index": 353,
+          "files_parsed_without_cutoff": 1261,
+          "files_parsed_without_index": 353,
           "indexed": true,
-          "seconds_cold": 11.889517576000799,
-          "seconds_no_index": 6.6933947970010195,
-          "seconds_warm": 6.251400080000167
+          "patterns_cut": 2,
+          "seconds_cold": 8.348845986000015,
+          "seconds_no_index": 2.304786537999462,
+          "seconds_warm": 2.2427034379998076,
+          "seconds_warm_no_cutoff": 6.905717768000613
         },
         {
           "base": "HEAD~10",
@@ -124,11 +139,14 @@
           "edits": 110,
           "files_changed": 44,
           "files_parsed_with_index": 1365,
+          "files_parsed_without_cutoff": 1365,
           "files_parsed_without_index": 2522,
           "indexed": true,
-          "seconds_cold": 64.55258892500024,
-          "seconds_no_index": 63.559177137000006,
-          "seconds_warm": 57.594722285999524
+          "patterns_cut": 28,
+          "seconds_cold": 22.755546398999286,
+          "seconds_no_index": 20.601652692999778,
+          "seconds_warm": 16.883593552998718,
+          "seconds_warm_no_cutoff": 44.703797158999805
         }
       ],
       "commit": "73d05cd19250cb0130c8d0beea46838cdfcea62a",
@@ -136,8 +154,8 @@
       "index": {
         "blobs": 965,
         "postings": 436381,
-        "seconds_cold": 6.141894878999665,
-        "seconds_warm": 0.06283782599894039
+        "seconds_cold": 6.241296797999894,
+        "seconds_warm": 0.061299841001527966
       },
       "languages": {
         "javascript": 1,
@@ -148,5 +166,5 @@
     }
   ],
   "schema": "siblint-perf/1",
-  "startup_seconds": 0.07504140700075368
+  "startup_seconds": 0.07097673699900042
 }

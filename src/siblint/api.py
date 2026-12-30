@@ -67,6 +67,7 @@ class Config:
     baseline: str | None = None  # path of a baseline file (default: repo root)
     only: tuple[str, ...] = ()  # report only candidates whose id starts with one of these
     hand_set_weights: bool = False  # score as before the fit (a benchmark ablation)
+    cutoff: bool = True  # stop matching a pattern with too many matches to be reported
     index_dir: str | None = None  # where the index lives (default: <repo>/.siblint)
 
 
@@ -340,6 +341,44 @@ def score(features: dict[str, float], weights: dict[str, float] | None = None) -
     return 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z))))
 
 
+#: Added to the logit a candidate needs, so that rounding in :func:`score`
+#: can never put a candidate above a threshold that :func:`match_limit` ruled out.
+_LIMIT_SLACK = 1e-6
+
+
+def match_limit(
+    weights: dict[str, float], sig: float, partial: float, min_confidence: float
+) -> float:
+    """How many matches a pattern can have before none of them can be reported.
+
+    Confidence falls with the number of sites a pattern matches, and every
+    other feature is bounded: the features of one match lie in [0, 1], and no
+    more holes are bound to the seed's text (``bind_same``) than are bound at
+    all (``bind_cover``).  So there is a count beyond which even a perfect
+    match stays below ``min_confidence``, and a pattern that has passed it
+    need not be matched any further.  ``sig`` and ``partial`` are the two
+    features that are known for the pattern as a whole.  Returns ``inf`` when
+    there is no such count.
+    """
+    slope = weights.get("log_matches", 0.0)
+    if slope >= 0.0 or not 0.0 < min_confidence < 1.0:
+        return math.inf
+    best = 0.0
+    for name, w in weights.items():
+        if name == "bias":
+            best += w
+        elif name == "sig":
+            best += w * sig
+        elif name == "partial":
+            best += w * partial
+        elif name not in ("log_matches", "bind_same", "bind_cover"):
+            best += max(0.0, w)
+    same, cover = weights.get("bind_same", 0.0), weights.get("bind_cover", 0.0)
+    best += max(0.0, cover, same + cover)
+    need = math.log(min_confidence / (1.0 - min_confidence))
+    return float(10.0 ** min(300.0, (best - need + _LIMIT_SLACK) / -slope))
+
+
 _MODEL: tuple[dict[str, float], float] | None = None
 
 
@@ -415,20 +454,49 @@ def _pattern_candidates(
     counts: dict[str, int] = {}
     whole_sites: dict[tuple[int, str], list[tuple[int, int]]] = {}
     wholes = {id(s.whole) for s in seeded if s.whole is not None}
+    # A pattern with more matches than its limit cannot be reported at this
+    # threshold whatever the rest of the repository holds (``match_limit``),
+    # so it is not matched any further, and a file that only such patterns
+    # could match is not read.  The whole of a coalesced edit is the one
+    # exception: its sites hide its parts, so it is matched for as long as one
+    # of its parts is still in the running.
+    weights = model if model is not None else _weights()
+    limits = {
+        id(s): match_limit(
+            weights, _sig(s.pattern), 0.0 if s.whole is None else 1.0, cfg.min_confidence
+        )
+        if cfg.cutoff
+        else math.inf
+        for s in seeded
+    }
+    parts: dict[int, list[int]] = {}
+    for s in seeded:
+        if s.whole is not None:
+            parts.setdefault(id(s.whole), []).append(id(s))
+    cut: set[int] = set()
     found = 0
     for lang_name, group in by_lang.items():
         lang = get_lang(lang_name)
-        for path, tree in corpus.trees(lang, [s.pattern for s in group]):
+        live = group
+        for path in corpus.paths(lang_name):
+            wanted = [s for s in live if corpus.may_match(s.pattern, path)]
+            if not wanted:
+                continue
+            tree = corpus.tree(lang, path)
+            if tree is None:
+                continue
             ranges = covered.get(path)
-            for s in group:
+            newly_cut = False
+            for s in wanted:
                 pat = s.pattern
-                if not corpus.may_match(pat, path):
-                    continue
+                is_cut = id(s) in cut  # still matched, for the sake of its parts
                 for m in find_matches(pat, tree, opts):
                     found += 1
                     start, end = _site_span(pat, tree, m)
                     if id(s) in wholes:
                         whole_sites.setdefault((id(s), path), []).append((start, end))
+                    if is_cut:
+                        continue
                     first = tree.line_of_byte(start)
                     last = tree.line_of_byte(max(start, end - 1))
                     if ranges is not None:
@@ -445,7 +513,19 @@ def _pattern_candidates(
                             continue
                     counts[pat.fingerprint] = counts.get(pat.fingerprint, 0) + 1
                     raw.append((s, path, tree, m, start, end, first, last))
+                if not is_cut and counts.get(pat.fingerprint, 0) > limits[id(s)]:
+                    cut.add(id(s))
+                    newly_cut = True
+            if newly_cut:
+                live = [
+                    s
+                    for s in live
+                    if id(s) not in cut or any(p not in cut for p in parts.get(id(s), ()))
+                ]
+    if cut:
+        raw = [entry for entry in raw if id(entry[0]) not in cut]
     stats["raw_matches"] = float(found)
+    stats["patterns_cut"] = float(len(cut))
 
     # Everything cheap first: position filters, features, confidence and the
     # id, for every match.  The id's ordinal counts matches in file order, so
@@ -464,7 +544,7 @@ def _pattern_candidates(
             continue  # the parity analysis reports this container
         feats = match_features(pat, tree, m)
         feats["proximity"] = _proximity(path, s.change.path)
-        feats["sig"] = min(pat.n_sig, 6) / 6.0
+        feats["sig"] = _sig(pat)
         feats["log_matches"] = math.log10(counts[pat.fingerprint])
         feats["partial"] = 0.0 if s.whole is None else 1.0
         snippet = _lines(tree, first, last)
@@ -569,6 +649,11 @@ def _pattern_candidates(
                 heapq.heapreplace(floor, confidence)
     stats["transplants"] = float(transplants)
     return out
+
+
+def _sig(pat: Pattern) -> float:
+    """The size of the pattern's concrete signature, as a ranking feature."""
+    return min(pat.n_sig, 6) / 6.0
 
 
 def _lines(tree: FlatTree, first: int, last: int) -> str:

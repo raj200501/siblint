@@ -93,8 +93,13 @@ From a fresh clone, in a new virtual environment:
 3. `siblint bench run --json /tmp/results.json --markdown /tmp/RESULTS.md` and
    compare with `bench/results.json`: every figure except the timings must be
    identical. Then `siblint bench readme --check`.
-4. `examples/demo.sh`.
-5. `git status` must show a clean tree afterwards: no command above may leave
+4. `siblint bench calibrate --json /tmp/calibration.json --markdown
+   /tmp/CALIBRATION.md --model /tmp/model.json`: the weights in
+   `/tmp/model.json` must equal those in `src/siblint/calibration.json`, and
+   `/tmp/CALIBRATION.md` must equal `bench/CALIBRATION.md` except for its
+   date.
+5. `examples/demo.sh`.
+6. `git status` must show a clean tree afterwards: no command above may leave
    files behind in the checkout.
 
 ## Commits

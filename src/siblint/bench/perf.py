@@ -5,9 +5,11 @@ For every repository given, measured in this process:
 * the index: a build from nothing ("cold") and a refresh when nothing has
   changed ("warm");
 * a check of the diff between a base revision and the checkout, with the
-  limits ``siblint check`` has by default, three ways: with no index on disk
+  limits ``siblint check`` has by default, four ways: with no index on disk
   (the first check after a clone, which builds it), with the index up to date
-  (every later check), and with the index switched off.
+  (every later check), with the index up to date but without the cut-off for
+  patterns that match too many sites to be reported, and with the index
+  switched off.  The four must report the same candidates.
 
 The index is written to a temporary directory, never into the repository.
 Timings exclude interpreter start-up and grammar loading, which the report
@@ -131,13 +133,22 @@ def _check(root: str, base: str, index_dir: str, repeats: int) -> dict[str, Any]
     def indexed() -> Any:
         return api.run(root, base=base, config=Config(index_dir=index_dir, **CLI_LIMITS))
 
+    def uncut() -> Any:
+        config = Config(index_dir=index_dir, cutoff=False, **CLI_LIMITS)
+        return api.run(root, base=base, config=config)
+
     def scanning() -> Any:
         return api.run(root, base=base, config=Config(use_index=False, **CLI_LIMITS))
 
+    def reported(run: Any) -> list[tuple[str, float, str | None]]:
+        return [(c.id, c.confidence, c.patch) for c in run.candidates]
+
     cold, report = _timed(indexed)
     warm, _ = _best(indexed, repeats)
+    whole, full = _timed(uncut)
     scan, plain = _timed(scanning)
-    assert [c.id for c in plain.candidates] == [c.id for c in report.candidates]
+    assert reported(plain) == reported(report)
+    assert reported(full) == reported(report)
     return {
         "base": base,
         "base_commit": _git(root, "rev-parse", base),
@@ -145,10 +156,13 @@ def _check(root: str, base: str, index_dir: str, repeats: int) -> dict[str, Any]
         "edits": int(report.stats.get("edits", 0)),
         "candidates": len(report.candidates),
         "indexed": bool(report.stats.get("indexed", 0)),
+        "patterns_cut": int(report.stats.get("patterns_cut", 0)),
         "files_parsed_with_index": int(report.stats.get("files_parsed", 0)),
+        "files_parsed_without_cutoff": int(full.stats.get("files_parsed", 0)),
         "files_parsed_without_index": int(plain.stats.get("files_parsed", 0)),
         "seconds_cold": cold,
         "seconds_warm": warm,
+        "seconds_warm_no_cutoff": whole,
         "seconds_no_index": scan,
     }
 
@@ -189,8 +203,9 @@ def render_notes(results: dict[str, Any]) -> list[str]:
     return [
         f"- {env['date']}, siblint {env['siblint']}, Python {env['python']}, {env['platform']}",
         f"- CPU: {env['cpu']} ({env['cores']} cores), {env['memory_gib']} GiB RAM; one process",
-        f"- a warm time is the median of {results['repeats']} runs; cold (no index on disk yet)"
-        " and no-index times are one run; the files themselves are in the page cache",
+        f"- a warm time is the median of {results['repeats']} runs; the cold (no index on disk"
+        " yet), no-cut-off and no-index times are one run; the files themselves are in the"
+        " page cache",
         f"- times exclude interpreter start-up and grammar loading: `siblint --version` takes"
         f" {_ms(results['startup_seconds'])} ms here",
     ]
@@ -215,16 +230,19 @@ def render_index_table(results: dict[str, Any]) -> list[str]:
 def render_check_table(results: dict[str, Any]) -> list[str]:
     lines = [
         "| repository | base | files changed | edits | candidates | cold (ms) | warm (ms) "
-        "| no index (ms) | files parsed, warm / no index |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| warm, no cut-off (ms) | no index (ms) | patterns cut "
+        "| files parsed, warm / no cut-off / no index |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for repo in results["repositories"]:
         for check in repo["checks"]:
             lines.append(
                 f"| {repo['name']} | {check['base']} | {check['files_changed']} | {check['edits']} "
                 f"| {check['candidates']} | {_ms(check['seconds_cold'])} "
-                f"| {_ms(check['seconds_warm'])} | {_ms(check['seconds_no_index'])} "
-                f"| {check['files_parsed_with_index']} / {check['files_parsed_without_index']} |"
+                f"| {_ms(check['seconds_warm'])} | {_ms(check['seconds_warm_no_cutoff'])} "
+                f"| {_ms(check['seconds_no_index'])} | {check['patterns_cut']} "
+                f"| {check['files_parsed_with_index']} / {check['files_parsed_without_cutoff']}"
+                f" / {check['files_parsed_without_index']} |"
             )
     return lines
 
@@ -253,8 +271,13 @@ def render_markdown(results: dict[str, Any]) -> str:
         "",
         *render_check_table(results),
         "",
+        "*No cut-off* is a warm check that keeps matching every pattern to the end. A pattern"
+        " is cut when it has more matches than any candidate could have and still reach the"
+        " confidence threshold; the reported candidates are the same either way, and the"
+        " measurement fails if they are not.",
+        "",
         f"A repository with fewer than {results['index_min_files']} source files is scanned"
-        " without an index, so its three times measure the same work.",
+        " without an index, so its cold, warm and no-index times measure the same work.",
         "",
     ]
     return "\n".join(lines)

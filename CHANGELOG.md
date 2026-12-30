@@ -31,9 +31,12 @@ First release.
   (`siblint bench calibrate`), with a reliability table cross-validated by
   project in `bench/CALIBRATION.md`. `siblint check` reports from confidence
   0.2 by default.
+- An exact cut-off for patterns that match too many sites to be reported at
+  the confidence threshold: they are no longer matched to the end, and the
+  report is unchanged (`bench/PERF.md` has check latency with and without).
 - Python API: `siblint.check(repo, diff)`.
 - Offline benchmark (`siblint bench run`): 242 multi-site fixes and 77
-  follow-up fixes mined from 22 projects, two baselines, four ablations;
+  follow-up fixes mined from 22 projects, two baselines, five ablations;
   `siblint bench perf` for index and check latency; `bench/mine.py` to mine and
   freeze the corpus; a hand audit of 44 cases in `bench/AUDIT.md`.
 - An offline demo under `examples/`.
