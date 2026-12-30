@@ -236,6 +236,14 @@ parent kind. A file without them cannot match and is not parsed.
 * Corpora under 64 files are scanned directly and no index is written.
 * The directory writes its own `.gitignore` (`*`), so it never shows up in
   `git status`.
+* The index is a cache and is treated as one. A restored copy in a fresh
+  clone (new timestamps, same bytes) is re-hashed and nothing is parsed. An
+  index file that is not a database is replaced. A directory that cannot be
+  written, or an index another process holds locked, is left alone and the
+  check scans every file; the report is the same.
+* The report with the index equals the report of a full scan. That is tested
+  on benchmark cases with the index forced on (`tests/test_search.py`) and
+  checked on every diff `siblint bench perf` measures.
 
 ### Cutting off patterns that match too much
 

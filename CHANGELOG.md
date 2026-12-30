@@ -31,6 +31,9 @@ First release.
   (`siblint bench calibrate`), with a reliability table cross-validated by
   project in `bench/CALIBRATION.md`. `siblint check` reports from confidence
   0.2 by default.
+- The index is a cache: it is refreshed by content hash, so a restored copy
+  in a fresh clone is not rebuilt, and an index file that is not a database
+  is replaced.
 - An exact cut-off for patterns that match too many sites to be reported at
   the confidence threshold: they are no longer matched to the end, and the
   report is unchanged (`bench/PERF.md` has check latency with and without).

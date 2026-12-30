@@ -44,6 +44,7 @@ if TYPE_CHECKING:
 __all__ = ["INDEX_MIN_FILES", "Corpus", "Index", "file_features", "required_features"]
 
 INDEX_VERSION = "3"
+INDEX_FILE = "index.sqlite"
 INDEX_MIN_FILES = 64  # below this, scanning is cheaper than maintaining an index
 _MASK = (1 << 63) - 1
 
@@ -161,13 +162,17 @@ class Index:
         if not os.path.exists(ignore):
             with open(ignore, "w", encoding="utf-8") as fh:
                 fh.write("*\n")
-        self.path = os.path.join(directory, "index.sqlite")
+        self.path = os.path.join(directory, INDEX_FILE)
         self.db = sqlite3.connect(self.path)
-        self.db.execute("PRAGMA journal_mode=WAL")
-        self.db.execute("PRAGMA synchronous=OFF")
         self.parsed = 0
         self.reused = 0
-        self._init()
+        try:
+            self.db.execute("PRAGMA journal_mode=WAL")
+            self.db.execute("PRAGMA synchronous=OFF")
+            self._init()
+        except sqlite3.Error:
+            self.db.close()
+            raise
 
     def _init(self) -> None:
         db = self.db
@@ -289,6 +294,46 @@ class Index:
         }
 
 
+def _open_index(directory: str, files: Sequence[SourceFile]) -> Index | None:
+    """The index in ``directory``, brought up to date, or ``None`` to scan instead.
+
+    The index is a cache.  A file that is not a database (a truncated copy, a
+    file from something else) is replaced once.  A directory that cannot be
+    written, or an index another process holds locked, is left alone and the
+    check scans every file.
+    """
+    for attempt in range(2):
+        index: Index | None = None
+        try:
+            index = Index(directory)
+            index.refresh(files)
+            return index
+        except sqlite3.DatabaseError as exc:
+            if index is not None:
+                index.close()
+            # Locked and read-only databases raise subclasses; only the plain
+            # error means that the file itself is unusable.
+            if type(exc) is not sqlite3.DatabaseError or attempt or not _discard(directory):
+                return None
+        except (OSError, sqlite3.Error):
+            if index is not None:
+                index.close()
+            return None
+    return None
+
+
+def _discard(directory: str) -> bool:
+    """Remove the index file in ``directory`` (and its journal); true if it is gone."""
+    try:
+        for suffix in ("", "-wal", "-shm"):
+            path = os.path.join(directory, INDEX_FILE + suffix)
+            if os.path.isfile(path) and not os.path.islink(path):
+                os.remove(path)
+    except OSError:
+        return False
+    return not os.path.lexists(os.path.join(directory, INDEX_FILE))
+
+
 class Corpus:
     """The files of one repository that siblint searches."""
 
@@ -304,12 +349,7 @@ class Corpus:
                 self.by_lang.setdefault(spec.name, []).append(f.path)
         self.index: Index | None = None
         if force_index or (cfg.use_index and len(files) >= INDEX_MIN_FILES):
-            directory = cfg.index_dir or os.path.join(root, ".siblint")
-            try:
-                self.index = Index(directory)
-                self.index.refresh(files)
-            except (OSError, sqlite3.Error):
-                self.index = None  # read-only checkout or corrupt index: scan instead
+            self.index = _open_index(cfg.index_dir or os.path.join(root, ".siblint"), files)
         self._shortlists: dict[str, set[str] | None] = {}
         self.files_parsed = 0
 

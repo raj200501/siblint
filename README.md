@@ -540,6 +540,12 @@ patterns. The index pays off for edits with a distinctive signature and costs
 a few seconds once. Single timings vary between runs by tens of percent on
 this machine; the table is one run of the command above.
 
+A job that starts from a fresh clone and does not keep `.siblint/` between
+runs pays the *cold* column every time. Either cache `.siblint/` (the index is
+keyed by content hash, so a restored copy is refreshed, not rebuilt) or run
+`siblint check --no-index`, which is the *no index* column and reports the
+same candidates.
+
 ## Design decisions and trade-offs
 
 - **One example, not two.** Anti-unification normally generalizes two
@@ -653,6 +659,8 @@ Not done yet:
 
 - Measure calibration on whole repositories, and fit a model for
   enumeration-parity candidates once enough cases produce them.
+- Build the index from the files a check parses anyway, so that the first
+  check after a clone does not pay for a full index build.
 - A GitHub Action that comments candidates on pull requests.
 - A fifth language adapter (Java or C).
 - A self-test that plants sibling defects into clean code and measures
