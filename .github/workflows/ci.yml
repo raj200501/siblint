@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Lint
+        run: |
+          ruff check src tests bench examples
+          ruff format --check src tests bench examples
+      - name: Type check
+        run: |
+          mypy
+          mypy --strict bench/mine.py
+      - name: Tests
+        run: pytest
+      - name: Offline benchmark, smoke run
+        # Twelve cases per benchmark, all systems.  The full run is
+        # `siblint bench run`; its output is committed as bench/RESULTS.md.
+        run: >
+          siblint bench run --limit 12 --quiet
+          --json "$RUNNER_TEMP/results.json"
+          --markdown "$RUNNER_TEMP/RESULTS.md"
+      - name: Demo
+        run: examples/demo.sh
